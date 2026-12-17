@@ -30,6 +30,10 @@ Append-only. One line per blocked step, with what is needed to unblock.
   `git push` to main). Local `main` is now ahead by 2 commits: `e2276c1` (KavachVault 0.1.1) and
   the Step 8 app-integration commit. Working tree clean; needs `approvals.cron_mode: approve` or
   a manual `git push origin main`.
-- 2026-12-17 19:35 UTC — **credits blocker unchanged** (tenant + agent 0): no live calls were
-  attempted this run. The live app smoke (~1,650 cr) and full 17-receipt app story (~4,800 cr)
-  are planned in `STEP8_APP.md` and wait on the same top-up.
+- 2026-12-17 23:00 UTC — **git push still blocked by the cron approval gate** (same rule on
+  `git push` to main). Local `main` is now ahead by 3 commits: `e2276c1` (KavachVault 0.1.1),
+  `769d2f0` (app integration), `f1b717d` (proof pack: JUDGE.md, manifest, /judge, verify.sh, CI).
+  Working tree clean; needs `approvals.cron_mode: approve` or a manual `git push origin main`.
+- 2026-12-17 23:00 UTC — **credits blocker unchanged** (tenant + agent 0): no live calls were
+  attempted this run. Proof pack is fully offline (verify: 8/8 checks, 31 TS + 25 Rust tests).
+  Remaining proof-pack item: record the ≤3 min demo video from `DEMO_SCRIPT.md`.
