@@ -1,0 +1,87 @@
+{
+  "started_at": "2026-12-17T22:56:54.005Z",
+  "finished_at": "2026-12-17T22:57:40.733Z",
+  "duration_s": 46.73,
+  "ok": true,
+  "environment": {
+    "node": "v26.12.1",
+    "npm": "11.20.0",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "platform": "linux x64"
+  },
+  "checks": [
+    {
+      "id": "ts-tests",
+      "name": "TypeScript test suite (app, mock, server, invokers, parity, judge pack)",
+      "cmd": "npm test",
+      "status": "pass",
+      "seconds": 31.3,
+      "summary": "31 passed, 0 failed",
+      "exit_code": 0
+    },
+    {
+      "id": "typecheck",
+      "name": "TypeScript typecheck (tsc -p tsconfig.json)",
+      "cmd": "npm run typecheck",
+      "status": "pass",
+      "seconds": 2.1,
+      "summary": "clean",
+      "exit_code": 0
+    },
+    {
+      "id": "rust-tests",
+      "name": "Rust contract tests (cargo test, native)",
+      "cmd": "cargo test --quiet (contract)",
+      "status": "pass",
+      "seconds": 4.2,
+      "summary": "25 passed, 0 failed",
+      "exit_code": 0
+    },
+    {
+      "id": "receipts-selftest",
+      "name": "Receipt-chain verifier self-test (receipts_check.ts)",
+      "cmd": "node --import tsx receipts_check.ts",
+      "status": "pass",
+      "seconds": 0.3,
+      "summary": "all assertions passed (canonical body, tamper, gap, genesis)",
+      "exit_code": 0
+    },
+    {
+      "id": "offline-demo",
+      "name": "17-receipt offline household story (app/src/demo.ts)",
+      "cmd": "node --import tsx app/src/demo.ts",
+      "status": "pass",
+      "seconds": 8.1,
+      "summary": "17 receipts, chain verified, forget deleted 9, DEMO: ALL OK",
+      "exit_code": 0
+    },
+    {
+      "id": "rust-ts-parity",
+      "name": "Rust ↔ TS parity (cargo run --example simulate vs committed fixture)",
+      "cmd": "cargo run --quiet --example simulate (contract) → byte-compare fixture",
+      "status": "pass",
+      "seconds": 0.7,
+      "summary": "40/40 steps byte-identical · fixture sha256 4842b8509560…",
+      "exit_code": 0
+    },
+    {
+      "id": "wasm-digest",
+      "name": "Contract WASM digest (local build artifact)",
+      "cmd": "sha256sum contract/target/wasm32-wasip2/release/kavach_vault.wasm",
+      "status": "pass",
+      "seconds": 0,
+      "summary": "233,156 B · sha256 bc45907ed900… matches recorded build",
+      "exit_code": 0
+    },
+    {
+      "id": "pinned-artifacts",
+      "name": "Pinned proof artifacts (proof/manifest.json sha256)",
+      "cmd": "sha256 check of proof/manifest.json pins",
+      "status": "pass",
+      "seconds": 0,
+      "summary": "7 pinned artifacts match sha256",
+      "exit_code": null
+    }
+  ]
+}

@@ -10,5 +10,5 @@
     "lib": ["ES2023"],
     "types": ["node"]
   },
-  "include": ["app/src/**/*.ts", "app/tests/**/*.ts", "receipts.ts"]
+  "include": ["app/src/**/*.ts", "app/tests/**/*.ts", "receipts.ts", "verify.ts"]
 }

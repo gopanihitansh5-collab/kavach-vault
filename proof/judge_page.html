@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pause — judge proof pack</title>
+<style>
+  :root {
+    --bg: #0c1016; --panel: #141a23; --panel-2: #1a2230; --line: #253041;
+    --txt: #e8eef7; --dim: #8fa0b8; --accent: #56d4a0; --hold: #f2b455; --block: #f26d6d; --blue: #6aa7ff;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--txt);
+    font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88em;
+    background: #0a0e14; border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; }
+  a { color: var(--blue); }
+  header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+    padding: 18px 28px; border-bottom: 1px solid var(--line); background: #0e131b; }
+  .brand { font-size: 22px; font-weight: 700; letter-spacing: 0.2px; }
+  .brand .logo { color: var(--accent); }
+  .brand .sub { font-size: 13px; font-weight: 400; color: var(--dim); margin-left: 10px; }
+  .header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .navlink { color: var(--blue); text-decoration: none; font-size: 13px; border: 1px solid var(--line);
+    border-radius: 999px; padding: 4px 10px; }
+  .navlink:hover { border-color: var(--blue); }
+  main { max-width: 1180px; margin: 0 auto; padding: 22px 20px 60px; }
+  .hero { background: linear-gradient(180deg, #12202a, #141a23); border: 1px solid var(--line);
+    border-radius: 14px; padding: 20px 22px; margin-bottom: 16px; }
+  .hero h1 { margin: 0 0 6px; font-size: 24px; }
+  .hero p { margin: 0; color: var(--dim); }
+  .chips { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .pbadge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.3px; text-transform: uppercase;
+    border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+  .p-live { background: #123326; color: #7ee2b7; }
+  .p-verified { background: #14263f; color: #9cc4ff; }
+  .p-pending { background: #3a2b10; color: #f4c56d; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
+  .card h2 { margin: 0 0 12px; font-size: 16px; letter-spacing: 0.3px; }
+  .verdict-line { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; border-radius: 10px;
+    padding: 10px 14px; margin-bottom: 12px; border: 1px solid var(--line); }
+  .v-ok { background: #0f1f18; border-color: #1f4a37; }
+  .v-bad { background: #2a1212; border-color: #4c2222; }
+  .v-none { background: #1d1a10; border-color: #4a3c18; }
+  .vbig { font-weight: 800; letter-spacing: 0.4px; }
+  .v-ok .vbig { color: #7ee2b7; }
+  .v-bad .vbig { color: #f59494; }
+  .v-none .vbig { color: #f4c56d; }
+  .table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .table th { text-align: left; color: var(--dim); font-weight: 600; font-size: 12px; text-transform: uppercase;
+    letter-spacing: 0.4px; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  .table td { padding: 9px 8px; border-bottom: 1px solid #1b2432; vertical-align: top; }
+  .table tr:last-child td { border-bottom: 0; }
+  .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .dim { color: var(--dim); }
+  .small { font-size: 12.5px; }
+  .note { color: var(--dim); font-size: 12.5px; margin: 12px 0 0; }
+  .empty { color: var(--dim); margin: 4px 0 10px; }
+  .chip { display: inline-block; font-size: 12px; background: #0e141d; border: 1px solid var(--line);
+    border-radius: 999px; padding: 1px 8px; color: #c3d0e2; white-space: nowrap; }
+  .chip-ok { border-color: #1f4a37; color: #7ee2b7; }
+  .chip-warn { border-color: #4a3c18; color: #f4c56d; }
+  .chip-block { border-color: #4c2222; color: #f0a0a0; }
+  .ck { font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .ck-pass { color: #7ee2b7; }
+  .ck-fail { color: #f59494; }
+  .ck-skip, .ck-diff { color: #f4c56d; }
+  .cmds { margin: 0; padding-left: 20px; }
+  .cmds li { margin-bottom: 8px; }
+  .limits { margin: 0; padding-left: 20px; }
+  .limits li { margin-bottom: 7px; color: #cfdaea; }
+  dl.kv { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 0; }
+  dl.kv dt { color: var(--dim); }
+  dl.kv dd { margin: 0; }
+  footer { max-width: 1180px; margin: 0 auto; padding: 0 20px 36px; color: var(--dim); font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">◈</span>Pause <span class="sub">Kavach Family Vault · judge proof pack</span></div>
+  <div class="header-right">
+    <a class="navlink" href="/">← Guardian dashboard</a>
+    <a class="navlink" href="/api/judge">JSON</a>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <h1>Everything is real — claim by claim</h1>
+    <p>A family payment policy sealed inside a T3N enclave: the AI/voice agent can only ask check-payment and gets ALLOW | HOLD | BLOCK + reason codes + a hash-chained receipt. Policies, trusted payees, limits and the safe word never leave the vault.</p>
+    <div class="chips">
+      <span class="pbadge p-live">4 live on T3N testnet</span>
+      <span class="pbadge p-verified">5 verified offline</span>
+      <span class="pbadge p-pending">2 pending credits</span>
+      <span class="chip">Terminal 3 Build+Scale Agent Micro Grant · deadline 2026-12-24 21:29 IST</span>
+      <span class="chip">T3N testnet</span>
+      <span class="chip">manifest updated 2026-12-18</span>
+    </div>
+  </section>
+
+  <section class="card" id="verify">
+    <h2>One-command verification</h2>
+    <div class="verdict-line v-ok"><span class="vbig">VERIFY: ALL OK</span><span class="dim">ran 2026-12-17T22:56:54.005Z · 8 checks · 46.73s · record <code>proof/verify_last.json</code></span></div>
+    <table class="table"><thead><tr><th>Result</th><th>Check</th><th>Summary</th><th class="num">Time</th></tr></thead><tbody>
+        <tr>
+          <td><span class="ck ck-pass">✓ pass</span></td>
+          <td><strong>TypeScript test suite (app, mock, server, invokers, parity, judge pack)</strong><div class="dim small"><code>npm test</code></div></td>
+          <td>31 passed, 0 failed</td>
+          <td class="num">31.3s</td>
+        </tr>
+        <tr>
+          <td><span class="ck ck-pass">✓ pass</span></td>
+          <td><strong>TypeScript typecheck (tsc -p tsconfig.json)</strong><div class="dim small"><code>npm run typecheck</code></div></td>
+          <td>clean</td>
+          <td class="num">2.1s</td>
+        </tr>
+        <tr>
+          <td><span class="ck ck-pass">✓ pass</span></td>
+          <td><strong>Rust contract tests (cargo test, native)</strong><div class="dim small"><code>cargo test --quiet (contract)</code></div></td>
+          <td>25 passed, 0 failed</td>
+          <td class="num">4.2s</td>
+        </tr>
+        <tr>
+          <td><span class="ck ck-pass">✓ pass</span></td>
+          <td><strong>Receipt-chain verifier self-test (receipts_check.ts)</strong><div class="dim small"><code>node --import tsx receipts_check.ts</code></div></td>
+          <td>all assertions passed (canonical body, tamper, gap, genesis)</td>
+          <td class="num">0.3s</td>
+        </tr>
+        <tr>
+          <td><span class="ck ck-pass">✓ pass</span></td>
+          <td><strong>17-receipt offline household story (app/src/demo.ts)</strong><div class="dim small"><code>node --import tsx app/src/demo.ts</code></div></td>
+          <td>17 receipts, chain verified, forget deleted 9, DEMO: ALL OK</td>
+          <td class="num">8.1s</td>
+        </tr>
+        <tr>
+          <td><span class="ck ck-pass">✓ pass</span></td>
+          <td><strong>Rust ↔ TS parity (cargo run --example simulate vs committed fixture)</strong><div class="dim small"><code>cargo run --quiet --example simulate (contract) → byte-compare fixture</code></div></td>
+          <td>40/40 steps byte-identical · fixture sha256 4842b8509560…</td>
+          <td class="num">0.7s</td>
+        </tr>
+        <tr>
+          <td><span class="ck ck-pass">✓ pass</span></td>
+          <td><strong>Contract WASM digest (local build artifact)</strong><div class="dim small"><code>sha256sum contract/target/wasm32-wasip2/release/kavach_vault.wasm</code></div></td>
+          <td>233,156 B · sha256 bc45907ed900… matches recorded build</td>
+          <td class="num">0s</td>
+        </tr>
+        <tr>
+          <td><span class="ck ck-pass">✓ pass</span></td>
+          <td><strong>Pinned proof artifacts (proof/manifest.json sha256)</strong><div class="dim small"><code>sha256 check of proof/manifest.json pins</code></div></td>
+          <td>7 pinned artifacts match sha256</td>
+          <td class="num">0s</td>
+        </tr></tbody></table><p class="note">Environment: node <code>v26.12.1</code> · npm <code>11.20.0</code> · cargo <code>cargo 1.100.1 (3acc79c0c 2026-11-05)</code> · rustc <code>rustc 1.100.1 (20ddd0171 2026-11-25)</code> · platform <code>linux x64</code></p>
+  </section>
+
+  <section class="card" id="how">
+    <h2>Verify it yourself</h2>
+    <ol class="cmds">
+      <li><code>npm ci &amp;&amp; ./verify.sh</code> — one command: TypeScript tests, <code>tsc</code>, Rust tests, 40-step Rust↔TS parity, receipt-verifier self-test, 17-receipt offline demo, pinned artifact hashes. Writes <code>proof/verify_last.json</code>.</li>
+      <li><code>npm run dashboard</code> — this offline guardian dashboard on <code>http://127.0.0.1:8787</code> (plus <code>/judge</code> and <code>/api/judge</code>). Offline mock; no credits, no network.</li>
+      <li><code>cd contract &amp;&amp; cargo test</code> — the contract's native tests. <code>cargo build --target wasm32-wasip2 --release</code> rebuilds the WASM.</li>
+      <li>Live testnet (read-only, needs <code>T3N_API_KEY</code>): <code>npx tsx state2.ts</code> lists the tenant, its contracts and balances; <code>step7_invoke.ts</code> replays the enclave scenario (spends credits).</li>
+      <li>Every claim below links to the artifact it rests on; <code>/proof/&lt;file&gt;</code> serves the raw proofs read-only.</li>
+    </ol>
+  </section>
+
+  <section class="card" id="claims">
+    <h2>Proof table <span class="dim small">(11 claims)</span></h2>
+    <table class="table">
+      <thead><tr><th>Status</th><th>Claim</th><th>Evidence</th><th>How to reproduce</th></tr></thead>
+      <tbody>
+      <tr data-entry="t3n-live-identities">
+        <td><span class="pbadge p-live">live on testnet</span><div class="dim small" style="margin-top:4px">T3N testnet</div></td>
+        <td><strong>Tenant, organisation and org-owned agent are live on T3N testnet, and the agent acted for the tenant under a delegation.</strong><div class="dim small" style="margin-top:4px">Tenant did:t3n:6ec29eeb…32ed · org Kavach Labs did:t3n:ae0f49e2… · agent Kavach Guard did:t3n:77b06d5c…b566. Delegated invoke() on voicepay.authorize-payment returned authorized:true, markers_sent:2, markers_unresolved:0, provider_status:200; the activity log shows the agent acting for the tenant, billed to the agent.</div></td>
+        <td><code>ONBOARDING.md</code></td>
+        <td><code>npx tsx quickstart.ts · npx tsx state2.ts  (read-only; needs T3N_API_KEY)</code></td>
+      </tr>
+      <tr data-entry="contract-registered">
+        <td><span class="pbadge p-live">live on testnet</span><div class="dim small" style="margin-top:4px">KavachVault 0.1.1</div></td>
+        <td><strong>KavachVault 0.1.1 is registered on testnet as pausevault, contract_id 1315, with the private vault map ACL moved to it and the agent grant narrowed to check-payment only.</strong><div class="dim small" style="margin-top:4px">register() → contract_id 1315 at z:…32ed:pausevault. Map vault readers/writers {only:[1315]} (was 1314). Delegation rewritten: agent → pausevault check-payment v0.1.1 only, old 0.1.0 check row removed; voicepay 0.2.0 grants kept.</div></td>
+        <td><code>STEP7_CONTRACT.md</code><br><a href="/proof/step7_contract_run.log"><code>proof/step7_contract_run.log</code></a></td>
+        <td><code>npx tsx state2.ts  (contracts + delegation); step7_deploy.ts re-registers (spends credits)</code></td>
+      </tr>
+      <tr data-entry="contract-wasm">
+        <td><span class="pbadge p-verified">verified offline</span><div class="dim small" style="margin-top:4px">KavachVault 0.1.1</div></td>
+        <td><strong>The contract is a self-contained Rust→WASM component (233,156 B, sha256 bc45907e…); the host-reported wasm_sha256 matched the built artifact at registration.</strong><div class="dim small" style="margin-top:4px">WIT package z:kavach-vault@0.1.1, world kavach-vault. Imports only host:tenant/tenant-context@2.0.0, host:interfaces/logging@2.4.0, host:interfaces/kv-store@2.4.0 — no HTTP capability. SHA-256 is implemented in-crate (no crypto dependency). Remaining imports are tenant-base and private kv-store.</div></td>
+        <td><code>STEP7_CONTRACT.md</code><br><code>contract/README.md</code><br><code>contract/src/lib.rs</code><br><code>contract/wit/world.wit</code></td>
+        <td><code>cd contract &amp;&amp; cargo build --target wasm32-wasip2 --release &amp;&amp; sha256sum target/wasm32-wasip2/release/kavach_vault.wasm</code></td>
+      </tr>
+      <tr data-entry="contract-logic-tests">
+        <td><span class="pbadge p-verified">verified offline</span><div class="dim small" style="margin-top:4px">KavachVault 0.1.1</div></td>
+        <td><strong>Every decision rule, reason code, limit, hold lifecycle, UTC rollover, caller rule and chain/tamper case is covered by 25 native Rust tests.</strong><div class="dim small" style="margin-top:4px">cargo test: 25 passed — policy/payment validation, all 15 reason codes, band boundaries, hold create/pending/expire/owner-approve/mismatch, daily + monthly caps, UTC day/month boundaries, SHA-256 FIPS vectors, receipt chain linkage + tamper, caller rules, key scoping.</div></td>
+        <td><code>contract/tests/logic.rs</code><br><code>contract/src/logic.rs</code></td>
+        <td><code>./verify.sh  (runs cd contract &amp;&amp; cargo test)</code></td>
+      </tr>
+      <tr data-entry="live-verdicts-chain">
+        <td><span class="pbadge p-live">live on testnet</span><div class="dim small" style="margin-top:4px">T3N testnet</div></td>
+        <td><strong>15 live receipts on contract 1315: ALLOW / HOLD / BLOCK with the expected reason codes, agent self-approval refused, owner approval turned a hold into ALLOW, replay blocked, daily cap enforced — chain verified from genesis.</strong><div class="dim small" style="margin-top:4px">seq 1–15, head 2dbffe70fd2e60a8… matches status.chain.head. Agent p-2 with guardian_approved:true → HOLD approval_requires_owner; owner self-call → ALLOW guardian_approved; p-2 replay → BLOCK duplicate_payment; 6th charge in a day → BLOCK daily_limit_reached; spend 15,100 / 5 txns / day count 5.</div></td>
+        <td><a href="/proof/step7_contract_run.log"><code>proof/step7_contract_run.log</code></a><br><code>STEP7_CONTRACT.md</code><br><code>receipts.ts</code></td>
+        <td><code>npx tsx receipts_check.ts  (verifier self-test); full replay: npx tsx step7_invoke.ts (spends credits)</code></td>
+      </tr>
+      <tr data-entry="live-forget">
+        <td><span class="pbadge p-live">live on testnet</span><div class="dim small" style="margin-top:4px">T3N testnet</div></td>
+        <td><strong>forget erased the vault from the enclave: 9 rows deleted, complete:true, status returned an empty vault (has_policy:false, chain.seq:0).</strong><div class="dim small" style="margin-top:4px">Rows deleted: policy + chain meta + monthly ledger + 6 executed markers. The run started with forget → empty status and ended with forget → deleted:9, complete:true.</div></td>
+        <td><a href="/proof/step7_contract_run.log"><code>proof/step7_contract_run.log</code></a><br><code>STEP7_CONTRACT.md</code></td>
+        <td><code>grep -n -A2 &#39;forget&#39; proof/step7_contract_run.log</code></td>
+      </tr>
+      <tr data-entry="rust-ts-parity">
+        <td><span class="pbadge p-verified">verified offline</span><div class="dim small" style="margin-top:4px">Contract ↔ app</div></td>
+        <td><strong>The TypeScript mock reproduces the Rust contract byte-for-byte on a 40-step parity scenario (15 reason codes, 3 verdicts, errors, forget).</strong><div class="dim small" style="margin-top:4px">The expected fixture is generated by contract/examples/simulate.rs, which links the same logic.rs compiled into the WASM. Steps cover hold refresh/expiry, UTC month rollover (20,650→24,850), invalid_policy / invalid_payment / function_not_delegated, forget deleted 9, re-seal.</div></td>
+        <td><code>app/tests/fixtures/parity_scenario.json</code><br><code>app/tests/fixtures/parity_expected.json</code><br><code>contract/examples/simulate.rs</code><br><code>app/tests/rust_parity.test.ts</code></td>
+        <td><code>./verify.sh  (regenerates the fixture from Rust and byte-compares; also runs the TS parity tests)</code></td>
+      </tr>
+      <tr data-entry="app-workflow-demo">
+        <td><span class="pbadge p-verified">verified offline</span><div class="dim small" style="margin-top:4px">Kavach Voice app</div></td>
+        <td><strong>KavachVaultApp runs the full guardian workflow offline: check → HOLD alert → owner approve → ALLOW, receipt book with SHA-256 chain verification, 17-receipt demo ending in a monthly-limit BLOCK.</strong><div class="dim small" style="margin-top:4px">17 receipts (6 ALLOW / 5 HOLD / 6 BLOCK), 4 alerts resolved, chain verified, head d48eecd1772ec327…; forget deleted 9 and cleared local books; agent check after forget → BLOCK no_policy (no receipt). TypeScript suite + tsc clean.</div></td>
+        <td><a href="/proof/step8_app_demo.log"><code>proof/step8_app_demo.log</code></a><br><a href="/proof/step8_app_state.json"><code>proof/step8_app_state.json</code></a><br><a href="/proof/step8_dashboard.html"><code>proof/step8_dashboard.html</code></a><br><code>STEP8_APP.md</code><br><code>app/src/vaultClient.ts</code></td>
+        <td><code>node --import tsx app/src/demo.ts  (or npm run demo)</code></td>
+      </tr>
+      <tr data-entry="dashboard-and-judge">
+        <td><span class="pbadge p-verified">verified offline</span><div class="dim small" style="margin-top:4px">Kavach Voice app</div></td>
+        <td><strong>The offline demo server renders the guardian dashboard and this judge proof pack from the same app code and the real proof artifacts on disk.</strong><div class="dim small" style="margin-top:4px">Routes: / (dashboard), /api/check, /api/approve, /api/dismiss, /api/reset, /api/set-policy, /api/state, /judge, /api/judge, /proof/&lt;name&gt; (read-only whitelist). Approve posts the owner self-call; HOLD alerts render amount, merchant and expiry; /judge recomputes sha256 of every artifact at request time.</div></td>
+        <td><code>app/src/demoServer.ts</code><br><code>app/src/dashboard.ts</code><br><code>app/src/judge.ts</code><br><code>app/tests/dashboard_server.test.ts</code><br><code>app/tests/judge.test.ts</code></td>
+        <td><code>npm run dashboard → http://127.0.0.1:8787/judge</code></td>
+      </tr>
+      <tr data-entry="live-contract-proofs-pending">
+        <td><span class="pbadge p-pending">pending credits</span><div class="dim small" style="margin-top:4px">T3N testnet</div></td>
+        <td><strong>Four remaining live contract proofs are implemented and unit-tested but have not run on testnet because credits are 0.</strong><div class="dim small" style="margin-top:4px">monthly_limit_exceeded live BLOCK, invalid-input error path, funded-agent grant-boundary refusal (403 function_not_delegated), after-forget check + re-provision. Unit tests cover all four; the 15-receipt live run stopped when the agent balance reached 0.</div></td>
+        <td><code>BLOCKERS.md</code><br><code>STEP7_CONTRACT.md</code><br><code>contract/tests/logic.rs</code></td>
+        <td><code>after top-up: npx tsx step7_invoke.ts  (budget in BLOCKERS.md)</code></td>
+      </tr>
+      <tr data-entry="live-app-smoke-pending">
+        <td><span class="pbadge p-pending">pending credits</span><div class="dim small" style="margin-top:4px">Kavach Voice app</div></td>
+        <td><strong>The live app path (createLiveInvokers → T3N enclave) is implemented and unit-tested with fake transports, but has not been executed against testnet.</strong><div class="dim small" style="margin-top:4px">Smoke ≈ 1,650 credits; full 17-receipt story ≈ 4,800 credits. createLiveInvokers maps owner calls to executeAndDecode and agent checks to stateless invoke() with pii_did; error normalisation for insufficient_credit / function_not_delegated / invalid_payment is unit-tested.</div></td>
+        <td><code>BLOCKERS.md</code><br><code>STEP8_APP.md</code><br><code>app/src/invokers.ts</code><br><code>app/tests/invokers.test.ts</code></td>
+        <td><code>after top-up: STEP8_APP.md § Live run plan</code></td>
+      </tr></tbody>
+    </table>
+  </section>
+
+  <section class="card" id="artifacts">
+    <h2>Proof artifacts &amp; sha256 <span class="dim small">(hashed at page load; “pinned” = matches <code>proof/manifest.json</code>)</span></h2>
+    <table class="table">
+      <thead><tr><th>File</th><th class="num">Bytes</th><th>SHA-256</th><th>Pin</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><code>BLOCKERS.md</code></td>
+          <td class="num">2,764</td>
+          <td><code title="3203748159f6cfb9ac29d3250ba1f81a9273ffdb0458ae9e6698fb688c6f6082">3203748159f6…8c6f6082</code></td>
+          <td><span class="dim">—</span></td>
+        </tr>
+        <tr>
+          <td><code>ONBOARDING.md</code></td>
+          <td class="num">3,148</td>
+          <td><code title="6c31ecf92797cdd97c9ec324c7390de3a48788603d7757b80f52cc1257dddefd">6c31ecf92797…57dddefd</code></td>
+          <td><span class="dim">—</span></td>
+        </tr>
+        <tr>
+          <td><code>STEP7_CONTRACT.md</code></td>
+          <td class="num">12,862</td>
+          <td><code title="716682b7e566d12984de75c2a2747f8d13ec50ead144678c93a820895e040a7f">716682b7e566…5e040a7f</code></td>
+          <td><span class="dim">—</span></td>
+        </tr>
+        <tr>
+          <td><code>STEP8_APP.md</code></td>
+          <td class="num">10,869</td>
+          <td><code title="00f4ca90d7bcf46620e2984bb7457206040cb5f4f8680648b60ebf54eb6f4085">00f4ca90d7bc…eb6f4085</code></td>
+          <td><span class="dim">—</span></td>
+        </tr>
+        <tr>
+          <td><code>app/src/dashboard.ts</code></td>
+          <td class="num">23,302</td>
+          <td><code title="f398dbcea98984400f71b06f7ae158470a468d32db2f5fc011d990bcd1ff0a7f">f398dbcea989…d1ff0a7f</code></td>
+          <td><span class="dim">—</span></td>
+        </tr>
+        <tr>
+          <td><code>app/src/demoServer.ts</code></td>
+          <td class="num">8,889</td>
+          <td><code title="9e848d486f54cad4a32aa16e082bf37073d256f4cd883eeb5f2b3138781b3d4e">9e848d486f54…781b3d4e</code></td>
+          <td><span class="dim">—</span></td>
+        </tr>
+        <tr>
+          <td><code>app/src/invokers.ts</code></td>
+          <td class="num">5,665</td>
+          <td><code title="bbbde4eaa14833eaa768c62cf16d20d3b976d44b8d2387a8cf81d2d4a700f306">bbbde4eaa148…a700f306</code></td>
+          <td><span class="dim">—</span></td>
+        </tr>
+        <tr>
+          <td><code>app/src/judge.ts</code></td>
+          <td class="num">18,560</td>
+          <td><code title="51518622e53e862369bb7ed3f4d3ce2dc2bbf2ad7e85a7c3db9d7217cbe1adb0">51518622e53e…cbe1adb0</code></td>
+          <td><span class="dim">—</span></td>
+        </tr>
+        <tr>
+          <td><code>app/src/vaultClient.ts</code></td>
+          <td class="num">13,103</td>
+          <td><code title="6a776d6d8a637a3decc8450b5128edec847bea3e1d9e848d154a4d824fe26c2d">6a776d6d8a63…4fe26c2d</code></td>
+          <td><span class="dim">—</span></td>
+        </tr>
+        <tr>
+          <td><code>app/tests/dashboard_server.test.ts</code></td>
+          <td class="num">6,495</td>
+          <td><code title="37f9eb7b7d45dfc0f5afa446f259eda25d661037058893e26f00b5895376ff98">37f9eb7b7d45…5376ff98</code></td>
+          <td><span class="dim">—</span></td>
+        </tr>
+        <tr>
+          <td><code>app/tests/fixtures/parity_expected.json</code></td>
+          <td class="num">24,677</td>
+          <td><code title="4842b850956006301ea20d25dde9cf6366c25c025a987ab5c96c045f65600163">4842b8509560…65600163</code></td>
+          <td><span class="chip chip-ok">pinned ✓ match</span></td>
+        </tr>
+        <tr>
+          <td><code>app/tests/fixtures/parity_scenario.json</code></td>
+          <td class="num">9,645</td>
+          <td><code title="0f15c7861e46598640371748d5f26686a9b9500f16b0af59c1d4d470a7e0e3fd">0f15c7861e46…a7e0e3fd</code></td>
+          <td><span class="chip chip-ok">pinned ✓ match</span></td>
+        </tr>
+        <tr>
+          <td><code>app/tests/invokers.test.ts</code></td>
+          <td class="num">3,994</td>
+          <td><code title="d483281979e8d01d7fa08f139b24e55d4a0b7cffa3bd0d9c72719d7324fe5241">d483281979e8…24fe5241</code></td>
+          <td><span class="dim">—</span></td>
+        </tr>
+        <tr>
+          <td><code>app/tests/judge.test.ts</code></td>
+          <td class="num">8,087</td>
+          <td><code title="a3beee38fd790d732facb7aae89a0c054558763a19b9619f3fa76c8ef2b858f8">a3beee38fd79…f2b858f8</code></td>
+          <td><span class="dim">—</span></td>
+        </tr>
+        <tr>
+          <td><code>app/tests/rust_parity.test.ts</code></td>
+          <td class="num">3,352</td>
+          <td><code title="36b37c4e052e79e56103d6a9affe39f3f6ff1ce51631c324e58f56fe197950d5">36b37c4e052e…197950d5</code></td>
+          <td><span class="dim">—</span></td>
+        </tr>
+        <tr>
+          <td><code>contract/README.md</code></td>
+          <td class="num">2,522</td>
+          <td><code title="3c1efd89316f793ccab29976bc3044282f674c9ef548b0dc02a9e9b3d8da53fd">3c1efd89316f…d8da53fd</code></td>
+          <td><span class="dim">—</span></td>
+        </tr>
+        <tr>
+          <td><code>contract/examples/simulate.rs</code></td>
+          <td class="num">9,874</td>
+          <td><code title="218be5172a9355980db2639d0e63195c8f770e712f80cbb33a3423cec66ec3a2">218be5172a93…c66ec3a2</code></td>
+          <td><span class="dim">—</span></td>
+        </tr>
+        <tr>
+          <td><code>contract/src/lib.rs</code></td>
+          <td class="num">12,766</td>
+          <td><code title="c04cb842d2343fda7157387dee74535c665cf55f27d69966c21ace50b7cbc821">c04cb842d234…b7cbc821</code></td>
+          <td><span class="dim">—</span></td>
+        </tr>
+        <tr>
+          <td><code>contract/src/logic.rs</code></td>
+          <td class="num">24,664</td>
+          <td><code title="ddbd4647bdbcf110f7e18b5911e77a68dddbc12a6cbb7d51ab1c51251a0dedc4">ddbd4647bdbc…1a0dedc4</code></td>
+          <td><span class="dim">—</span></td>
+        </tr>
+        <tr>
+          <td><code>contract/target/wasm32-wasip2/release/kavach_vault.wasm</code></td>
+          <td class="num">233,156</td>
+          <td><code title="bc45907ed9002244e5cdbc52e1816c949544eb95c2b794d395908c8c2c1bb711">bc45907ed900…2c1bb711</code></td>
+          <td><span class="chip chip-ok">pinned ✓ match</span></td>
+        </tr>
+        <tr>
+          <td><code>contract/tests/logic.rs</code></td>
+          <td class="num">20,777</td>
+          <td><code title="f6c7c081d268ae2c5aba59dbe9d78efdbd2755db7ee96370aa181907ad6a1450">f6c7c081d268…ad6a1450</code></td>
+          <td><span class="dim">—</span></td>
+        </tr>
+        <tr>
+          <td><code>contract/wit/world.wit</code></td>
+          <td class="num">1,963</td>
+          <td><code title="87bd26ebf1dc198bb401d12868bc8ab2fcd8f74968384cdaabcc079d69ac4054">87bd26ebf1dc…69ac4054</code></td>
+          <td><span class="dim">—</span></td>
+        </tr>
+        <tr>
+          <td><a href="/proof/manifest.json"><code>proof/manifest.json</code></a></td>
+          <td class="num">11,006</td>
+          <td><code title="0a3c98e5e0e470df34d956cb723dcb69c74a929c3c6835babf7a3978348b7766">0a3c98e5e0e4…348b7766</code></td>
+          <td><span class="dim">—</span></td>
+        </tr>
+        <tr>
+          <td><a href="/proof/step7_contract_run.log"><code>proof/step7_contract_run.log</code></a></td>
+          <td class="num">8,249</td>
+          <td><code title="6f6ade489bda02814319489a7a87cd38915f33f97d5f272e63db8dc080b14d11">6f6ade489bda…80b14d11</code></td>
+          <td><span class="chip chip-ok">pinned ✓ match</span></td>
+        </tr>
+        <tr>
+          <td><a href="/proof/step8_app_demo.log"><code>proof/step8_app_demo.log</code></a></td>
+          <td class="num">5,831</td>
+          <td><code title="358f67fea737ffe92329a1acc58eb9f0882d3107166101dc445dd5d1c1d25ddd">358f67fea737…c1d25ddd</code></td>
+          <td><span class="chip chip-ok">pinned ✓ match</span></td>
+        </tr>
+        <tr>
+          <td><a href="/proof/step8_app_state.json"><code>proof/step8_app_state.json</code></a></td>
+          <td class="num">27,120</td>
+          <td><code title="3d9335a6059597edb28f7f641f075afa29f60060f8b1ec83e7ca44c679bc792b">3d9335a60595…79bc792b</code></td>
+          <td><span class="chip chip-ok">pinned ✓ match</span></td>
+        </tr>
+        <tr>
+          <td><a href="/proof/step8_dashboard.html"><code>proof/step8_dashboard.html</code></a></td>
+          <td class="num">15,618</td>
+          <td><code title="0d4750488cbd898b4bffbc14cac852d77a815da3250ea15455f07901221b4167">0d4750488cbd…221b4167</code></td>
+          <td><span class="chip chip-ok">pinned ✓ match</span></td>
+        </tr>
+        <tr>
+          <td><a href="/proof/step8_dashboard_hold_state.json"><code>proof/step8_dashboard_hold_state.json</code></a></td>
+          <td class="num">3,388</td>
+          <td><code title="d3b144d97c8b2eed5277c31414a18c18ae7a54deab5bc871ab57befd59d520d8">d3b144d97c8b…59d520d8</code></td>
+          <td><span class="chip chip-ok">pinned ✓ match</span></td>
+        </tr>
+        <tr>
+          <td><a href="/proof/verify_last.json"><code>proof/verify_last.json</code></a></td>
+          <td class="num">2,696</td>
+          <td><code title="2185e5391cd066568b5d12ebaf90a6ee18800dbbadb04196a7f05fbfd145128f">2185e5391cd0…d145128f</code></td>
+          <td><span class="dim">—</span></td>
+        </tr>
+        <tr>
+          <td><a href="/proof/verify_last.log"><code>proof/verify_last.log</code></a></td>
+          <td class="num">12,072</td>
+          <td><code title="45be0dffbecd883a7b5a18262c40f7686820c735222f5618c945a49fc0de0874">45be0dffbecd…c0de0874</code></td>
+          <td><span class="dim">—</span></td>
+        </tr>
+        <tr>
+          <td><code>receipts.ts</code></td>
+          <td class="num">2,029</td>
+          <td><code title="408e2ec85e9e71fc39b6fd7fd0165ad1bde3866469a19195a33fd9dcdaa5f7f9">408e2ec85e9e…daa5f7f9</code></td>
+          <td><span class="dim">—</span></td>
+        </tr></tbody>
+    </table>
+  </section>
+
+  <section class="card" id="wasm">
+    <h2>Contract WASM</h2>
+    <dl class="kv">
+        <dt>Artifact</dt><dd><code>contract/target/wasm32-wasip2/release/kavach_vault.wasm</code></dd>
+        <dt>Size</dt><dd>233,156 bytes</dd>
+        <dt>SHA-256</dt><dd><code title="bc45907ed9002244e5cdbc52e1816c949544eb95c2b794d395908c8c2c1bb711">bc45907ed9002244e5cdbc52e1816c949544eb95c2b794d395908c8c2c1bb711</code></dd>
+        <dt>Recorded build</dt><dd><span class="chip chip-ok">matches</span></dd>
+      </dl>
+  </section>
+
+  <section class="card" id="limits">
+    <h2>Honest limits</h2>
+    <ul class="limits"><li>Testnet credits for the tenant + agent are 0, so the live app smoke (KavachVaultApp → createLiveInvokers → enclave contract 1315) and four remaining contract proofs have not been executed live. They are unit-tested and listed as pending.</li><li>Decline is local-only: contract 0.1.1 has no on-chain decline, so a declined hold stays HOLD for the agent until it expires (the app hides the alert).</li><li>The offline dashboard and this /judge page run on the TypeScript mock; only the live invoker path reaches the enclave. The mock is cross-checked against the Rust logic by the 40-step parity fixture — it is a test double, not a security boundary.</li><li>forget resets the receipt chain inside the enclave, so the app clears its local receipt book after an erasure (export a snapshot first if the history is needed).</li><li>The WASM sha256 bc45907e… is the digest of the recorded build on this host and matched the host-reported wasm_sha256 at registration; a rebuild on another host embeds different dependency paths and hashes differently.</li><li>Notification delivery is pluggable (Console/Memory today) — Telegram/push is not wired; multi-household routing and org-funded user DIDs are not built yet.</li></ul>
+  </section>
+</main>
+<footer>
+  Pause — Kavach Family Vault · proof pack generated 2026-12-17 22:58 UTC · contract <code>pausevault</code> 0.1.1 (id 1315) · no secrets in this repo.
+</footer>
+</body>
+</html>

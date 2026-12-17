@@ -1,0 +1,126 @@
+{
+  "product": "Pause — Kavach Family Vault",
+  "tagline": "A family payment policy sealed inside a T3N enclave: the AI/voice agent can only ask check-payment and gets ALLOW | HOLD | BLOCK + reason codes + a hash-chained receipt. Policies, trusted payees, limits and the safe word never leave the vault.",
+  "submission": "Terminal 3 Build+Scale Agent Micro Grant · deadline 2026-12-24 21:29 IST",
+  "updated": "2026-12-18",
+  "network": "T3N testnet",
+  "pinned": {
+    "proof/step7_contract_run.log": "6f6ade489bda02814319489a7a87cd38915f33f97d5f272e63db8dc080b14d11",
+    "proof/step8_app_demo.log": "358f67fea737ffe92329a1acc58eb9f0882d3107166101dc445dd5d1c1d25ddd",
+    "proof/step8_app_state.json": "3d9335a6059597edb28f7f641f075afa29f60060f8b1ec83e7ca44c679bc792b",
+    "proof/step8_dashboard.html": "0d4750488cbd898b4bffbc14cac852d77a815da3250ea15455f07901221b4167",
+    "proof/step8_dashboard_hold_state.json": "d3b144d97c8b2eed5277c31414a18c18ae7a54deab5bc871ab57befd59d520d8",
+    "app/tests/fixtures/parity_scenario.json": "0f15c7861e46598640371748d5f26686a9b9500f16b0af59c1d4d470a7e0e3fd",
+    "app/tests/fixtures/parity_expected.json": "4842b850956006301ea20d25dde9cf6366c25c025a987ab5c96c045f65600163",
+    "contract/target/wasm32-wasip2/release/kavach_vault.wasm": "bc45907ed9002244e5cdbc52e1816c949544eb95c2b794d395908c8c2c1bb711"
+  },
+  "entries": [
+    {
+      "id": "t3n-live-identities",
+      "area": "T3N testnet",
+      "claim": "Tenant, organisation and org-owned agent are live on T3N testnet, and the agent acted for the tenant under a delegation.",
+      "detail": "Tenant did:t3n:6ec29eeb…32ed · org Kavach Labs did:t3n:ae0f49e2… · agent Kavach Guard did:t3n:77b06d5c…b566. Delegated invoke() on voicepay.authorize-payment returned authorized:true, markers_sent:2, markers_unresolved:0, provider_status:200; the activity log shows the agent acting for the tenant, billed to the agent.",
+      "status": "live",
+      "evidence": ["ONBOARDING.md"],
+      "reproduce": "npx tsx quickstart.ts · npx tsx state2.ts  (read-only; needs T3N_API_KEY)"
+    },
+    {
+      "id": "contract-registered",
+      "area": "KavachVault 0.1.1",
+      "claim": "KavachVault 0.1.1 is registered on testnet as pausevault, contract_id 1315, with the private vault map ACL moved to it and the agent grant narrowed to check-payment only.",
+      "detail": "register() → contract_id 1315 at z:…32ed:pausevault. Map vault readers/writers {only:[1315]} (was 1314). Delegation rewritten: agent → pausevault check-payment v0.1.1 only, old 0.1.0 check row removed; voicepay 0.2.0 grants kept.",
+      "status": "live",
+      "evidence": ["STEP7_CONTRACT.md", "proof/step7_contract_run.log"],
+      "reproduce": "npx tsx state2.ts  (contracts + delegation); step7_deploy.ts re-registers (spends credits)"
+    },
+    {
+      "id": "contract-wasm",
+      "area": "KavachVault 0.1.1",
+      "claim": "The contract is a self-contained Rust→WASM component (233,156 B, sha256 bc45907e…); the host-reported wasm_sha256 matched the built artifact at registration.",
+      "detail": "WIT package z:kavach-vault@0.1.1, world kavach-vault. Imports only host:tenant/tenant-context@2.0.0, host:interfaces/logging@2.4.0, host:interfaces/kv-store@2.4.0 — no HTTP capability. SHA-256 is implemented in-crate (no crypto dependency). Remaining imports are tenant-base and private kv-store.",
+      "status": "verified",
+      "evidence": ["STEP7_CONTRACT.md", "contract/README.md", "contract/src/lib.rs", "contract/wit/world.wit"],
+      "reproduce": "cd contract && cargo build --target wasm32-wasip2 --release && sha256sum target/wasm32-wasip2/release/kavach_vault.wasm"
+    },
+    {
+      "id": "contract-logic-tests",
+      "area": "KavachVault 0.1.1",
+      "claim": "Every decision rule, reason code, limit, hold lifecycle, UTC rollover, caller rule and chain/tamper case is covered by 25 native Rust tests.",
+      "detail": "cargo test: 25 passed — policy/payment validation, all 15 reason codes, band boundaries, hold create/pending/expire/owner-approve/mismatch, daily + monthly caps, UTC day/month boundaries, SHA-256 FIPS vectors, receipt chain linkage + tamper, caller rules, key scoping.",
+      "status": "verified",
+      "evidence": ["contract/tests/logic.rs", "contract/src/logic.rs"],
+      "reproduce": "./verify.sh  (runs cd contract && cargo test)"
+    },
+    {
+      "id": "live-verdicts-chain",
+      "area": "T3N testnet",
+      "claim": "15 live receipts on contract 1315: ALLOW / HOLD / BLOCK with the expected reason codes, agent self-approval refused, owner approval turned a hold into ALLOW, replay blocked, daily cap enforced — chain verified from genesis.",
+      "detail": "seq 1–15, head 2dbffe70fd2e60a8… matches status.chain.head. Agent p-2 with guardian_approved:true → HOLD approval_requires_owner; owner self-call → ALLOW guardian_approved; p-2 replay → BLOCK duplicate_payment; 6th charge in a day → BLOCK daily_limit_reached; spend 15,100 / 5 txns / day count 5.",
+      "status": "live",
+      "evidence": ["proof/step7_contract_run.log", "STEP7_CONTRACT.md", "receipts.ts"],
+      "reproduce": "npx tsx receipts_check.ts  (verifier self-test); full replay: npx tsx step7_invoke.ts (spends credits)"
+    },
+    {
+      "id": "live-forget",
+      "area": "T3N testnet",
+      "claim": "forget erased the vault from the enclave: 9 rows deleted, complete:true, status returned an empty vault (has_policy:false, chain.seq:0).",
+      "detail": "Rows deleted: policy + chain meta + monthly ledger + 6 executed markers. The run started with forget → empty status and ended with forget → deleted:9, complete:true.",
+      "status": "live",
+      "evidence": ["proof/step7_contract_run.log", "STEP7_CONTRACT.md"],
+      "reproduce": "grep -n -A2 'forget' proof/step7_contract_run.log"
+    },
+    {
+      "id": "rust-ts-parity",
+      "area": "Contract ↔ app",
+      "claim": "The TypeScript mock reproduces the Rust contract byte-for-byte on a 40-step parity scenario (15 reason codes, 3 verdicts, errors, forget).",
+      "detail": "The expected fixture is generated by contract/examples/simulate.rs, which links the same logic.rs compiled into the WASM. Steps cover hold refresh/expiry, UTC month rollover (20,650→24,850), invalid_policy / invalid_payment / function_not_delegated, forget deleted 9, re-seal.",
+      "status": "verified",
+      "evidence": ["app/tests/fixtures/parity_scenario.json", "app/tests/fixtures/parity_expected.json", "contract/examples/simulate.rs", "app/tests/rust_parity.test.ts"],
+      "reproduce": "./verify.sh  (regenerates the fixture from Rust and byte-compares; also runs the TS parity tests)"
+    },
+    {
+      "id": "app-workflow-demo",
+      "area": "Kavach Voice app",
+      "claim": "KavachVaultApp runs the full guardian workflow offline: check → HOLD alert → owner approve → ALLOW, receipt book with SHA-256 chain verification, 17-receipt demo ending in a monthly-limit BLOCK.",
+      "detail": "17 receipts (6 ALLOW / 5 HOLD / 6 BLOCK), 4 alerts resolved, chain verified, head d48eecd1772ec327…; forget deleted 9 and cleared local books; agent check after forget → BLOCK no_policy (no receipt). TypeScript suite + tsc clean.",
+      "status": "verified",
+      "evidence": ["proof/step8_app_demo.log", "proof/step8_app_state.json", "proof/step8_dashboard.html", "STEP8_APP.md", "app/src/vaultClient.ts"],
+      "reproduce": "node --import tsx app/src/demo.ts  (or npm run demo)"
+    },
+    {
+      "id": "dashboard-and-judge",
+      "area": "Kavach Voice app",
+      "claim": "The offline demo server renders the guardian dashboard and this judge proof pack from the same app code and the real proof artifacts on disk.",
+      "detail": "Routes: / (dashboard), /api/check, /api/approve, /api/dismiss, /api/reset, /api/set-policy, /api/state, /judge, /api/judge, /proof/<name> (read-only whitelist). Approve posts the owner self-call; HOLD alerts render amount, merchant and expiry; /judge recomputes sha256 of every artifact at request time.",
+      "status": "verified",
+      "evidence": ["app/src/demoServer.ts", "app/src/dashboard.ts", "app/src/judge.ts", "app/tests/dashboard_server.test.ts", "app/tests/judge.test.ts"],
+      "reproduce": "npm run dashboard → http://127.0.0.1:8787/judge"
+    },
+    {
+      "id": "live-contract-proofs-pending",
+      "area": "T3N testnet",
+      "claim": "Four remaining live contract proofs are implemented and unit-tested but have not run on testnet because credits are 0.",
+      "detail": "monthly_limit_exceeded live BLOCK, invalid-input error path, funded-agent grant-boundary refusal (403 function_not_delegated), after-forget check + re-provision. Unit tests cover all four; the 15-receipt live run stopped when the agent balance reached 0.",
+      "status": "pending",
+      "evidence": ["BLOCKERS.md", "STEP7_CONTRACT.md", "contract/tests/logic.rs"],
+      "reproduce": "after top-up: npx tsx step7_invoke.ts  (budget in BLOCKERS.md)"
+    },
+    {
+      "id": "live-app-smoke-pending",
+      "area": "Kavach Voice app",
+      "claim": "The live app path (createLiveInvokers → T3N enclave) is implemented and unit-tested with fake transports, but has not been executed against testnet.",
+      "detail": "Smoke ≈ 1,650 credits; full 17-receipt story ≈ 4,800 credits. createLiveInvokers maps owner calls to executeAndDecode and agent checks to stateless invoke() with pii_did; error normalisation for insufficient_credit / function_not_delegated / invalid_payment is unit-tested.",
+      "status": "pending",
+      "evidence": ["BLOCKERS.md", "STEP8_APP.md", "app/src/invokers.ts", "app/tests/invokers.test.ts"],
+      "reproduce": "after top-up: STEP8_APP.md § Live run plan"
+    }
+  ],
+  "limits": [
+    "Testnet credits for the tenant + agent are 0, so the live app smoke (KavachVaultApp → createLiveInvokers → enclave contract 1315) and four remaining contract proofs have not been executed live. They are unit-tested and listed as pending.",
+    "Decline is local-only: contract 0.1.1 has no on-chain decline, so a declined hold stays HOLD for the agent until it expires (the app hides the alert).",
+    "The offline dashboard and this /judge page run on the TypeScript mock; only the live invoker path reaches the enclave. The mock is cross-checked against the Rust logic by the 40-step parity fixture — it is a test double, not a security boundary.",
+    "forget resets the receipt chain inside the enclave, so the app clears its local receipt book after an erasure (export a snapshot first if the history is needed).",
+    "The WASM sha256 bc45907e… is the digest of the recorded build on this host and matched the host-reported wasm_sha256 at registration; a rebuild on another host embeds different dependency paths and hashes differently.",
+    "Notification delivery is pluggable (Console/Memory today) — Telegram/push is not wired; multi-household routing and org-funded user DIDs are not built yet."
+  ]
+}

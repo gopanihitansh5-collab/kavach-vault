@@ -261,6 +261,10 @@ export function renderDashboardHtml(model: DashboardModel): string {
   .brand .logo { color: var(--accent); }
   .brand .sub { font-size: 13px; font-weight: 400; color: var(--dim); margin-left: 10px; }
   .mode { font-size: 12px; border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; color: var(--dim); }
+  .header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .navlink { color: var(--blue); text-decoration: none; font-size: 13px; border: 1px solid var(--line);
+    border-radius: 999px; padding: 4px 10px; }
+  .navlink:hover { border-color: var(--blue); }
   main { max-width: 1180px; margin: 0 auto; padding: 22px 20px 60px; }
   .banner { border-radius: 10px; padding: 10px 14px; font-size: 13px; margin-bottom: 18px; border: 1px solid var(--line); }
   .banner-mock { background: #1d1a10; border-color: #4a3c18; color: #f3d99c; }
@@ -331,7 +335,10 @@ export function renderDashboardHtml(model: DashboardModel): string {
 <body>
 <header>
   <div class="brand"><span class="logo">◈</span>Pause <span class="sub">Kavach Family Vault · guardian dashboard</span></div>
-  <div class="mode">${model.mode === "mock" ? "offline mock" : "T3N testnet · contract 1315"}</div>
+  <div class="header-right">
+    <a class="navlink" href="/judge">Judge proof pack →</a>
+    <div class="mode">${model.mode === "mock" ? "offline mock" : "T3N testnet · contract 1315"}</div>
+  </div>
 </header>
 <main>
   ${modeBanner}

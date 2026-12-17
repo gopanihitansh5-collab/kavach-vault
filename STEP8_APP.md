@@ -3,7 +3,7 @@
 Date: 2026-12-17 (UTC). No secrets in this file. Offline only — no T3N calls were made in this step
 (testnet credits are 0, see `BLOCKERS.md`).
 
-**Status: built and tested offline.** The app layer wraps `check-payment` end-to-end: verdict →
+**Status: built and tested offline.** (Step 9 added the judge pack and 4 more tests — suite now 31; see `JUDGE.md`.) The app layer wraps `check-payment` end-to-end: verdict →
 guardian alert on HOLD → owner approval (owner self-call with `guardian_approved: true`) → receipt
 book with SHA-256 chain verification → guardian dashboard. 27 TypeScript tests pass, `tsc` is
 clean, the Rust crate's 25 tests still pass, and the TypeScript mock of the contract matches the

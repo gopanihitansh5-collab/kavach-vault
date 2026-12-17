@@ -8,7 +8,14 @@ A family-defined payment policy sealed inside a T3N enclave. The AI / voice agen
 "should this payment go through?" and receives `ALLOW | HOLD | BLOCK` + a reason code and a receipt.
 The family's rules, trusted payees, limits and panic phrase never leave the vault.
 
-## Status — 2026-12-17
+## Status — 2026-12-18
+- **Proof pack built (commit this run):** `JUDGE.md` (everything-is-real proof table: 11 claims — 5
+  live on testnet, 4 verified offline, 2 pending credits), `proof/manifest.json` with pinned sha256s,
+  `/judge` page + `/api/judge` + read-only `/proof/<name>` on the offline demo server, one-command
+  `./verify.sh` (8 checks: 31 TS tests, tsc, 25 Rust tests, receipt self-test, 17-receipt demo,
+  40-step Rust↔TS parity byte-compare, WASM digest, pinned artifacts → **VERIFY: ALL OK** in 46.7 s),
+  GitHub Actions CI (`.github/workflows/ci.yml`), and `DEMO_SCRIPT.md` for the ≤3 min video.
+  Last run: `proof/verify_last.{json,log}`, snapshot `proof/judge_page.html`. Video recording is next.
 - T3N testnet onboarding is live and proven (see `ONBOARDING.md`):
   - tenant `did:t3n:6ec29eeb5cb122d05e006391d2c954b2390032ed`
   - org `did:t3n:ae0f49e27d2c05bbf02c7685d160db02087eadc5` — "Kavach Labs"
@@ -43,9 +50,15 @@ The family's rules, trusted payees, limits and panic phrase never leave the vaul
 | `step7_deploy.ts` | registers `pausevault` 0.1.1, moves the `vault` map ACL to the new contract id |
 | `step7_invoke.ts` | paced live scenario: policy, ALLOW/HOLD/BLOCK matrix, owner approvals, `forget`, chain verify |
 | `receipts.ts`, `receipts_check.ts` | offline receipt-chain verifier + self-test (`npx tsx receipts_check.ts`) |
-| `app/` | **Kavach Voice integration** (app workflow, mock contract, live invokers, guardian dashboard, demo server; 27 tests) — see `app/README.md` |
+| `app/` | **Kavach Voice integration** (app workflow, mock contract, live invokers, guardian dashboard, judge page, demo server; 31 tests) — see `app/README.md` and `JUDGE.md` |
 | `app/tests/fixtures/` | 40-step Rust↔TS parity scenario + Rust-generated expected replies |
 | `contract/examples/simulate.rs` | Rust simulator reusing `logic.rs` to generate the parity fixture |
+| `JUDGE.md` | **Judge guide + "everything is real" proof table** (live / verified / pending credits) |
+| `proof/manifest.json` | Machine-readable proof table + pinned sha256 of proof artifacts |
+| `verify.sh`, `verify.ts` | One-command verification (`./verify.sh`) → `proof/verify_last.{json,log}` |
+| `DEMO_SCRIPT.md` | Shot list + commands for the ≤3 min demo video |
+| `.github/workflows/ci.yml` | GitHub Actions CI — `npm ci` + `./verify.sh` on every push/PR |
+| `proof/` | Real proof artifacts: `step7_contract_run.log`, `step8_*`, `verify_last.*`, `judge_page.html` |
 | `STEP8_APP.md` | proof record for the app integration (offline, tested; live pending credits) |
 | `fund_agent.ts` | `npx tsx fund_agent.ts <credits>` — top the agent up from the tenant balance |
 | `STEP6_CONTRACT.md`, `STEP7_CONTRACT.md`, `BLOCKERS.md` | proof records for 0.1.0 / 0.1.1 and the blocker log |
@@ -54,6 +67,8 @@ The family's rules, trusted payees, limits and panic phrase never leave the vaul
 
 ## Run
 ```bash
+npm ci && ./verify.sh    # one command: 31 TS tests, tsc, 25 Rust tests, parity, demo, pinned hashes
+npm run dashboard        # offline guardian dashboard + judge proof pack → http://127.0.0.1:8787/judge
 set -a; . ~/.hermes/secrets/master.env; set +a
 set -a; . ~/.hermes/secrets/t3n_runtime.env; set +a
 npx tsx state2.ts      # or quickstart.ts / step5.ts
@@ -63,10 +78,11 @@ Secrets never live in this repo. `T3N_API_KEY` is in `~/.hermes/secrets/master.e
 org/agent IDs + agent key are in `~/.hermes/secrets/t3n_runtime.env` (chmod 600).
 
 ## Next
-1. Top up testnet credits (see `BLOCKERS.md`), then finish the 0.1.1 live proofs: monthly-limit
+1. Record the ≤3 min demo video from `DEMO_SCRIPT.md` (dashboard HOLD→approve→ALLOW + `./verify.sh` + `/judge`).
+2. Top up testnet credits (see `BLOCKERS.md`), then finish the 0.1.1 live proofs: monthly-limit
    BLOCK, invalid-input error, funded-agent grant-boundary refusal, after-forget check + re-provision.
-2. Run the app workflow live through `createLiveInvokers` and point the dashboard at it (~1,650 cr
+3. Run the app workflow live through `createLiveInvokers` and point the dashboard at it (~1,650 cr
    for a smoke run; ~4,800 cr for the full 17-receipt story) — `STEP8_APP.md`.
-3. User onboarding: org-funded user DIDs (`addOrganisationMember` + `fundAgent(fromOrg)`),
+4. User onboarding: org-funded user DIDs (`addOrganisationMember` + `fundAgent(fromOrg)`),
    dashboard of unique DIDs × checks × credits.
-4. Proof pack: tests + CI, proof table, `/judge` page, ≤3 min demo video, honest limits.
+5. Submission: public repo + DoraHacks BUIDL writeup; visibility posts (per-message approval).

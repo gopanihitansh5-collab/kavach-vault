@@ -15,10 +15,21 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { ManualClock } from "./clock.ts";
 import { buildDashboardModel, renderDashboardHtml } from "./dashboard.ts";
+import { buildJudgeModel, renderJudgeHtml } from "./judge.ts";
 import { MockVaultWorld } from "./mockVault.ts";
 import { ConsoleNotifier } from "./notifiers.ts";
 import { KavachVaultApp } from "./vaultClient.ts";
 import { VaultError, type PaymentRequest, type Policy } from "./types.ts";
+
+const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+
+const PROOF_CONTENT_TYPES: Record<string, string> = {
+  ".log": "text/plain; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".html": "text/html; charset=utf-8",
+  ".md": "text/plain; charset=utf-8",
+  ".txt": "text/plain; charset=utf-8",
+};
 
 export interface DemoServerOptions {
   /** Policy used by the "Seal the demo family policy" and "Reset" actions. */
@@ -74,9 +85,41 @@ export function createDemoServer(app: KavachVaultApp, opts: DemoServerOptions = 
       const contentType = String(req.headers["content-type"] ?? "");
       const wantsJson = accept.includes("application/json") || contentType.includes("application/json");
 
-      if (req.method === "GET" && (url.pathname === "/" || url.pathname === "/judge")) {
+      if (req.method === "GET" && url.pathname === "/") {
         const model = await buildDashboardModel(app, clock);
         sendHtml(res, 200, renderDashboardHtml(model));
+        return;
+      }
+      if (req.method === "GET" && url.pathname === "/judge") {
+        const model = buildJudgeModel(REPO_ROOT, clock);
+        sendHtml(res, 200, renderJudgeHtml(model));
+        return;
+      }
+      if (req.method === "GET" && url.pathname === "/api/judge") {
+        sendJson(res, 200, buildJudgeModel(REPO_ROOT, clock));
+        return;
+      }
+      if (req.method === "GET" && url.pathname.startsWith("/proof/")) {
+        let name = "";
+        try {
+          name = decodeURIComponent(url.pathname.slice("/proof/".length));
+        } catch {
+          sendJson(res, 404, { error: "not_found" });
+          return;
+        }
+        const ext = path.extname(name).toLowerCase();
+        if (!/^[A-Za-z0-9._-]+$/.test(name) || name.startsWith(".") || name.includes("..") || !PROOF_CONTENT_TYPES[ext]) {
+          sendJson(res, 404, { error: "not_found" });
+          return;
+        }
+        const file = path.join(REPO_ROOT, "proof", name);
+        if (!fs.existsSync(file) || !fs.statSync(file).isFile()) {
+          sendJson(res, 404, { error: "not_found" });
+          return;
+        }
+        const data = fs.readFileSync(file);
+        res.writeHead(200, { "content-type": PROOF_CONTENT_TYPES[ext], "content-length": data.length });
+        res.end(data);
         return;
       }
       if (req.method === "GET" && url.pathname === "/api/state") {
