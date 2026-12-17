@@ -1,8 +1,10 @@
 node_modules/
 *.log
+!proof/*.log
 .env
 .env.*
 *.tsbuildinfo
 dist/
 target/
 .step6_state.json
+.step7_state.json

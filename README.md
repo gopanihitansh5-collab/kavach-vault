@@ -17,8 +17,13 @@ The family's rules, trusted payees, limits and panic phrase never leave the vaul
     `authorized:true, markers_sent:2, markers_unresolved:0, provider_status:200`; activity log confirms
     agent acted for tenant, billed to agent.
 - Existing tenant contracts still active: `flight`, `flight-walkthrough`, `voicepay` 0.2.0.
-- **Not yet built:** the custom `KavachVault` TEE contract (blocked on Rust toolchain approval —
-  `rustup` install was gated; alternatives: approved rustup or GitHub Actions wasm build).
+- **KavachVault 0.1.1 is live** as `z:…32ed:pausevault` (contract_id **1315**): custom Rust contract
+  (`set-policy` / `check-payment` / `status` / `forget`, SHA-256 receipt chain, no HTTP capability),
+  25 native tests, WASM 233,156 B `bc45907e…`; map ACL moved to 1315; agent grant narrowed to
+  `check-payment` v0.1.1. Live 15-receipt scenario (ALLOW / HOLD / BLOCK, guardian-approval guard,
+  daily cap, `forget`) and offline chain verification: `STEP7_CONTRACT.md` + `proof/step7_contract_run.log`.
+- **Blocked:** testnet credits hit 0 after that run (tenant + agent); the last live proofs and the
+  app demo need a top-up — `BLOCKERS.md`. Cost data: delegated call = 300 credits, owner self-call ≈ 90.
 
 ## Files
 | File | Purpose |
@@ -28,7 +33,13 @@ The family's rules, trusted payees, limits and panic phrase never leave the vaul
 | `state.ts`, `state2.ts` | tenant state / contracts / orgs inspection |
 | `provision.ts` | creates org + org-owned agent, stores IDs/key in `~/.hermes/secrets/t3n_runtime.env`, funds 500 credits |
 | `step5.ts` | grants the agent `voicepay:authorize-payment` and invokes it as the agent + prints activity log |
-| `ONBOARDING.md` | full record of what was proven, IDs, pending steps |
+| `contract/` | **KavachVault 0.1.1 Rust crate** (WIT, logic, sha256, tests, example policy) |
+| `step7_deploy.ts` | registers `pausevault` 0.1.1, moves the `vault` map ACL to the new contract id |
+| `step7_invoke.ts` | paced live scenario: policy, ALLOW/HOLD/BLOCK matrix, owner approvals, `forget`, chain verify |
+| `receipts.ts`, `receipts_check.ts` | offline receipt-chain verifier + self-test (`npx tsx receipts_check.ts`) |
+| `fund_agent.ts` | `npx tsx fund_agent.ts <credits>` — top the agent up from the tenant balance |
+| `STEP6_CONTRACT.md`, `STEP7_CONTRACT.md`, `BLOCKERS.md` | proof records for 0.1.0 / 0.1.1 and the blocker log |
+| `ONBOARDING.md` | full record of the first onboarding (IDs, proofs) |
 | `docs_*.md` | copies of the docs pages used (quickstart -> invoke) |
 
 ## Run
@@ -36,14 +47,15 @@ The family's rules, trusted payees, limits and panic phrase never leave the vaul
 set -a; . ~/.hermes/secrets/master.env; set +a
 set -a; . ~/.hermes/secrets/t3n_runtime.env; set +a
 npx tsx state2.ts      # or quickstart.ts / step5.ts
+npx tsx step7_invoke.ts   # full KavachVault scenario (resets with forget first)
 ```
 Secrets never live in this repo. `T3N_API_KEY` is in `~/.hermes/secrets/master.env`;
 org/agent IDs + agent key are in `~/.hermes/secrets/t3n_runtime.env` (chmod 600).
 
 ## Next
-1. Build + register `KavachVault` (functions: `set-policy`, `check-payment`, `forget`) over a
-   per-user private map, granting the agent only `check-payment`.
-2. Wire Kavach Voice: payment check → TEE verdict → guardian alert → hash-chained audit.
+1. Top up testnet credits (see `BLOCKERS.md`), then finish the 0.1.1 live proofs: monthly-limit
+   BLOCK, invalid-input error, funded-agent grant-boundary refusal, after-forget check + re-provision.
+2. Wire Kavach Voice: payment check → TEE verdict → guardian alert → owner approval → receipt chain.
 3. User onboarding: org-funded user DIDs (`addOrganisationMember` + `fundAgent(fromOrg)`),
    dashboard of unique DIDs × checks × credits.
 4. Proof pack: tests + CI, proof table, `/judge` page, ≤3 min demo video, honest limits.

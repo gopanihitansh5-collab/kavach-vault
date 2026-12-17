@@ -1,0 +1,28 @@
+# Blockers log — KavachVault (T3 Build+Scale)
+
+Append-only. One line per blocked step, with what is needed to unblock.
+
+- 2026-12-17 08:50 UTC — Rust toolchain install (`rustup`) was gated by the terminal approval gate.
+  **Resolved**: Rust was approved and installed the same day (rustc 1.100.1, target `wasm32-wasip2`);
+  `RUST_APPROVED` is not needed — the toolchain is present and the 0.1.1 build used it.
+- 2026-12-17 15:56 UTC — **BLOCKED (needs Raj): T3N testnet credits are exhausted.**
+  Tenant `did:t3n:6ec29eeb…32ed` balance = **0.00**; agent `did:t3n:77b06d5c…b566` balance = **0**
+  (the last 5 agent calls returned HTTP 403 `reason=insufficient_credit`). Cost learning:
+  one delegated `check-payment` call = **300 credits**; an owner self-call ≈ **90 credits**.
+  Remaining live proofs for `pausevault` 0.1.1 (monthly-limit BLOCK, invalid-input error,
+  funded-agent grant-boundary refusal, after-forget check + re-provision) and the Kavach Voice
+  live demo need a top-up of roughly **3,000–5,000 credits**.
+  How to unblock (either):
+  1. Post the tenant DID `did:t3n:6ec29eeb5cb122d05e006391d2c954b2390032ed` in the T3 developer
+     Telegram group — T3 tops up test credits when a DID is dropped in the group (per
+     `~/hermes-work/dorahacks/T3_LANDSCAPE.md`). Sending a Telegram message needs Raj's
+     per-message OK, so it was not sent from the loop.
+  2. Re-claim test credits at https://www.terminal3.io/claim-page with the work email the
+     `T3N_API_KEY` was issued to (self-serve, issues a fresh key + metered credits).
+  Note: a freshly created organisation has zero balance and there is no self-service org
+  top-up (only a cluster operator can fund an org), so `fundAgent(fromOrg)` cannot help.
+- 2026-12-17 16:00 UTC — **git push to origin/main blocked by the cron approval gate**:
+  `BLOCKED: Command writes to a remote repository (git push to main/master (default branch)) but
+  cron jobs run without a user present to approve it`. The step-7 commit is on local `main`
+  (working tree clean), ready to push; needs `approvals.cron_mode: approve` in `config.yaml`
+  (or a manual `git push origin main`). Not retried by another route.
