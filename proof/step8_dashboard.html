@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pause — guardian dashboard</title>
+<style>
+  :root {
+    --bg: #0c1016; --panel: #141a23; --panel-2: #1a2230; --line: #253041;
+    --txt: #e8eef7; --dim: #8fa0b8; --accent: #56d4a0; --hold: #f2b455; --block: #f26d6d; --blue: #6aa7ff;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--txt);
+    font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88em;
+    background: #0a0e14; border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; }
+  header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+    padding: 18px 28px; border-bottom: 1px solid var(--line); background: #0e131b; }
+  .brand { font-size: 22px; font-weight: 700; letter-spacing: 0.2px; }
+  .brand .logo { color: var(--accent); }
+  .brand .sub { font-size: 13px; font-weight: 400; color: var(--dim); margin-left: 10px; }
+  .mode { font-size: 12px; border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; color: var(--dim); }
+  main { max-width: 1180px; margin: 0 auto; padding: 22px 20px 60px; }
+  .banner { border-radius: 10px; padding: 10px 14px; font-size: 13px; margin-bottom: 18px; border: 1px solid var(--line); }
+  .banner-mock { background: #1d1a10; border-color: #4a3c18; color: #f3d99c; }
+  .banner-live { background: #0f1f18; border-color: #1f4a37; color: #a7edcb; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .stat .label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--dim); }
+  .stat .value { font-size: 24px; font-weight: 700; margin-top: 4px; }
+  .stat .hint { font-size: 12px; color: var(--dim); margin-top: 2px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+  .card.wide { grid-column: 1 / -1; }
+  .card h2 { margin: 0 0 12px; font-size: 16px; letter-spacing: 0.3px; }
+  .card h2 .count { color: var(--dim); font-weight: 400; margin-left: 6px; }
+  .alert { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    background: var(--panel-2); border: 1px solid #4a3c18; border-left: 4px solid var(--hold);
+    border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; }
+  .alert-amount { font-size: 26px; font-weight: 700; }
+  .alert-meta { color: var(--txt); margin-top: 2px; }
+  .alert-time { color: var(--dim); font-size: 12.5px; margin-top: 4px; }
+  .alert-actions { display: flex; gap: 8px; align-items: center; }
+  .btn { background: var(--accent); color: #06130d; border: 0; border-radius: 9px; padding: 9px 14px;
+    font-weight: 650; font-size: 14px; cursor: pointer; }
+  .btn:hover { filter: brightness(1.07); }
+  .btn-ghost { background: transparent; color: var(--dim); border: 1px solid var(--line); }
+  .btn-ghost:hover { color: var(--txt); border-color: var(--dim); }
+  .badge { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.4px;
+    border-radius: 999px; padding: 2px 9px; text-transform: uppercase; }
+  .v-allow, .s-approved { background: #123326; color: #7ee2b7; }
+  .v-hold, .s-pending { background: #3a2b10; color: #f4c56d; }
+  .v-block, .s-blocked { background: #3b1616; color: #f59494; }
+  .s-declined, .s-expired { background: #222b38; color: #a9b8cc; }
+  .chip { display: inline-block; font-size: 12px; background: #0e141d; border: 1px solid var(--line);
+    border-radius: 999px; padding: 1px 8px; margin: 1px 2px; color: #c3d0e2; }
+  .chip-block { border-color: #4c2222; color: #f0a0a0; }
+  .chip-warn { border-color: #4a3c18; color: #f4c56d; margin-left: 6px; }
+  dl.kv { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 0; }
+  dl.kv dt { color: var(--dim); }
+  dl.kv dd { margin: 0; }
+  .ledger-line { margin-bottom: 8px; }
+  .ledger-line .big { font-size: 24px; font-weight: 700; margin-right: 6px; }
+  .bar { height: 8px; background: #0e141d; border-radius: 999px; overflow: hidden; margin-bottom: 12px; }
+  .bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--hold)); }
+  .table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .table th { text-align: left; color: var(--dim); font-weight: 600; font-size: 12px; text-transform: uppercase;
+    letter-spacing: 0.4px; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  .table td { padding: 8px; border-bottom: 1px solid #1b2432; vertical-align: top; }
+  .table tr:last-child td { border-bottom: 0; }
+  .dim { color: var(--dim); }
+  .empty { color: var(--dim); margin: 4px 0 10px; }
+  .note { color: var(--dim); font-size: 12.5px; margin: 12px 0 0; }
+  .sim { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; align-items: end; }
+  .sim label { display: flex; flex-direction: column; font-size: 12px; color: var(--dim); gap: 4px; }
+  .sim input { background: #0a0e14; border: 1px solid var(--line); color: var(--txt); border-radius: 8px;
+    padding: 8px 10px; font-size: 14px; width: 100%; }
+  .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .presets form { display: inline; }
+  .preset { background: #0e141d; color: #c3d0e2; border: 1px solid var(--line); border-radius: 999px;
+    padding: 6px 12px; font-size: 12.5px; cursor: pointer; }
+  .preset:hover { border-color: var(--accent); color: var(--txt); }
+  .resolved { margin-top: 14px; }
+  .resolved summary { cursor: pointer; color: var(--dim); margin-bottom: 8px; }
+  footer { max-width: 1180px; margin: 0 auto; padding: 0 20px 36px; color: var(--dim); font-size: 12px; }
+  .row-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">◈</span>Pause <span class="sub">Kavach Family Vault · guardian dashboard</span></div>
+  <div class="mode">offline mock</div>
+</header>
+<main>
+  <div class="banner banner-mock"><strong>Offline demo mode.</strong> Verdicts on this page come from the local TypeScript mock of the contract. The live contract is <code>z:…:pausevault</code> 0.1.1 (id 1315) inside a T3N enclave; the mock is checked against the Rust logic by the test suite.</div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="label">Pending approvals</div>
+      <div class="value" style="color:var(--hold)">1</div>
+      <div class="hint">holds waiting for the guardian</div>
+    </div>
+    <div class="stat">
+      <div class="label">Spent this month</div>
+      <div class="value">£12.50</div>
+      <div class="hint">of £250.00 · remaining £237.50</div>
+    </div>
+    <div class="stat">
+      <div class="label">Verdicts</div>
+      <div class="value">2</div>
+      <div class="hint"><span class="badge v-allow">ALLOW 1</span> <span class="badge v-hold">HOLD 1</span> <span class="badge v-block">BLOCK 0</span></div>
+    </div>
+    <div class="stat">
+      <div class="label">Receipt chain</div>
+      <div class="value">#2</div>
+      <div class="hint"><span class="badge s-approved">✓ chain verified from genesis</span></div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <section class="card wide" id="alerts">
+      <h2>Guardian approvals <span class="count">1 pending</span></h2>
+      
+        <article class="alert" data-payment="p-2">
+          <div class="alert-main">
+            <div class="alert-amount">£42.00</div>
+            <div class="alert-meta">
+              <strong>school-fees</strong> · education · ref <code>p-2</code>
+              
+            </div>
+            <div class="alert-time">requested 2026-12-17 12:00 UTC · hold expires 2026-12-18 12:00 UTC (in 1.0 days)</div>
+          </div>
+          <div class="alert-actions">
+            <form method="post" action="/api/approve">
+              <input type="hidden" name="payment_id" value="p-2">
+              <button class="btn btn-approve" type="submit">Approve payment</button>
+            </form>
+            <form method="post" action="/api/dismiss">
+              <input type="hidden" name="payment_id" value="p-2">
+              <button class="btn btn-ghost" type="submit">Decline</button>
+            </form>
+          </div>
+        </article>
+      
+    </section>
+
+    <section class="card" id="policy">
+      <h2>Sealed policy</h2>
+      <dl class="kv">
+        <dt>Currency</dt><dd>GBP</dd>
+        <dt>Auto-approve up to</dt><dd>£15.00</dd>
+        <dt>Guardian approval up to</dt><dd>£50.00</dd>
+        <dt>Monthly budget</dt><dd>£250.00</dd>
+        <dt>Daily transactions</dt><dd>5</dd>
+        <dt>Allowed categories</dt><dd><span class="chip">groceries</span> <span class="chip">transport</span> <span class="chip">education</span> <span class="chip">bills</span></dd>
+        <dt>Allowed merchants</dt><dd><span class="chip">tesco</span> <span class="chip">sainsburys</span> <span class="chip">tfl</span> <span class="chip">school-fees</span> <span class="chip">thames-water</span></dd>
+        <dt>Blocked merchants</dt><dd><span class="chip chip-block">bet365</span> <span class="chip chip-block">casino</span></dd>
+        <dt>Hold window</dt><dd>24 h</dd>
+      </dl>
+      <p class="note">These values live in the T3N enclave (private map <code>z:…:vault</code>, contract-only). The payment agent can only call <code>check-payment</code> and never receives them.</p>
+    </section>
+
+    <section class="card" id="ledger">
+      <h2>Monthly ledger</h2>
+      <div class="ledger-line"><span class="big">£12.50</span>
+         <span class="dim">of £250.00 this month (2026-12)</span></div>
+       <div class="bar"><div class="bar-fill" style="width:5%"></div></div>
+       <dl class="kv">
+         <dt>Remaining</dt><dd>£237.50</dd>
+         <dt>Charged payments</dt><dd>1</dd>
+         <dt>Today</dt><dd>2026-12-17 · 1 / 5 charge(s)</dd>
+       </dl>
+    </section>
+
+    <section class="card" id="chain">
+      <h2>Receipt chain</h2>
+      <dl class="kv">
+        <dt>Chain seq</dt><dd>2</dd>
+        <dt>Head</dt><dd><code id="chain-head" title="470c5f2f76d2ae8fefe894ac321e0ce0e2a55f76f81f6763456cdf4b41a86464">470c5f2f76d2…a86464</code></dd>
+        <dt>Verification</dt><dd><span class="badge s-approved">✓ chain verified from genesis</span></dd>
+        <dt>Detail</dt><dd class="dim">2 receipt(s) verified; head 470c5f2f76d2ae8f…</dd>
+      </dl>
+      <p class="note">Each receipt: <code>head = SHA-256(prev_head + canonical_body)</code>. Recompute with <code>receipts.ts</code>; the enclave keeps the same head at <code>c:&lt;did&gt;</code>.</p>
+    </section>
+
+    <section class="card" id="simulate">
+      <h2>Ask the vault about a payment <span class="count">agent path</span></h2>
+      <form class="sim" method="post" action="/api/check">
+        <label>Amount (cents)<input name="amount_cents" type="number" min="1" value="4200" required></label>
+        <label>Merchant<input name="merchant" value="school-fees" required></label>
+        <label>Category<input name="category" value="education" required></label>
+        <label>Currency<input name="currency" value="GBP" maxlength="3" required></label>
+        <label>Payment id<input name="payment_id" placeholder="auto" pattern="[a-z0-9][a-z0-9_-]*"></label>
+        <button class="btn" type="submit">Check payment</button>
+      </form>
+      <div class="presets">
+        <form method="post" action="/api/check"><input type="hidden" name="amount_cents" value="1250"><input type="hidden" name="merchant" value="tesco"><input type="hidden" name="category" value="groceries"><input type="hidden" name="currency" value="GBP"><button class="preset" type="submit">£12.50 groceries → ALLOW</button></form>
+        <form method="post" action="/api/check"><input type="hidden" name="amount_cents" value="4200"><input type="hidden" name="merchant" value="school-fees"><input type="hidden" name="category" value="education"><input type="hidden" name="currency" value="GBP"><button class="preset" type="submit">£42 school fees → HOLD</button></form>
+        <form method="post" action="/api/check"><input type="hidden" name="amount_cents" value="12000"><input type="hidden" name="merchant" value="tesco"><input type="hidden" name="category" value="groceries"><input type="hidden" name="currency" value="GBP"><button class="preset" type="submit">£120 groceries → BLOCK</button></form>
+        <form method="post" action="/api/check"><input type="hidden" name="amount_cents" value="900"><input type="hidden" name="merchant" value="bet365"><input type="hidden" name="category" value="groceries"><input type="hidden" name="currency" value="GBP"><button class="preset" type="submit">£9 at bet365 → BLOCK</button></form>
+      </div>
+    </section>
+
+    <section class="card wide" id="receipts">
+      <div class="row-actions">
+        <h2>Verdicts &amp; receipts <span class="count">2 total</span></h2>
+        <form method="post" action="/api/reset"><button class="btn btn-ghost" type="submit">Reset demo vault</button></form>
+      </div>
+      <table class="table">
+          <thead><tr><th>#</th><th>When</th><th>Caller</th><th>Ref</th><th>Merchant · category</th><th>Amount</th><th>Verdict</th><th>Reasons</th><th>Head</th></tr></thead>
+          <tbody>
+          <tr>
+                <td>2</td>
+                <td class="dim">2026-12-17 12:00 UTC</td>
+                <td>agent</td>
+                <td><code>p-2</code></td>
+                <td>school-fees <span class="dim">· education</span></td>
+                <td>£42.00</td>
+                <td><span class="badge v-hold">HOLD</span></td>
+                <td class="dim">guardian_approval_required</td>
+                <td><code title="470c5f2f76d2ae8fefe894ac321e0ce0e2a55f76f81f6763456cdf4b41a86464">470c5f2f76d2…a86464</code></td>
+              </tr>
+<tr>
+                <td>1</td>
+                <td class="dim">2026-12-17 12:00 UTC</td>
+                <td>agent</td>
+                <td><code>p-1</code></td>
+                <td>tesco <span class="dim">· groceries</span></td>
+                <td>£12.50</td>
+                <td><span class="badge v-allow">ALLOW</span></td>
+                <td class="dim">auto_approve</td>
+                <td><code title="4b488e19696e743bca248658826e1e25bdf1de7a8417b5a63348332403059c9c">4b488e19696e…059c9c</code></td>
+              </tr>
+          </tbody>
+        </table>
+    </section>
+  </div>
+</main>
+<footer>
+  Pause · Kavach Family Vault — the AI can't see your money, your rules, or your family's safe word. It can only ask, and get a receipt.
+  Contract <code>pausevault</code> 0.1.1 (id 1315) · receipt verifier <code>receipts.ts</code> · page generated 2026-12-17 12:00 UTC.
+</footer>
+</body>
+</html>

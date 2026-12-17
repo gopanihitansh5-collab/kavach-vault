@@ -1,10 +1,14 @@
 {
   "name": "t3-vault",
   "version": "1.0.0",
-  "description": "",
+  "description": "Kavach Family Vault (Pause) — T3N TEE payment guard: contract, proof scripts, and app integration",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --import tsx --test app/tests/*.test.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "demo": "tsx app/src/demo.ts",
+    "dashboard": "tsx app/src/demoServer.ts",
+    "verify:receipts": "tsx receipts_check.ts"
   },
   "keywords": [],
   "author": "",
@@ -13,5 +17,8 @@
   "dependencies": {
     "@terminal3/t3n-sdk": "^5.49.0",
     "tsx": "^4.23.16"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12"
   }
 }

@@ -1,0 +1,88 @@
+== Pause / Kavach Family Vault — offline app demo (mock of contract pausevault 0.1.1) ==
+clock start: 2026-12-17T12:00:00.000Z  policy: GBP auto=1500 hold=5000 monthly=25000 daily=5
+
+== 1. seal the family policy (owner) ==
+set-policy: {"policy_set":true,"custom":{"vault_op":"set-policy"}}
+
+== 2. auto-approve band (agent) ==
+AGENT  p-1 tesco groceries 1250: verdict=ALLOW reasons=["auto_approve"] payment_id=p-1
+   receipt seq=1 prev=000000000000… head=4b488e19696e… chain=ok (1)
+
+== 3. hold band: £42 school fees → guardian alert (agent) ==
+[guardian-notify] PAUSE — approval needed: £42.00 at school-fees (education), ref p-2. The hold expires at 2026-12-18T12:00:08.000Z. Approve or decline in the guardian dashboard.
+AGENT  p-2 school-fees education 4200: verdict=HOLD reasons=["guardian_approval_required"] payment_id=p-2
+   receipt seq=2 prev=4b488e19696e… head=470c5f2f76d2… chain=ok (2)
+   alert p-2: status=pending notified=1x
+   dashboard snapshot: pending=1 alert=p-2 receipts=2 (proof/step8_dashboard.html)
+
+== 4. hard blocks (agent) ==
+AGENT  p-3 tesco groceries 12000: verdict=BLOCK reasons=["amount_above_hold_limit"] payment_id=p-3
+   receipt seq=3 prev=470c5f2f76d2… head=996c694e68e5… chain=ok (3)
+AGENT  p-4 bet365 groceries 900: verdict=BLOCK reasons=["merchant_blocked"] payment_id=p-4
+   receipt seq=4 prev=996c694e68e5… head=c7a48f11ba3f… chain=ok (4)
+AGENT  p-5 tesco gambling 900: verdict=BLOCK reasons=["category_not_allowed"] payment_id=p-5
+   receipt seq=5 prev=c7a48f11ba3f… head=da47763f8205… chain=ok (5)
+
+== 5. the agent cannot approve its own hold ==
+AGENT  p-2 agent guardian_approved=true: verdict=HOLD reasons=["guardian_approval_required","approval_requires_owner"] payment_id=p-2
+   receipt seq=6 prev=da47763f8205… head=62253fc8d2cd… chain=ok (6)
+   alert p-2: status=pending notified=1x
+
+== 6. the guardian approves p-2 in the app (owner self-call) ==
+OWNER  approve p-2: verdict=ALLOW reasons=["guardian_approved"] payment_id=p-2
+   receipt seq=7 prev=62253fc8d2cd… head=eabf85d5e307… chain=ok (7)
+   alert p-2: status=approved notified=1x
+
+== 7. replay of an executed payment is blocked ==
+AGENT  p-2 replay: verdict=BLOCK reasons=["duplicate_payment"] payment_id=p-2
+   receipt seq=8 prev=eabf85d5e307… head=24f8fdcfb004… chain=ok (8)
+
+== 8. charge up to the daily limit (5/day) ==
+AGENT  p-7 tesco groceries 1250: verdict=ALLOW reasons=["auto_approve"] payment_id=p-7
+   receipt seq=9 prev=24f8fdcfb004… head=7c4c5b2ca564… chain=ok (9)
+[guardian-notify] PAUSE — approval needed: £42.00 at school-fees (education), ref p-8. The hold expires at 2026-12-18T12:00:40.000Z. Approve or decline in the guardian dashboard.
+AGENT  p-8 school-fees education 4200: verdict=HOLD reasons=["guardian_approval_required"] payment_id=p-8
+   receipt seq=10 prev=7c4c5b2ca564… head=38174bfb75e4… chain=ok (10)
+   alert p-8: status=pending notified=1x
+OWNER  approve p-8: verdict=ALLOW reasons=["guardian_approved"] payment_id=p-8
+   receipt seq=11 prev=38174bfb75e4… head=d769738bf233… chain=ok (11)
+   alert p-8: status=approved notified=1x
+[guardian-notify] PAUSE — approval needed: £42.00 at school-fees (education), ref p-9. The hold expires at 2026-12-18T12:00:48.000Z. Approve or decline in the guardian dashboard.
+AGENT  p-9 school-fees education 4200: verdict=HOLD reasons=["guardian_approval_required"] payment_id=p-9
+   receipt seq=12 prev=d769738bf233… head=cf350c415ce8… chain=ok (12)
+   alert p-9: status=pending notified=1x
+OWNER  approve p-9: verdict=ALLOW reasons=["guardian_approved"] payment_id=p-9
+   receipt seq=13 prev=cf350c415ce8… head=5023ab6111d9… chain=ok (13)
+   alert p-9: status=approved notified=1x
+AGENT  p-10 tesco groceries 900 (6th charge today): verdict=BLOCK reasons=["daily_limit_reached"] payment_id=p-10
+   receipt seq=14 prev=5023ab6111d9… head=3159db4ae121… chain=ok (14)
+
+== 9. guardian raises the daily cap; monthly budget still binds ==
+set-policy (daily_limit=50): {"policy_set":true,"custom":{"vault_op":"set-policy"}}
+[guardian-notify] PAUSE — approval needed: £50.00 at school-fees (education), ref p-11. The hold expires at 2026-12-18T12:01:04.000Z. Approve or decline in the guardian dashboard.
+AGENT  p-11 school-fees education 5000: verdict=HOLD reasons=["guardian_approval_required"] payment_id=p-11
+   receipt seq=15 prev=3159db4ae121… head=5949f1d3a496… chain=ok (15)
+   alert p-11: status=pending notified=1x
+OWNER  approve p-11: verdict=ALLOW reasons=["guardian_approved"] payment_id=p-11
+   receipt seq=16 prev=5949f1d3a496… head=4ae5e8ca0e66… chain=ok (16)
+   alert p-11: status=approved notified=1x
+AGENT  p-12 school-fees education 5000 (would exceed 25000/month): verdict=BLOCK reasons=["monthly_limit_exceeded"] payment_id=p-12
+   receipt seq=17 prev=4ae5e8ca0e66… head=d48eecd1772e… chain=ok (17)
+
+== 10. app status + dashboard after 17 receipts ==
+status: spent=20100 txn_count=6 day=2026-12-17 day_txn_count=6 remaining=4900 chain.seq=17 head=d48eecd1772ec327320a6fb7e181d3be5983a128d03ae7c5f30788b55dfd2003
+dashboard: receipts=17 ALLOW=6 HOLD=5 BLOCK=6 pending=0 resolved=4 chain=VERIFIED (17 receipt(s) verified; head d48eecd1772ec327…)
+wrote proof/step8_app_state.json (17 receipts, head d48eecd1772ec327…)
+
+== 11. forget: right to erasure ==
+forget: {"deleted":9,"complete":true,"custom":{"vault_op":"forget"}}
+status after forget: has_policy=false spent=0 chain.seq=0 local receipts=0
+
+== 12. agent check after forget → no_policy ==
+AGENT  p-99 tesco groceries 500 (no policy): verdict=BLOCK reasons=["no_policy"] payment_id=p-99
+   no receipt (vault has no policy)
+
+== 13. re-seal the policy for the next session ==
+set-policy: {"policy_set":true,"custom":{"vault_op":"set-policy"}}  status: has_policy=true spent=0 chain.seq=0
+
+DEMO: ALL OK

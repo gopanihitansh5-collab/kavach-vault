@@ -22,8 +22,14 @@ The family's rules, trusted payees, limits and panic phrase never leave the vaul
   25 native tests, WASM 233,156 B `bc45907e…`; map ACL moved to 1315; agent grant narrowed to
   `check-payment` v0.1.1. Live 15-receipt scenario (ALLOW / HOLD / BLOCK, guardian-approval guard,
   daily cap, `forget`) and offline chain verification: `STEP7_CONTRACT.md` + `proof/step7_contract_run.log`.
-- **Blocked:** testnet credits hit 0 after that run (tenant + agent); the last live proofs and the
-  app demo need a top-up — `BLOCKERS.md`. Cost data: delegated call = 300 credits, owner self-call ≈ 90.
+- **Kavach Voice app integration built offline** (`app/`, 2026-12-17): `KavachVaultApp` wraps
+  `check-payment` → guardian alert on HOLD → owner approval → receipt book + chain verify; HTML
+  guardian dashboard + offline demo server; TS mock of the contract checked byte-for-byte against
+  the Rust logic on a 40-step parity fixture. 27 TS tests pass, `tsc` clean, demo writes 17
+  receipts (head `d48eecd1…`) and `forget` deletes 9. Proof: `STEP8_APP.md`, `proof/step8_*`.
+- **Blocked:** testnet credits hit 0 after the step-7 run (tenant + agent); the last live proofs,
+  the live app run and the app demo need a top-up — `BLOCKERS.md`. Cost data: delegated call = 300
+  credits, owner self-call ≈ 90.
 
 ## Files
 | File | Purpose |
@@ -37,6 +43,10 @@ The family's rules, trusted payees, limits and panic phrase never leave the vaul
 | `step7_deploy.ts` | registers `pausevault` 0.1.1, moves the `vault` map ACL to the new contract id |
 | `step7_invoke.ts` | paced live scenario: policy, ALLOW/HOLD/BLOCK matrix, owner approvals, `forget`, chain verify |
 | `receipts.ts`, `receipts_check.ts` | offline receipt-chain verifier + self-test (`npx tsx receipts_check.ts`) |
+| `app/` | **Kavach Voice integration** (app workflow, mock contract, live invokers, guardian dashboard, demo server; 27 tests) — see `app/README.md` |
+| `app/tests/fixtures/` | 40-step Rust↔TS parity scenario + Rust-generated expected replies |
+| `contract/examples/simulate.rs` | Rust simulator reusing `logic.rs` to generate the parity fixture |
+| `STEP8_APP.md` | proof record for the app integration (offline, tested; live pending credits) |
 | `fund_agent.ts` | `npx tsx fund_agent.ts <credits>` — top the agent up from the tenant balance |
 | `STEP6_CONTRACT.md`, `STEP7_CONTRACT.md`, `BLOCKERS.md` | proof records for 0.1.0 / 0.1.1 and the blocker log |
 | `ONBOARDING.md` | full record of the first onboarding (IDs, proofs) |
@@ -55,7 +65,8 @@ org/agent IDs + agent key are in `~/.hermes/secrets/t3n_runtime.env` (chmod 600)
 ## Next
 1. Top up testnet credits (see `BLOCKERS.md`), then finish the 0.1.1 live proofs: monthly-limit
    BLOCK, invalid-input error, funded-agent grant-boundary refusal, after-forget check + re-provision.
-2. Wire Kavach Voice: payment check → TEE verdict → guardian alert → owner approval → receipt chain.
+2. Run the app workflow live through `createLiveInvokers` and point the dashboard at it (~1,650 cr
+   for a smoke run; ~4,800 cr for the full 17-receipt story) — `STEP8_APP.md`.
 3. User onboarding: org-funded user DIDs (`addOrganisationMember` + `fundAgent(fromOrg)`),
    dashboard of unique DIDs × checks × credits.
 4. Proof pack: tests + CI, proof table, `/judge` page, ≤3 min demo video, honest limits.
