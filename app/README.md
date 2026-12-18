@@ -38,19 +38,19 @@ the Rust contract logic by `tests/rust_parity.test.ts` using
 | `src/notifiers.ts` | `GuardianNotifier` interface + `MemoryNotifier` / `ConsoleNotifier` (Telegram/push later) |
 | `src/dashboard.ts` | `buildDashboardModel` + self-contained HTML renderer (guardian alert screen + dashboard) |
 | `src/onboarding.ts` | Org-funded user-DID onboarding: `planOnboarding` / `runOnboarding` (`addOrganisationMember` → `fundAgent(fromOrg)`), validation, base units, idempotent journal, tenant fallback |
-| `src/traction.ts` | Traction dashboard: parses `proof/step7_contract_run.log`, derives unique DIDs × checks × verdicts × credits, renders `/traction`; deterministic `proof/traction.json` |
+| `src/traction.ts` | Traction dashboard: parses `proof/step7_contract_run.log`, `proof/step10_household2_run.log` + `proof/step12_household3_run.log`, derives unique DIDs × checks × verdicts × credits, renders `/traction`; deterministic `proof/traction.json` |
 | `src/demoServer.ts` | `node:http` server for the offline dashboard + judge pack + traction (`/`, `/judge`, `/api/judge`, `/traction`, `/api/traction`, `/api/state`, `/api/check`, `/api/approve`, `/api/dismiss`, `/api/reset`, `/api/set-policy`, read-only `/proof/<name>`) |
 | `src/judge.ts` | Judge proof pack: reads `proof/manifest.json` + `proof/verify_last.json`, recomputes artifact sha256, renders `/judge` |
 | `src/demo.ts` | 17-receipt offline household story → writes `proof/step8_*` |
 | `src/live_smoke.ts` | LIVE testnet smoke of `KavachVaultApp` via `createLiveInvokers` → writes `proof/step8_live_smoke.{log,json}` (spends credits) |
 | `src/clock.ts` | `ManualClock` for deterministic tests/demos |
-| `tests/` | 48 `node:test` tests (mock, workflow, dashboard server, invokers, Rust parity, judge pack, onboarding, traction) + fixtures |
+| `tests/` | 49 `node:test` tests (mock, workflow, dashboard server, invokers, Rust parity, judge pack, onboarding, traction) + fixtures |
 
 ## Run
 
 ```bash
 export PATH=/home/ubuntu/.hermes/tools/node-26.12.1-linux-x64/bin:$PATH   # node ≥ 22 on this box
-npm test                  # 48 tests
+npm test                  # 49 tests
 npm run typecheck         # tsc -p tsconfig.json
 ./verify.sh               # one-command proof pack check (tests, tsc, Rust, parity, demo, pins)
 npm run demo              # offline 17-receipt scenario → proof/step8_*
@@ -97,10 +97,11 @@ agent before the run (`fund_agent.ts`).
   dashboard demo server itself still runs the mock.
 - **Notification delivery is pluggable, not wired** — Console/Memory today; a Telegram bot needs
   Raj's per-message approval and is deferred.
-- **User-DID onboarding is offline-tested only.** `src/onboarding.ts` + `onboard_user.ts` implement
-  the org-funded flow (`addOrganisationMember` → `fundAgent(fromOrg)`), but no user DID has been
-  onboarded on testnet: the org balance is 0 and there is no second human DID on this box
-  (`../STEP9_ONBOARDING.md`, `../BLOCKERS.md`).
-- **`/traction` covers the recorded live contract runs** (3 active DIDs, 22 checks, 8,352.01 credits)
-  and excludes offline-mock receipts and the separate live app smoke; see `../STEP9_ONBOARDING.md`
-  and `../STEP10_HOUSEHOLD2.md` for the derivation.
+- **User-DID onboarding is live-attempted but refused.** `src/onboarding.ts` + `onboard_user.ts` implement
+  the org-funded flow (`addOrganisationMember` → `fundAgent(fromOrg)`); the one live attempt
+  (`did:t3n:4910afd3…d889`, wallet-only) was refused by `addOrganisationMember` because a
+  wallet-only DID is not a registered user — a verified-email T3N account is needed first
+  (`../STEP11_ONBOARDING_ATTEMPT.md`, `../STEP9_ONBOARDING.md`, `../BLOCKERS.md`).
+- **`/traction` covers the recorded live contract runs** (4 active DIDs, 31 checks, 11,052.01 credits)
+  and excludes offline-mock receipts and the separate live app smoke; see `../STEP9_ONBOARDING.md`,
+  `../STEP10_HOUSEHOLD2.md` and `../STEP12_HOUSEHOLD3.md` for the derivation.

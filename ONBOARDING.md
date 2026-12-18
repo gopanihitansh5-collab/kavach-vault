@@ -14,6 +14,7 @@ the org/agent IDs and the agent key).
 | Org-owned agent | `did:t3n:77b06d5c9042d79671334a8d16bd1876b443b566` — "Kavach Guard" (keyId `12f7cc6ae814262f`) |
 | Agent funding | 500 credits from own balance (ledger seq 31133) |
 | Second household agent | `did:t3n:7782ef2d…fc07` — "Kavach Guard — Amma" (org-owned, created 2026-12-18; step 10) |
+| Third household agent | `did:t3n:ec13a5f04fb1d59a478dac8c66c6076560922e99` — "Kavach Guard — Rohan" (org-owned, teen-allowance policy `contract/examples/policy_teen.json`, created 2026-12-18; step 12) |
 | Wallet-authenticated user DID | `did:t3n:4910afd3fbe09427b36a6fc50f131f5fc983d889` — fresh wallet key (2026-12-18), balance 0; authenticated but **not a registered user** (no verified email), so `addOrganisationMember` refused (step 11) |
 | Tenant balance | 12,257.767445 → 11,216.689637 credits after provisioning + one paid call |
 

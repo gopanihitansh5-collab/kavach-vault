@@ -3,6 +3,7 @@
   "source": {
     "log": "proof/step7_contract_run.log",
     "household2": "proof/step10_household2_run.log",
+    "household3": "proof/step12_household3_run.log",
     "onboarding_attempt": "proof/step11_onboarding_run.log",
     "journal": "proof/onboarding_journal.json",
     "costs": "STEP7_CONTRACT.md § Credit costs observed"
@@ -27,27 +28,32 @@
       "did": "did:t3n:7782ef2dba37ae207788ec3543c7f797831dfc07",
       "label": "Kavach Guard — Amma (household 2)",
       "role": "Second household agent DID (org-owned) — delegated check-payment only"
+    },
+    "agent3": {
+      "did": "did:t3n:ec13a5f04fb1d59a478dac8c66c6076560922e99",
+      "label": "Kavach Guard — Rohan (household 3, teen allowance)",
+      "role": "Third household agent DID (org-owned) — delegated check-payment only, tighter teen-allowance policy"
     }
   },
   "receipts": {
-    "total": 22,
-    "agent": 18,
+    "total": 31,
+    "agent": 27,
     "owner": 4,
-    "allow": 7,
-    "hold": 7,
-    "block": 8
+    "allow": 10,
+    "hold": 9,
+    "block": 12
   },
   "credits": {
-    "total_consumed": 8352.01,
-    "agent_delegated": 5400,
+    "total_consumed": 11052.01,
+    "agent_delegated": 8100,
     "owner_self_calls": 2952.01,
     "per_delegated_check": 300,
     "owner_call_measured": 90.13,
-    "derivation": "5400 delegated (18 × 300: 13 household 1 + 5 household 2) + 2952.01 owner self-calls observed (tenant balance path 9,992,699.49 → 9,989,747.48 in the 2026-12-18 run) = 8352.01 credits consumed in the recorded 0.1.1 live scenarios"
+    "derivation": "8100 delegated (27 × 300: 13 household 1 + 5 household 2 + 9 household 3) + 2952.01 owner self-calls observed (tenant balance path 9,992,699.49 → 9,989,747.48 in the 2026-12-18 run) = 11052.01 credits consumed in the recorded 0.1.1 live scenarios"
   },
   "unique_dids": {
-    "provisioned": 4,
-    "active": 3,
+    "provisioned": 5,
+    "active": 4,
     "user_onboarded": 0,
     "user_funded_credits": 0
   },
@@ -96,6 +102,21 @@
       "credits_note": "5 delegated check-payment calls × 300 credits; household 2 agent created + funded 3,000 (+2,000 top-up)",
       "status": "live",
       "note": "receipts seq 1, 2, 3, 4, 5 — ALLOW / HOLD / BLOCK incl. merchant_blocked, amount_above_hold_limit, approval_requires_owner"
+    },
+    {
+      "did": "did:t3n:ec13a5f04fb1d59a478dac8c66c6076560922e99",
+      "short": "did:t3n:ec13a5f0…2e99",
+      "kind": "agent3",
+      "label": "Kavach Guard — Rohan (household 3, teen allowance)",
+      "role": "Third household agent DID (org-owned) — delegated check-payment only, tighter teen-allowance policy",
+      "checks": 9,
+      "allow": 3,
+      "hold": 2,
+      "block": 4,
+      "credits": 2700,
+      "credits_note": "9 delegated check-payment calls × 300 credits; household 3 agent created + funded 3,500 (seq 35654)",
+      "status": "live",
+      "note": "receipts seq 1, 2, 3, 4, 5, 6, 7, 8, 9 — ALLOW / HOLD / BLOCK incl. merchant_blocked, amount_above_hold_limit, category_not_allowed, daily_limit_reached"
     },
     {
       "did": "did:t3n:ae0f49e27d2c05bbf02c7685d160db02087eadc5",

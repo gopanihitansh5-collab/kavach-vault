@@ -114,3 +114,19 @@ Append-only. One line per blocked step, with what is needed to unblock.
   human user DID from a verified-email T3N account (claim page / email-OTP / OIDC); then re-run the
   same `--source tenant` command (tenant balance ~9.98M, org still 0). Traction regenerated with the
   failed attempt shown (3 active DIDs, 22 checks, 8,352.01 credits; 16 pins); `./verify.sh` ALL OK.
+- 2026-12-18 20:38 UTC — **Third household agent DID live (Kavach Guard — Rohan, teen allowance).**
+  `step12_household3.ts` created org-owned agent `did:t3n:ec13a5f04fb1d59a478dac8c66c6076560922e99`
+  (`createAgent`), funded **3,500** (seq 35654), granted `pausevault::check-payment` v0.1.1 only,
+  reset the vault (`forget` deleted 5) + installed its own tighter `contract/examples/policy_teen.json`
+  (auto ≤ £5, hold ≤ £15, £40/month, 3 txns/day, vape-shop blocked), and ran **9 live receipts**
+  (seq 1–9, head `8bd94d45a44c613b…` = status.chain.head): ALLOW×3 (`auto_approve`), HOLD×2
+  (`guardian_approval_required`, replay with `guardian_approved:true` → `approval_requires_owner`),
+  BLOCK `merchant_blocked`, `amount_above_hold_limit`, `category_not_allowed`,
+  `daily_limit_reached` — **`HOUSEHOLD3: ALL OK`**. Spend 2,700 credits (9 × 300); tenant balance
+  9,980,193.70 → 9,976,693.70 after funding → 9,975,801.95 after owner calls. Proof:
+  `STEP12_HOUSEHOLD3.md`, `proof/step12_household3_run.log`, `proof/step12_household3_state.json`
+  (pinned). Traction regenerated: **4 active DIDs, 31 checks (27 agent + 4 owner), 10/9/12
+  verdicts, 11,052.01 credits**; manifest 16 claims (8 live / 7 verified / 1 pending), 18 pins;
+  49 TS tests; `./verify.sh` → VERIFY: ALL OK (8 checks, 60.9 s). **Still open (needs Raj):** live
+  user-DID onboarding (verified-email T3N user DID; the wallet-only DID was refused — step 11);
+  submission-day items (repo public, video upload, `[SUBMIT: …]`, visibility posts).

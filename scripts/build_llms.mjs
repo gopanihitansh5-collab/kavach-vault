@@ -17,6 +17,7 @@ const files = [
   ["STEP9_ONBOARDING.md", "Household onboarding (user DIDs) + traction dashboard"],
   ["STEP10_HOUSEHOLD2.md", "Second household agent DID live proof (5 receipts)"],
   ["STEP11_ONBOARDING_ATTEMPT.md", "Live user-DID onboarding attempt (refused: wallet-only DID is not a registered user)"],
+  ["STEP12_HOUSEHOLD3.md", "Third household agent DID live proof (9 receipts, teen-allowance policy)"],
   ["contract/README.md", "Contract crate README"],
   ["app/README.md", "App layer README"],
   ["demo/README.md", "Demo video scene → source table"],
