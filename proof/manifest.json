@@ -12,7 +12,8 @@
     "proof/step8_dashboard_hold_state.json": "d3b144d97c8b2eed5277c31414a18c18ae7a54deab5bc871ab57befd59d520d8",
     "app/tests/fixtures/parity_scenario.json": "0f15c7861e46598640371748d5f26686a9b9500f16b0af59c1d4d470a7e0e3fd",
     "app/tests/fixtures/parity_expected.json": "4842b850956006301ea20d25dde9cf6366c25c025a987ab5c96c045f65600163",
-    "contract/target/wasm32-wasip2/release/kavach_vault.wasm": "bc45907ed9002244e5cdbc52e1816c949544eb95c2b794d395908c8c2c1bb711"
+    "contract/target/wasm32-wasip2/release/kavach_vault.wasm": "bc45907ed9002244e5cdbc52e1816c949544eb95c2b794d395908c8c2c1bb711",
+    "demo/pause-kavach-vault-demo.mp4": "32b8f230e8f4841fbe282f56327e7423ab23b72b7c4cbaff6f257d9f7beaeba8"
   },
   "entries": [
     {
@@ -113,6 +114,15 @@
       "status": "pending",
       "evidence": ["BLOCKERS.md", "STEP8_APP.md", "app/src/invokers.ts", "app/tests/invokers.test.ts"],
       "reproduce": "after top-up: STEP8_APP.md § Live run plan"
+    },
+    {
+      "id": "demo-video",
+      "area": "Demo",
+      "claim": "The ≤3 min demo video (2:48, 16 scenes, 1280×720 H.264) was generated from real runs: the offline 17-receipt dashboard workflow, the ./verify.sh summary, the app/src/demo.ts transcript and the /judge proof pack.",
+      "detail": "demo/record.mjs ran bash verify.sh and node --import tsx app/src/demo.ts, drove the offline demo server (hold → guardian approve → two blocks) in headless Chromium, screenshotted /judge, and rendered the terminal scenes from the captured stdout. sha256 32b8f230… is pinned in manifest.pinned; demo/recording.json lists every scene, duration and the ffprobe record. The dashboard is the offline TypeScript mock of the Rust logic and says so on screen.",
+      "status": "verified",
+      "evidence": ["demo/README.md", "demo/record.mjs", "demo/recording.json", "demo/pause-kavach-vault-demo.mp4", "DEMO_SCRIPT.md"],
+      "reproduce": "node demo/record.mjs  (Node 26 + Chromium + ffmpeg + playwright-core; ~10–12 min on 2 vCPU)"
     }
   ],
   "limits": [

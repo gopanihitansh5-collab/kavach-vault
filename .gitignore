@@ -8,3 +8,5 @@ dist/
 target/
 .step6_state.json
 .step7_state.json
+demo/frames/
+demo/build/

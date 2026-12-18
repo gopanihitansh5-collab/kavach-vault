@@ -19,27 +19,27 @@ npm ci && ./verify.sh
 `./verify.sh` runs, for real: the TypeScript suite (31 tests), `tsc`, the Rust contract's 25 native
 tests, the receipt-verifier self-test, the 17-receipt offline demo, a fresh Rust→fixture regeneration
 that is byte-compared with the committed 40-step parity fixture, the WASM digest (when locally
-built) and the sha256 of every artifact pinned in `proof/manifest.json`. It writes
-`proof/verify_last.json` + `proof/verify_last.log` and exits non-zero if anything fails. CI runs the
-same script on every push (`.github/workflows/ci.yml`).
+built) and the sha256 of every artifact pinned in `proof/manifest.json` (including the demo mp4).
+It writes `proof/verify_last.json` + `proof/verify_last.log` and exits non-zero if anything fails.
+CI runs the same script on every push (`.github/workflows/ci.yml`).
 
 Judge console (offline, no network, no credits): `npm run dashboard` → `http://127.0.0.1:8787/judge`
 → the live proof pack rendered from `proof/manifest.json`, `proof/verify_last.json` and the raw proof
 files (`/proof/<file>`). A rendered snapshot is committed at `proof/judge_page.html`.
 
-### Last recorded run (`proof/verify_last.json`, 2026-12-17 22:57 UTC)
+### Last recorded run (`proof/verify_last.json`, 2026-12-18 02:54 UTC)
 
 ```
-✓ ts-tests             31 passed, 0 failed (31.3s)
-✓ typecheck            clean (2.1s)
-✓ rust-tests           25 passed, 0 failed (4.2s)
-✓ receipts-selftest    all assertions passed (canonical body, tamper, gap, genesis) (0.3s)
-✓ offline-demo         17 receipts, chain verified, forget deleted 9, DEMO: ALL OK (8.1s)
+✓ ts-tests             31 passed, 0 failed (47.2s)
+✓ typecheck            clean (5.3s)
+✓ rust-tests           25 passed, 0 failed (9.6s)
+✓ receipts-selftest    all assertions passed (canonical body, tamper, gap, genesis) (1.6s)
+✓ offline-demo         17 receipts, chain verified, forget deleted 9, DEMO: ALL OK (12s)
 ✓ rust-ts-parity       40/40 steps byte-identical · fixture sha256 4842b8509560…
 ✓ wasm-digest          233,156 B · sha256 bc45907ed900… matches recorded build (0s)
-✓ pinned-artifacts     7 pinned artifacts match sha256 (0s)
+✓ pinned-artifacts     8 pinned artifacts match sha256 (0.2s)
 
-VERIFY: ALL OK — 8 checks in 46.73s
+VERIFY: ALL OK — 8 checks in 77.49s
 ```
 
 Environment: node v26.12.1 · npm 11.20.0 · cargo 1.100.1 · rustc 1.100.1 · linux x64.
@@ -47,6 +47,7 @@ Environment: node v26.12.1 · npm 11.20.0 · cargo 1.100.1 · rustc 1.100.1 · l
 ## "Everything is real" proof table
 
 Machine-readable source of this table: `proof/manifest.json` (same entries, statuses, evidence).
+Totals: **12 claims — 4 live on testnet, 6 verified offline, 2 pending credits.**
 
 | # | Claim | Status | Evidence | Reproduce |
 |---|---|---|---|---|
@@ -61,6 +62,7 @@ Machine-readable source of this table: `proof/manifest.json` (same entries, stat
 | 9 | Offline demo server renders the guardian dashboard **and** this judge proof pack from the same app code and the proof artifacts on disk; `/judge` recomputes sha256 of every artifact at request time. | **verified** | `app/src/demoServer.ts`, `app/src/dashboard.ts`, `app/src/judge.ts`, `app/tests/dashboard_server.test.ts`, `app/tests/judge.test.ts` | `npm run dashboard` → `http://127.0.0.1:8787/judge` |
 | 10 | Remaining live contract proofs: `monthly_limit_exceeded` BLOCK, invalid-input error, funded-agent grant-boundary refusal, after-forget check + re-provision. Unit-tested, not yet on-chain. | **pending credits** | `BLOCKERS.md`, `STEP7_CONTRACT.md`, `contract/tests/logic.rs` | after top-up: `npx tsx step7_invoke.ts` |
 | 11 | Live app path (`createLiveInvokers` → enclave) is implemented and unit-tested with fake transports; not yet executed against testnet. Smoke ≈ 1,650 cr, full story ≈ 4,800 cr. | **pending credits** | `BLOCKERS.md`, `STEP8_APP.md`, `app/src/invokers.ts`, `app/tests/invokers.test.ts` | after top-up: `STEP8_APP.md` § Live run plan |
+| 12 | **Demo video, 2:48** (16 scenes, 1280×720 H.264, sha256 `32b8f230…` pinned in `manifest.pinned`): recorded from real runs — the offline 17-receipt dashboard workflow (hold → guardian approve → two blocks), the real `./verify.sh` summary, the real `app/src/demo.ts` transcript and `/judge`. | **verified** | `demo/pause-kavach-vault-demo.mp4`, `demo/README.md`, `demo/recording.json`, `demo/record.mjs` | watch the mp4 · `node demo/record.mjs` to re-record |
 
 ## What is on T3N testnet right now
 
@@ -115,6 +117,7 @@ guardian (owner DID)                          voice / payment agent (delegated)
 | File | Why |
 |---|---|
 | `proof/judge_page.html` | Rendered judge console snapshot (open in any browser) |
+| `demo/pause-kavach-vault-demo.mp4` · `demo/README.md` | The 2:48 demo video + scene-by-scene sources |
 | `proof/manifest.json` | Machine-readable proof table + pinned hashes |
 | `proof/verify_last.json` · `proof/verify_last.log` | The last real `./verify.sh` run (checks, versions, transcript) |
 | `STEP7_CONTRACT.md` · `proof/step7_contract_run.log` | Live testnet deployment + 15-receipt scenario |
@@ -145,4 +148,7 @@ No secrets are needed: the suite is fully offline.
 
 ## Demo video (≤ 3 min)
 
-Script and shot list: `DEMO_SCRIPT.md`. Recording is the remaining proof-pack item.
+**Recorded:** `demo/pause-kavach-vault-demo.mp4` — 2:48, 1280×720, 30 fps, H.264, 15.2 MB,
+sha256 `32b8f230e8f4841fbe282f56327e7423ab23b72b7c4cbaff6f257d9f7beaeba8` (pinned in
+`proof/manifest.json`). `demo/README.md` maps every scene to its source; `demo/record.mjs`
+re-records it from real runs; `DEMO_SCRIPT.md` is the original shot list.

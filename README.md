@@ -9,13 +9,19 @@ A family-defined payment policy sealed inside a T3N enclave. The AI / voice agen
 The family's rules, trusted payees, limits and panic phrase never leave the vault.
 
 ## Status — 2026-12-18
-- **Proof pack built (commit this run):** `JUDGE.md` (everything-is-real proof table: 11 claims — 5
-  live on testnet, 4 verified offline, 2 pending credits), `proof/manifest.json` with pinned sha256s,
-  `/judge` page + `/api/judge` + read-only `/proof/<name>` on the offline demo server, one-command
-  `./verify.sh` (8 checks: 31 TS tests, tsc, 25 Rust tests, receipt self-test, 17-receipt demo,
-  40-step Rust↔TS parity byte-compare, WASM digest, pinned artifacts → **VERIFY: ALL OK** in 46.7 s),
-  GitHub Actions CI (`.github/workflows/ci.yml`), and `DEMO_SCRIPT.md` for the ≤3 min video.
-  Last run: `proof/verify_last.{json,log}`, snapshot `proof/judge_page.html`. Video recording is next.
+- **Proof pack complete (this run):** `JUDGE.md` (everything-is-real proof table: 12 claims — 4 live
+  on testnet, 6 verified offline, 2 pending credits), `proof/manifest.json` with pinned sha256s
+  (8 artifacts, now including the demo mp4), `/judge` page + `/api/judge` + read-only `/proof/<name>`
+  on the offline demo server, one-command `./verify.sh` (8 checks: 31 TS tests, tsc, 25 Rust tests,
+  receipt self-test, 17-receipt demo, 40-step Rust↔TS parity byte-compare, WASM digest, pinned
+  artifacts → **VERIFY: ALL OK** in 77.5 s), GitHub Actions CI (`.github/workflows/ci.yml`).
+- **Demo video recorded (2:48, ≤3 min):** `demo/pause-kavach-vault-demo.mp4` (1280×720, 30 fps,
+  H.264, 15.2 MB, sha256 `32b8f230…`, pinned in `manifest.pinned`) — 16 scenes:
+  title → offline dashboard (policy → £42 HOLD → guardian approve → £120 BLOCK → bet365 BLOCK) →
+  terminal replay of the real `app/src/demo.ts` + `./verify.sh` output → `/judge` proof table →
+  end card. `demo/record.mjs` re-records it from real runs; `demo/README.md` maps every scene to
+  its source; `DEMO_SCRIPT.md` is the original shot list. Last verify: `proof/verify_last.{json,log}`,
+  snapshot `proof/judge_page.html`.
 - T3N testnet onboarding is live and proven (see `ONBOARDING.md`):
   - tenant `did:t3n:6ec29eeb5cb122d05e006391d2c954b2390032ed`
   - org `did:t3n:ae0f49e27d2c05bbf02c7685d160db02087eadc5` — "Kavach Labs"
@@ -56,7 +62,8 @@ The family's rules, trusted payees, limits and panic phrase never leave the vaul
 | `JUDGE.md` | **Judge guide + "everything is real" proof table** (live / verified / pending credits) |
 | `proof/manifest.json` | Machine-readable proof table + pinned sha256 of proof artifacts |
 | `verify.sh`, `verify.ts` | One-command verification (`./verify.sh`) → `proof/verify_last.{json,log}` |
-| `DEMO_SCRIPT.md` | Shot list + commands for the ≤3 min demo video |
+| `demo/` | **Demo video** `pause-kavach-vault-demo.mp4` (2:48, sha256 pinned), poster, `recording.json`, `record.mjs` (re-records from real runs), `README.md` (scene → source table) |
+| `DEMO_SCRIPT.md` | Original shot list + commands for the ≤3 min demo video |
 | `.github/workflows/ci.yml` | GitHub Actions CI — `npm ci` + `./verify.sh` on every push/PR |
 | `proof/` | Real proof artifacts: `step7_contract_run.log`, `step8_*`, `verify_last.*`, `judge_page.html` |
 | `STEP8_APP.md` | proof record for the app integration (offline, tested; live pending credits) |
@@ -69,6 +76,7 @@ The family's rules, trusted payees, limits and panic phrase never leave the vaul
 ```bash
 npm ci && ./verify.sh    # one command: 31 TS tests, tsc, 25 Rust tests, parity, demo, pinned hashes
 npm run dashboard        # offline guardian dashboard + judge proof pack → http://127.0.0.1:8787/judge
+node demo/record.mjs     # re-record demo/pause-kavach-vault-demo.mp4 from real runs (Node 26 + Chromium + ffmpeg)
 set -a; . ~/.hermes/secrets/master.env; set +a
 set -a; . ~/.hermes/secrets/t3n_runtime.env; set +a
 npx tsx state2.ts      # or quickstart.ts / step5.ts
@@ -78,11 +86,10 @@ Secrets never live in this repo. `T3N_API_KEY` is in `~/.hermes/secrets/master.e
 org/agent IDs + agent key are in `~/.hermes/secrets/t3n_runtime.env` (chmod 600).
 
 ## Next
-1. Record the ≤3 min demo video from `DEMO_SCRIPT.md` (dashboard HOLD→approve→ALLOW + `./verify.sh` + `/judge`).
-2. Top up testnet credits (see `BLOCKERS.md`), then finish the 0.1.1 live proofs: monthly-limit
+1. Top up testnet credits (see `BLOCKERS.md`), then finish the 0.1.1 live proofs: monthly-limit
    BLOCK, invalid-input error, funded-agent grant-boundary refusal, after-forget check + re-provision.
-3. Run the app workflow live through `createLiveInvokers` and point the dashboard at it (~1,650 cr
+2. Run the app workflow live through `createLiveInvokers` and point the dashboard at it (~1,650 cr
    for a smoke run; ~4,800 cr for the full 17-receipt story) — `STEP8_APP.md`.
-4. User onboarding: org-funded user DIDs (`addOrganisationMember` + `fundAgent(fromOrg)`),
+3. User onboarding: org-funded user DIDs (`addOrganisationMember` + `fundAgent(fromOrg)`),
    dashboard of unique DIDs × checks × credits.
-5. Submission: public repo + DoraHacks BUIDL writeup; visibility posts (per-message approval).
+4. Submission: make the repo public + DoraHacks BUIDL writeup; visibility posts (per-message approval).

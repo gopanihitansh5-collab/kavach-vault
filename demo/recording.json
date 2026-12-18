@@ -1,0 +1,116 @@
+{
+  "product": "Pause — Kavach Family Vault",
+  "recorded_at": "2026-12-18T02:49:31.294Z",
+  "recording_date": "2026-12-18",
+  "file": "pause-kavach-vault-demo.mp4",
+  "bytes": 15226695,
+  "sha256": "32b8f230e8f4841fbe282f56327e7423ab23b72b7c4cbaff6f257d9f7beaeba8",
+  "target_duration_s": 168,
+  "probe": {
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "30/1"
+      }
+    ],
+    "format": {
+      "duration": "168.000000",
+      "size": "15226695"
+    }
+  },
+  "resolution": "1280x720",
+  "fps": 30,
+  "scene_count": 16,
+  "scenes": [
+    {
+      "name": "00_title",
+      "frame": "00_title.png",
+      "dur": 11
+    },
+    {
+      "name": "01_dashboard_home",
+      "frame": "01_dashboard_home.png",
+      "dur": 13
+    },
+    {
+      "name": "02_dashboard_hold",
+      "frame": "02_dashboard_hold.png",
+      "dur": 12
+    },
+    {
+      "name": "03_dashboard_approved",
+      "frame": "03_dashboard_approved.png",
+      "dur": 13
+    },
+    {
+      "name": "04_dashboard_block120",
+      "frame": "04_dashboard_block120.png",
+      "dur": 8
+    },
+    {
+      "name": "05_dashboard_block365",
+      "frame": "05_dashboard_block365.png",
+      "dur": 8
+    },
+    {
+      "name": "06_terminal_demo_a",
+      "frame": "06_terminal_demo_a.png",
+      "dur": 9
+    },
+    {
+      "name": "07_terminal_demo_b",
+      "frame": "07_terminal_demo_b.png",
+      "dur": 9
+    },
+    {
+      "name": "08_terminal_verify",
+      "frame": "08_terminal_verify.png",
+      "dur": 17
+    },
+    {
+      "name": "09_judge_top",
+      "frame": "09_judge_top.png",
+      "dur": 8
+    },
+    {
+      "name": "10_judge_verify",
+      "frame": "10_judge_verify.png",
+      "dur": 9
+    },
+    {
+      "name": "11_judge_claims_live",
+      "frame": "11_judge_claims_live.png",
+      "dur": 11
+    },
+    {
+      "name": "12_judge_claims_live2",
+      "frame": "12_judge_claims_live2.png",
+      "dur": 11
+    },
+    {
+      "name": "13_judge_claims_pending",
+      "frame": "13_judge_claims_pending.png",
+      "dur": 10
+    },
+    {
+      "name": "14_judge_limits",
+      "frame": "14_judge_limits.png",
+      "dur": 8
+    },
+    {
+      "name": "15_end",
+      "frame": "15_end.png",
+      "dur": 11
+    }
+  ],
+  "sources": {
+    "verify_stdout": "bash verify.sh (executed by demo/record.mjs)",
+    "demo_stdout": "node --import tsx app/src/demo.ts (executed by demo/record.mjs)",
+    "dashboard": "http://127.0.0.1:8791/ (offline demo server, app/src/demoServer.ts, MockVaultWorld)",
+    "judge": "http://127.0.0.1:8791/judge (rendered from proof/manifest.json + proof/verify_last.json)",
+    "chromium": "/home/ubuntu/.hermes/tools/chromium-1254/chrome-linux64/chrome"
+  }
+}
