@@ -4,7 +4,7 @@
 > drafted 2026-12-18 · deadline **2026-12-24 21:29 IST**.
 > Paste the sections below into the BUIDL form. Anything inside `[SUBMIT: …]` is a placeholder that
 > must be filled on submission day — nothing marked that way is claimed as done.
-> Proof source of truth: `JUDGE.md` + `proof/manifest.json` (12 claims: 4 live, 6 verified, 2 pending).
+> Proof source of truth: `JUDGE.md` + `proof/manifest.json` (14 claims: 4 live, 7 verified, 3 pending).
 
 ---
 
@@ -18,13 +18,13 @@
 | **GitHub repo** | `https://github.com/gopanihitansh5-collab/kavach-vault` — currently private → **`[SUBMIT: make public, paste link]`** |
 | **Demo video (2:48, ≤ 3 min)** | `demo/pause-kavach-vault-demo.mp4` in the repo → **`[SUBMIT: upload URL]`** |
 | **Judges' guide** | `JUDGE.md` (in repo) · `llms-full.txt` (one-file context for AI reviewers) |
-| **Try it (no sign-up, offline)** | `npm run dashboard` → `http://127.0.0.1:8787/judge` |
+| **Try it (no sign-up, offline)** | `npm run dashboard` → `http://127.0.0.1:8787/judge` · `/traction` |
 | **Hosted demo** | **`[SUBMIT: only if deployed — do not claim a live URL before it exists]`** |
 | **Tags** | ai · agent · payments · privacy · security · tee · t3n |
 
 **Link bar for the top of the BUIDL page:**
 Demo video `[SUBMIT: URL]` · Live repo `[SUBMIT: URL]` · Judges' guide `JUDGE.md` ·
-One-command verify `./verify.sh` · Try offline: `npm run dashboard` → `/judge`
+One-command verify `./verify.sh` · Try offline: `npm run dashboard` → `/judge` · `/traction`
 
 **Tracks:** T3 Build+Scale Agent Micro Grant (main track). `[SUBMIT: check the DoraHacks page for
 any special prizes / additional tracks and enter every eligible one.]`
@@ -90,8 +90,8 @@ change, not a code change.
 
 ## Everything is real
 
-Machine-readable: `proof/manifest.json` (12 entries: **4 live on testnet · 6 verified offline ·
-2 pending credits**). Run `./verify.sh` to recompute every pin.
+Machine-readable: `proof/manifest.json` (14 entries: **4 live on testnet · 7 verified offline ·
+3 pending credits**). Run `./verify.sh` to recompute every pin.
 
 | # | Feature | Status | Proof |
 |---|---|---|---|
@@ -107,6 +107,8 @@ Machine-readable: `proof/manifest.json` (12 entries: **4 live on testnet · 6 ve
 | 10 | **Demo video, 2:48** (16 scenes, 1280×720 H.264, sha256 `32b8f230…` pinned): recorded from real runs — dashboard hold → approve → 2 blocks, real `app/src/demo.ts` + `./verify.sh` stdout, `/judge` | **VERIFIED** | `demo/pause-kavach-vault-demo.mp4`, `demo/README.md`, `demo/record.mjs`, `demo/recording.json` |
 | 11 | Remaining live contract proofs: `monthly_limit_exceeded` BLOCK, invalid-input error, funded-agent grant-boundary refusal, after-forget check + re-provision — unit-tested only | **PENDING CREDITS** | `BLOCKERS.md`, `contract/tests/logic.rs` |
 | 12 | Live app path (`createLiveInvokers` → enclave) — implemented and unit-tested with fake transports, not yet run on testnet (smoke ≈ 1,650 cr, full story ≈ 4,800 cr) | **PENDING CREDITS** | `app/src/invokers.ts`, `app/tests/invokers.test.ts`, `STEP8_APP.md` |
+| 13 | **Household onboarding + traction dashboard (offline):** `addOrganisationMember → fundAgent(fromOrg)` with an idempotent journal (funded DIDs skipped, failures resume); `/traction` derives unique DIDs × checks × credits from the real run log — **2 active DIDs, 15 checks (11 agent + 4 owner), 5/5/5 verdicts, 5,921.93 credits**; snapshot `proof/traction.json` pinned | **VERIFIED** | `app/src/onboarding.ts`, `app/src/traction.ts`, `app/tests/onboarding.test.ts`, `app/tests/traction.test.ts`, `proof/traction.json`, `STEP9_ONBOARDING.md` |
+| 14 | Org-funded user DIDs — live onboarding (org balance 0, only a cluster operator can top an org up; `onboard_user.ts` defaults to a dry run) | **PENDING CREDITS** | `BLOCKERS.md`, `STEP9_ONBOARDING.md`, `onboard_user.ts` |
 
 **Refusals shown live:** agent self-approval (`approval_requires_owner`), replay
 (`duplicate_payment`), blocked merchant (`merchant_blocked`), over hold-limit
@@ -178,12 +180,14 @@ Weights as captured from the grant brief on 2026-12-17 (`~/hermes-work/dorahacks
   (**Kavach Guard**) on T3N testnet; the agent is delegated exactly one function
   (`check-payment` on `pausevault` 0.1.1, contract_id 1315); the live scenario wrote **15
   hash-chained receipts** covering ALLOW, HOLD, BLOCK, self-approval refusal, replay, daily cap and
-  `forget`, consuming the full test-credit balance (delegated call = 300 credits, owner self-call
-  ≈ 90 credits). Dashboard proof: the guardian dashboard and `/judge` are rendered from the same
-  app code and real artifacts, and `./verify.sh` re-checks every pinned hash. **Not there yet:**
-  household user DIDs funded through the org (`addOrganisationMember` + `fundAgent(fromOrg)`) —
-  that is the next increment and the metric this criterion scores. The org balance is 0 with no
-  self-service org top-up, so onboarding waits on the next T3 test-credit top-up (`BLOCKERS.md`).
+  `forget`, consuming **5,921.93 credits** (11 delegated calls × 300 = 3,300; owner self-calls
+  2,621.93). Dashboard proof: the guardian dashboard, **`/traction`** (unique DIDs × checks ×
+  credits, recomputed from the run log) and `/judge` are rendered from the same app code and real
+  artifacts, and `./verify.sh` re-checks every pinned hash. **Built, waiting on credits:** household
+  onboarding for org-funded user DIDs (`addOrganisationMember` + `fundAgent(fromOrg)`) is
+  implemented and tested offline with an idempotent journal (`onboard_user.ts` defaults to a dry
+  run). The org balance is 0 with no self-service org top-up, so **no user DID has been onboarded
+  live yet** — that is the one number this criterion still needs (`BLOCKERS.md`).
 - **Visibility (20%) — X/TG, tag @terminal3io.**
   In the repo today: the 2:48 demo video cut from real runs, `JUDGE.md`, the `/judge` console,
   `llms-full.txt` and this writeup. At submission: an X thread and a post in the T3 developer group
@@ -195,11 +199,11 @@ Weights as captured from the grant brief on 2026-12-17 (`~/hermes-work/dorahacks
 ```bash
 git clone <repo-url> && cd kavach-vault      # [SUBMIT: repo links work once public]
 npm ci && ./verify.sh
-# → VERIFY: ALL OK — 8 checks in ~77 s:
-#   ts-tests 31 passed · typecheck clean · rust-tests 25 passed · receipts-selftest
+# → VERIFY: ALL OK — 8 checks in ~69 s:
+#   ts-tests 47 passed · typecheck clean · rust-tests 25 passed · receipts-selftest
 #   offline-demo 17 receipts · rust-ts-parity 40/40 byte-identical · wasm-digest matches
-#   pinned-artifacts 8/8 sha256 match
-npm run dashboard                          # → http://127.0.0.1:8787/judge (offline, no sign-up)
+#   pinned-artifacts 9/9 sha256 match
+npm run dashboard                          # → http://127.0.0.1:8787/judge and /traction (offline, no sign-up)
 ```
 
 Needs Node ≥ 22 and Rust 1.100.1 with `wasm32-wasip2` for the Rust checks (CI installs both).
@@ -217,10 +221,15 @@ The full suite is offline: no network, no credits, no secrets.
   `2dbffe70fd2e60a860d681bd09b0e925aab0d78fb283051470fd544b77609ac3`
   (`STEP7_CONTRACT.md`, `proof/step7_contract_run.log`).
 - **2026-12-18** — app integration: 17-receipt offline household story (6 ALLOW / 5 HOLD / 6 BLOCK),
-  head `d48eecd1…`, `./verify.sh` → **VERIFY: ALL OK** (8 checks, 77.49 s) recorded in
+  head `d48eecd1…`, `./verify.sh` → **VERIFY: ALL OK** (8 checks, 69.2 s) recorded in
   `proof/verify_last.json`; 2:48 demo video recorded from real runs (`demo/…mp4`, sha256 `32b8f230…`
-  pinned in `proof/manifest.json` → 8 pinned artifacts).
-- **Tests:** 56 automated tests (31 TypeScript + 25 Rust) plus the receipt-verifier self-test;
+  pinned in `proof/manifest.json` → 9 pinned artifacts).
+- **2026-12-18** — household onboarding + traction dashboard (offline, 16 new tests): the two-call
+  org-funded user-DID flow (`addOrganisationMember` → `fundAgent(fromOrg)`) with an idempotent
+  journal, `onboard_user.ts` dry-run CLI, `/traction` page deriving **2 active DIDs × 15 checks ×
+  5,921.93 credits** from `proof/step7_contract_run.log`; snapshot `proof/traction.json` pinned;
+  live onboarding waits on an org/tenant top-up (`STEP9_ONBOARDING.md`).
+- **Tests:** 72 automated tests (47 TypeScript + 25 Rust) plus the receipt-verifier self-test;
   GitHub Actions CI (`.github/workflows/ci.yml`) runs `./verify.sh` on every push/PR.
 
 ## Built with Terminal 3
@@ -230,6 +239,9 @@ The full suite is offline: no network, no credits, no secrets.
   `contract_id`, 0.1.0 → 0.1.1 upgrade); private kv-store map with reader/writer ACL;
   `invoke()` (delegated, PII-DID-scoped) and `executeAndDecode()` (owner self-calls); `forget`
   erasure; activity log.
+- **Household onboarding primitives (implemented and tested offline; live pending credits):**
+  `addOrganisationMember(orgDid, userDid)` + `fundAgent(userDid, amount, {fromOrg: orgDid})` with
+  an idempotent journal (`app/src/onboarding.ts`, `onboard_user.ts`, `STEP9_ONBOARDING.md`).
 - **Stack:** Rust 1.100.1 → `wasm32-wasip2`, WIT world `z:kavach-vault@0.1.1`,
   `@terminal3/t3n-sdk` 5.49.x, Node 26 + `tsx` + TypeScript; Playwright-core (headless Chromium)
   + ffmpeg for the demo video.
@@ -274,8 +286,8 @@ The full suite is offline: no network, no credits, no secrets.
 
 **Honest limits (also in `JUDGE.md`):**
 
-- **Credits = 0 on testnet**, so four contract proofs and the live app smoke are pending. They are
-  unit-tested; they are not claimed as live.
+- **Credits = 0 on testnet**, so four contract proofs, the live app smoke and live user-DID
+  onboarding are pending. They are unit-tested; they are not claimed as live.
 - **Decline is local-only:** contract 0.1.1 has no on-chain decline; a declined hold stays HOLD for
   the agent until its TTL expires (the app hides the alert).
 - **The offline dashboard and `/judge` run on the TypeScript mock.** Only `createLiveInvokers`
@@ -285,16 +297,22 @@ The full suite is offline: no network, no credits, no secrets.
 - **WASM sha256 `bc45907e…` is build-host specific**; it matched the host-reported digest at
   registration.
 - **Notifications are pluggable (Console/Memory)**, not wired to Telegram/push; multi-household
-  routing and org-funded user DIDs are not built yet.
+  routing UI is not built yet. Org-funded user-DID onboarding + the `/traction` dashboard are built
+  and offline-tested, but **no user DID has been onboarded live** — the org balance is 0 and only a
+  cluster operator can top an org up.
+- **Traction numbers cover the recorded step-7 run only** (2 active DIDs, 15 checks, 5,921.93
+  credits): the agent 3,300 is exact (11 × 300, balance 3,300 → 0); the owner 2,621.93 is the phase
+  remainder (5,921.93 − 3,300). Offline-mock receipts are excluded from `/traction`.
 
 **What's next (in order):**
 
 1. Top up ~3–5k credits → run the 4 pending live proofs (`step7_invoke.ts`) and the ~1,650-credit
    live app smoke (`createLiveInvokers`).
-2. Household onboarding: org-funded user DIDs (`addOrganisationMember` + `fundAgent(fromOrg)`) +
-   a dashboard of unique DIDs × checks × credits.
-3. Hosted demo (read-only `/judge` + dashboard) and a WhatsApp/Telegram intake for "forward the
-   payment request".
+2. Top up the org or tenant balance (e.g. 3 households × 3,000 = 9,000 credits) → onboard user
+   DIDs live: `npx tsx onboard_user.ts --did did:t3n:<40hex> --label "Amma" --credits 3000 --live`
+   → run their checks → `npm run traction` → update the pin in `proof/manifest.json` → `./verify.sh`.
+3. Hosted demo (read-only `/judge` + `/traction` + dashboard) and a WhatsApp/Telegram intake for
+   "forward the payment request".
 4. INR policy preset + family invite loop (two DIDs per household).
 
 ---
@@ -303,13 +321,14 @@ The full suite is offline: no network, no credits, no secrets.
 
 - [ ] **Flip repo public** and confirm no secrets: `.env*` is ignored, runtime keys live only in
       `~/.hermes/secrets/t3n_runtime.env` (never committed). Paste the repo URL above.
-- [ ] **Add a `LICENSE`** (MIT or Apache-2.0 — pick one) before publishing.
+- [x] **Add a `LICENSE`** — MIT added at repo root (2026-12-18).
 - [ ] **Upload the demo video** (unlisted) and paste the URL; keep the sha256 pin in
       `proof/manifest.json`.
 - [ ] **Verify the rubric wording/weights** on the DoraHacks page (we only have the 80/20 summary
       captured 2026-12-17); update "How Pause meets the judging" and enter every eligible track /
       special prize.
-- [ ] **After a credit top-up:** run the 4 remaining live proofs + live app smoke, update
+- [ ] **After a credit top-up:** run the 4 remaining live proofs + live app smoke + user-DID
+      onboarding (`onboard_user.ts --live`), regenerate `npm run traction`, update
       `proof/manifest.json`, `JUDGE.md`, this file and `proof/judge_page.html`; re-run `./verify.sh`;
       re-record the demo only if it will show live rows.
 - [ ] **Visibility posts** (X thread + T3 developer group, tag @terminal3io) — needs Raj's

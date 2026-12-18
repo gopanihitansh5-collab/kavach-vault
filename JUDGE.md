@@ -16,7 +16,7 @@ been proven live yet are labelled **pending credits**.
 npm ci && ./verify.sh
 ```
 
-`./verify.sh` runs, for real: the TypeScript suite (31 tests), `tsc`, the Rust contract's 25 native
+`./verify.sh` runs, for real: the TypeScript suite (47 tests), `tsc`, the Rust contract's 25 native
 tests, the receipt-verifier self-test, the 17-receipt offline demo, a fresh Rust→fixture regeneration
 that is byte-compared with the committed 40-step parity fixture, the WASM digest (when locally
 built) and the sha256 of every artifact pinned in `proof/manifest.json` (including the demo mp4).
@@ -27,19 +27,19 @@ Judge console (offline, no network, no credits): `npm run dashboard` → `http:/
 → the live proof pack rendered from `proof/manifest.json`, `proof/verify_last.json` and the raw proof
 files (`/proof/<file>`). A rendered snapshot is committed at `proof/judge_page.html`.
 
-### Last recorded run (`proof/verify_last.json`, 2026-12-18 02:54 UTC)
+### Last recorded run (`proof/verify_last.json`, 2026-12-18 09:36 UTC)
 
 ```
-✓ ts-tests             31 passed, 0 failed (47.2s)
-✓ typecheck            clean (5.3s)
-✓ rust-tests           25 passed, 0 failed (9.6s)
-✓ receipts-selftest    all assertions passed (canonical body, tamper, gap, genesis) (1.6s)
-✓ offline-demo         17 receipts, chain verified, forget deleted 9, DEMO: ALL OK (12s)
+✓ ts-tests             47 passed, 0 failed (45.8s)
+✓ typecheck            clean (2.1s)
+✓ rust-tests           25 passed, 0 failed (4.7s)
+✓ receipts-selftest    all assertions passed (canonical body, tamper, gap, genesis) (0.9s)
+✓ offline-demo         17 receipts, chain verified, forget deleted 9, DEMO: ALL OK (14.6s)
 ✓ rust-ts-parity       40/40 steps byte-identical · fixture sha256 4842b8509560…
 ✓ wasm-digest          233,156 B · sha256 bc45907ed900… matches recorded build (0s)
-✓ pinned-artifacts     8 pinned artifacts match sha256 (0.2s)
+✓ pinned-artifacts     9 pinned artifacts match sha256 (0.2s)
 
-VERIFY: ALL OK — 8 checks in 77.49s
+VERIFY: ALL OK — 8 checks in 69.2s
 ```
 
 Environment: node v26.12.1 · npm 11.20.0 · cargo 1.100.1 · rustc 1.100.1 · linux x64.
@@ -47,7 +47,7 @@ Environment: node v26.12.1 · npm 11.20.0 · cargo 1.100.1 · rustc 1.100.1 · l
 ## "Everything is real" proof table
 
 Machine-readable source of this table: `proof/manifest.json` (same entries, statuses, evidence).
-Totals: **12 claims — 4 live on testnet, 6 verified offline, 2 pending credits.**
+Totals: **14 claims — 4 live on testnet, 7 verified offline, 3 pending credits.**
 
 | # | Claim | Status | Evidence | Reproduce |
 |---|---|---|---|---|
@@ -63,6 +63,8 @@ Totals: **12 claims — 4 live on testnet, 6 verified offline, 2 pending credits
 | 10 | Remaining live contract proofs: `monthly_limit_exceeded` BLOCK, invalid-input error, funded-agent grant-boundary refusal, after-forget check + re-provision. Unit-tested, not yet on-chain. | **pending credits** | `BLOCKERS.md`, `STEP7_CONTRACT.md`, `contract/tests/logic.rs` | after top-up: `npx tsx step7_invoke.ts` |
 | 11 | Live app path (`createLiveInvokers` → enclave) is implemented and unit-tested with fake transports; not yet executed against testnet. Smoke ≈ 1,650 cr, full story ≈ 4,800 cr. | **pending credits** | `BLOCKERS.md`, `STEP8_APP.md`, `app/src/invokers.ts`, `app/tests/invokers.test.ts` | after top-up: `STEP8_APP.md` § Live run plan |
 | 12 | **Demo video, 2:48** (16 scenes, 1280×720 H.264, sha256 `32b8f230…` pinned in `manifest.pinned`): recorded from real runs — the offline 17-receipt dashboard workflow (hold → guardian approve → two blocks), the real `./verify.sh` summary, the real `app/src/demo.ts` transcript and `/judge`. | **verified** | `demo/pause-kavach-vault-demo.mp4`, `demo/README.md`, `demo/recording.json`, `demo/record.mjs` | watch the mp4 · `node demo/record.mjs` to re-record |
+| 13 | **Household onboarding + traction dashboard (offline):** `addOrganisationMember → fundAgent(fromOrg)` plan/execution with an idempotent journal (funded DIDs skipped, failures resume), and `/traction` derives unique DIDs × checks × credits from the real run log — **2 active DIDs, 15 checks (11 agent + 4 owner), 5/5/5 verdicts, 5,921.93 credits**; deterministic snapshot `proof/traction.json` pinned (`745f325a…`). | **verified** | `app/src/onboarding.ts`, `app/src/traction.ts`, `app/tests/onboarding.test.ts`, `app/tests/traction.test.ts`, `proof/traction.json`, `STEP9_ONBOARDING.md` | `node --import tsx --test app/tests/onboarding.test.ts app/tests/traction.test.ts` · `npm run traction` · `npm run dashboard` → `/traction` |
+| 14 | **Org-funded user DIDs — live onboarding pending:** org balance is 0 and only a cluster operator can top an org up; `onboard_user.ts` defaults to a dry run. | **pending credits** | `BLOCKERS.md`, `STEP9_ONBOARDING.md`, `onboard_user.ts` | after top-up: `npx tsx onboard_user.ts --did did:t3n:<40hex> --label Amma --credits 3000 --live` |
 
 ## What is on T3N testnet right now
 
@@ -100,7 +102,7 @@ guardian (owner DID)                          voice / payment agent (delegated)
         └─────────────── KavachVaultApp ────────────────┘
                  checkPayment · approveHold · alerts · receipt book · verify()
                           │
-            guardian dashboard `/` · judge pack `/judge` (demoServer.ts)
+            guardian dashboard `/` · traction `/traction` · judge pack `/judge` (demoServer.ts)
 ```
 
 - **Contract (enclave):** `contract/` — Rust crate `kavach-vault` 0.1.1, WIT world
@@ -122,6 +124,7 @@ guardian (owner DID)                          voice / payment agent (delegated)
 | `proof/verify_last.json` · `proof/verify_last.log` | The last real `./verify.sh` run (checks, versions, transcript) |
 | `STEP7_CONTRACT.md` · `proof/step7_contract_run.log` | Live testnet deployment + 15-receipt scenario |
 | `STEP8_APP.md` · `proof/step8_app_demo.log` | Offline app workflow, 17 receipts, limits |
+| `STEP9_ONBOARDING.md` · `proof/traction.json` | Org-funded user-DID onboarding + traction dashboard (unique DIDs × checks × credits) |
 | `ONBOARDING.md` | First T3N onboarding: DIDs, delegation, funded agent, `invoke()` proof |
 | `contract/src/logic.rs` · `contract/tests/logic.rs` | The decision rules and their 25 tests |
 | `app/README.md` | How the app layer maps to contract 0.1.1 |
@@ -143,8 +146,8 @@ No secrets are needed: the suite is fully offline.
 - **`forget` resets the enclave chain**, so the app clears its local receipt book after erasure.
 - **WASM digest `bc45907e…` is build-host specific** (dependency paths are embedded): it matched the
   host-reported digest at registration; a rebuild elsewhere hashes differently.
-- **Notifications are pluggable (Console/Memory)**, not wired to Telegram/push; multi-household
-  routing and org-funded user DIDs are not built yet.
+- **Notifications are pluggable (Console/Memory)**, not wired to Telegram/push; multi-household routing UI is not built yet. Org-funded user-DID onboarding + the traction dashboard are built and offline-tested, but **no user DID has been onboarded live**: the org balance is 0 (only a cluster operator can top an org up), so the onboarding call waits on a top-up.
+- **Traction numbers cover the recorded step-7 run only** (15 checks, 2 active DIDs, 5,921.93 credits): the agent 3,300 is exact (11 × 300, balance 3,300 → 0); the owner 2,621.93 is the phase remainder (5,921.93 − 3,300) including set-policy/status/forget. Offline-mock receipts are excluded.
 
 ## Demo video (≤ 3 min)
 

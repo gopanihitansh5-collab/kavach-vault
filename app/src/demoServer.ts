@@ -16,6 +16,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { ManualClock } from "./clock.ts";
 import { buildDashboardModel, renderDashboardHtml } from "./dashboard.ts";
 import { buildJudgeModel, renderJudgeHtml } from "./judge.ts";
+import { buildTractionModel, renderTractionHtml } from "./traction.ts";
 import { MockVaultWorld } from "./mockVault.ts";
 import { ConsoleNotifier } from "./notifiers.ts";
 import { KavachVaultApp } from "./vaultClient.ts";
@@ -97,6 +98,15 @@ export function createDemoServer(app: KavachVaultApp, opts: DemoServerOptions = 
       }
       if (req.method === "GET" && url.pathname === "/api/judge") {
         sendJson(res, 200, buildJudgeModel(REPO_ROOT, clock));
+        return;
+      }
+      if (req.method === "GET" && url.pathname === "/traction") {
+        const model = buildTractionModel(REPO_ROOT, { now: clock() });
+        sendHtml(res, 200, renderTractionHtml(model));
+        return;
+      }
+      if (req.method === "GET" && url.pathname === "/api/traction") {
+        sendJson(res, 200, buildTractionModel(REPO_ROOT, { now: clock() }));
         return;
       }
       if (req.method === "GET" && url.pathname.startsWith("/proof/")) {

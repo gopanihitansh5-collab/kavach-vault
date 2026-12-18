@@ -8,12 +8,13 @@
     "proof/step7_contract_run.log": "6f6ade489bda02814319489a7a87cd38915f33f97d5f272e63db8dc080b14d11",
     "proof/step8_app_demo.log": "358f67fea737ffe92329a1acc58eb9f0882d3107166101dc445dd5d1c1d25ddd",
     "proof/step8_app_state.json": "3d9335a6059597edb28f7f641f075afa29f60060f8b1ec83e7ca44c679bc792b",
-    "proof/step8_dashboard.html": "0d4750488cbd898b4bffbc14cac852d77a815da3250ea15455f07901221b4167",
+    "proof/step8_dashboard.html": "3432faae2822c8cf6616e3eaff8a1947702fc94e097d5c2f9fc8e18856f5abd8",
     "proof/step8_dashboard_hold_state.json": "d3b144d97c8b2eed5277c31414a18c18ae7a54deab5bc871ab57befd59d520d8",
     "app/tests/fixtures/parity_scenario.json": "0f15c7861e46598640371748d5f26686a9b9500f16b0af59c1d4d470a7e0e3fd",
     "app/tests/fixtures/parity_expected.json": "4842b850956006301ea20d25dde9cf6366c25c025a987ab5c96c045f65600163",
     "contract/target/wasm32-wasip2/release/kavach_vault.wasm": "bc45907ed9002244e5cdbc52e1816c949544eb95c2b794d395908c8c2c1bb711",
-    "demo/pause-kavach-vault-demo.mp4": "32b8f230e8f4841fbe282f56327e7423ab23b72b7c4cbaff6f257d9f7beaeba8"
+    "demo/pause-kavach-vault-demo.mp4": "32b8f230e8f4841fbe282f56327e7423ab23b72b7c4cbaff6f257d9f7beaeba8",
+    "proof/traction.json": "745f325a143c067151d9781a624b45657797c5388d5adab581dbe3a664f9b7a3"
   },
   "entries": [
     {
@@ -123,14 +124,33 @@
       "status": "verified",
       "evidence": ["demo/README.md", "demo/record.mjs", "demo/recording.json", "demo/pause-kavach-vault-demo.mp4", "DEMO_SCRIPT.md"],
       "reproduce": "node demo/record.mjs  (Node 26 + Chromium + ffmpeg + playwright-core; ~10–12 min on 2 vCPU)"
+    },
+    {
+      "id": "onboarding-traction",
+      "area": "Traction",
+      "claim": "Household onboarding for org-funded user DIDs (addOrganisationMember → fundAgent(fromOrg)) and the traction dashboard (unique DIDs × checks × credits) are implemented and tested offline; every number on the dashboard is derived from the recorded live run log, not typed in.",
+      "detail": "app/src/onboarding.ts plans/executes the two org-admin calls with an idempotent journal (funded DIDs skipped, failed DIDs resume at the failed step) and an injectable transport; 9 tests cover order, base units, tenant fallback, already-member, failures and journal round-trip. app/src/traction.ts parses proof/step7_contract_run.log (15 receipts: 11 delegated agent + 4 owner approvals), derives 2 active DIDs, 5/5/5 verdicts and 5,921.93 credits consumed (3,300 exact agent + 2,621.93 owner phase remainder), and renders /traction; the deterministic snapshot is proof/traction.json (pinned). No offline-mock receipts are counted.",
+      "status": "verified",
+      "evidence": ["app/src/onboarding.ts", "app/src/traction.ts", "app/tests/onboarding.test.ts", "app/tests/traction.test.ts", "proof/traction.json", "STEP9_ONBOARDING.md"],
+      "reproduce": "node --import tsx --test app/tests/onboarding.test.ts app/tests/traction.test.ts · npm run traction · npm run dashboard → http://127.0.0.1:8787/traction"
+    },
+    {
+      "id": "live-user-dids-pending",
+      "area": "Traction",
+      "claim": "Org-funded user DIDs have not been onboarded on testnet: the organisation balance is 0 and only a cluster operator can top an org up.",
+      "detail": "onboard_user.ts defaults to a dry run (prints the exact two-call plan, no network); after a top-up it runs addOrganisationMember(orgDid, userDid) then fundAgent(userDid, toBaseUnits(credits), {fromOrg: orgDid}) per household member and records each step in proof/onboarding_journal.json. A tenant-balance fallback (no fromOrg) exists for when the tenant is topped up first. No live call was made while credits are 0.",
+      "status": "pending",
+      "evidence": ["BLOCKERS.md", "STEP9_ONBOARDING.md", "onboard_user.ts"],
+      "reproduce": "after top-up: npx tsx onboard_user.ts --did did:t3n:<40hex> --label Amma --credits 3000 --live"
     }
   ],
   "limits": [
-    "Testnet credits for the tenant + agent are 0, so the live app smoke (KavachVaultApp → createLiveInvokers → enclave contract 1315) and four remaining contract proofs have not been executed live. They are unit-tested and listed as pending.",
+    "Testnet credits for the tenant, org and agent are 0, so the live app smoke (KavachVaultApp → createLiveInvokers → enclave contract 1315), four remaining contract proofs and org-funded user-DID onboarding have not been executed live. They are unit-tested and listed as pending.",
     "Decline is local-only: contract 0.1.1 has no on-chain decline, so a declined hold stays HOLD for the agent until it expires (the app hides the alert).",
     "The offline dashboard and this /judge page run on the TypeScript mock; only the live invoker path reaches the enclave. The mock is cross-checked against the Rust logic by the 40-step parity fixture — it is a test double, not a security boundary.",
     "forget resets the receipt chain inside the enclave, so the app clears its local receipt book after an erasure (export a snapshot first if the history is needed).",
     "The WASM sha256 bc45907e… is the digest of the recorded build on this host and matched the host-reported wasm_sha256 at registration; a rebuild on another host embeds different dependency paths and hashes differently.",
-    "Notification delivery is pluggable (Console/Memory today) — Telegram/push is not wired; multi-household routing and org-funded user DIDs are not built yet."
+    "Traction numbers (15 checks, 2 active DIDs, 5,921.93 credits) cover the recorded step-7 run only and are recomputed from proof/step7_contract_run.log + STEP7_CONTRACT.md; the owner 2,621.93 is a phase remainder (5,921.93 − 3,300), and offline-mock receipts are excluded.",
+    "Notification delivery is pluggable (Console/Memory today) — Telegram/push is not wired; multi-household routing UI is not built yet (the onboarding module + journal support multiple user DIDs)."
   ]
 }

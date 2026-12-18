@@ -336,6 +336,7 @@ export function renderDashboardHtml(model: DashboardModel): string {
 <header>
   <div class="brand"><span class="logo">◈</span>Pause <span class="sub">Kavach Family Vault · guardian dashboard</span></div>
   <div class="header-right">
+    <a class="navlink" href="/traction">Traction →</a>
     <a class="navlink" href="/judge">Judge proof pack →</a>
     <div class="mode">${model.mode === "mock" ? "offline mock" : "T3N testnet · contract 1315"}</div>
   </div>

@@ -59,3 +59,16 @@ Append-only. One line per blocked step, with what is needed to unblock.
   `git push` to main; not retried by another route). Local `main` is ahead of origin and working
   tree clean; latest code commit `d912ca3` (BUIDL writeup; this blocker note is a follow-up commit).
   Needs `approvals.cron_mode: approve` or a manual `git push origin main` from Raj.
+- 2026-12-18 09:40 UTC — **household onboarding + traction dashboard built offline** (`app/src/onboarding.ts`,
+  `app/src/traction.ts`, `onboard_user.ts`, `/traction` + `/api/traction` on the demo server,
+  `proof/traction.json` pinned + `proof/onboarding_journal.json`, 16 new tests → 47 TS total;
+  `./verify.sh` → VERIFY: ALL OK, 8 checks, 69.2 s, 9 pinned artifacts; MIT `LICENSE` added;
+  `STEP9_ONBOARDING.md`). **No live calls attempted** — tenant + org + agent credits are all 0, so
+  `onboard_user.ts --live` (`addOrganisationMember` + `fundAgent(fromOrg)`) plus the 4 live contract
+  proofs and the live app smoke still wait on a top-up (~3–5k for proofs/app smoke; ~9k to fund
+  3 households × 3,000). Org balance can only be topped up by a cluster operator; tenant re-claim at
+  https://www.terminal3.io/claim-page enables the `--source tenant` fallback once membership is added.
+- 2026-12-18 09:40 UTC — **git push still blocked by the cron approval gate** (same rule on
+  `git push` to main; not retried by another route). Local `main` is ahead of origin and working
+  tree clean; latest code commit is the onboarding + traction increment (this blocker note is a
+  follow-up commit). Needs `approvals.cron_mode: approve` or a manual `git push origin main` from Raj.

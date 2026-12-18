@@ -353,6 +353,7 @@ export function renderJudgeHtml(model: JudgeModel): string {
   <div class="brand"><span class="logo">◈</span>Pause <span class="sub">Kavach Family Vault · judge proof pack</span></div>
   <div class="header-right">
     <a class="navlink" href="/">← Guardian dashboard</a>
+    <a class="navlink" href="/traction">Traction</a>
     <a class="navlink" href="/api/judge">JSON</a>
   </div>
 </header>

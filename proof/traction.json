@@ -1,0 +1,106 @@
+{
+  "product": "Pause — Kavach Family Vault",
+  "source": {
+    "log": "proof/step7_contract_run.log",
+    "journal": "proof/onboarding_journal.json",
+    "costs": "STEP7_CONTRACT.md § Credit costs observed"
+  },
+  "identities": {
+    "tenant": {
+      "did": "did:t3n:6ec29eeb5cb122d05e006391d2c954b2390032ed",
+      "label": "Kavach household — tenant / guardian owner",
+      "role": "Household owner (self-calls: set-policy, approvals, status, forget)"
+    },
+    "org": {
+      "did": "did:t3n:ae0f49e27d2c05bbf02c7685d160db02087eadc5",
+      "label": "Kavach Labs — organisation",
+      "role": "Organisation admin (adds members, funds user DIDs from the org balance)"
+    },
+    "agent": {
+      "did": "did:t3n:77b06d5c9042d79671334a8d16bd1876b443b566",
+      "label": "Kavach Guard — org-owned payment agent",
+      "role": "Delegated check-payment only (pausevault 0.1.1)"
+    }
+  },
+  "receipts": {
+    "total": 15,
+    "agent": 11,
+    "owner": 4,
+    "allow": 5,
+    "hold": 5,
+    "block": 5
+  },
+  "credits": {
+    "total_consumed": 5921.93,
+    "agent_delegated": 3300,
+    "owner_self_calls": 2621.93,
+    "per_delegated_check": 300,
+    "owner_call_measured": 90.13,
+    "derivation": "3300 delegated (11 × 300) + 2621.93 owner self-calls observed (balance path 5,921.93 → 0 after moving 3,300 to the agent) = 5921.93 credits consumed in the recorded 0.1.1 scenario phase"
+  },
+  "unique_dids": {
+    "provisioned": 3,
+    "active": 2,
+    "user_onboarded": 0,
+    "user_funded_credits": 0
+  },
+  "rows": [
+    {
+      "did": "did:t3n:6ec29eeb5cb122d05e006391d2c954b2390032ed",
+      "short": "did:t3n:6ec29eeb…32ed",
+      "kind": "owner",
+      "label": "Kavach household — tenant / guardian owner",
+      "role": "Household owner (self-calls: set-policy, approvals, status, forget)",
+      "checks": 4,
+      "allow": 3,
+      "hold": 1,
+      "block": 0,
+      "credits": 2621.93,
+      "credits_note": "owner self-calls in the recorded 0.1.1 phase (incl. set-policy, status, forget); balance path 5,921.93 → 0 after 3,300 moved to the agent",
+      "status": "live",
+      "note": "receipts seq 7, 11, 13, 15 — owner approvals (3 ALLOW, 1 HOLD awaiting approval)"
+    },
+    {
+      "did": "did:t3n:77b06d5c9042d79671334a8d16bd1876b443b566",
+      "short": "did:t3n:77b06d5c…b566",
+      "kind": "agent",
+      "label": "Kavach Guard — org-owned payment agent",
+      "role": "Delegated check-payment only (pausevault 0.1.1)",
+      "checks": 11,
+      "allow": 2,
+      "hold": 4,
+      "block": 5,
+      "credits": 3300,
+      "credits_note": "11 delegated check-payment calls × 300 credits; agent balance 3,300 → 0",
+      "status": "live",
+      "note": "receipts seq 1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 14 — ALLOW / HOLD / BLOCK incl. approval_requires_owner, duplicate_payment, daily_limit_reached"
+    },
+    {
+      "did": "did:t3n:ae0f49e27d2c05bbf02c7685d160db02087eadc5",
+      "short": "did:t3n:ae0f49e2…adc5",
+      "kind": "org",
+      "label": "Kavach Labs — organisation",
+      "role": "Organisation admin (adds members, funds user DIDs from the org balance)",
+      "checks": 0,
+      "allow": 0,
+      "hold": 0,
+      "block": 0,
+      "credits": 0,
+      "credits_note": "org balance 0 — funds user DIDs via fundAgent(fromOrg) once T3 tops the cluster org up",
+      "status": "queued",
+      "note": "administers the org + org-owned agent; no receipts of its own (not a caller)"
+    }
+  ],
+  "journal": {
+    "org": "did:t3n:ae0f49e27d2c05bbf02c7685d160db02087eadc5",
+    "updated": "2026-12-18",
+    "users": []
+  },
+  "onboarding_summary": {
+    "total": 0,
+    "funded": 0,
+    "failed": 0,
+    "pending": 0,
+    "funded_credits": 0
+  }
+}

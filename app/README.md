@@ -37,21 +37,25 @@ the Rust contract logic by `tests/rust_parity.test.ts` using
 | `src/vaultClient.ts` | `KavachVaultApp`: checkPayment, approveHold, declineHold, setPolicy, status, forget, alerts, receipt book + chain verify |
 | `src/notifiers.ts` | `GuardianNotifier` interface + `MemoryNotifier` / `ConsoleNotifier` (Telegram/push later) |
 | `src/dashboard.ts` | `buildDashboardModel` + self-contained HTML renderer (guardian alert screen + dashboard) |
-| `src/demoServer.ts` | `node:http` server for the offline dashboard + judge pack (`/`, `/judge`, `/api/judge`, `/api/state`, `/api/check`, `/api/approve`, `/api/dismiss`, `/api/reset`, `/api/set-policy`, read-only `/proof/<name>`) |
+| `src/onboarding.ts` | Org-funded user-DID onboarding: `planOnboarding` / `runOnboarding` (`addOrganisationMember` → `fundAgent(fromOrg)`), validation, base units, idempotent journal, tenant fallback |
+| `src/traction.ts` | Traction dashboard: parses `proof/step7_contract_run.log`, derives unique DIDs × checks × verdicts × credits, renders `/traction`; deterministic `proof/traction.json` |
+| `src/demoServer.ts` | `node:http` server for the offline dashboard + judge pack + traction (`/`, `/judge`, `/api/judge`, `/traction`, `/api/traction`, `/api/state`, `/api/check`, `/api/approve`, `/api/dismiss`, `/api/reset`, `/api/set-policy`, read-only `/proof/<name>`) |
 | `src/judge.ts` | Judge proof pack: reads `proof/manifest.json` + `proof/verify_last.json`, recomputes artifact sha256, renders `/judge` |
 | `src/demo.ts` | 17-receipt offline household story → writes `proof/step8_*` |
 | `src/clock.ts` | `ManualClock` for deterministic tests/demos |
-| `tests/` | 31 `node:test` tests (mock, workflow, dashboard server, invokers, Rust parity, judge pack) + fixtures |
+| `tests/` | 47 `node:test` tests (mock, workflow, dashboard server, invokers, Rust parity, judge pack, onboarding, traction) + fixtures |
 
 ## Run
 
 ```bash
 export PATH=/home/ubuntu/.hermes/tools/node-26.12.1-linux-x64/bin:$PATH   # node ≥ 22 on this box
-npm test                  # 31 tests
+npm test                  # 47 tests
 npm run typecheck         # tsc -p tsconfig.json
 ./verify.sh               # one-command proof pack check (tests, tsc, Rust, parity, demo, pins)
 npm run demo              # offline 17-receipt scenario → proof/step8_*
-npm run dashboard         # offline guardian dashboard on http://127.0.0.1:8787 (/judge = proof pack)
+npm run dashboard         # offline guardian dashboard on http://127.0.0.1:8787 (/judge · /traction)
+npm run traction          # rebuild proof/traction.json from proof/step7_contract_run.log
+npx tsx onboard_user.ts --did did:t3n:<40hex> --credits 3000   # dry-run onboarding plan (add --live after top-up)
 ```
 
 Regenerate the Rust parity fixture (needs the Rust toolchain):
@@ -90,3 +94,8 @@ agent before the run (`fund_agent.ts`).
   (`../BLOCKERS.md`).
 - **Notification delivery is pluggable, not wired** — Console/Memory today; a Telegram bot needs
   Raj's per-message approval and is deferred to the live step.
+- **User-DID onboarding is offline-tested only.** `src/onboarding.ts` + `onboard_user.ts` implement
+  the org-funded flow (`addOrganisationMember` → `fundAgent(fromOrg)`), but no user DID has been
+  onboarded on testnet: the org balance is 0 (`../STEP9_ONBOARDING.md`, `../BLOCKERS.md`).
+- **`/traction` covers the recorded step-7 run only** (2 active DIDs, 15 checks, 5,921.93 credits)
+  and excludes offline-mock receipts; see `../STEP9_ONBOARDING.md` for the derivation.

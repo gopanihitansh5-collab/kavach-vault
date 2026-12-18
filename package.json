@@ -10,6 +10,8 @@
     "dashboard": "tsx app/src/demoServer.ts",
     "verify": "bash verify.sh",
     "verify:receipts": "tsx receipts_check.ts",
+    "traction": "tsx scripts/build_traction.ts",
+    "onboard": "tsx onboard_user.ts",
     "llms": "node scripts/build_llms.mjs"
   },
   "keywords": [],

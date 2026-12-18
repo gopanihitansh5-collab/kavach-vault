@@ -14,6 +14,7 @@ const files = [
   ["ONBOARDING.md", "T3N onboarding record (identities, delegation, invoke proof)"],
   ["STEP7_CONTRACT.md", "KavachVault 0.1.1 live contract proof (15 receipts)"],
   ["STEP8_APP.md", "Kavach Voice app integration proof (offline)"],
+  ["STEP9_ONBOARDING.md", "Household onboarding (org-funded user DIDs) + traction dashboard"],
   ["contract/README.md", "Contract crate README"],
   ["app/README.md", "App layer README"],
   ["demo/README.md", "Demo video scene → source table"],
