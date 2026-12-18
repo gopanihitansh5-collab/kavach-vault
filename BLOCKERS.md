@@ -55,3 +55,7 @@ Append-only. One line per blocked step, with what is needed to unblock.
   the rubric wording on the DoraHacks page, fill the `[SUBMIT: …]` placeholders, regenerate
   `llms-full.txt`. Visibility posts still need Raj's per-message OK. Credits unchanged (tenant +
   agent 0) — 4 live contract proofs + live app smoke wait on a top-up (~3–5k).
+- 2026-12-18 06:12 UTC — **git push still blocked by the cron approval gate** (same rule on
+  `git push` to main; not retried by another route). Local `main` is ahead of origin and working
+  tree clean; latest code commit `d912ca3` (BUIDL writeup; this blocker note is a follow-up commit).
+  Needs `approvals.cron_mode: approve` or a manual `git push origin main` from Raj.
