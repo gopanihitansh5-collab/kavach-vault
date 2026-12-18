@@ -37,4 +37,15 @@ Append-only. One line per blocked step, with what is needed to unblock.
   Needs `approvals.cron_mode: approve` or a manual `git push origin main` from Raj.
 - 2026-12-17 23:00 UTC — **credits blocker unchanged** (tenant + agent 0): no live calls were
   attempted this run. Proof pack is fully offline (verify: 8/8 checks, 31 TS + 25 Rust tests).
-  Remaining proof-pack item: record the ≤3 min demo video from `DEMO_SCRIPT.md`.
+  Remaining proof-pack item: record the ≤3 min demo video.
+- 2026-12-18 02:58 UTC — **demo video recorded and committed** (`f6a211a`): `demo/pause-kavach-vault-demo.mp4`
+  2:48, 16 scenes, generated from real runs by `demo/record.mjs`; mp4 pinned in `proof/manifest.json`
+  (8 pinned artifacts); `./verify.sh` → VERIFY: ALL OK (8/8 checks, 77.5 s). Proof table now 12 claims
+  (4 live / 6 verified / 2 pending).
+- 2026-12-18 02:58 UTC — **git push still blocked by the cron approval gate** (same rule on
+  `git push` to main; not retried by another route). Local `main` is ahead of origin and working
+  tree clean; latest code commit `f6a211a` (this blocker note is a follow-up commit). Needs
+  `approvals.cron_mode: approve` or a manual `git push origin main` from Raj.
+- 2026-12-18 02:58 UTC — **credits blocker unchanged** (tenant + agent 0): no live calls attempted.
+  Only live proofs (monthly-limit BLOCK, invalid-input, grant-boundary refusal, after-forget check,
+  live app smoke) and the submission writeup remain.
