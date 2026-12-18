@@ -10,3 +10,4 @@ target/
 .step7_state.json
 demo/frames/
 demo/build/
+.step10_state.json

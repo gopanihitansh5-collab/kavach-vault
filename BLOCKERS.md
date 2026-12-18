@@ -89,3 +89,15 @@ Append-only. One line per blocked step, with what is needed to unblock.
   human DID on this box (the tenant is now funded, so `onboard_user.ts --live --source tenant` can
   fund a member once a DID exists); submission-day items (repo public, video upload, `[SUBMIT: …]`,
   visibility posts need Raj's OK).
+- 2026-12-18 13:40 UTC — **Second household DID live (no longer just one agent DID).**
+  `step10_household2.ts` created org-owned agent **Kavach Guard — Amma**
+  (`did:t3n:7782ef2dba37ae207788ec3543c7f797831dfc07`, keyId `5650213cc91addfb`, key stored only in
+  `~/.hermes/secrets/t3n_runtime.env`), funded 3,000 (seq 34868) + 2,000 top-up (seq 34878), granted
+  `pausevault::check-payment` v0.1.1 only, reset the vault (`forget` deleted 6 + `set-policy`), and
+  ran **5 live receipts** (ALLOW, HOLD, BLOCK merchant_blocked, BLOCK amount_above_hold_limit,
+  self-approve refused) — chain verified head `f28e00b6f95b7cf2…`, **`HOUSEHOLD2: ALL OK`**.
+  Spend: 1,500 credits recorded (agent2 also burned 1,500 on a first attempt that hit a script
+  assertion bug, reset by `forget`, not counted). Traction regenerated: **3 active DIDs, 22 checks
+  (18 agent + 4 owner), 7/7/8 verdicts, 8,352.01 credits**; manifest 15 claims (7 live / 7 verified /
+  1 pending), 14 pinned artifacts. Remaining: human user-DID onboarding via
+  `addOrganisationMember` (org 0; no second human DID) and submission-day items (need Raj / OK).

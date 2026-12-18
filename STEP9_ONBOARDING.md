@@ -86,28 +86,28 @@ from `proof/step7_contract_run.log`, `proof/onboarding_journal.json` and the cos
 
 | Metric | Value | How it is derived |
 |---|---|---|
-| Unique DIDs with activity | **2** (3 provisioned incl. the org) | receipts by caller: tenant DID (owner self-calls) + agent DID (delegated) |
+| Unique DIDs with activity | **3** (4 provisioned incl. the org) | receipts by caller: tenant DID (owner self-calls) + agent 1 (household 1) + agent 2 (household 2) |
 | Household user DIDs funded | **0** (org balance 0) | `proof/onboarding_journal.json` |
-| Payment checks | **17** | 17 receipt lines in `proof/step7_contract_run.log` (2026-12-18 run) |
-| — delegated agent | **13** | non-owner verdict lines with a receipt (seq 1–6, 8–10, 12, 14, 15, 17) |
+| Payment checks | **22** | 17 receipt lines in `proof/step7_contract_run.log` + 5 in `proof/step10_household2_run.log` |
+| — delegated agent | **18** | 13 household 1 (seq 1–6, 8–10, 12, 14, 15, 17) + 5 household 2 (seq 1–5) |
 | — owner approvals | **4** | `owner approve …` lines (seq 7, 11, 13, 16) |
-| Verdicts | **ALLOW 6 · HOLD 5 · BLOCK 6** | aggregated from the same lines (agent 2/5/6, owner 4/0/0) |
-| Credits consumed | **6,852.01** | agent **3,900** = 13 × 300 (rate measured exact 2026-12-17: 3,300 → 0 over 11 calls) + owner **2,952.01** = tenant balance delta 9,992,699.49 → 9,989,747.48 across 13 self-calls |
+| Verdicts | **ALLOW 7 · HOLD 7 · BLOCK 8** | aggregated from the same lines (household 1 agent 2/5/6, owner 4/0/0; household 2 agent 1/2/2) |
+| Credits consumed | **8,352.01** | delegated **5,400** = 18 × 300 (rate measured exact 2026-12-17: 3,300 → 0 over 11 calls) + owner **2,952.01** = tenant balance delta 9,992,699.49 → 9,989,747.48 across 13 self-calls |
 
 `proof/traction.json` is the deterministic snapshot of the same model (no timestamp) and is pinned
-in `proof/manifest.json` (`sha256 7fb5b25b…`). After a live run or an onboarding run:
+in `proof/manifest.json` (`sha256 d413719d…`). After a live run or an onboarding run:
 `npm run traction` → update the pin in `proof/manifest.json` → `./verify.sh`.
 
 ## Verification (real output)
 
 | Check | Command | Result |
 |---|---|---|
-| New tests | `node --import tsx --test app/tests/onboarding.test.ts app/tests/traction.test.ts` | **16 passed, 0 failed** (9 onboarding + 7 traction) |
-| Full TS suite | `npm test` | **47 passed, 0 failed** (31 existing + 16 new) |
+| New tests | `node --import tsx --test app/tests/onboarding.test.ts app/tests/traction.test.ts` | **17 passed, 0 failed** (9 onboarding + 8 traction) |
+| Full TS suite | `npm test` | **48 passed, 0 failed** (31 existing + 17 new) |
 | Typecheck | `npm run typecheck` | clean (includes `onboard_user.ts`, `scripts/build_traction.ts`) |
-| Artifact build | `npm run traction` | `unique DIDs active=2 (provisioned 3, user DIDs funded 0), checks=17 (13 agent + 4 owner), verdicts 6/5/6, credits=6852.01` |
+| Artifact build | `npm run traction` | `unique DIDs active=3 (provisioned 4, user DIDs funded 0), checks=22 (18 agent + 4 owner), verdicts 7/7/8, credits=8352.01` |
 | Artifact in sync | `app/tests/traction.test.ts` | committed `proof/traction.json` deep-equals a fresh build |
-| Cross-check | `app/tests/traction.test.ts` | constants match `STEP7_CONTRACT.md` (`6,852.01`, `300 credits each`, `90.13`) and `ONBOARDING.md` DIDs |
+| Cross-check | `app/tests/traction.test.ts` | constants match `STEP7_CONTRACT.md` (`6,852.01`, `300 credits each`, `90.13`) and `STEP10_HOUSEHOLD2.md` (`1,500`, total `8,352.01`) + identity DIDs in docs |
 | One-command verify | `./verify.sh` | **VERIFY: ALL OK** — see `proof/verify_last.json` |
 
 What the tests cover:

@@ -5,7 +5,7 @@ Date: 2026-12-17 (UTC); live smoke added 2026-12-18. No secrets in this file.
 **Status: built and tested offline; live app smoke PASSED on testnet (`LIVE SMOKE: ALL OK`).**
 The app layer wraps `check-payment` end-to-end: verdict →
 guardian alert on HOLD → owner approval (owner self-call with `guardian_approved: true`) → receipt
-book with SHA-256 chain verification → guardian dashboard. 47 TypeScript tests pass (31 at Step 8 + 16 added in Step 9), `tsc` is
+book with SHA-256 chain verification → guardian dashboard. 48 TypeScript tests pass (31 at Step 8 + 17 added in Step 9), `tsc` is
 clean, the Rust crate's 25 tests still pass, and the TypeScript mock of the contract matches the
 Rust logic byte-for-byte on a 40-step parity scenario. On 2026-12-18 `app/src/live_smoke.ts` ran
 the same workflow through `createLiveInvokers` against contract 1315 — 6 real receipts, chain

@@ -44,13 +44,13 @@ the Rust contract logic by `tests/rust_parity.test.ts` using
 | `src/demo.ts` | 17-receipt offline household story → writes `proof/step8_*` |
 | `src/live_smoke.ts` | LIVE testnet smoke of `KavachVaultApp` via `createLiveInvokers` → writes `proof/step8_live_smoke.{log,json}` (spends credits) |
 | `src/clock.ts` | `ManualClock` for deterministic tests/demos |
-| `tests/` | 47 `node:test` tests (mock, workflow, dashboard server, invokers, Rust parity, judge pack, onboarding, traction) + fixtures |
+| `tests/` | 48 `node:test` tests (mock, workflow, dashboard server, invokers, Rust parity, judge pack, onboarding, traction) + fixtures |
 
 ## Run
 
 ```bash
 export PATH=/home/ubuntu/.hermes/tools/node-26.12.1-linux-x64/bin:$PATH   # node ≥ 22 on this box
-npm test                  # 47 tests
+npm test                  # 48 tests
 npm run typecheck         # tsc -p tsconfig.json
 ./verify.sh               # one-command proof pack check (tests, tsc, Rust, parity, demo, pins)
 npm run demo              # offline 17-receipt scenario → proof/step8_*
@@ -101,5 +101,6 @@ agent before the run (`fund_agent.ts`).
   the org-funded flow (`addOrganisationMember` → `fundAgent(fromOrg)`), but no user DID has been
   onboarded on testnet: the org balance is 0 and there is no second human DID on this box
   (`../STEP9_ONBOARDING.md`, `../BLOCKERS.md`).
-- **`/traction` covers the recorded step-7 run only** (2 active DIDs, 17 checks, 6,852.01 credits)
-  and excludes offline-mock receipts; see `../STEP9_ONBOARDING.md` for the derivation.
+- **`/traction` covers the recorded live contract runs** (3 active DIDs, 22 checks, 8,352.01 credits)
+  and excludes offline-mock receipts and the separate live app smoke; see `../STEP9_ONBOARDING.md`
+  and `../STEP10_HOUSEHOLD2.md` for the derivation.

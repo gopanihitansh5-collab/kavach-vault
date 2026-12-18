@@ -2,6 +2,7 @@
   "product": "Pause — Kavach Family Vault",
   "source": {
     "log": "proof/step7_contract_run.log",
+    "household2": "proof/step10_household2_run.log",
     "journal": "proof/onboarding_journal.json",
     "costs": "STEP7_CONTRACT.md § Credit costs observed"
   },
@@ -20,27 +21,32 @@
       "did": "did:t3n:77b06d5c9042d79671334a8d16bd1876b443b566",
       "label": "Kavach Guard — org-owned payment agent",
       "role": "Delegated check-payment only (pausevault 0.1.1)"
+    },
+    "agent2": {
+      "did": "did:t3n:7782ef2dba37ae207788ec3543c7f797831dfc07",
+      "label": "Kavach Guard — Amma (household 2)",
+      "role": "Second household agent DID (org-owned) — delegated check-payment only"
     }
   },
   "receipts": {
-    "total": 17,
-    "agent": 13,
+    "total": 22,
+    "agent": 18,
     "owner": 4,
-    "allow": 6,
-    "hold": 5,
-    "block": 6
+    "allow": 7,
+    "hold": 7,
+    "block": 8
   },
   "credits": {
-    "total_consumed": 6852.01,
-    "agent_delegated": 3900,
+    "total_consumed": 8352.01,
+    "agent_delegated": 5400,
     "owner_self_calls": 2952.01,
     "per_delegated_check": 300,
     "owner_call_measured": 90.13,
-    "derivation": "3900 delegated (13 × 300) + 2952.01 owner self-calls observed (tenant balance path 9,992,699.49 → 9,989,747.48 in the 2026-12-18 run) = 6852.01 credits consumed in the recorded 0.1.1 live scenario"
+    "derivation": "5400 delegated (18 × 300: 13 household 1 + 5 household 2) + 2952.01 owner self-calls observed (tenant balance path 9,992,699.49 → 9,989,747.48 in the 2026-12-18 run) = 8352.01 credits consumed in the recorded 0.1.1 live scenarios"
   },
   "unique_dids": {
-    "provisioned": 3,
-    "active": 2,
+    "provisioned": 4,
+    "active": 3,
     "user_onboarded": 0,
     "user_funded_credits": 0
   },
@@ -76,6 +82,21 @@
       "note": "receipts seq 1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 14, 15, 17 — ALLOW / HOLD / BLOCK incl. approval_requires_owner, duplicate_payment, daily_limit_reached, monthly_limit_exceeded"
     },
     {
+      "did": "did:t3n:7782ef2dba37ae207788ec3543c7f797831dfc07",
+      "short": "did:t3n:7782ef2d…fc07",
+      "kind": "agent2",
+      "label": "Kavach Guard — Amma (household 2)",
+      "role": "Second household agent DID (org-owned) — delegated check-payment only",
+      "checks": 5,
+      "allow": 1,
+      "hold": 2,
+      "block": 2,
+      "credits": 1500,
+      "credits_note": "5 delegated check-payment calls × 300 credits; household 2 agent created + funded 3,000 (+2,000 top-up)",
+      "status": "live",
+      "note": "receipts seq 1, 2, 3, 4, 5 — ALLOW / HOLD / BLOCK incl. merchant_blocked, amount_above_hold_limit, approval_requires_owner"
+    },
+    {
       "did": "did:t3n:ae0f49e27d2c05bbf02c7685d160db02087eadc5",
       "short": "did:t3n:ae0f49e2…adc5",
       "kind": "org",
@@ -88,7 +109,7 @@
       "credits": 0,
       "credits_note": "org balance 0 — funds user DIDs via fundAgent(fromOrg) once T3 tops the cluster org up",
       "status": "queued",
-      "note": "administers the org + org-owned agent; no receipts of its own (not a caller)"
+      "note": "administers the org + org-owned agents; no receipts of its own (not a caller)"
     }
   ],
   "journal": {

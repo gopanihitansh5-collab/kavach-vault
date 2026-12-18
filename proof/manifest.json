@@ -6,6 +6,8 @@
   "network": "T3N testnet",
   "pinned": {
     "proof/step7_contract_run.log": "a4e6f7f03c4d517f4daa422f1f4e52f6026956b8590abeb297048b421ca76152",
+    "proof/step10_household2_run.log": "cfead05503cf84685e9fa79c21b3c40f9681e00345520f4cab4af45f3ce21970",
+    "proof/step10_household2_state.json": "f62feab943166e27e01cb5d86be8cdb0ac82cd6a44d0447ceeb857e5a253de7d",
     "proof/step8_live_smoke.log": "445c3fcb6c3ddad911c645d4199dae0ed4bc29b292bb1d58959bc85bd8b251a1",
     "proof/step8_live_smoke_state.json": "391e6f3093885c1a706e4ff36fb2c61cab8b41fa5a079cf79f8cb7d123b6c4f4",
     "proof/step8_app_demo.log": "358f67fea737ffe92329a1acc58eb9f0882d3107166101dc445dd5d1c1d25ddd",
@@ -16,7 +18,7 @@
     "app/tests/fixtures/parity_expected.json": "4842b850956006301ea20d25dde9cf6366c25c025a987ab5c96c045f65600163",
     "contract/target/wasm32-wasip2/release/kavach_vault.wasm": "bc45907ed9002244e5cdbc52e1816c949544eb95c2b794d395908c8c2c1bb711",
     "demo/pause-kavach-vault-demo.mp4": "32b8f230e8f4841fbe282f56327e7423ab23b72b7c4cbaff6f257d9f7beaeba8",
-    "proof/traction.json": "7fb5b25b797cb2caefe016e66c36e4a1c301faf80e07f638edac03a0f60e7d98"
+    "proof/traction.json": "d413719dbe620d01a557568e158b5e150e941aaa31f105b7eb76305200269a75"
   },
   "entries": [
     {
@@ -119,6 +121,15 @@
       "reproduce": "set -a; . ~/.hermes/secrets/master.env; set +a; npx tsx app/src/live_smoke.ts  (spends credits)"
     },
     {
+      "id": "household2-agent",
+      "area": "Traction",
+      "claim": "A second household agent DID (org-owned Kavach Guard — Amma, did:t3n:7782ef2d…fc07) was created under Kavach Labs, funded 3,000 (+2,000) from the tenant balance, granted pausevault::check-payment v0.1.1 only, and ran 5 live receipts on contract 1315 — chain verified head f28e00b6… (ALLOW, HOLD, BLOCK merchant_blocked, BLOCK amount_above_hold_limit, self-approve refused).",
+      "detail": "step10_household2.ts: createAgent(orgDid, 'Kavach Guard — Amma') → fundAgent(3000, seq 34868) + top-up 2,000 (seq 34878) → delegation grant check-payment v0.1.1 → owner forget deleted 6 + set-policy → 5 delegated checks h2-1..h2-5. Receipts seq 1–5, head f28e00b6f95b7cf2… = status.chain.head; spent 1,250 / txn_count 1; pending hold h2-2. Result: HOUSEHOLD2: ALL OK.",
+      "status": "live",
+      "evidence": ["proof/step10_household2_run.log", "proof/step10_household2_state.json", "STEP10_HOUSEHOLD2.md", "step10_household2.ts"],
+      "reproduce": "set -a; . ~/.hermes/secrets/master.env; set +a; npx tsx step10_household2.ts  (reuses agent 2; spends credits)"
+    },
+    {
       "id": "demo-video",
       "area": "Demo",
       "claim": "The ≤3 min demo video (2:48, 16 scenes, 1280×720 H.264) was generated from real runs: the offline 17-receipt dashboard workflow, the ./verify.sh summary, the app/src/demo.ts transcript and the /judge proof pack.",
@@ -130,8 +141,8 @@
     {
       "id": "onboarding-traction",
       "area": "Traction",
-      "claim": "Household onboarding for org-funded user DIDs (addOrganisationMember → fundAgent(fromOrg)) and the traction dashboard (unique DIDs × checks × credits) are implemented and tested offline; every number on the dashboard is derived from the recorded live run log, not typed in.",
-      "detail": "app/src/onboarding.ts plans/executes the two org-admin calls with an idempotent journal (funded DIDs skipped, failed DIDs resume at the failed step) and an injectable transport; 9 tests cover order, base units, tenant fallback, already-member, failures and journal round-trip. app/src/traction.ts parses proof/step7_contract_run.log (17 receipts: 13 delegated agent + 4 owner approvals), derives 2 active DIDs, 6/5/6 verdicts and 6,852.01 credits consumed (3,900 delegated at the measured 300-credit rate + 2,952.01 owner self-calls from the tenant balance path 9,992,699.49 → 9,989,747.48), and renders /traction; the deterministic snapshot is proof/traction.json (pinned). No offline-mock receipts are counted.",
+      "claim": "Household onboarding for org-funded user DIDs (addOrganisationMember → fundAgent(fromOrg)) and the traction dashboard (unique DIDs × checks × credits) are implemented and tested offline; every number on the dashboard is derived from the recorded live run logs, not typed in.",
+      "detail": "app/src/onboarding.ts plans/executes the two org-admin calls with an idempotent journal (funded DIDs skipped, failed DIDs resume at the failed step) and an injectable transport; 9 tests cover order, base units, tenant fallback, already-member, failures and journal round-trip. app/src/traction.ts parses proof/step7_contract_run.log (17 receipts: 13 delegated agent + 4 owner approvals) and proof/step10_household2_run.log (5 delegated receipts from the second household agent DID), derives 3 active DIDs, 7/7/8 verdicts and 8,352.01 credits consumed (5,400 delegated = 18 × 300 at the measured rate + 2,952.01 owner self-calls from the tenant balance path 9,992,699.49 → 9,989,747.48), and renders /traction; the deterministic snapshot is proof/traction.json (pinned). No offline-mock receipts are counted.",
       "status": "verified",
       "evidence": ["app/src/onboarding.ts", "app/src/traction.ts", "app/tests/onboarding.test.ts", "app/tests/traction.test.ts", "proof/traction.json", "STEP9_ONBOARDING.md"],
       "reproduce": "node --import tsx --test app/tests/onboarding.test.ts app/tests/traction.test.ts · npm run traction · npm run dashboard → http://127.0.0.1:8787/traction"
@@ -152,7 +163,8 @@
     "The offline dashboard and this /judge page run on the TypeScript mock; only the live invoker path reaches the enclave. The mock is cross-checked against the Rust logic by the 40-step parity fixture — it is a test double, not a security boundary.",
     "forget resets the receipt chain inside the enclave, so the app clears its local receipt book after an erasure (export a snapshot first if the history is needed).",
     "The WASM sha256 bc45907e… is the digest of the recorded build on this host and matched the host-reported wasm_sha256 at registration; a rebuild on another host embeds different dependency paths and hashes differently.",
-    "Traction numbers (17 checks, 2 active DIDs, 6,852.01 credits) cover the recorded step-7 contract run only and are recomputed from proof/step7_contract_run.log + STEP7_CONTRACT.md; the live app smoke (6 receipts; 1,260.86 owner self-calls + 5 × 300 delegated = 2,760.86 credits) is recorded separately in proof/step8_live_smoke.log and not counted in /traction; offline-mock receipts are excluded.",
+    "Traction numbers (22 checks, 3 active DIDs, 8,352.01 credits) cover the two recorded live contract runs (proof/step7_contract_run.log + proof/step10_household2_run.log) and are recomputed from them + STEP7_CONTRACT.md; the live app smoke (6 receipts; 1,260.86 owner self-calls + 5 × 300 delegated = 2,760.86 credits) is recorded separately in proof/step8_live_smoke.log and not counted in /traction; offline-mock receipts are excluded.",
+    "Household 2 (did:t3n:7782ef2d…fc07) is an org-owned agent DID minted with createAgent — a third DID consuming credits — not a human user DID onboarded via addOrganisationMember (org balance 0; no second human DID available).",
     "Notification delivery is pluggable (Console/Memory today) — Telegram/push is not wired; multi-household routing UI is not built yet (the onboarding module + journal support multiple user DIDs)."
   ]
 }
