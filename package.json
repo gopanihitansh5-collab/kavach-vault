@@ -9,7 +9,8 @@
     "demo": "tsx app/src/demo.ts",
     "dashboard": "tsx app/src/demoServer.ts",
     "verify": "bash verify.sh",
-    "verify:receipts": "tsx receipts_check.ts"
+    "verify:receipts": "tsx receipts_check.ts",
+    "llms": "node scripts/build_llms.mjs"
   },
   "keywords": [],
   "author": "",

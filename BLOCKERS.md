@@ -49,3 +49,9 @@ Append-only. One line per blocked step, with what is needed to unblock.
 - 2026-12-18 02:58 UTC — **credits blocker unchanged** (tenant + agent 0): no live calls attempted.
   Only live proofs (monthly-limit BLOCK, invalid-input, grant-boundary refusal, after-forget check,
   live app smoke) and the submission writeup remain.
+- 2026-12-18 06:12 UTC — **DoraHacks BUIDL writeup drafted offline** (`SUBMISSION.md`, `llms-full.txt`
+  11 docs ~100 KB via `scripts/build_llms.mjs`); no live calls attempted. The submission-day
+  checklist is inside `SUBMISSION.md`: flip repo public, add LICENSE, upload the 2:48 video, verify
+  the rubric wording on the DoraHacks page, fill the `[SUBMIT: …]` placeholders, regenerate
+  `llms-full.txt`. Visibility posts still need Raj's per-message OK. Credits unchanged (tenant +
+  agent 0) — 4 live contract proofs + live app smoke wait on a top-up (~3–5k).

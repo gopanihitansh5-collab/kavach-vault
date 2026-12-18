@@ -1,0 +1,55 @@
+#!/usr/bin/env node
+// Build llms-full.txt — one flat context file for AI-assisted judges.
+// Concatenates the documents a reviewer needs, in reading order, from the repo as-is.
+// No network, no dependencies. Re-run after editing any source doc: npm run llms
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const files = [
+  ["README.md", "Project README"],
+  ["SUBMISSION.md", "DoraHacks BUIDL writeup (draft until submission day)"],
+  ["JUDGE.md", "Judge guide + everything-is-real proof table"],
+  ["ONBOARDING.md", "T3N onboarding record (identities, delegation, invoke proof)"],
+  ["STEP7_CONTRACT.md", "KavachVault 0.1.1 live contract proof (15 receipts)"],
+  ["STEP8_APP.md", "Kavach Voice app integration proof (offline)"],
+  ["contract/README.md", "Contract crate README"],
+  ["app/README.md", "App layer README"],
+  ["demo/README.md", "Demo video scene → source table"],
+  ["proof/manifest.json", "Machine-readable proof table + pinned sha256s"],
+  ["proof/verify_last.json", "Last ./verify.sh run"],
+];
+
+const parts = [];
+const missing = [];
+for (const [rel, title] of files) {
+  const path = resolve(root, rel);
+  if (!existsSync(path)) {
+    missing.push(rel);
+    continue;
+  }
+  const body = readFileSync(path, "utf8").trimEnd();
+  parts.push(`\n\n${"=".repeat(80)}\n## ${title} — ${rel}\n${"=".repeat(80)}\n\n${body}`);
+}
+
+const header = `# Pause — Kavach Family Vault · llms-full.txt
+One-file context for AI-assisted judges. Generated $(date -u +%Y-%m-%d) by scripts/build_llms.mjs
+from the repository files listed below; do not edit by hand.
+Product: a family payment policy sealed inside a T3N enclave — the payment agent can only ask
+check-payment and gets ALLOW | HOLD | BLOCK + reason codes + a hash-chained receipt.
+Start with JUDGE.md for the proof table; run ./verify.sh to recompute every pinned hash.
+Sections: ${files.map(([f]) => f).join(" · ")}`;
+
+// Deterministic timestamp: use the date embedded in proof/verify_last.json when present so the
+// output only changes when the sources change.
+let stamp = "undated";
+try {
+  const last = JSON.parse(readFileSync(resolve(root, "proof/verify_last.json"), "utf8"));
+  if (last && typeof last.finished_at === "string") stamp = last.finished_at;
+} catch {}
+const head = header.replace("$(date -u +%Y-%m-%d)", stamp.slice(0, 10)) + `\nLast verify run: ${stamp}\n`;
+
+const out = head + parts.join("") + "\n";
+writeFileSync(resolve(root, "llms-full.txt"), out);
+console.log(`llms-full.txt: ${files.length - missing.length} sections, ${out.length} chars` + (missing.length ? ` (missing: ${missing.join(", ")})` : ""));

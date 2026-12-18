@@ -1,0 +1,323 @@
+# Pause — the family payment policy the AI can ask, never read
+
+> **DoraHacks BUIDL "Details" copy** for the Terminal 3 Build+Scale Agent Micro Grant ·
+> drafted 2026-12-18 · deadline **2026-12-24 21:29 IST**.
+> Paste the sections below into the BUIDL form. Anything inside `[SUBMIT: …]` is a placeholder that
+> must be filled on submission day — nothing marked that way is claimed as done.
+> Proof source of truth: `JUDGE.md` + `proof/manifest.json` (12 claims: 4 live, 6 verified, 2 pending).
+
+---
+
+## Quick copy for the form fields
+
+| Field | Value |
+|---|---|
+| **Project name** | Pause — Kavach Family Vault |
+| **One-liner** | The AI can't see your money, your rules, or your family's safe word. It can only hear ALLOW, HOLD or BLOCK — and every verdict leaves a receipt. |
+| **Short description** | Pause seals a family's payment policy inside a T3N enclave. Before a transfer, the payment agent can only call `check-payment` and gets ALLOW \| HOLD \| BLOCK with reason codes and a hash-chained receipt. A HOLD needs the guardian's own DID to approve; the policy, payees, limits and safe word never leave the vault. Rust→WASM contract `pausevault` 0.1.1 (id 1315) is live on T3N testnet. |
+| **GitHub repo** | `https://github.com/gopanihitansh5-collab/kavach-vault` — currently private → **`[SUBMIT: make public, paste link]`** |
+| **Demo video (2:48, ≤ 3 min)** | `demo/pause-kavach-vault-demo.mp4` in the repo → **`[SUBMIT: upload URL]`** |
+| **Judges' guide** | `JUDGE.md` (in repo) · `llms-full.txt` (one-file context for AI reviewers) |
+| **Try it (no sign-up, offline)** | `npm run dashboard` → `http://127.0.0.1:8787/judge` |
+| **Hosted demo** | **`[SUBMIT: only if deployed — do not claim a live URL before it exists]`** |
+| **Tags** | ai · agent · payments · privacy · security · tee · t3n |
+
+**Link bar for the top of the BUIDL page:**
+Demo video `[SUBMIT: URL]` · Live repo `[SUBMIT: URL]` · Judges' guide `JUDGE.md` ·
+One-command verify `./verify.sh` · Try offline: `npm run dashboard` → `/judge`
+
+**Tracks:** T3 Build+Scale Agent Micro Grant (main track). `[SUBMIT: check the DoraHacks page for
+any special prizes / additional tracks and enter every eligible one.]`
+
+---
+
+## The problem
+
+It starts with a phone call. Someone claims to be from the police or a bank's fraud team and tells
+a retired teacher in Pune that her account is linked to a money-laundering case. She must move her
+fixed deposit to a "safe account" today, in instalments, and tell no one — not even her daughter.
+By the time the family finds out, the money is gone.
+
+What a family has today:
+
+1. A bank SMS after every transfer — too late.
+2. A promise to "call me before any big payment" — which fails exactly when someone is panicked
+   and being kept on the line.
+3. A voice assistant / payment agent that can be talked into initiating the transfer.
+4. No rule that holds when the human is under pressure, and no receipt proving who decided what.
+
+## Who it's for
+
+Adult children and guardians who help manage a parent's UPI/bank payments — and anyone who wants a
+hard rule between a payment request and their money, enforced by code instead of willpower.
+
+## What Pause does
+
+- **See:** A guardian seals a family policy **once** inside a T3N enclave: trusted payees, blocked
+  merchants, allowed categories, an auto-approve line, a hold line, a daily charge count, a monthly
+  cap and a hold TTL. Before any transfer, the payment agent asks the vault about that one payment.
+- **Act:** The contract answers `ALLOW`, `HOLD` or `BLOCK` with reason codes (e.g.
+  `merchant_blocked`, `amount_above_hold_limit`, `daily_limit_reached`, `monthly_limit_exceeded`).
+  A HOLD creates a pending approval that only the **guardian's own DID** can resolve — a delegated
+  agent passing `guardian_approved: true` is refused with `approval_requires_owner`.
+- **Confirm:** The guardian sees the pending payment (dashboard today; notifications are pluggable)
+  and approves the exact same payment; the owner self-call turns the hold into `ALLOW
+  guardian_approved`.
+- **Prove:** Every evaluated check appends a SHA-256 hash-chained receipt (`seq`, `prev`, `head`)
+  inside the enclave and returns it to the caller for offline verification. `forget` erases
+  everything (policy, ledgers, holds, markers, chain).
+
+**What this is not:** a bank, a wallet or a custodian. It never holds or moves money. It is the
+decision + receipt layer that sits before a UPI/bank transfer.
+
+## One journey (all from the recorded demo, 2:48)
+
+| Time | What happens | Source |
+|---|---|---|
+| 0:11 | Guardian seals a policy: auto-approve £15 · hold line £50 · monthly cap £250 · 5 charges/day · allowed categories & merchants · blocked merchants (`bet365`, `casino`) | offline dashboard → `MockVaultWorld` |
+| 0:24 | Agent asks about **£42 school fees** → **HOLD**, reason `guardian_approval_required`, receipt #1, guardian alert opens | same |
+| 0:36 | Guardian clicks **Approve payment** → owner self-call → **ALLOW `guardian_approved`**, receipt #2, chain verified | same |
+| 0:49 | Agent asks about **£120 groceries** → **BLOCK `amount_above_hold_limit`** | same |
+| 0:57 | Agent asks about **£9 at bet365** → **BLOCK `merchant_blocked`** | same |
+| 1:05 | Terminal: self-approval refused (`approval_requires_owner`), replay blocked (`duplicate_payment`), daily cap (`daily_limit_reached`) | real `app/src/demo.ts` stdout |
+| 1:14 | Terminal: 17 receipts, `forget` deleted 9 rows, `no_policy`, re-seal, `DEMO: ALL OK` | real `app/src/demo.ts` stdout |
+| 1:23 | Terminal: `./verify.sh` → 8 checks, `VERIFY: ALL OK` | real stdout |
+| 1:40 | `/judge` proof table: live rows, verified rows, rows labelled **PENDING CREDITS**, limits | rendered from `proof/manifest.json` |
+
+The demo policy is a GBP example (`contract/examples/policy.json`); amounts are integer minor units
+and the contract checks `currency` (`currency_mismatch`), so an INR household policy is a config
+change, not a code change.
+
+## Everything is real
+
+Machine-readable: `proof/manifest.json` (12 entries: **4 live on testnet · 6 verified offline ·
+2 pending credits**). Run `./verify.sh` to recompute every pin.
+
+| # | Feature | Status | Proof |
+|---|---|---|---|
+| 1 | Tenant, org **Kavach Labs**, org-owned agent **Kavach Guard** live on T3N testnet; agent acted for the tenant under delegation (`authorized:true, markers_sent:2, markers_unresolved:0, provider_status:200`) | **LIVE** (2026-12-17) | `ONBOARDING.md` |
+| 2 | **KavachVault 0.1.1** registered as `pausevault`, **contract_id 1315**; private `vault` map ACL `{only:[1315]}`; agent grant narrowed to `check-payment` v0.1.1 only | **LIVE** | `STEP7_CONTRACT.md`, `proof/step7_contract_run.log` |
+| 3 | Contract is a self-contained Rust→WASM component: **233,156 B**, sha256 `bc45907e…`; host-reported `wasm_sha256` matched; imports only tenant-context, logging, kv-store — **no HTTP** | **VERIFIED** | `contract/`, rebuild command below |
+| 4 | **25 native Rust tests**: every reason code, band boundary, hold lifecycle, daily/monthly cap, UTC rollover, caller rule, SHA-256 vectors, chain linkage + tamper | **VERIFIED** | `contract/tests/logic.rs` |
+| 5 | **15 live receipts** on contract 1315: ALLOW / HOLD / BLOCK with expected reasons; agent self-approval refused (`approval_requires_owner`); owner approve → ALLOW (`guardian_approved`); replay blocked (`duplicate_payment`); 6th daily charge blocked (`daily_limit_reached`); chain verified genesis → head `2dbffe70…` | **LIVE** | `proof/step7_contract_run.log`, `STEP7_CONTRACT.md`, `receipts.ts` |
+| 6 | `forget` erased the vault: **9 rows deleted**, `complete:true`; `status` → `has_policy:false, chain.seq:0` | **LIVE** | `proof/step7_contract_run.log` |
+| 7 | TS mock reproduces the Rust contract **byte-for-byte on a 40-step parity scenario** (15 reason codes, 3 verdicts, errors, forget, re-seal); fixture generated from the same `logic.rs` compiled into the WASM | **VERIFIED** | `app/tests/rust_parity.test.ts`, `contract/examples/simulate.rs` |
+| 8 | `KavachVaultApp` works end-to-end offline: check → HOLD alert → owner approve → ALLOW, receipt book + chain verify, **17-receipt** household story (6 ALLOW / 5 HOLD / 6 BLOCK), head `d48eecd1…`, `forget` deleted 9 | **VERIFIED** | `proof/step8_app_demo.log`, `STEP8_APP.md`, `app/src/vaultClient.ts` |
+| 9 | Offline demo server renders the guardian dashboard **and** the `/judge` proof pack from the same app code and artifacts on disk; `/judge` recomputes sha256 of every artifact at request time | **VERIFIED** | `app/src/demoServer.ts`, `app/src/judge.ts`, `/judge` |
+| 10 | **Demo video, 2:48** (16 scenes, 1280×720 H.264, sha256 `32b8f230…` pinned): recorded from real runs — dashboard hold → approve → 2 blocks, real `app/src/demo.ts` + `./verify.sh` stdout, `/judge` | **VERIFIED** | `demo/pause-kavach-vault-demo.mp4`, `demo/README.md`, `demo/record.mjs`, `demo/recording.json` |
+| 11 | Remaining live contract proofs: `monthly_limit_exceeded` BLOCK, invalid-input error, funded-agent grant-boundary refusal, after-forget check + re-provision — unit-tested only | **PENDING CREDITS** | `BLOCKERS.md`, `contract/tests/logic.rs` |
+| 12 | Live app path (`createLiveInvokers` → enclave) — implemented and unit-tested with fake transports, not yet run on testnet (smoke ≈ 1,650 cr, full story ≈ 4,800 cr) | **PENDING CREDITS** | `app/src/invokers.ts`, `app/tests/invokers.test.ts`, `STEP8_APP.md` |
+
+**Refusals shown live:** agent self-approval (`approval_requires_owner`), replay
+(`duplicate_payment`), blocked merchant (`merchant_blocked`), over hold-limit
+(`amount_above_hold_limit`), daily cap (`daily_limit_reached`) — rows 5 and 6 above.
+
+## Safe by construction
+
+- **No way out:** the WIT world imports only `host:tenant/tenant-context`, `logging` and `kv-store`.
+  There is no HTTP capability, so nothing stored in the vault can leave the enclave via this
+  contract.
+- **One reader/writer:** the private kv-store map `z:…32ed:vault` has ACL `{only:[1315]}` — the
+  contract is its only reader and writer.
+- **Least-privilege agent:** the payment agent's delegation is narrowed to
+  `pausevault::check-payment` 0.1.1 only. It cannot call `set-policy`, `status` or `forget`; a
+  write attempt as the agent was refused with 403 in the 0.1.0 proof (`STEP6_CONTRACT.md`).
+- **Approval belongs to the guardian:** a delegated caller passing `guardian_approved: true`
+  receives `HOLD approval_requires_owner` (live receipt); only the owner's self-call can approve
+  the exact held payment.
+- **Idempotency + caps in code, not in a prompt:** `payment_id` replay markers
+  (`duplicate_payment`), daily count, daily limit, monthly limit, hold TTL, blocked merchants and
+  allowed categories are all enforced inside the contract with UTC day/month rollover.
+- **Erasure is real:** `forget` deletes the policy, ledgers, holds, markers and chain (9 rows on
+  testnet) and reports `complete:true`.
+- **Tamper-evident receipts:** SHA-256 (implemented in-crate, no crypto dependency) hash chain
+  `seq → prev → head`; the TS verifier detects edits, gaps and chain restarts.
+- **No secrets in the repo:** API keys and runtime IDs live in `~/.hermes/secrets/` only; `.env*`
+  is git-ignored; the suite runs fully offline.
+
+## How it works
+
+**Principle: the agent asks, the contract decides, the receipt proves.**
+
+1. The guardian (owner DID) calls `set-policy` once; the policy is stored in the enclave's private
+   map.
+2. The payment/voice agent, holding a delegation for exactly one function, calls `check-payment`
+   with `{amount_cents, currency, merchant, category, payment_id?, guardian_approved?}`.
+3. The contract validates input (`invalid_payment`, `currency_mismatch`, …), applies the policy
+   bands and ledgers, and returns `{verdict, reasons[], payment_id, hold, receipt{seq, prev, head}}`.
+4. If the verdict is HOLD, the guardian is alerted; approving calls `check-payment` again as the
+   owner with `guardian_approved: true` for the same `payment_id`.
+5. Every evaluated check appends to the SHA-256 receipt chain; the receipt verifies offline
+   (`receipts.ts` / `KavachVaultApp.verify()`), and `status` exposes the chain head.
+
+```
+guardian (owner DID)                          voice / payment agent (delegated)
+  │ set-policy · status · forget ·             │ check-payment  (ONLY function it may call)
+  │ check-payment + guardian_approved:true     │
+  ▼                                             ▼
+┌──────────────────────────────────────────────────────────────────────────┐
+│ T3N enclave — contract z:…32ed:pausevault 0.1.1 (Rust → WASM, id 1315)   │
+│  pure logic in logic.rs · SHA-256 receipt chain (in-crate) · private     │
+│  kv-store map z:…:vault (readers/writers {only:[1315]}) · NO HTTP        │
+└──────────────────────────────────────────────────────────────────────────┘
+        ▲ live: createLiveInvokers()                     ▲ offline: MockVaultWorld
+        │ (unit-tested; waits on credits)               │ (40-step Rust parity fixture)
+        └─────────────── KavachVaultApp ────────────────┘
+                 checkPayment · approveHold · alerts · receipt book · verify()
+                          │
+            guardian dashboard `/` · judge pack `/judge` (demoServer.ts)
+```
+
+## How Pause meets the judging
+
+Weights as captured from the grant brief on 2026-12-17 (`~/hermes-work/dorahacks/T3_LANDSCAPE.md`)
+— `[SUBMIT: verify the exact wording on the DoraHacks page before pasting]`:
+
+- **Traction (80%) — T3 credits consumed across unique DIDs + dashboard proof.**
+  Live today (2026-12-18): one tenant, one organisation (**Kavach Labs**) and one org-owned agent
+  (**Kavach Guard**) on T3N testnet; the agent is delegated exactly one function
+  (`check-payment` on `pausevault` 0.1.1, contract_id 1315); the live scenario wrote **15
+  hash-chained receipts** covering ALLOW, HOLD, BLOCK, self-approval refusal, replay, daily cap and
+  `forget`, consuming the full test-credit balance (delegated call = 300 credits, owner self-call
+  ≈ 90 credits). Dashboard proof: the guardian dashboard and `/judge` are rendered from the same
+  app code and real artifacts, and `./verify.sh` re-checks every pinned hash. **Not there yet:**
+  household user DIDs funded through the org (`addOrganisationMember` + `fundAgent(fromOrg)`) —
+  that is the next increment and the metric this criterion scores. The org balance is 0 with no
+  self-service org top-up, so onboarding waits on the next T3 test-credit top-up (`BLOCKERS.md`).
+- **Visibility (20%) — X/TG, tag @terminal3io.**
+  In the repo today: the 2:48 demo video cut from real runs, `JUDGE.md`, the `/judge` console,
+  `llms-full.txt` and this writeup. At submission: an X thread and a post in the T3 developer group
+  tagging @terminal3io with the video and repo link. `[SUBMIT: paste post URLs once sent — posts
+  need Raj's per-message OK and are not claimed before they exist.]`
+
+## Verify it yourself
+
+```bash
+git clone <repo-url> && cd kavach-vault      # [SUBMIT: repo links work once public]
+npm ci && ./verify.sh
+# → VERIFY: ALL OK — 8 checks in ~77 s:
+#   ts-tests 31 passed · typecheck clean · rust-tests 25 passed · receipts-selftest
+#   offline-demo 17 receipts · rust-ts-parity 40/40 byte-identical · wasm-digest matches
+#   pinned-artifacts 8/8 sha256 match
+npm run dashboard                          # → http://127.0.0.1:8787/judge (offline, no sign-up)
+```
+
+Needs Node ≥ 22 and Rust 1.100.1 with `wasm32-wasip2` for the Rust checks (CI installs both).
+The full suite is offline: no network, no credits, no secrets.
+
+## Proof
+
+- **2026-12-17** — T3N onboarding: tenant + org **Kavach Labs** + org-owned agent **Kavach Guard**
+  (funded); member delegation; `invoke()` on `voicepay.authorize-payment` returned
+  `authorized:true, markers_sent:2, markers_unresolved:0, provider_status:200` (`ONBOARDING.md`).
+- **2026-12-17** — **KavachVault 0.1.1** built (WASM 233,156 B, sha256 `bc45907e…`) and registered
+  as `pausevault`, **contract_id 1315**; map ACL moved to 1315; agent grant narrowed; live 15-receipt
+  scenario incl. `approval_requires_owner`, `duplicate_payment`, `daily_limit_reached`, `forget`
+  → 9 rows deleted; chain verified genesis → head
+  `2dbffe70fd2e60a860d681bd09b0e925aab0d78fb283051470fd544b77609ac3`
+  (`STEP7_CONTRACT.md`, `proof/step7_contract_run.log`).
+- **2026-12-18** — app integration: 17-receipt offline household story (6 ALLOW / 5 HOLD / 6 BLOCK),
+  head `d48eecd1…`, `./verify.sh` → **VERIFY: ALL OK** (8 checks, 77.49 s) recorded in
+  `proof/verify_last.json`; 2:48 demo video recorded from real runs (`demo/…mp4`, sha256 `32b8f230…`
+  pinned in `proof/manifest.json` → 8 pinned artifacts).
+- **Tests:** 56 automated tests (31 TypeScript + 25 Rust) plus the receipt-verifier self-test;
+  GitHub Actions CI (`.github/workflows/ci.yml`) runs `./verify.sh` on every push/PR.
+
+## Built with Terminal 3
+
+- **T3N testnet primitives used end to end:** tenant; organisation; org-owned agent;
+  member delegation scoped to one contract function; TEE contract registry (`register()` →
+  `contract_id`, 0.1.0 → 0.1.1 upgrade); private kv-store map with reader/writer ACL;
+  `invoke()` (delegated, PII-DID-scoped) and `executeAndDecode()` (owner self-calls); `forget`
+  erasure; activity log.
+- **Stack:** Rust 1.100.1 → `wasm32-wasip2`, WIT world `z:kavach-vault@0.1.1`,
+  `@terminal3/t3n-sdk` 5.49.x, Node 26 + `tsx` + TypeScript; Playwright-core (headless Chromium)
+  + ffmpeg for the demo video.
+- **No LLM in the decision path:** the model/agent proposes; the contract decides; the receipt
+  proves.
+
+## Hackathon requirements
+
+- **Public repo with setup README:** `[SUBMIT: make `gopanihitansh5-collab/kavach-vault` public and
+  paste the link]` — README has the one-command verify and the live runbook.
+- **Demo video ≤ 3 min:** recorded, **2:48** (`demo/pause-kavach-vault-demo.mp4`) →
+  `[SUBMIT: upload URL]`.
+- **Built during the event:** first commit `cec1a85`, 2026-12-17 07:49 UTC — everything in this
+  repo was written inside the grant window. Prior context: the `voicepay.authorize-payment`
+  contract on the same testnet account (contract 517, 0.2.0) predates the entry and is only
+  referenced, not claimed (see `ONBOARDING.md`).
+- **AI tools used:** Hermes Agent (autonomous build loop — code, tests, docs, video assembly under
+  human-set milestones). No AI in the runtime decision path.
+- **Safety:** testnet only; no custody; no keys or secrets in the repo.
+
+## Feedback for Terminal 3 (from building on it, 17–18 Dec)
+
+- **Map ACL on contract upgrade:** registering `pausevault` 0.1.1 as a new contract id (1315) did
+  not move the private `vault` map ACL from 0.1.0 (1314); we rewrote `{only:[1315]}` by hand.
+  Auto-migration or a one-line note in the contract docs would save every team an hour.
+- **Credit economics:** a delegated agent `check-payment` cost **300 credits** vs ≈ **90** for an
+  owner self-call in our run; a 500-credit agent grant ran out after 15 checks mid-scenario. A
+  cost estimate or a low-balance warning before the call would make demos budgetable.
+- **Top-ups:** dropping a DID in the test-credit channel works, but it is manual, and a freshly
+  created org starts at 0 with no self-service top-up (a product gap other builders hit too —
+  `fundAgent(fromOrg)` needs something to fund from).
+- **WASM digest:** the host-reported `wasm_sha256` matched our build, but the sha256 is
+  build-host specific (dependency paths embedded); a documented reproducible-build recipe would
+  let judges rebuild and compare.
+- **Rate limits:** noted (T3 confirmed 18 Dec); our cadence is a handful of calls per run.
+- **Seen in the developer group, not hit by us:** SDK 5.44–5.47 TLS attestation errors; kv-store
+  key type ambiguity (string vs bytes); `getActivityLog` scope with two orgs.
+- **Upstream PRs:** none yet — planned: a docs PR noting the map-ACL move on contract
+  re-registration.
+
+## Scope notes / limits / what's next
+
+**Honest limits (also in `JUDGE.md`):**
+
+- **Credits = 0 on testnet**, so four contract proofs and the live app smoke are pending. They are
+  unit-tested; they are not claimed as live.
+- **Decline is local-only:** contract 0.1.1 has no on-chain decline; a declined hold stays HOLD for
+  the agent until its TTL expires (the app hides the alert).
+- **The offline dashboard and `/judge` run on the TypeScript mock.** Only `createLiveInvokers`
+  reaches the enclave. The mock is cross-checked byte-for-byte against the Rust logic on 40 steps —
+  it is a test double, not a security boundary.
+- **`forget` resets the enclave chain**, so the app clears its local receipt book after erasure.
+- **WASM sha256 `bc45907e…` is build-host specific**; it matched the host-reported digest at
+  registration.
+- **Notifications are pluggable (Console/Memory)**, not wired to Telegram/push; multi-household
+  routing and org-funded user DIDs are not built yet.
+
+**What's next (in order):**
+
+1. Top up ~3–5k credits → run the 4 pending live proofs (`step7_invoke.ts`) and the ~1,650-credit
+   live app smoke (`createLiveInvokers`).
+2. Household onboarding: org-funded user DIDs (`addOrganisationMember` + `fundAgent(fromOrg)`) +
+   a dashboard of unique DIDs × checks × credits.
+3. Hosted demo (read-only `/judge` + dashboard) and a WhatsApp/Telegram intake for "forward the
+   payment request".
+4. INR policy preset + family invite loop (two DIDs per household).
+
+---
+
+## Submission-day checklist (not part of the BUIDL copy — do these before / on 2026-12-24)
+
+- [ ] **Flip repo public** and confirm no secrets: `.env*` is ignored, runtime keys live only in
+      `~/.hermes/secrets/t3n_runtime.env` (never committed). Paste the repo URL above.
+- [ ] **Add a `LICENSE`** (MIT or Apache-2.0 — pick one) before publishing.
+- [ ] **Upload the demo video** (unlisted) and paste the URL; keep the sha256 pin in
+      `proof/manifest.json`.
+- [ ] **Verify the rubric wording/weights** on the DoraHacks page (we only have the 80/20 summary
+      captured 2026-12-17); update "How Pause meets the judging" and enter every eligible track /
+      special prize.
+- [ ] **After a credit top-up:** run the 4 remaining live proofs + live app smoke, update
+      `proof/manifest.json`, `JUDGE.md`, this file and `proof/judge_page.html`; re-run `./verify.sh`;
+      re-record the demo only if it will show live rows.
+- [ ] **Visibility posts** (X thread + T3 developer group, tag @terminal3io) — needs Raj's
+      per-message OK; paste URLs here once sent.
+- [ ] **Hosted demo:** deploy if time allows; otherwise the BUIDL copy says "try offline with
+      `npm run dashboard`" and never claims a hosted URL.
+- [ ] **Regenerate `llms-full.txt`** (`npm run llms`) after any of the above so the reviewer context
+      file matches the final repo (it includes this file — remove or resolve placeholders first).
+- [ ] **Naming note:** public name is **Pause**; `kavachvault.com` is an unrelated external
+      product (see `~/hermes-work/dorahacks/KAVACHVAULT_SITE_NOTE.md`) — do not link it and avoid
+      the "KavachVault" brand string in public copy.
