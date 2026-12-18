@@ -5,7 +5,9 @@
   "updated": "2026-12-18",
   "network": "T3N testnet",
   "pinned": {
-    "proof/step7_contract_run.log": "6f6ade489bda02814319489a7a87cd38915f33f97d5f272e63db8dc080b14d11",
+    "proof/step7_contract_run.log": "a4e6f7f03c4d517f4daa422f1f4e52f6026956b8590abeb297048b421ca76152",
+    "proof/step8_live_smoke.log": "445c3fcb6c3ddad911c645d4199dae0ed4bc29b292bb1d58959bc85bd8b251a1",
+    "proof/step8_live_smoke_state.json": "391e6f3093885c1a706e4ff36fb2c61cab8b41fa5a079cf79f8cb7d123b6c4f4",
     "proof/step8_app_demo.log": "358f67fea737ffe92329a1acc58eb9f0882d3107166101dc445dd5d1c1d25ddd",
     "proof/step8_app_state.json": "3d9335a6059597edb28f7f641f075afa29f60060f8b1ec83e7ca44c679bc792b",
     "proof/step8_dashboard.html": "3432faae2822c8cf6616e3eaff8a1947702fc94e097d5c2f9fc8e18856f5abd8",
@@ -14,7 +16,7 @@
     "app/tests/fixtures/parity_expected.json": "4842b850956006301ea20d25dde9cf6366c25c025a987ab5c96c045f65600163",
     "contract/target/wasm32-wasip2/release/kavach_vault.wasm": "bc45907ed9002244e5cdbc52e1816c949544eb95c2b794d395908c8c2c1bb711",
     "demo/pause-kavach-vault-demo.mp4": "32b8f230e8f4841fbe282f56327e7423ab23b72b7c4cbaff6f257d9f7beaeba8",
-    "proof/traction.json": "745f325a143c067151d9781a624b45657797c5388d5adab581dbe3a664f9b7a3"
+    "proof/traction.json": "7fb5b25b797cb2caefe016e66c36e4a1c301faf80e07f638edac03a0f60e7d98"
   },
   "entries": [
     {
@@ -56,8 +58,8 @@
     {
       "id": "live-verdicts-chain",
       "area": "T3N testnet",
-      "claim": "15 live receipts on contract 1315: ALLOW / HOLD / BLOCK with the expected reason codes, agent self-approval refused, owner approval turned a hold into ALLOW, replay blocked, daily cap enforced — chain verified from genesis.",
-      "detail": "seq 1–15, head 2dbffe70fd2e60a8… matches status.chain.head. Agent p-2 with guardian_approved:true → HOLD approval_requires_owner; owner self-call → ALLOW guardian_approved; p-2 replay → BLOCK duplicate_payment; 6th charge in a day → BLOCK daily_limit_reached; spend 15,100 / 5 txns / day count 5.",
+      "claim": "17 live receipts on contract 1315: ALLOW / HOLD / BLOCK with the expected reason codes, agent self-approval refused, owner approval turned a hold into ALLOW, replay blocked, daily cap and monthly cap enforced — chain verified from genesis.",
+      "detail": "2026-12-18 run, seq 1–17, head bc0a854f0b0d132e… matches status.chain.head. Agent p-2 with guardian_approved:true → HOLD approval_requires_owner; owner self-call → ALLOW guardian_approved; p-2 replay → BLOCK duplicate_payment; 6th charge in a day → BLOCK daily_limit_reached; owner approves p-11 → ALLOW; p-12 → BLOCK monthly_limit_exceeded; spend 20,100 / 6 txns / day count 6 / monthly remaining 4,900.",
       "status": "live",
       "evidence": ["proof/step7_contract_run.log", "STEP7_CONTRACT.md", "receipts.ts"],
       "reproduce": "npx tsx receipts_check.ts  (verifier self-test); full replay: npx tsx step7_invoke.ts (spends credits)"
@@ -65,8 +67,8 @@
     {
       "id": "live-forget",
       "area": "T3N testnet",
-      "claim": "forget erased the vault from the enclave: 9 rows deleted, complete:true, status returned an empty vault (has_policy:false, chain.seq:0).",
-      "detail": "Rows deleted: policy + chain meta + monthly ledger + 6 executed markers. The run started with forget → empty status and ended with forget → deleted:9, complete:true.",
+      "claim": "forget erased the vault from the enclave: 9 rows deleted, complete:true, status returned an empty vault (has_policy:false, chain.seq:0); an agent check then returned BLOCK no_policy and the owner re-provisioned the policy.",
+      "detail": "Rows deleted: policy + chain meta + monthly ledger + 6 executed markers. Run flow: reset forget deleted 0 (already empty) → full scenario → forget deleted 9 → status empty → agent p-99 BLOCK no_policy (no receipt) → owner set-policy policy_set:true → final status has_policy:true, chain.seq:0.",
       "status": "live",
       "evidence": ["proof/step7_contract_run.log", "STEP7_CONTRACT.md"],
       "reproduce": "grep -n -A2 'forget' proof/step7_contract_run.log"
@@ -99,22 +101,22 @@
       "reproduce": "npm run dashboard → http://127.0.0.1:8787/judge"
     },
     {
-      "id": "live-contract-proofs-pending",
+      "id": "live-contract-proofs",
       "area": "T3N testnet",
-      "claim": "Four remaining live contract proofs are implemented and unit-tested but have not run on testnet because credits are 0.",
-      "detail": "monthly_limit_exceeded live BLOCK, invalid-input error path, funded-agent grant-boundary refusal (403 function_not_delegated), after-forget check + re-provision. Unit tests cover all four; the 15-receipt live run stopped when the agent balance reached 0.",
-      "status": "pending",
-      "evidence": ["BLOCKERS.md", "STEP7_CONTRACT.md", "contract/tests/logic.rs"],
-      "reproduce": "after top-up: npx tsx step7_invoke.ts  (budget in BLOCKERS.md)"
+      "claim": "The four remaining contract proofs ran live on 2026-12-18: monthly_limit_exceeded BLOCK, invalid-input refusal (HTTP 400), funded-agent grant-boundary refusal (HTTP 403 for set-policy and forget), after-forget BLOCK no_policy + re-provision.",
+      "detail": "p-12 → BLOCK monthly_limit_exceeded after 20,100 spent; amount_cents:0 → HTTP 400 (native tests assert `invalid payment: amount_cents must be between 1 and 1000000000000`); agent set-policy / forget → HTTP 403 with a funded agent; after forget status empty, agent p-99 → BLOCK no_policy (no receipt); owner set-policy → policy_set:true, chain.seq:0. Runner ended EXPECTATIONS: ALL OK.",
+      "status": "live",
+      "evidence": ["proof/step7_contract_run.log", "STEP7_CONTRACT.md", "contract/tests/logic.rs"],
+      "reproduce": "npx tsx step7_invoke.ts  (spends credits; 17 receipts expected)"
     },
     {
-      "id": "live-app-smoke-pending",
+      "id": "live-app-smoke",
       "area": "Kavach Voice app",
-      "claim": "The live app path (createLiveInvokers → T3N enclave) is implemented and unit-tested with fake transports, but has not been executed against testnet.",
-      "detail": "Smoke ≈ 1,650 credits; full 17-receipt story ≈ 4,800 credits. createLiveInvokers maps owner calls to executeAndDecode and agent checks to stateless invoke() with pii_did; error normalisation for insufficient_credit / function_not_delegated / invalid_payment is unit-tested.",
-      "status": "pending",
-      "evidence": ["BLOCKERS.md", "STEP8_APP.md", "app/src/invokers.ts", "app/tests/invokers.test.ts"],
-      "reproduce": "after top-up: STEP8_APP.md § Live run plan"
+      "claim": "The live app path works end-to-end on testnet: KavachVaultApp → createLiveInvokers → contract 1315, 6 live receipts, guardian HOLD alert, owner approveHold → ALLOW, replay BLOCK, chain verified, forget deleted 5, re-provisioned.",
+      "detail": "app/src/live_smoke.ts (2026-12-18): set-policy → agent ALLOW smoke-1 (1250) → agent HOLD smoke-2 (4200, alert notified 1x) → agent self-approve → HOLD approval_requires_owner (alert self_approve=1) → agent BLOCK smoke-3 (12000, amount_above_hold_limit) → owner approveHold smoke-2 → ALLOW guardian_approved → agent replay → BLOCK duplicate_payment. 6 receipts, chain verified head 55ec8546a002fbfd…, spend 5,450 / 2 txns, forget complete deleted 5, status empty, set-policy re-provisioned. Result: LIVE SMOKE: ALL OK.",
+      "status": "live",
+      "evidence": ["proof/step8_live_smoke.log", "proof/step8_live_smoke_state.json", "STEP8_APP.md", "app/src/live_smoke.ts", "app/src/invokers.ts"],
+      "reproduce": "set -a; . ~/.hermes/secrets/master.env; set +a; npx tsx app/src/live_smoke.ts  (spends credits)"
     },
     {
       "id": "demo-video",
@@ -129,7 +131,7 @@
       "id": "onboarding-traction",
       "area": "Traction",
       "claim": "Household onboarding for org-funded user DIDs (addOrganisationMember → fundAgent(fromOrg)) and the traction dashboard (unique DIDs × checks × credits) are implemented and tested offline; every number on the dashboard is derived from the recorded live run log, not typed in.",
-      "detail": "app/src/onboarding.ts plans/executes the two org-admin calls with an idempotent journal (funded DIDs skipped, failed DIDs resume at the failed step) and an injectable transport; 9 tests cover order, base units, tenant fallback, already-member, failures and journal round-trip. app/src/traction.ts parses proof/step7_contract_run.log (15 receipts: 11 delegated agent + 4 owner approvals), derives 2 active DIDs, 5/5/5 verdicts and 5,921.93 credits consumed (3,300 exact agent + 2,621.93 owner phase remainder), and renders /traction; the deterministic snapshot is proof/traction.json (pinned). No offline-mock receipts are counted.",
+      "detail": "app/src/onboarding.ts plans/executes the two org-admin calls with an idempotent journal (funded DIDs skipped, failed DIDs resume at the failed step) and an injectable transport; 9 tests cover order, base units, tenant fallback, already-member, failures and journal round-trip. app/src/traction.ts parses proof/step7_contract_run.log (17 receipts: 13 delegated agent + 4 owner approvals), derives 2 active DIDs, 6/5/6 verdicts and 6,852.01 credits consumed (3,900 delegated at the measured 300-credit rate + 2,952.01 owner self-calls from the tenant balance path 9,992,699.49 → 9,989,747.48), and renders /traction; the deterministic snapshot is proof/traction.json (pinned). No offline-mock receipts are counted.",
       "status": "verified",
       "evidence": ["app/src/onboarding.ts", "app/src/traction.ts", "app/tests/onboarding.test.ts", "app/tests/traction.test.ts", "proof/traction.json", "STEP9_ONBOARDING.md"],
       "reproduce": "node --import tsx --test app/tests/onboarding.test.ts app/tests/traction.test.ts · npm run traction · npm run dashboard → http://127.0.0.1:8787/traction"
@@ -137,20 +139,20 @@
     {
       "id": "live-user-dids-pending",
       "area": "Traction",
-      "claim": "Org-funded user DIDs have not been onboarded on testnet: the organisation balance is 0 and only a cluster operator can top an org up.",
-      "detail": "onboard_user.ts defaults to a dry run (prints the exact two-call plan, no network); after a top-up it runs addOrganisationMember(orgDid, userDid) then fundAgent(userDid, toBaseUnits(credits), {fromOrg: orgDid}) per household member and records each step in proof/onboarding_journal.json. A tenant-balance fallback (no fromOrg) exists for when the tenant is topped up first. No live call was made while credits are 0.",
+      "claim": "Org-funded user DIDs have not been onboarded on testnet: the organisation balance is still 0 and only a cluster operator can top an org up (the tenant is now funded, so the --source tenant fallback can be exercised once a household DID exists).",
+      "detail": "onboard_user.ts defaults to a dry run (prints the exact two-call plan, no network); --live runs addOrganisationMember(orgDid, userDid) then fundAgent(userDid, toBaseUnits(credits), {fromOrg: orgDid}) per household member, or the --source tenant fallback (no fromOrg), and records each step in proof/onboarding_journal.json. No live onboarding call was made: org balance 0 and no second human DID is available on this box.",
       "status": "pending",
       "evidence": ["BLOCKERS.md", "STEP9_ONBOARDING.md", "onboard_user.ts"],
       "reproduce": "after top-up: npx tsx onboard_user.ts --did did:t3n:<40hex> --label Amma --credits 3000 --live"
     }
   ],
   "limits": [
-    "Testnet credits for the tenant, org and agent are 0, so the live app smoke (KavachVaultApp → createLiveInvokers → enclave contract 1315), four remaining contract proofs and org-funded user-DID onboarding have not been executed live. They are unit-tested and listed as pending.",
+    "The tenant balance was reset/top-upped to ~10M testnet credits on 2026-12-18, so the contract proofs and live app smoke ran; the org balance is still 0 and no household user DID has been onboarded live (onboard_user.ts remains dry-run tested only).",
     "Decline is local-only: contract 0.1.1 has no on-chain decline, so a declined hold stays HOLD for the agent until it expires (the app hides the alert).",
     "The offline dashboard and this /judge page run on the TypeScript mock; only the live invoker path reaches the enclave. The mock is cross-checked against the Rust logic by the 40-step parity fixture — it is a test double, not a security boundary.",
     "forget resets the receipt chain inside the enclave, so the app clears its local receipt book after an erasure (export a snapshot first if the history is needed).",
     "The WASM sha256 bc45907e… is the digest of the recorded build on this host and matched the host-reported wasm_sha256 at registration; a rebuild on another host embeds different dependency paths and hashes differently.",
-    "Traction numbers (15 checks, 2 active DIDs, 5,921.93 credits) cover the recorded step-7 run only and are recomputed from proof/step7_contract_run.log + STEP7_CONTRACT.md; the owner 2,621.93 is a phase remainder (5,921.93 − 3,300), and offline-mock receipts are excluded.",
+    "Traction numbers (17 checks, 2 active DIDs, 6,852.01 credits) cover the recorded step-7 contract run only and are recomputed from proof/step7_contract_run.log + STEP7_CONTRACT.md; the live app smoke (6 receipts; 1,260.86 owner self-calls + 5 × 300 delegated = 2,760.86 credits) is recorded separately in proof/step8_live_smoke.log and not counted in /traction; offline-mock receipts are excluded.",
     "Notification delivery is pluggable (Console/Memory today) — Telegram/push is not wired; multi-household routing UI is not built yet (the onboarding module + journal support multiple user DIDs)."
   ]
 }

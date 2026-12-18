@@ -23,20 +23,20 @@
     }
   },
   "receipts": {
-    "total": 15,
-    "agent": 11,
+    "total": 17,
+    "agent": 13,
     "owner": 4,
-    "allow": 5,
+    "allow": 6,
     "hold": 5,
-    "block": 5
+    "block": 6
   },
   "credits": {
-    "total_consumed": 5921.93,
-    "agent_delegated": 3300,
-    "owner_self_calls": 2621.93,
+    "total_consumed": 6852.01,
+    "agent_delegated": 3900,
+    "owner_self_calls": 2952.01,
     "per_delegated_check": 300,
     "owner_call_measured": 90.13,
-    "derivation": "3300 delegated (11 × 300) + 2621.93 owner self-calls observed (balance path 5,921.93 → 0 after moving 3,300 to the agent) = 5921.93 credits consumed in the recorded 0.1.1 scenario phase"
+    "derivation": "3900 delegated (13 × 300) + 2952.01 owner self-calls observed (tenant balance path 9,992,699.49 → 9,989,747.48 in the 2026-12-18 run) = 6852.01 credits consumed in the recorded 0.1.1 live scenario"
   },
   "unique_dids": {
     "provisioned": 3,
@@ -52,13 +52,13 @@
       "label": "Kavach household — tenant / guardian owner",
       "role": "Household owner (self-calls: set-policy, approvals, status, forget)",
       "checks": 4,
-      "allow": 3,
-      "hold": 1,
+      "allow": 4,
+      "hold": 0,
       "block": 0,
-      "credits": 2621.93,
-      "credits_note": "owner self-calls in the recorded 0.1.1 phase (incl. set-policy, status, forget); balance path 5,921.93 → 0 after 3,300 moved to the agent",
+      "credits": 2952.01,
+      "credits_note": "owner self-calls in the recorded 2026-12-18 run (set-policy ×3, approvals ×4, status ×4, forget ×2); tenant balance 9,992,699.49 → 9,989,747.48",
       "status": "live",
-      "note": "receipts seq 7, 11, 13, 15 — owner approvals (3 ALLOW, 1 HOLD awaiting approval)"
+      "note": "receipts seq 7, 11, 13, 16 — owner approvals (4 ALLOW)"
     },
     {
       "did": "did:t3n:77b06d5c9042d79671334a8d16bd1876b443b566",
@@ -66,14 +66,14 @@
       "kind": "agent",
       "label": "Kavach Guard — org-owned payment agent",
       "role": "Delegated check-payment only (pausevault 0.1.1)",
-      "checks": 11,
+      "checks": 13,
       "allow": 2,
-      "hold": 4,
-      "block": 5,
-      "credits": 3300,
-      "credits_note": "11 delegated check-payment calls × 300 credits; agent balance 3,300 → 0",
+      "hold": 5,
+      "block": 6,
+      "credits": 3900,
+      "credits_note": "13 delegated check-payment calls × 300 credits (rate measured exact 2026-12-17: 3,300 → 0 over 11 calls); agent funded 7,000 for the run",
       "status": "live",
-      "note": "receipts seq 1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 14 — ALLOW / HOLD / BLOCK incl. approval_requires_owner, duplicate_payment, daily_limit_reached"
+      "note": "receipts seq 1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 14, 15, 17 — ALLOW / HOLD / BLOCK incl. approval_requires_owner, duplicate_payment, daily_limit_reached, monthly_limit_exceeded"
     },
     {
       "did": "did:t3n:ae0f49e27d2c05bbf02c7685d160db02087eadc5",

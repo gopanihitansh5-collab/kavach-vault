@@ -1,14 +1,15 @@
-# Step 8 — Kavach Voice app integration (offline, tested; live pending credits)
+# Step 8 — Kavach Voice app integration (offline + LIVE smoke on 2026-12-18)
 
-Date: 2026-12-17 (UTC). No secrets in this file. Offline only — no T3N calls were made in this step
-(testnet credits are 0, see `BLOCKERS.md`).
+Date: 2026-12-17 (UTC); live smoke added 2026-12-18. No secrets in this file.
 
-**Status: built and tested offline.** (Step 9 added the judge pack and 4 more tests — suite now 31; see `JUDGE.md`.) The app layer wraps `check-payment` end-to-end: verdict →
+**Status: built and tested offline; live app smoke PASSED on testnet (`LIVE SMOKE: ALL OK`).**
+The app layer wraps `check-payment` end-to-end: verdict →
 guardian alert on HOLD → owner approval (owner self-call with `guardian_approved: true`) → receipt
-book with SHA-256 chain verification → guardian dashboard. 27 TypeScript tests pass, `tsc` is
+book with SHA-256 chain verification → guardian dashboard. 47 TypeScript tests pass (31 at Step 8 + 16 added in Step 9), `tsc` is
 clean, the Rust crate's 25 tests still pass, and the TypeScript mock of the contract matches the
-Rust logic byte-for-byte on a 40-step parity scenario. The live invokers are implemented and
-unit-tested with fake transports; the first live run waits on credits.
+Rust logic byte-for-byte on a 40-step parity scenario. On 2026-12-18 `app/src/live_smoke.ts` ran
+the same workflow through `createLiveInvokers` against contract 1315 — 6 real receipts, chain
+verified, `forget` deleted 5, re-provisioned (see "Live app smoke" below).
 
 ## What was built (`app/`)
 
@@ -18,6 +19,7 @@ unit-tested with fake transports; the first live run waits on credits.
 | Types | `src/types.ts` | Policy, payment, receipt, alert, status, invoker interface, `VaultError` |
 | Mock contract | `src/mockVault.ts` | In-memory TS port of `contract/src/{lib,logic}.rs`; role-scoped invokers (agent = `check-payment` only) |
 | Live invokers | `src/invokers.ts` | Owner via `t3n.executeAndDecode`; agent via stateless `invoke()` with `pii_did` + agent key; error normalisation (`insufficient_credit`, `function_not_delegated`, `invalid_payment`…) |
+| Live smoke | `src/live_smoke.ts` | Real testnet run of `KavachVaultApp` via `createLiveInvokers`: set-policy → ALLOW → HOLD alert → self-approve refused → BLOCK → approveHold → replay BLOCK → status → forget → re-provision; writes `proof/step8_live_smoke.*` |
 | Guardian alerts | `src/notifiers.ts`, `vaultClient.ts` | `GuardianAlert` lifecycle (`pending → approved / declined / blocked / expired`), one notification per hold window, self-approval attempts recorded |
 | Dashboard | `src/dashboard.ts` | Model + self-contained HTML: pending holds with Approve/Decline, sealed-policy card, monthly ledger, chain card, verdict/receipt feed, quick-check presets |
 | Demo server | `src/demoServer.ts` | `node:http` server (offline mock) with `/`, `/api/state`, `/api/check`, `/api/approve`, `/api/dismiss`, `/api/reset`, `/api/set-policy` |
@@ -127,18 +129,43 @@ card (seq, head, verification), verdict/receipt feed, an agent-check form + one-
 (ALLOW / HOLD / BLOCK above limit / BLOCK merchant), and a reset button. The same renderer takes a
 live-backed `KavachVaultApp` once credits return (`mode: "live"`).
 
-## Live run plan when credits return
+## Live app smoke (run 2026-12-18, `proof/step8_live_smoke.log`)
 
-1. Top up tenant + agent (see `BLOCKERS.md`).
+`PATH=… npx tsx app/src/live_smoke.ts` (tenant session + agent API key from the vault; contract
+`z:…32ed:pausevault` v0.1.1). Result **`LIVE SMOKE: ALL OK`**:
+
+| # | Step | Result |
+|---|---|---|
+| 1 | status before | `has_policy=true spent_cents=0 chain.seq=0` (policy re-provisioned by step 7) |
+| 2 | owner `setPolicy(policy)` | `{policy_set:true}` |
+| 3 | agent check `smoke-1` tesco groceries 1,250 | **ALLOW** `auto_approve` — receipt seq 1 |
+| 4 | agent check `smoke-2` school-fees education 4,200 | **HOLD** `guardian_approval_required` — seq 2, alert pending, guardian notified 1× |
+| 5 | agent repeats `smoke-2` with `guardian_approved:true` | **HOLD** + `approval_requires_owner` — seq 3, alert `self_approve=1` |
+| 6 | agent check `smoke-3` tesco groceries 12,000 | **BLOCK** `amount_above_hold_limit` — seq 4 |
+| 7 | guardian `approveHold("smoke-2")` (owner `check-payment`) | **ALLOW** `guardian_approved` — seq 5, alert approved |
+| 8 | agent replays `smoke-2` | **BLOCK** `duplicate_payment` — seq 6 |
+| 9 | owner `status` | `spent_cents=5450 txn_count=2 day_txn_count=2 monthly_remaining_cents=19550 chain.seq=6` head `55ec8546a002fbfd…` |
+| 10 | app `verify()` | **VERIFIED** — 6 receipts, head `55ec8546a002fbfd6bf65273b06fa881ec865ecf66151c36cfc681b7f8325105` (also saved in `proof/step8_live_smoke_state.json`) |
+| 11 | owner `forget()` | `{complete:true, deleted:5}`; local receipt book cleared |
+| 12 | owner `status` | `has_policy=false spent_cents=0 chain.seq=0` |
+| 13 | owner `setPolicy(policy)` | `{policy_set:true}`; status `has_policy=true, monthly_remaining_cents=25000, chain.seq=0` |
+
+Cost: **2,760.86 credits** — 5 delegated checks × 300 = 1,500 + owner self-calls 1,260.86
+(tenant balance 9,987,747.48 → 9,986,486.61). The earlier estimate in the plan below was ~1,650.
+
+## Original live run plan (now executed)
+
+1. Top up tenant + agent (see `BLOCKERS.md`). ✅ (tenant reset/top-up 2026-12-18; agent funded 7,000 + 2,000)
 2. Finish the pending 0.1.1 contract proofs in `STEP7_CONTRACT.md` (17-receipt scenario,
-   funded-agent grant-boundary refusal, after-forget check).
+   funded-agent grant-boundary refusal, after-forget check). ✅ (all live, `EXPECTATIONS: ALL OK`)
 3. Run the app smoke **live** through `createLiveInvokers` (no mock):
    `set-policy` (owner 90 cr) → 3 agent checks (ALLOW, HOLD, BLOCK; 3 × 300 = 900 cr) →
    `approveHold` (owner 90 cr) → replay check (agent 300 cr) → `status` (owner 90 cr) →
    `forget` (owner 90 cr) ≈ **1,650 credits**. The full 17-receipt scenario via the app is
-   ≈ 13 agent calls (3,900) + ≈ 10 owner calls (900) ≈ **4,800 credits**.
+   ≈ 13 agent calls (3,900) + ≈ 10 owner calls (900) ≈ **4,800 credits**. ✅ (actual: 2,760.86 cr)
 4. Point the dashboard at the live app and record one real HOLD → approve → ALLOW sequence with
-   the explorer/activity-log lines for the proof pack.
+   the explorer/activity-log lines for the proof pack. ⬜ (optional: the smoke log already records
+   the real HOLD → approve → ALLOW; the dashboard demo server runs the offline mock)
 
 ## Honest limits
 
@@ -152,4 +179,5 @@ live-backed `KavachVaultApp` once credits return (`mode: "live"`).
 - **Holds without `payment_id`** get minted `hold-N`; ALLOW/BLOCK without `payment_id` cannot be
   replay-blocked (contract behaviour, mirrored).
 - **Not wired yet**: Telegram/push notifications (Console/Memory only), multi-household routing
-  (one member per app instance in the demo), and user onboarding via org-funded DIDs.
+  (one member per app instance in the demo), and live user onboarding via org-funded DIDs (org
+  balance 0; the module/CLI is dry-run tested only).

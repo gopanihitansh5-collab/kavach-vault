@@ -19,7 +19,7 @@ two `VaultInvoker`s: the **owner** (guardian self-calls) and the **agent** (dele
 
 | Backend | Invoker | When |
 |---|---|---|
-| T3N enclave contract 1315 | `createLiveInvokers(...)` (`src/invokers.ts`) | live testnet (needs credits) |
+| T3N enclave contract 1315 | `createLiveInvokers(...)` (`src/invokers.ts`) | live testnet — proven by `src/live_smoke.ts` (6 receipts, 2026-12-18) |
 | In-memory TS port of the contract | `MockVaultWorld` (`src/mockVault.ts`) | tests, offline demo, `/judge` page |
 
 The mock is a test double, not a security boundary. Its replies are checked byte-for-byte against
@@ -42,6 +42,7 @@ the Rust contract logic by `tests/rust_parity.test.ts` using
 | `src/demoServer.ts` | `node:http` server for the offline dashboard + judge pack + traction (`/`, `/judge`, `/api/judge`, `/traction`, `/api/traction`, `/api/state`, `/api/check`, `/api/approve`, `/api/dismiss`, `/api/reset`, `/api/set-policy`, read-only `/proof/<name>`) |
 | `src/judge.ts` | Judge proof pack: reads `proof/manifest.json` + `proof/verify_last.json`, recomputes artifact sha256, renders `/judge` |
 | `src/demo.ts` | 17-receipt offline household story → writes `proof/step8_*` |
+| `src/live_smoke.ts` | LIVE testnet smoke of `KavachVaultApp` via `createLiveInvokers` → writes `proof/step8_live_smoke.{log,json}` (spends credits) |
 | `src/clock.ts` | `ManualClock` for deterministic tests/demos |
 | `tests/` | 47 `node:test` tests (mock, workflow, dashboard server, invokers, Rust parity, judge pack, onboarding, traction) + fixtures |
 
@@ -55,6 +56,8 @@ npm run typecheck         # tsc -p tsconfig.json
 npm run demo              # offline 17-receipt scenario → proof/step8_*
 npm run dashboard         # offline guardian dashboard on http://127.0.0.1:8787 (/judge · /traction)
 npm run traction          # rebuild proof/traction.json from proof/step7_contract_run.log
+set -a; . ~/.hermes/secrets/master.env; set +a
+npx tsx app/src/live_smoke.ts   # LIVE smoke against testnet contract 1315 (spends credits)
 npx tsx onboard_user.ts --did did:t3n:<40hex> --credits 3000   # dry-run onboarding plan (add --live after top-up)
 ```
 
@@ -89,13 +92,14 @@ agent before the run (`fund_agent.ts`).
   design. (Export/snapshot first if you need the history.)
 - **Holds are keyed by `payment_id`.** A HOLD with no `payment_id` gets a minted `hold-N`; an
   ALLOW/BLOCK without `payment_id` cannot be idempotency-blocked (same as the contract).
-- **The offline dashboard runs on the mock.** The live path is implemented and unit-tested with
-  fake transports, but it has not been run live because tenant + agent credits are 0
-  (`../BLOCKERS.md`).
+- **The offline dashboard runs on the mock.** The live path is proven by `src/live_smoke.ts`
+  (6 real receipts through `KavachVaultApp` + `createLiveInvokers`, `LIVE SMOKE: ALL OK`); the
+  dashboard demo server itself still runs the mock.
 - **Notification delivery is pluggable, not wired** — Console/Memory today; a Telegram bot needs
-  Raj's per-message approval and is deferred to the live step.
+  Raj's per-message approval and is deferred.
 - **User-DID onboarding is offline-tested only.** `src/onboarding.ts` + `onboard_user.ts` implement
   the org-funded flow (`addOrganisationMember` → `fundAgent(fromOrg)`), but no user DID has been
-  onboarded on testnet: the org balance is 0 (`../STEP9_ONBOARDING.md`, `../BLOCKERS.md`).
-- **`/traction` covers the recorded step-7 run only** (2 active DIDs, 15 checks, 5,921.93 credits)
+  onboarded on testnet: the org balance is 0 and there is no second human DID on this box
+  (`../STEP9_ONBOARDING.md`, `../BLOCKERS.md`).
+- **`/traction` covers the recorded step-7 run only** (2 active DIDs, 17 checks, 6,852.01 credits)
   and excludes offline-mock receipts; see `../STEP9_ONBOARDING.md` for the derivation.

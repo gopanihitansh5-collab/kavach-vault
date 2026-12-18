@@ -74,3 +74,18 @@ Append-only. One line per blocked step, with what is needed to unblock.
   `set -a; . ~/.hermes/secrets/master.env; set +a; GIT_ASKPASS=~/.hermes/secrets/git_askpass.sh
   GIT_TERMINAL_PROMPT=0 git push origin main` the push succeeds. Working tree clean, `main` ==
   `origin/main`.
+- 2026-12-18 13:25 UTC — **CREDITS UNBLOCKED; live proofs + live app smoke completed.** The tenant
+  balance was back at ~10M credits (reset/top-up). Agent funded 7,000 (ledger seq 34779) + 2,000
+  (seq 34852). `step7_invoke.ts` ran the full scenario: **17 receipts**, chain verified head
+  `bc0a854f0b0d132e…`, `monthly_limit_exceeded` BLOCK, invalid-input HTTP 400, funded-agent 403
+  refusals (`set-policy`, `forget`), after-forget BLOCK `no_policy` + re-provision —
+  **`EXPECTATIONS: ALL OK`**. `app/src/live_smoke.ts` ran `KavachVaultApp` → `createLiveInvokers`:
+  **6 live receipts**, head `55ec8546a002fbfd…`, `forget` deleted 5, re-provisioned —
+  **`LIVE SMOKE: ALL OK`**. Spend: 6,852.01 (step-7) + 2,760.86 (smoke). Proof: `proof/step7_contract_run.log`
+  (re-pinned), `proof/step8_live_smoke.{log,json}` (pinned), `proof/traction.json` regenerated
+  (2 active DIDs, 17 checks, 6/5/6, 6,852.01 credits; re-pinned), manifest 14 claims
+  (6 live / 7 verified / 1 pending), 12 pinned artifacts; `./verify.sh` → VERIFY: ALL OK (8 checks,
+  59.8 s). **Still open:** live user-DID onboarding — org balance is still 0 and there is no second
+  human DID on this box (the tenant is now funded, so `onboard_user.ts --live --source tenant` can
+  fund a member once a DID exists); submission-day items (repo public, video upload, `[SUBMIT: …]`,
+  visibility posts need Raj's OK).

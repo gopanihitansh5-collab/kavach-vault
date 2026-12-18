@@ -2,12 +2,14 @@
 
 Date: 2026-12-17 (UTC). Testnet only. No secrets in this file.
 
-**Status: deployed and partially proven live.** Contract `pausevault` 0.1.1 (id **1315**) is
+**Status: fully proven live (2026-12-18 run).** Contract `pausevault` 0.1.1 (id **1315**) is
 registered, the private vault map ACL points at it, the agent grant was narrowed to
-`check-payment`, and a 15-check scenario ran with every receipt hash-chain verified offline.
-The run then hit **testnet credits = 0** (tenant and agent), so the last three proofs
-(monthly-limit block, after-forget check, grant-boundary refusal) are pending a top-up —
-see `BLOCKERS.md` and "Pending" below.
+`check-payment`, and the full scenario ran against a funded agent: **17 receipts**, chain
+verified from genesis, `monthly_limit_exceeded` BLOCK, invalid-input refusal, funded-agent
+grant-boundary refusals (403), after-forget `no_policy` + re-provision. The earlier 2026-12-17
+run had exhausted testnet credits at seq 15; on 2026-12-18 the tenant balance was reset/top-upped
+to ~10M credits, the agent was funded 7,000 from it, and the whole scenario passed
+(`EXPECTATIONS: ALL OK`).
 
 ## What the contract is
 
@@ -120,21 +122,23 @@ active (`ecb4dc05…`). The 0.1.0 contract (1314) is still registered but lost a
 | agent → pausevault `check-payment` (v0.1.1) | — | **added** |
 | org → user/contracts `get-profile`, `get-profile-fields-name-only` | kept | kept |
 
-Dead end of the run: after seq 15 the agent's balance reached 0, so the next five agent calls
-(p-11, p-12, the invalid input, `set-policy`, `forget`) returned HTTP 403 `reason=insufficient_credit`
-— they are credit denials, not contract outcomes. They must be re-run after a top-up.
+On 2026-12-17 the run stopped at seq 15 when the agent's balance reached 0 (the next five agent
+calls returned HTTP 403 `reason=insufficient_credit`). On 2026-12-18 the tenant balance was back
+at ~10M credits; the agent was funded 7,000 (`fund_agent.ts 7000`, ledger seq 34779) and the same
+runner re-ran the complete scenario from an empty vault — see below.
 
 ## Live scenario (policy = `contract/examples/policy.json`)
 
 `GBP · auto 1,500 · hold 5,000 · monthly 25,000 · categories groceries/transport/education/bills ·
 allowed merchants tesco, sainsburys, tfl, school-fees, thames-water · blocked bet365, casino · daily_limit 5 · hold_ttl 86 400`
 
-Run log: `proof/step7_contract_run.log`. 15 receipts, chain verified from genesis:
+Run log: `proof/step7_contract_run.log` (2026-12-18). 17 receipts, chain verified from genesis
+(`EXPECTATIONS: ALL OK`):
 
 | Receipt seq | Caller | Payment | Verdict | Reasons |
 |---|---|---|---|---|
 | 1 | agent | p-1 tesco groceries 1,250 | ALLOW | `auto_approve` |
-| 2 | agent | p-2 school-fees education 4,200 | HOLD | `guardian_approval_required` (hold created, expires 1797608935) |
+| 2 | agent | p-2 school-fees education 4,200 | HOLD | `guardian_approval_required` (hold created) |
 | 3 | agent | p-3 tesco groceries 12,000 | BLOCK | `amount_above_hold_limit` |
 | 4 | agent | p-4 bet365 groceries 900 | BLOCK | `merchant_blocked` |
 | 5 | agent | p-5 tesco gambling 900 | BLOCK | `category_not_allowed` |
@@ -147,23 +151,37 @@ Run log: `proof/step7_contract_run.log`. 15 receipts, chain verified from genesi
 | 12 | agent | p-9 school-fees education 4,200 | HOLD | `guardian_approval_required` |
 | 13 | owner | approve p-9 | ALLOW | `guardian_approved` |
 | 14 | agent | p-10 tesco groceries 900 (6th charge today) | BLOCK | `daily_limit_reached` |
-| 15 | owner | p-11 + `guardian_approved:true` (agent's p-11 never reached the contract — agent credits were 0) | HOLD | `guardian_approval_required` |
+| 15 | agent | p-11 school-fees education 5,000 (daily_limit raised to 50) | HOLD | `guardian_approval_required` |
+| 16 | owner | approve p-11 | ALLOW | `guardian_approved` |
+| 17 | agent | p-12 school-fees education 5,000 (would exceed 25,000/month) | BLOCK | `monthly_limit_exceeded` |
 
-After seq 15:
+Additional live proofs in the same run (no receipt lines):
 
-- `status` (owner): `spent_cents: 15100, txn_count: 5, day: 2026-12-17, day_txn_count: 5,
-  monthly_remaining_cents: 9900, chain: {seq: 15, head: 2dbffe70fd2e60a860d681bd09b0e925aab0d78fb283051470fd544b77609ac3}`
+- **Invalid input** — agent sends `{amount_cents: 0, …}` → **HTTP 400** refusal
+  (`invoke request failed: server returned HTTP 400`); the native tests assert the contract
+  message `invalid payment: amount_cents must be between 1 and 1000000000000`. No receipt, no state change.
+- **Grant boundary with a funded agent** — agent `set-policy` and agent `forget` both → **HTTP 403**
+  (refused at the node before the contract runs; the agent's grant is `check-payment` only).
+- **After forget** — `status` → `has_policy:false, spent_cents:0, chain.seq:0`; agent
+  `check-payment` p-99 → BLOCK `no_policy` (no receipt — the vault is empty).
+- **Re-provision** — owner `set-policy` → `{policy_set:true}`; final `status`:
+  `has_policy:true, spent_cents:0, chain.seq:0, monthly_remaining_cents:25000` (policy = daily_limit 5,
+  the app-step baseline).
+
+After seq 17:
+
+- `status` (owner): `spent_cents: 20100, txn_count: 6, day: 2026-12-18, day_txn_count: 6,
+  monthly_remaining_cents: 4900, chain: {seq: 17, head: bc0a854f0b0d132e3150746ebcf32a41054ca9d4bdf2aca0e035e7709aa6490b}`
 - `verifyChain(receipts)` (TS, recomputes SHA-256 from `prev_head + canonical_body`):
-  **15 receipts verified**, head `2dbffe70fd2e60a8…` — matches the on-chain `chain.head`.
-- Activity log, `custom: {vault_op: "check-payment"}`: 21 entries on the tenant, newest first,
-  each labelled `{"vault_op":"check-payment","verdict":"…","reason":"…"}`; caller types
-  `agent` (actor `…b566`) and `human` (owner) as expected.
+  **17 receipts verified**, head `bc0a854f0b0d132e…` — matches the on-chain `chain.head`.
+- Activity log, `custom: {vault_op: "check-payment"}`: 38 entries on the tenant (cumulative with
+  the 2026-12-17 run), each labelled `{"vault_op":"check-payment","verdict":"…","reason":"…"}`;
+  caller types `agent` (actor `…b566`) and `human` (owner) as expected.
 - `forget` (owner): `{"deleted": 9, "complete": true}` — 9 rows removed (policy 1, chain 1,
-  monthly ledger 1, executed markers 6; the pending p-11 hold and p-12 were never written).
-  An earlier `forget` at the start of the run returned the same and the following `status`
-  showed `has_policy:false, spent_cents:0, chain.seq:0`, which is the erasure proof.
-- Then `status` / `set-policy` as owner → `InsufficientCredit (account=6ec29eeb…32ed,
-  required=10000000000, available=0)`; tenant `getBalance()` = **0**.
+  monthly ledger 1, executed markers 6). The reset `forget` at the start of the run deleted 0
+  (the vault was already empty from the previous run's erasure).
+- Then re-provisioned as above. Tenant balance: **9,992,699.485988 → 9,989,747.478551**
+  (owner self-calls, 13 billable operations) after funding the agent 7,000.
 
 ### What the live run therefore proves
 
@@ -173,40 +191,33 @@ After seq 15:
 - ALLOW / HOLD / BLOCK all occur on-chain with the expected reason codes and labels.
 - The delegated caller cannot approve its own hold (`approval_requires_owner`) and only the
   owner's self-call turns a pending hold into an ALLOW that charges the monthly ledger.
-- The ledger accumulates (15,100 spent / 5 txns / day count 5) and enforces the daily cap.
-- The 15-receipt hash chain recomputes byte-for-byte from the returned fields.
-- `forget` erases the vault and `status` sees an empty vault afterwards.
-
-### Pending (blocked on credits — see `BLOCKERS.md`)
-
-1. `monthly_limit_exceeded` live BLOCK (after 15,100 spent: approve a 5,000 hold → 20,100,
-   then a 5,000 request → 25,100 > 25,000). Unit-tested.
-2. Invalid payment on-chain error path (e.g. `amount_cents: 0` → `invalid payment: amount_cents …`).
-3. Grant-boundary refusal with a funded agent (`agent set-policy` → 403
-   `function_not_delegated`, not `insufficient_credit`).
-4. After the final `forget`: `status` empty + agent `check-payment` → BLOCK `no_policy`,
-   then re-provision `set-policy` for the app step.
-5. Full receipts JSON (`proof/receipts.json`) dumped by the runner for the public proof pack.
+- The ledger accumulates (20,100 spent / 6 txns / day count 6) and enforces the daily cap
+  (`daily_limit_reached`) and the monthly cap (`monthly_limit_exceeded`).
+- A funded agent is still refused owner-only functions at the node (403).
+- An invalid payment is refused (HTTP 400) and leaves the vault untouched.
+- The 17-receipt hash chain recomputes byte-for-byte from the returned fields.
+- `forget` erases the vault, `status` sees an empty vault, and an agent check returns
+  BLOCK `no_policy` afterwards.
 
 ## Credit costs observed (testnet)
 
 | Action | Cost |
 |---|---|
-| delegated agent `check-payment` (stateless invoke) | **300 credits each** (agent 3,300 → 11 calls → 0) |
-| owner self-call (e.g. `status`) | ≈ 90 credits (measured 90.13) |
-| `fundAgent` | moves credit, no fee (800 + 2,500 from tenant to agent this run) |
+| delegated agent `check-payment` (stateless invoke) | **300 credits each** (2026-12-17: agent 3,300 → 11 calls → 0; **300 credits each** measured) |
+| owner self-call (e.g. `status`) | ≈ 90 credits (measured 90.13); owner `check-payment` approval costs more |
+| owner self-calls, 2026-12-18 run | 13 operations (set-policy ×3, approvals ×4, status ×4, forget ×2) = **2,952.01** (tenant balance 9,992,699.485988 → 9,989,747.478551) |
+| `fundAgent` | moves credit, no fee (7,000 to the agent on 2026-12-18, ledger seq 34779) |
 | 0.1.1 WASM registration (233 KB) + map update | same band as Step 6 registration (~2,000) |
 
-Balance path: 9,154.98 → (0.1.1 deploy + rehearsal with unfunded-agent denials) 5,921.93 →
-(top-ups 800 + 2,500 to agent) → (full scenario) **0**. Lesson for the next increments:
-fund the agent ≈ 300 credits × planned delegated calls **before** starting; distinct-DID
-spend is exactly the grant's traction metric, so plan the call budget deliberately.
+Recorded scenario spend: **6,852.01 credits** = 13 delegated receipts × 300 (**3,900**) +
+**2,952.01** owner self-calls. (2026-12-17 phase, 15 receipts: 3,300 agent + 2,621.93 owner =
+5,921.93 credits, which ended at balance 0 before the top-up.)
 
-## Next steps (after a top-up)
+## Next steps
 
-1. Re-run `step7_invoke.ts` (it resets with `forget` and runs the whole scenario, now with a
-   funded agent) — expect 17 receipts, chain seq 17, spent 20,100, then the after-forget proofs.
-2. Record the final `.step7_state.json` contract id 1315 in `t3n_runtime.env`
-   (`T3N_CONTRACT_PAUSEVAULT_VERSION=0.1.1`, add `T3N_CONTRACT_PAUSEVAULT_ID_011=1315`).
-3. Build the Kavach Voice integration on top of `check-payment` (guardian alert on HOLD,
-   approve → owner self-call, receipts → audit chain) — see CHECKLIST.md.
+1. Live app smoke through `createLiveInvokers` + `KavachVaultApp` (STEP8_APP.md § Live run plan) —
+   the vault is re-provisioned with the baseline policy for it.
+2. Household user-DID onboarding live: org balance is still 0, so use `--source tenant` once a
+   household DID exists (tenant is funded).
+3. Submission-day items: repo public, video upload, `[SUBMIT: …]` placeholders, visibility posts
+   (need Raj's OK).

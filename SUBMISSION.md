@@ -90,8 +90,8 @@ change, not a code change.
 
 ## Everything is real
 
-Machine-readable: `proof/manifest.json` (14 entries: **4 live on testnet · 7 verified offline ·
-3 pending credits**). Run `./verify.sh` to recompute every pin.
+Machine-readable: `proof/manifest.json` (14 entries: **6 live on testnet · 7 verified offline ·
+1 pending**). Run `./verify.sh` to recompute every pin.
 
 | # | Feature | Status | Proof |
 |---|---|---|---|
@@ -99,20 +99,22 @@ Machine-readable: `proof/manifest.json` (14 entries: **4 live on testnet · 7 ve
 | 2 | **KavachVault 0.1.1** registered as `pausevault`, **contract_id 1315**; private `vault` map ACL `{only:[1315]}`; agent grant narrowed to `check-payment` v0.1.1 only | **LIVE** | `STEP7_CONTRACT.md`, `proof/step7_contract_run.log` |
 | 3 | Contract is a self-contained Rust→WASM component: **233,156 B**, sha256 `bc45907e…`; host-reported `wasm_sha256` matched; imports only tenant-context, logging, kv-store — **no HTTP** | **VERIFIED** | `contract/`, rebuild command below |
 | 4 | **25 native Rust tests**: every reason code, band boundary, hold lifecycle, daily/monthly cap, UTC rollover, caller rule, SHA-256 vectors, chain linkage + tamper | **VERIFIED** | `contract/tests/logic.rs` |
-| 5 | **15 live receipts** on contract 1315: ALLOW / HOLD / BLOCK with expected reasons; agent self-approval refused (`approval_requires_owner`); owner approve → ALLOW (`guardian_approved`); replay blocked (`duplicate_payment`); 6th daily charge blocked (`daily_limit_reached`); chain verified genesis → head `2dbffe70…` | **LIVE** | `proof/step7_contract_run.log`, `STEP7_CONTRACT.md`, `receipts.ts` |
-| 6 | `forget` erased the vault: **9 rows deleted**, `complete:true`; `status` → `has_policy:false, chain.seq:0` | **LIVE** | `proof/step7_contract_run.log` |
+| 5 | **17 live receipts** on contract 1315 (2026-12-18): ALLOW / HOLD / BLOCK with expected reasons; agent self-approval refused (`approval_requires_owner`); owner approve → ALLOW (`guardian_approved`); replay blocked (`duplicate_payment`); 6th daily charge blocked (`daily_limit_reached`); monthly cap blocked (`monthly_limit_exceeded`); chain verified genesis → head `bc0a854f…` | **LIVE** | `proof/step7_contract_run.log`, `STEP7_CONTRACT.md`, `receipts.ts` |
+| 6 | `forget` erased the vault: **9 rows deleted**, `complete:true`; `status` → `has_policy:false, chain.seq:0`; agent check → BLOCK `no_policy`; owner re-provisioned `set-policy` | **LIVE** | `proof/step7_contract_run.log` |
 | 7 | TS mock reproduces the Rust contract **byte-for-byte on a 40-step parity scenario** (15 reason codes, 3 verdicts, errors, forget, re-seal); fixture generated from the same `logic.rs` compiled into the WASM | **VERIFIED** | `app/tests/rust_parity.test.ts`, `contract/examples/simulate.rs` |
 | 8 | `KavachVaultApp` works end-to-end offline: check → HOLD alert → owner approve → ALLOW, receipt book + chain verify, **17-receipt** household story (6 ALLOW / 5 HOLD / 6 BLOCK), head `d48eecd1…`, `forget` deleted 9 | **VERIFIED** | `proof/step8_app_demo.log`, `STEP8_APP.md`, `app/src/vaultClient.ts` |
 | 9 | Offline demo server renders the guardian dashboard **and** the `/judge` proof pack from the same app code and artifacts on disk; `/judge` recomputes sha256 of every artifact at request time | **VERIFIED** | `app/src/demoServer.ts`, `app/src/judge.ts`, `/judge` |
 | 10 | **Demo video, 2:48** (16 scenes, 1280×720 H.264, sha256 `32b8f230…` pinned): recorded from real runs — dashboard hold → approve → 2 blocks, real `app/src/demo.ts` + `./verify.sh` stdout, `/judge` | **VERIFIED** | `demo/pause-kavach-vault-demo.mp4`, `demo/README.md`, `demo/record.mjs`, `demo/recording.json` |
-| 11 | Remaining live contract proofs: `monthly_limit_exceeded` BLOCK, invalid-input error, funded-agent grant-boundary refusal, after-forget check + re-provision — unit-tested only | **PENDING CREDITS** | `BLOCKERS.md`, `contract/tests/logic.rs` |
-| 12 | Live app path (`createLiveInvokers` → enclave) — implemented and unit-tested with fake transports, not yet run on testnet (smoke ≈ 1,650 cr, full story ≈ 4,800 cr) | **PENDING CREDITS** | `app/src/invokers.ts`, `app/tests/invokers.test.ts`, `STEP8_APP.md` |
-| 13 | **Household onboarding + traction dashboard (offline):** `addOrganisationMember → fundAgent(fromOrg)` with an idempotent journal (funded DIDs skipped, failures resume); `/traction` derives unique DIDs × checks × credits from the real run log — **2 active DIDs, 15 checks (11 agent + 4 owner), 5/5/5 verdicts, 5,921.93 credits**; snapshot `proof/traction.json` pinned | **VERIFIED** | `app/src/onboarding.ts`, `app/src/traction.ts`, `app/tests/onboarding.test.ts`, `app/tests/traction.test.ts`, `proof/traction.json`, `STEP9_ONBOARDING.md` |
-| 14 | Org-funded user DIDs — live onboarding (org balance 0, only a cluster operator can top an org up; `onboard_user.ts` defaults to a dry run) | **PENDING CREDITS** | `BLOCKERS.md`, `STEP9_ONBOARDING.md`, `onboard_user.ts` |
+| 11 | Remaining live contract proofs ran (2026-12-18): `monthly_limit_exceeded` BLOCK, invalid-input HTTP 400, funded-agent 403 grant-boundary refusals (`set-policy`, `forget`), after-forget `no_policy` + re-provision — `EXPECTATIONS: ALL OK` | **LIVE** | `proof/step7_contract_run.log`, `STEP7_CONTRACT.md`, `contract/tests/logic.rs` |
+| 12 | Live app path works end-to-end: `KavachVaultApp` → `createLiveInvokers` → contract 1315 — **6 live receipts** (ALLOW, HOLD alert, self-approve refused, BLOCK, owner approve → ALLOW, replay BLOCK), head `55ec8546…`, `forget` deleted 5, re-provisioned — `LIVE SMOKE: ALL OK` | **LIVE** | `proof/step8_live_smoke.log`, `proof/step8_live_smoke_state.json`, `app/src/live_smoke.ts`, `STEP8_APP.md` |
+| 13 | **Household onboarding + traction dashboard:** `addOrganisationMember → fundAgent(fromOrg)` with an idempotent journal (funded DIDs skipped, failures resume); `/traction` derives unique DIDs × checks × credits from the real run log — **2 active DIDs, 17 checks (13 agent + 4 owner), 6/5/6 verdicts, 6,852.01 credits**; snapshot `proof/traction.json` pinned | **VERIFIED** | `app/src/onboarding.ts`, `app/src/traction.ts`, `app/tests/onboarding.test.ts`, `app/tests/traction.test.ts`, `proof/traction.json`, `STEP9_ONBOARDING.md` |
+| 14 | Org-funded user DIDs — live onboarding (org balance still 0; tenant funded so `--source tenant` fallback usable; `onboard_user.ts` defaults to a dry run) | **PENDING** | `BLOCKERS.md`, `STEP9_ONBOARDING.md`, `onboard_user.ts` |
 
 **Refusals shown live:** agent self-approval (`approval_requires_owner`), replay
 (`duplicate_payment`), blocked merchant (`merchant_blocked`), over hold-limit
-(`amount_above_hold_limit`), daily cap (`daily_limit_reached`) — rows 5 and 6 above.
+(`amount_above_hold_limit`), daily cap (`daily_limit_reached`), monthly cap
+(`monthly_limit_exceeded`), invalid payment (HTTP 400), and agent `set-policy` / `forget`
+(HTTP 403 with a funded agent) — rows 5, 6, 11 and 12 above.
 
 ## Safe by construction
 
@@ -178,16 +180,19 @@ Weights as captured from the grant brief on 2026-12-17 (`~/hermes-work/dorahacks
 - **Traction (80%) — T3 credits consumed across unique DIDs + dashboard proof.**
   Live today (2026-12-18): one tenant, one organisation (**Kavach Labs**) and one org-owned agent
   (**Kavach Guard**) on T3N testnet; the agent is delegated exactly one function
-  (`check-payment` on `pausevault` 0.1.1, contract_id 1315); the live scenario wrote **15
-  hash-chained receipts** covering ALLOW, HOLD, BLOCK, self-approval refusal, replay, daily cap and
-  `forget`, consuming **5,921.93 credits** (11 delegated calls × 300 = 3,300; owner self-calls
-  2,621.93). Dashboard proof: the guardian dashboard, **`/traction`** (unique DIDs × checks ×
-  credits, recomputed from the run log) and `/judge` are rendered from the same app code and real
-  artifacts, and `./verify.sh` re-checks every pinned hash. **Built, waiting on credits:** household
-  onboarding for org-funded user DIDs (`addOrganisationMember` + `fundAgent(fromOrg)`) is
-  implemented and tested offline with an idempotent journal (`onboard_user.ts` defaults to a dry
-  run). The org balance is 0 with no self-service org top-up, so **no user DID has been onboarded
-  live yet** — that is the one number this criterion still needs (`BLOCKERS.md`).
+  (`check-payment` on `pausevault` 0.1.1, contract_id 1315); the live scenario wrote **17
+  hash-chained receipts** covering ALLOW, HOLD, BLOCK, self-approval refusal, replay, daily cap,
+  monthly cap and `forget`/`no_policy`, consuming **6,852.01 credits** (13 delegated calls × 300 =
+  3,900; owner self-calls 2,952.01); the live app smoke added **6 receipts** and 2,760.86 credits
+  (total 9,612.87 credits over two recorded live runs). Dashboard proof: the guardian dashboard,
+  **`/traction`** (unique DIDs × checks × credits, recomputed from the run log) and `/judge` are
+  rendered from the same app code and real artifacts, and `./verify.sh` re-checks every pinned
+  hash. **Built, waiting on a household DID:** onboarding for org-funded user DIDs
+  (`addOrganisationMember` + `fundAgent(fromOrg)`) is implemented and tested offline with an
+  idempotent journal (`onboard_user.ts` defaults to a dry run). The org balance is 0 with no
+  self-service org top-up (the tenant is now funded, so `--source tenant` can fund a member), so
+  **no user DID has been onboarded live yet** — that is the one number this criterion still needs
+  (`BLOCKERS.md`).
 - **Visibility (20%) — X/TG, tag @terminal3io.**
   In the repo today: the 2:48 demo video cut from real runs, `JUDGE.md`, the `/judge` console,
   `llms-full.txt` and this writeup. At submission: an X thread and a post in the T3 developer group
@@ -199,10 +204,10 @@ Weights as captured from the grant brief on 2026-12-17 (`~/hermes-work/dorahacks
 ```bash
 git clone <repo-url> && cd kavach-vault      # [SUBMIT: repo links work once public]
 npm ci && ./verify.sh
-# → VERIFY: ALL OK — 8 checks in ~69 s:
+# → VERIFY: ALL OK — 8 checks in ~88 s:
 #   ts-tests 47 passed · typecheck clean · rust-tests 25 passed · receipts-selftest
 #   offline-demo 17 receipts · rust-ts-parity 40/40 byte-identical · wasm-digest matches
-#   pinned-artifacts 9/9 sha256 match
+#   pinned-artifacts 11/11 sha256 match
 npm run dashboard                          # → http://127.0.0.1:8787/judge and /traction (offline, no sign-up)
 ```
 
@@ -215,20 +220,27 @@ The full suite is offline: no network, no credits, no secrets.
   (funded); member delegation; `invoke()` on `voicepay.authorize-payment` returned
   `authorized:true, markers_sent:2, markers_unresolved:0, provider_status:200` (`ONBOARDING.md`).
 - **2026-12-17** — **KavachVault 0.1.1** built (WASM 233,156 B, sha256 `bc45907e…`) and registered
-  as `pausevault`, **contract_id 1315**; map ACL moved to 1315; agent grant narrowed; live 15-receipt
-  scenario incl. `approval_requires_owner`, `duplicate_payment`, `daily_limit_reached`, `forget`
-  → 9 rows deleted; chain verified genesis → head
-  `2dbffe70fd2e60a860d681bd09b0e925aab0d78fb283051470fd544b77609ac3`
+  as `pausevault`, **contract_id 1315**; map ACL moved to 1315; agent grant narrowed; first live
+  scenario reached 15 receipts before testnet credits hit 0 (`STEP7_CONTRACT.md`).
+- **2026-12-18** — tenant balance reset/top-up to ~10M credits; agent funded 7,000; full live
+  scenario re-run: **17 receipts**, `EXPECTATIONS: ALL OK` — `monthly_limit_exceeded` BLOCK,
+  invalid-input HTTP 400, funded-agent 403 refusals, after-forget `no_policy` + re-provision;
+  chain verified genesis → head
+  `bc0a854f0b0d132e3150746ebcf32a41054ca9d4bdf2aca0e035e7709aa6490b`
   (`STEP7_CONTRACT.md`, `proof/step7_contract_run.log`).
-- **2026-12-18** — app integration: 17-receipt offline household story (6 ALLOW / 5 HOLD / 6 BLOCK),
-  head `d48eecd1…`, `./verify.sh` → **VERIFY: ALL OK** (8 checks, 69.2 s) recorded in
-  `proof/verify_last.json`; 2:48 demo video recorded from real runs (`demo/…mp4`, sha256 `32b8f230…`
-  pinned in `proof/manifest.json` → 9 pinned artifacts).
+- **2026-12-18** — **live app smoke**: `app/src/live_smoke.ts` ran `KavachVaultApp` →
+  `createLiveInvokers` → contract 1315 — 6 live receipts (ALLOW, HOLD alert, self-approve refused,
+  BLOCK, owner approve → ALLOW, replay BLOCK), head `55ec8546…`, `forget` deleted 5, re-provisioned
+  — `LIVE SMOKE: ALL OK` (`proof/step8_live_smoke.log`, `proof/step8_live_smoke_state.json`).
+- **2026-12-18** — app integration offline: 17-receipt offline household story (6 ALLOW / 5 HOLD / 6 BLOCK),
+  head `d48eecd1…`; 2:48 demo video recorded from real runs (`demo/…mp4`, sha256 `32b8f230…`
+  pinned in `proof/manifest.json` → 12 pinned artifacts); `./verify.sh` → **VERIFY: ALL OK**
+  (8 checks, 59.8 s) recorded in `proof/verify_last.json`.
 - **2026-12-18** — household onboarding + traction dashboard (offline, 16 new tests): the two-call
   org-funded user-DID flow (`addOrganisationMember` → `fundAgent(fromOrg)`) with an idempotent
-  journal, `onboard_user.ts` dry-run CLI, `/traction` page deriving **2 active DIDs × 15 checks ×
-  5,921.93 credits** from `proof/step7_contract_run.log`; snapshot `proof/traction.json` pinned;
-  live onboarding waits on an org/tenant top-up (`STEP9_ONBOARDING.md`).
+  journal, `onboard_user.ts` dry-run CLI, `/traction` page deriving **2 active DIDs × 17 checks ×
+  6,852.01 credits** from `proof/step7_contract_run.log`; snapshot `proof/traction.json` pinned;
+  live user-DID onboarding still pending (org balance 0, no second human DID) (`STEP9_ONBOARDING.md`).
 - **Tests:** 72 automated tests (47 TypeScript + 25 Rust) plus the receipt-verifier self-test;
   GitHub Actions CI (`.github/workflows/ci.yml`) runs `./verify.sh` on every push/PR.
 
@@ -239,7 +251,7 @@ The full suite is offline: no network, no credits, no secrets.
   `contract_id`, 0.1.0 → 0.1.1 upgrade); private kv-store map with reader/writer ACL;
   `invoke()` (delegated, PII-DID-scoped) and `executeAndDecode()` (owner self-calls); `forget`
   erasure; activity log.
-- **Household onboarding primitives (implemented and tested offline; live pending credits):**
+- **Household onboarding primitives (implemented and tested offline; live user-DID onboarding pending):**
   `addOrganisationMember(orgDid, userDid)` + `fundAgent(userDid, amount, {fromOrg: orgDid})` with
   an idempotent journal (`app/src/onboarding.ts`, `onboard_user.ts`, `STEP9_ONBOARDING.md`).
 - **Stack:** Rust 1.100.1 → `wasm32-wasip2`, WIT world `z:kavach-vault@0.1.1`,
@@ -286,31 +298,32 @@ The full suite is offline: no network, no credits, no secrets.
 
 **Honest limits (also in `JUDGE.md`):**
 
-- **Credits = 0 on testnet**, so four contract proofs, the live app smoke and live user-DID
-  onboarding are pending. They are unit-tested; they are not claimed as live.
+- **No user DID has been onboarded live yet**: the org balance is 0 and no second human DID is
+  available on this box (the tenant is funded, so `--source tenant` can fund a member once one
+  exists). The onboarding module/CLI is dry-run tested only.
 - **Decline is local-only:** contract 0.1.1 has no on-chain decline; a declined hold stays HOLD for
   the agent until its TTL expires (the app hides the alert).
 - **The offline dashboard and `/judge` run on the TypeScript mock.** Only `createLiveInvokers`
-  reaches the enclave. The mock is cross-checked byte-for-byte against the Rust logic on 40 steps —
-  it is a test double, not a security boundary.
+  reaches the enclave (proven by `app/src/live_smoke.ts`). The mock is cross-checked byte-for-byte
+  against the Rust logic on 40 steps — it is a test double, not a security boundary.
 - **`forget` resets the enclave chain**, so the app clears its local receipt book after erasure.
 - **WASM sha256 `bc45907e…` is build-host specific**; it matched the host-reported digest at
   registration.
 - **Notifications are pluggable (Console/Memory)**, not wired to Telegram/push; multi-household
-  routing UI is not built yet. Org-funded user-DID onboarding + the `/traction` dashboard are built
-  and offline-tested, but **no user DID has been onboarded live** — the org balance is 0 and only a
-  cluster operator can top an org up.
-- **Traction numbers cover the recorded step-7 run only** (2 active DIDs, 15 checks, 5,921.93
-  credits): the agent 3,300 is exact (11 × 300, balance 3,300 → 0); the owner 2,621.93 is the phase
-  remainder (5,921.93 − 3,300). Offline-mock receipts are excluded from `/traction`.
+  routing UI is not built yet.
+- **Traction numbers cover the recorded step-7 run only** (2 active DIDs, 17 checks, 6,852.01
+  credits): 3,900 = 13 delegated calls × 300 (rate measured exact 2026-12-17: 3,300 → 0 over
+  11 calls); 2,952.01 = observed tenant balance delta (9,992,699.49 → 9,989,747.48) across 13 owner
+  self-calls. The live app smoke (6 receipts, 2,760.86 credits = 1,500 delegated + 1,260.86 owner)
+  is separate evidence and not counted in `/traction`. Offline-mock receipts are excluded from `/traction`.
 
 **What's next (in order):**
 
-1. Top up ~3–5k credits → run the 4 pending live proofs (`step7_invoke.ts`) and the ~1,650-credit
-   live app smoke (`createLiveInvokers`).
-2. Top up the org or tenant balance (e.g. 3 households × 3,000 = 9,000 credits) → onboard user
-   DIDs live: `npx tsx onboard_user.ts --did did:t3n:<40hex> --label "Amma" --credits 3000 --live`
-   → run their checks → `npm run traction` → update the pin in `proof/manifest.json` → `./verify.sh`.
+1. Onboard a household DID live once one exists (org top-up, or `--source tenant` now that the
+   tenant is funded): `npx tsx onboard_user.ts --did did:t3n:<40hex> --label "Amma" --credits 3000 --live`
+   → run its checks → `npm run traction` → update the pin in `proof/manifest.json` → `./verify.sh`.
+2. Submission day: make the repo public, upload the 2:48 video, fill the `[SUBMIT: …]` placeholders,
+   send the X thread + T3 developer-group post tagging @terminal3io (needs Raj's per-message OK).
 3. Hosted demo (read-only `/judge` + `/traction` + dashboard) and a WhatsApp/Telegram intake for
    "forward the payment request".
 4. INR policy preset + family invite loop (two DIDs per household).
@@ -327,10 +340,14 @@ The full suite is offline: no network, no credits, no secrets.
 - [ ] **Verify the rubric wording/weights** on the DoraHacks page (we only have the 80/20 summary
       captured 2026-12-17); update "How Pause meets the judging" and enter every eligible track /
       special prize.
-- [ ] **After a credit top-up:** run the 4 remaining live proofs + live app smoke + user-DID
-      onboarding (`onboard_user.ts --live`), regenerate `npm run traction`, update
-      `proof/manifest.json`, `JUDGE.md`, this file and `proof/judge_page.html`; re-run `./verify.sh`;
-      re-record the demo only if it will show live rows.
+- [x] **Live proofs + live app smoke (2026-12-18):** 17-receipt contract scenario (`EXPECTATIONS: ALL
+      OK`) and 6-receipt `KavachVaultApp` smoke (`LIVE SMOKE: ALL OK`); `npm run traction` regenerated
+      `proof/traction.json` (2 active DIDs, 17 checks, 6,852.01 credits); manifest pins + JUDGE.md +
+      this file updated; `./verify.sh` re-run → ALL OK.
+- [ ] **User-DID onboarding live:** once a household DID exists, run `onboard_user.ts --live`
+      (`--source tenant` is funded), add its checks, regenerate `npm run traction`, update
+      `proof/manifest.json`, `JUDGE.md`, this file and `proof/judge_page.html`; re-run `./verify.sh`.
+      Re-record the demo only if it should show live rows.
 - [ ] **Visibility posts** (X thread + T3 developer group, tag @terminal3io) — needs Raj's
       per-message OK; paste URLs here once sent.
 - [ ] **Hosted demo:** deploy if time allows; otherwise the BUIDL copy says "try offline with

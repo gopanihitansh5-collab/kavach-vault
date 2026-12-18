@@ -4,8 +4,8 @@
  * The grant scores "T3 credits consumed across unique DIDs + dashboard proof". This module derives
  * that metric from recorded artifacts, never from typed-in numbers:
  *
- *   - `proof/step7_contract_run.log` — the real 15-receipt live run on contract 1315 (11 delegated
- *     agent `check-payment` receipts + 4 owner approval receipts);
+ *   - `proof/step7_contract_run.log` — the real 17-receipt live run on contract 1315 (13 delegated
+ *     agent `check-payment` receipts + 4 owner approval receipts, 2026-12-18);
  *   - `proof/onboarding_journal.json` — the user DIDs onboarded under the Kavach Labs org
  *     (`app/src/onboarding.ts`; empty until the org balance is topped up);
  *   - `STEP7_CONTRACT.md` § Credit costs observed — the observed balance path used for credits.
@@ -50,17 +50,20 @@ export const RECORDED_IDENTITIES = {
 } as const;
 
 /**
- * Observed credit costs from the step-7 run (`STEP7_CONTRACT.md` § Credit costs observed):
- *   - the agent was funded 800 + 2,500 = 3,300 credits and made 11 delegated check-payment calls
- *     before its balance reached 0 → 300 credits per delegated call;
- *   - the tenant had 5,921.93 at the start of the scenario phase and ended at 0 after moving
- *     3,300 to the agent → 2,621.93 spent on owner self-calls (set-policy, approvals, status, forget);
- *   - an owner self-call measured 90.13 credits.
+ * Observed credit costs from the live runs (`STEP7_CONTRACT.md` § Credit costs observed):
+ *   - delegated `check-payment` = 300 credits/call: on 2026-12-17 the agent was funded 3,300 and
+ *     made 11 calls before its balance reached 0 → exact rate 300;
+ *   - the 2026-12-18 scenario run made 13 delegated receipts → 13 × 300 = 3,900 credits;
+ *   - the tenant (owner) balance path during that run: 9,992,699.485988 → 9,989,747.478551 →
+ *     2,952.01 credits across 13 owner self-calls (set-policy ×3, approvals ×4, status ×4,
+ *     forget ×2);
+ *   - a status self-call measured 90.13 credits (2026-12-17); the average owner call in this
+ *     run is higher because owner `check-payment` approvals cost more than `status`.
  */
 export const RECORDED_CREDITS = {
-  agent_delegated: 3300,
-  owner_self_calls: 2621.93,
-  total_consumed: 5921.93,
+  agent_delegated: 3900,
+  owner_self_calls: 2952.01,
+  total_consumed: 6852.01,
   per_delegated_check: 300,
   owner_call_measured: 90.13,
 } as const;
@@ -213,9 +216,9 @@ export function buildTractionArtifact(repoRoot: string): TractionArtifact {
       hold: ownerVerdicts.hold,
       block: ownerVerdicts.block,
       credits: RECORDED_CREDITS.owner_self_calls,
-      credits_note: `owner self-calls in the recorded 0.1.1 phase (incl. set-policy, status, forget); balance path 5,921.93 → 0 after 3,300 moved to the agent`,
+      credits_note: `owner self-calls in the recorded 2026-12-18 run (set-policy ×3, approvals ×4, status ×4, forget ×2); tenant balance 9,992,699.49 → 9,989,747.48`,
       status: "live",
-      note: `receipts seq ${ownerReceipts.map((r) => r.seq).join(", ")} — owner approvals (3 ALLOW, 1 HOLD awaiting approval)`,
+      note: `receipts seq ${ownerReceipts.map((r) => r.seq).join(", ")} — owner approvals (${ownerVerdicts.allow} ALLOW${ownerVerdicts.hold ? `, ${ownerVerdicts.hold} HOLD` : ""}${ownerVerdicts.block ? `, ${ownerVerdicts.block} BLOCK` : ""})`,
     },
     {
       did: RECORDED_IDENTITIES.agent.did,
@@ -228,9 +231,9 @@ export function buildTractionArtifact(repoRoot: string): TractionArtifact {
       hold: agentVerdicts.hold,
       block: agentVerdicts.block,
       credits: RECORDED_CREDITS.agent_delegated,
-      credits_note: `${agentReceipts.length} delegated check-payment calls × ${RECORDED_CREDITS.per_delegated_check} credits; agent balance 3,300 → 0`,
+      credits_note: `${agentReceipts.length} delegated check-payment calls × ${RECORDED_CREDITS.per_delegated_check} credits (rate measured exact 2026-12-17: 3,300 → 0 over 11 calls); agent funded 7,000 for the run`,
       status: "live",
-      note: `receipts seq ${agentReceipts.map((r) => r.seq).join(", ")} — ALLOW / HOLD / BLOCK incl. approval_requires_owner, duplicate_payment, daily_limit_reached`,
+      note: `receipts seq ${agentReceipts.map((r) => r.seq).join(", ")} — ALLOW / HOLD / BLOCK incl. approval_requires_owner, duplicate_payment, daily_limit_reached, monthly_limit_exceeded`,
     },
     {
       did: RECORDED_IDENTITIES.org.did,
@@ -289,8 +292,8 @@ export function buildTractionArtifact(repoRoot: string): TractionArtifact {
       owner_call_measured: RECORDED_CREDITS.owner_call_measured,
       derivation:
         `${RECORDED_CREDITS.agent_delegated} delegated (${agentReceipts.length} × ${RECORDED_CREDITS.per_delegated_check}) + ` +
-        `${RECORDED_CREDITS.owner_self_calls} owner self-calls observed (balance path 5,921.93 → 0 after moving 3,300 to the agent) ` +
-        `= ${RECORDED_CREDITS.total_consumed} credits consumed in the recorded 0.1.1 scenario phase`,
+        `${RECORDED_CREDITS.owner_self_calls} owner self-calls observed (tenant balance path 9,992,699.49 → 9,989,747.48 in the 2026-12-18 run) ` +
+        `= ${RECORDED_CREDITS.total_consumed} credits consumed in the recorded 0.1.1 live scenario`,
     },
     unique_dids: {
       provisioned: 3 + journal.users.length,
@@ -483,7 +486,7 @@ export function renderTractionHtml(model: TractionModel): string {
 ${rowsHtml}
       </tbody>
     </table>
-    <p class="small dim" style="margin-top:12px">Credits are the observed spend of the recorded step-7 phase (<code>STEP7_CONTRACT.md</code>): the delegated amount is exact (agent 3,300 → 0 over ${r.agent} calls); the owner figure is the phase remainder after the 3,300 transfer to the agent (5,921.93 − 3,300), which also covers <code>set-policy</code>, <code>status</code> and <code>forget</code> self-calls.</p>
+    <p class="small dim" style="margin-top:12px">Credits are the observed spend of the recorded 0.1.1 live scenario (<code>STEP7_CONTRACT.md</code>, 2026-12-18 run, 17 receipts): the delegated amount is ${r.agent} × ${escapeHtml(formatCredits(model.credits.per_delegated_check))} at the measured 300-credit rate (2026-12-17 phase: agent 3,300 → 0 over 11 calls); the owner figure is the tenant balance delta 9,992,699.49 → 9,989,747.48 across 13 self-calls (<code>set-policy</code> ×3, approvals ×4, <code>status</code> ×4, <code>forget</code> ×2).</p>
   </section>
 
   <section class="card" id="onboarding">
@@ -500,9 +503,9 @@ npx tsx onboard_user.ts --did did:t3n:&lt;40-hex&gt; --label "Amma" --credits 30
   <section class="card" id="credits">
     <h2>Credits consumed — how the number is built</h2>
     <dl class="kv">
-      <dt>Delegated check-payment</dt><dd>${escapeHtml(formatCredits(model.credits.per_delegated_check))} credits × ${r.agent} calls = <strong>${escapeHtml(formatCredits(model.credits.agent_delegated))}</strong> <span class="dim">(agent funded 800 + 2,500 → 0)</span></dd>
-      <dt>Owner self-call</dt><dd>≈ ${escapeHtml(formatCredits(model.credits.owner_call_measured))} credits each (measured); ${r.owner} approval receipts plus set-policy / status / forget = <strong>${escapeHtml(formatCredits(model.credits.owner_self_calls))}</strong></dd>
-      <dt>Phase total</dt><dd><strong>${escapeHtml(formatCredits(model.credits.total_consumed))}</strong> credits — observed balance path 5,921.93 → 0 after 3,300 was moved to the agent</dd>
+      <dt>Delegated check-payment</dt><dd>${escapeHtml(formatCredits(model.credits.per_delegated_check))} credits × ${r.agent} calls = <strong>${escapeHtml(formatCredits(model.credits.agent_delegated))}</strong> <span class="dim">(rate measured exact 2026-12-17: 3,300 → 0 over 11 calls; agent funded 7,000 for the 2026-12-18 run)</span></dd>
+      <dt>Owner self-call</dt><dd>${r.owner} approval receipts plus set-policy / status / forget = <strong>${escapeHtml(formatCredits(model.credits.owner_self_calls))}</strong> <span class="dim">(tenant balance 9,992,699.49 → 9,989,747.48; 13 calls; a status call measured ${escapeHtml(formatCredits(model.credits.owner_call_measured))} on 2026-12-17)</span></dd>
+      <dt>Phase total</dt><dd><strong>${escapeHtml(formatCredits(model.credits.total_consumed))}</strong> credits — observed balance path 9,992,699.49 → 9,989,747.48 plus 13 × 300 delegated</dd>
       <dt>Next DIDs</dt><dd>each funded user DID gets its own credits from the org balance; every delegated check it makes is billed to that DID</dd>
     </dl>
     <p class="small dim" style="margin-top:12px">${escapeHtml(model.credits.derivation)}</p>
@@ -511,10 +514,10 @@ npx tsx onboard_user.ts --did did:t3n:&lt;40-hex&gt; --label "Amma" --credits 30
   <section class="card" id="limits">
     <h2>Honest limits</h2>
     <ul class="limits">
-      <li><strong>Live user-DID onboarding has not run.</strong> The org balance is 0 and there is no self-service org top-up; <code>onboard_user.ts</code> defaults to a dry run, and the live calls wait on a T3 test-credit top-up (<code>BLOCKERS.md</code>).</li>
+      <li><strong>Live user-DID onboarding has not run.</strong> The org balance is still 0 (only a cluster operator can top an org up), so <code>fundAgent(fromOrg)</code> is untested live; the tenant balance is now funded, so the <code>--source tenant</code> fallback can fund a user DID once one is added to the org. <code>onboard_user.ts</code> still defaults to a dry run.</li>
       <li><strong>Counts cover the recorded step-7 run only.</strong> A new live run (app smoke, user DIDs) must be appended to the evidence and the artifact regenerated: <code>npm run traction</code>.</li>
       <li><strong>No offline-mock receipts are counted.</strong> The 17-receipt TypeScript demo is a test double and is excluded from every number on this page.</li>
-      <li><strong>The owner credit figure is a phase remainder</strong> (5,921.93 − 3,300), not a per-call invoice; the delegated 3,300 is exact.</li>
+      <li><strong>The owner credit figure is the observed tenant balance delta</strong> (9,992,699.49 → 9,989,747.48) across 13 self-calls, not a per-call invoice; the delegated 3,900 uses the 300-credit rate measured exactly on 2026-12-17.</li>
     </ul>
   </section>
 </main>

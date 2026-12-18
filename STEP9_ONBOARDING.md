@@ -1,8 +1,10 @@
 # Step 9 — household onboarding (org-funded user DIDs) + traction dashboard
 
-Date: 2026-12-18 (UTC). **Status: built and tested offline; the live onboarding calls wait on
-testnet credits** (tenant + org + agent are all at 0 — see `BLOCKERS.md`). No live T3N call was made
-in this step.
+Date: 2026-12-18 (UTC). **Status: module + dashboard built and tested offline; the live onboarding
+calls have still not run** — the org balance is 0 (the tenant was reset/top-upped to ~10M credits on
+2026-12-18, so the `--source tenant` fallback is now usable once a household DID exists). See
+`BLOCKERS.md`. The traction numbers below were regenerated from the completed 2026-12-18 step-7
+run (17 receipts).
 
 The grant scores **traction (80%) = T3 credits consumed across unique DIDs + dashboard proof**.
 Before this step only two DIDs had consumed credits (the tenant as guardian owner, the org-owned
@@ -85,15 +87,15 @@ from `proof/step7_contract_run.log`, `proof/onboarding_journal.json` and the cos
 | Metric | Value | How it is derived |
 |---|---|---|
 | Unique DIDs with activity | **2** (3 provisioned incl. the org) | receipts by caller: tenant DID (owner self-calls) + agent DID (delegated) |
-| Household user DIDs funded | **0** (pending credits) | `proof/onboarding_journal.json` |
-| Payment checks | **15** | 15 receipt lines in `proof/step7_contract_run.log` |
-| — delegated agent | **11** | non-owner verdict lines with a receipt (seq 1–6, 8–10, 12, 14) |
-| — owner approvals | **4** | `owner approve …` lines (seq 7, 11, 13, 15) |
-| Verdicts | **ALLOW 5 · HOLD 5 · BLOCK 5** | aggregated from the same lines (agent 2/4/5, owner 3/1/0) |
-| Credits consumed | **5,921.93** | agent **3,300** = 11 × 300 (agent funded 3,300 → 0, exact) + owner **2,621.93** = phase remainder (balance path 5,921.93 → 0 after moving 3,300 to the agent) |
+| Household user DIDs funded | **0** (org balance 0) | `proof/onboarding_journal.json` |
+| Payment checks | **17** | 17 receipt lines in `proof/step7_contract_run.log` (2026-12-18 run) |
+| — delegated agent | **13** | non-owner verdict lines with a receipt (seq 1–6, 8–10, 12, 14, 15, 17) |
+| — owner approvals | **4** | `owner approve …` lines (seq 7, 11, 13, 16) |
+| Verdicts | **ALLOW 6 · HOLD 5 · BLOCK 6** | aggregated from the same lines (agent 2/5/6, owner 4/0/0) |
+| Credits consumed | **6,852.01** | agent **3,900** = 13 × 300 (rate measured exact 2026-12-17: 3,300 → 0 over 11 calls) + owner **2,952.01** = tenant balance delta 9,992,699.49 → 9,989,747.48 across 13 self-calls |
 
 `proof/traction.json` is the deterministic snapshot of the same model (no timestamp) and is pinned
-in `proof/manifest.json` (`sha256 745f325a…`). After a live run or an onboarding run:
+in `proof/manifest.json` (`sha256 7fb5b25b…`). After a live run or an onboarding run:
 `npm run traction` → update the pin in `proof/manifest.json` → `./verify.sh`.
 
 ## Verification (real output)
@@ -103,9 +105,9 @@ in `proof/manifest.json` (`sha256 745f325a…`). After a live run or an onboardi
 | New tests | `node --import tsx --test app/tests/onboarding.test.ts app/tests/traction.test.ts` | **16 passed, 0 failed** (9 onboarding + 7 traction) |
 | Full TS suite | `npm test` | **47 passed, 0 failed** (31 existing + 16 new) |
 | Typecheck | `npm run typecheck` | clean (includes `onboard_user.ts`, `scripts/build_traction.ts`) |
-| Artifact build | `npm run traction` | `unique DIDs active=2 (provisioned 3, user DIDs funded 0), checks=15 (11 agent + 4 owner), verdicts 5/5/5, credits=5921.93` |
+| Artifact build | `npm run traction` | `unique DIDs active=2 (provisioned 3, user DIDs funded 0), checks=17 (13 agent + 4 owner), verdicts 6/5/6, credits=6852.01` |
 | Artifact in sync | `app/tests/traction.test.ts` | committed `proof/traction.json` deep-equals a fresh build |
-| Cross-check | `app/tests/traction.test.ts` | constants match `STEP7_CONTRACT.md` (`5,921.93`, `300 credits each`, `90.13`) and `ONBOARDING.md` DIDs |
+| Cross-check | `app/tests/traction.test.ts` | constants match `STEP7_CONTRACT.md` (`6,852.01`, `300 credits each`, `90.13`) and `ONBOARDING.md` DIDs |
 | One-command verify | `./verify.sh` | **VERIFY: ALL OK** — see `proof/verify_last.json` |
 
 What the tests cover:
@@ -115,23 +117,25 @@ What the tests cover:
   "already a member" tolerated; fund failure recorded then resumed at the funding step only;
   `stopOnError` vs continue; bad request rejects the batch before any call; journal file atomic
   round-trip and shape validation.
-- traction: log parser on the real 15-receipt log (callers, seqs, verdicts, reasons, heads; error
+- traction: log parser on the real 17-receipt log (callers, seqs, verdicts, reasons, heads; error
   lines ignored); credit arithmetic + doc cross-check + identity DIDs in `ONBOARDING.md`; model
   derivation (rows per DID, unique counts, onboarding summary); artifact sync with the pinned
   `proof/traction.json`; HTML rendering incl. escaping a `<script>` journal label and a funded user
   DID row; demo-server `/traction` + `/api/traction` + links from `/` and `/judge`; number formatting.
 
-## Pending (blocked on credits — `BLOCKERS.md`)
+## Pending (live user-DID onboarding — `BLOCKERS.md`)
 
-1. **Top up the org (or the tenant) balance.** The organisation `did:t3n:ae0f49e2…adc5` has 0
-   credits and no self-service top-up; T3 tops up test credits when a DID is dropped in the
-   developer group, or the tenant can re-claim at https://www.terminal3.io/claim-page.
+1. **Org balance is still 0**; the tenant balance was reset/top-upped to ~10M credits on 2026-12-18,
+   so the `--source tenant` fallback is now funded. There is no second human DID on this box yet
+   (a human DID comes from a T3N account/API key); `createAgent(orgDid, name)` can mint a second
+   org-owned agent DID + API key if a household-agent identity is acceptable.
 2. **Onboard household user DIDs** (e.g. 2–3 DIDs at 3,000 credits each — 10 delegated checks at
    300 each):
 
    ```bash
    npx tsx onboard_user.ts --did did:t3n:<40hex> --label "Amma" --credits 3000 --live
-   # budget example: 3 households × 3,000 = 9,000 credits from the org balance
+   # org-funded: needs an org top-up; or add --source tenant to fund from the admin tenant balance
+   # budget example: 3 households × 3,000 = 9,000 credits
    ```
 
    Record the created DIDs/keys outside this repo (`~/.hermes/secrets/t3n_runtime.env`, chmod 600);
@@ -139,20 +143,22 @@ What the tests cover:
 3. **Run checks for the new DIDs** (their own policy + delegated agent checks) so their credits are
    consumed; append the receipts to the evidence and regenerate `npm run traction` + the manifest
    pin + `./verify.sh`.
-4. **`--live` smoke** of the onboarding path itself once a source balance is non-zero; verify the
-   journal shows `funded` + `seq_no` and `state2.ts` / balance reads confirm the transfer.
+4. **`--live` smoke** of the onboarding path itself once a household DID exists; verify the journal
+   shows `funded` + `seq_no` and `state2.ts` / balance reads confirm the transfer.
 
 ## Honest limits
 
-- **No user DID has been onboarded on testnet yet** — org balance is 0; the live calls are
-  untested against the real SDK beyond type compatibility with `T3nClient`.
+- **No user DID has been onboarded on testnet yet** — org balance is 0 and no second human DID is
+  available here; the live onboarding calls are untested against the real SDK beyond type
+  compatibility with `T3nClient`.
 - **The tenant-balance fallback (`--source tenant`) is from the SDK docs** ("authorisation is
   organisation membership, not a check that agentDid is an agent"); T3 group reports one builder
   seeing `not a user` from personal-balance funding before membership. Membership is added first
   here; if the SDK refuses, use the org-funded path after the org top-up.
-- **Credits figures are the recorded step-7 phase, not an invoice:** agent 3,300 is exact (funded
-  3,300 → 0 over 11 calls); owner 2,621.93 is the phase remainder and includes set-policy, status
-  and forget self-calls. No offline-mock receipts are counted.
+- **Credits figures are the recorded 2026-12-18 step-7 run:** agent 3,900 = 13 delegated calls × 300
+  (rate measured exact 2026-12-17: 3,300 → 0 over 11 calls); owner 2,952.01 is the observed tenant
+  balance delta (9,992,699.49 → 9,989,747.48) across 13 self-calls. The separate live app smoke
+  (6 receipts, 2,760.86 credits) is not counted here. No offline-mock receipts are counted.
 - **The dashboard today shows one household** (tenant + agent). Multi-household routing in the app
   UI is not built; the onboarding module/journal and DID ledger support multiple user DIDs and the
   page will list them as journal entries appear.

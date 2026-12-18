@@ -1,0 +1,57 @@
+== Pause / Kavach Family Vault — LIVE app smoke (KavachVaultApp → T3N testnet, contract 0.1.1) ==
+time: 2026-12-18T13:07:56.732Z  contract: z:6ec29eeb5cb122d05e006391d2c954b2390032ed:pausevault v0.1.1  tenant: did:t3n:6ec29eeb5cb122…
+policy: GBP auto=1500 hold=5000 monthly=25000 daily=5
+
+== 1. status before (owner) ==
+status: has_policy=true spent_cents=0 chain.seq=0
+
+== 2. seal the family policy (owner set-policy) ==
+set-policy: {"policy_set":true}
+
+== 3. auto-approve band (agent) ==
+AGENT  smoke-1 tesco groceries 1250: verdict=ALLOW reasons=["auto_approve"] payment_id=smoke-1
+   receipt seq=1 prev=000000000000… head=0c860d5a0288… chain=ok (1)
+
+== 4. hold band: £42 school fees → guardian alert (agent) ==
+[guardian-notify] PAUSE — approval needed: £42.00 at school-fees (education), ref smoke-2. The hold expires at 2026-12-19T13:08:00.000Z. Approve or decline in the guardian dashboard.
+AGENT  smoke-2 school-fees education 4200: verdict=HOLD reasons=["guardian_approval_required"] payment_id=smoke-2
+   receipt seq=2 prev=0c860d5a0288… head=fee51b186c4f… chain=ok (2)
+   alert smoke-2: status=pending notified=1x self_approve=0
+
+== 5. agent tries to self-approve smoke-2 (expect HOLD, approval_requires_owner) ==
+AGENT  smoke-2 agent guardian_approved=true: verdict=HOLD reasons=["guardian_approval_required","approval_requires_owner"] payment_id=smoke-2
+   receipt seq=3 prev=fee51b186c4f… head=515081911963… chain=ok (3)
+   alert smoke-2: status=pending notified=1x self_approve=1
+
+== 6. hard block above hold limit (agent) ==
+AGENT  smoke-3 tesco groceries 12000: verdict=BLOCK reasons=["amount_above_hold_limit"] payment_id=smoke-3
+   receipt seq=4 prev=515081911963… head=f3a7daeab8ed… chain=ok (4)
+
+== 7. guardian approves smoke-2 (owner approveHold) ==
+OWNER  approve smoke-2: verdict=ALLOW reasons=["guardian_approved"] payment_id=smoke-2
+   receipt seq=5 prev=f3a7daeab8ed… head=c692da2b92f5… chain=ok (5)
+   alert smoke-2: status=approved notified=1x self_approve=1
+
+== 8. agent replays smoke-2 (expect BLOCK duplicate_payment) ==
+AGENT  smoke-2 replay: verdict=BLOCK reasons=["duplicate_payment"] payment_id=smoke-2
+   receipt seq=6 prev=c692da2b92f5… head=55ec8546a002… chain=ok (6)
+
+== 9. status (owner) ==
+status: {"chain":{"head":"55ec8546a002fbfd6bf65273b06fa881ec865ecf66151c36cfc681b7f8325105","seq":6},"txn_count":2,"day":"2026-12-18","day_txn_count":2,"has_policy":true,"month":"2026-12","monthly_remaining_cents":19550,"policy":{"allowed_categories":["groceries","transport","education","bills"],"allowed_merchants":["tesco","sainsburys","tfl","school-fees","thames-water"],"auto_approve_cents":1500,"blocked_merchants":["bet365","casino"],"currency":"GBP","daily_limit":5,"hold_limit_cents":5000,"hold_ttl_secs":86400,"monthly_limit_cents":25000},"spent_cents":5450}
+
+== 10. app receipt book + chain verification ==
+receipts=6 chain=VERIFIED — 6 receipt(s) verified; head 55ec8546a002fbfd… head=55ec8546a002fbfd6bf65273b06fa881ec865ecf66151c36cfc681b7f8325105
+alerts: smoke-2:approved
+
+== 11. forget (owner) ==
+forget: {"complete":true,"deleted":5}
+
+== 12. status after forget (owner) ==
+status: {"chain":{"head":"0000000000000000000000000000000000000000000000000000000000000000","seq":0},"txn_count":0,"day":"","day_txn_count":0,"has_policy":false,"month":"2026-12","monthly_remaining_cents":null,"policy":null,"spent_cents":0}
+
+== 13. re-provision for the next run (owner set-policy) ==
+set-policy: {"policy_set":true}
+status: has_policy=true spent_cents=0 monthly_remaining_cents=25000 chain.seq=0
+
+LIVE SMOKE: ALL OK
+record: proof/step8_live_smoke.log · proof/step8_live_smoke_state.json
