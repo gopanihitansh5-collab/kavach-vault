@@ -1,0 +1,15 @@
+Pause household onboarding — LIVE
+org:     did:t3n:ae0f49e2…adc5 (did:t3n:ae0f49e27d2c05bbf02c7685d160db02087eadc5)
+journal: proof/onboarding_journal.json — 0 entry(ies), 0 funded, 0 credits
+source:  admin tenant balance (no fromOrg) 
+
+did:t3n:4910afd3…d889 (Amma, 3000 credits):
+  1. addOrganisationMember(did:t3n:ae0f49e2…adc5, did:t3n:4910afd3…d889)
+  2. fundAgent(did:t3n:4910afd3…d889, 3000000000 base units, { note: "Kavach household onboarding credit" })
+
+✗ did:t3n:4910afd3…d889 addOrganisationMember — RPC_ERROR: RPC Error: input: user_did 4910afd3fbe09427b36a6fc50f131f5fc983d889 does not exist — can't attribute a non-user [c96d2404-6b14-4eb6-a8c1-83df5d53c704]
+
+journal: 0 funded / 1 entries, 0 credits recorded
+tenant balance available: 9980193.697265
+
+1 onboarding step(s) failed — see the journal; re-run after fixing the cause.

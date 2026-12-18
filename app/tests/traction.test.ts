@@ -129,8 +129,24 @@ test("traction: model derives unique DIDs × checks × credits from the artifact
   assert.equal(orgRow.checks, 0);
   assert.equal(orgRow.status, "queued");
 
-  assert.equal(model.journal.users.length, 0, "no user DIDs onboarded yet (org balance 0)");
+  assert.equal(model.journal.users.length, 1, "one live onboarding attempt is recorded (refused: not a registered user)");
+  const attempt = model.journal.users[0];
+  assert.equal(attempt.userDid, "did:t3n:4910afd3fbe09427b36a6fc50f131f5fc983d889");
+  assert.equal(attempt.label, "Amma");
+  assert.equal(attempt.status, "failed");
+  assert.equal(attempt.member_added, false);
+  assert.equal(attempt.funded, false);
+  assert.match(attempt.error ?? "", /does not exist — can't attribute a non-user/);
   assert.equal(model.onboarding_summary.funded, 0);
+  assert.equal(model.onboarding_summary.failed, 1);
+
+  const userRow = model.rows.find((r) => r.kind === "user");
+  assert.ok(userRow);
+  assert.equal(userRow.status, "queued");
+  assert.equal(userRow.checks, 0);
+  assert.equal(userRow.credits, 0);
+  assert.match(userRow.role, /not onboarded/);
+  assert.match(userRow.note, /onboarding journal: failed/);
 });
 
 test("traction: proof/traction.json is the deterministic artifact and is in sync", () => {
@@ -152,11 +168,19 @@ test("traction: HTML renders the numbers, the onboarding flow and escapes user l
   assert.match(html, /ALLOW 7/);
   assert.match(html, /HOLD 7/);
   assert.match(html, /BLOCK 8/);
-  assert.match(html, /No user DIDs onboarded yet/);
+  assert.match(html, /onboarding journal: failed/);
+  assert.match(html, /can't attribute a non-user/);
+  assert.match(html, /1 failed/);
   assert.match(html, /addOrganisationMember\(orgDid, userDid\)/);
   assert.match(html, /fundAgent\(userDid, toBaseUnits\(credits\), \{ fromOrg: orgDid \}\)/);
   assert.match(html, /href="\/judge"/);
   assert.match(html, /href="\/"/);
+
+  // The empty-journal state still renders its explanatory empty message.
+  const empty = buildTractionModel(repoRoot, { now: T0 });
+  empty.journal.users = [];
+  empty.rows = empty.rows.filter((r) => r.kind !== "user");
+  assert.match(renderTractionHtml(empty), /No user DIDs onboarded yet/);
 
   // Unsafe journal labels must be escaped, and a funded user DID appears as a live row.
   const dirty = buildTractionModel(repoRoot, { now: T0 });

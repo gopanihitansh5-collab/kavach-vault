@@ -107,8 +107,8 @@ Machine-readable: `proof/manifest.json` (15 entries: **7 live on testnet · 7 ve
 | 10 | **Demo video, 2:48** (16 scenes, 1280×720 H.264, sha256 `32b8f230…` pinned): recorded from real runs — dashboard hold → approve → 2 blocks, real `app/src/demo.ts` + `./verify.sh` stdout, `/judge` | **VERIFIED** | `demo/pause-kavach-vault-demo.mp4`, `demo/README.md`, `demo/record.mjs`, `demo/recording.json` |
 | 11 | Remaining live contract proofs ran (2026-12-18): `monthly_limit_exceeded` BLOCK, invalid-input HTTP 400, funded-agent 403 grant-boundary refusals (`set-policy`, `forget`), after-forget `no_policy` + re-provision — `EXPECTATIONS: ALL OK` | **LIVE** | `proof/step7_contract_run.log`, `STEP7_CONTRACT.md`, `contract/tests/logic.rs` |
 | 12 | Live app path works end-to-end: `KavachVaultApp` → `createLiveInvokers` → contract 1315 — **6 live receipts** (ALLOW, HOLD alert, self-approve refused, BLOCK, owner approve → ALLOW, replay BLOCK), head `55ec8546…`, `forget` deleted 5, re-provisioned — `LIVE SMOKE: ALL OK` | **LIVE** | `proof/step8_live_smoke.log`, `proof/step8_live_smoke_state.json`, `app/src/live_smoke.ts`, `STEP8_APP.md` |
-| 13 | **Household onboarding + traction dashboard:** `addOrganisationMember → fundAgent(fromOrg)` with an idempotent journal (funded DIDs skipped, failures resume); `/traction` derives unique DIDs × checks × credits from the live contract logs — **3 active DIDs, 22 checks (18 agent + 4 owner), 7/7/8 verdicts, 8,352.01 credits**; snapshot `proof/traction.json` pinned | **VERIFIED** | `app/src/onboarding.ts`, `app/src/traction.ts`, `app/tests/onboarding.test.ts`, `app/tests/traction.test.ts`, `proof/traction.json`, `STEP9_ONBOARDING.md` |
-| 14 | Org-funded user DIDs — live onboarding (org balance still 0; tenant funded so `--source tenant` fallback usable; `onboard_user.ts` defaults to a dry run) | **PENDING** | `BLOCKERS.md`, `STEP9_ONBOARDING.md`, `onboard_user.ts` |
+| 13 | **Household onboarding + traction dashboard:** `addOrganisationMember → fundAgent(fromOrg)` with an idempotent journal (funded DIDs skipped, failures resume); `/traction` derives unique DIDs × checks × credits from the live contract logs — **3 active DIDs, 22 checks (18 agent + 4 owner), 7/7/8 verdicts, 8,352.01 credits**; the journal holds the one live attempt (failed at the directory gate) and the page shows it as a queued row; snapshot `proof/traction.json` pinned | **VERIFIED** | `app/src/onboarding.ts`, `app/src/traction.ts`, `app/tests/onboarding.test.ts`, `app/tests/traction.test.ts`, `proof/traction.json`, `STEP9_ONBOARDING.md` |
+| 14 | Org-funded user DIDs — **live onboarding attempted and refused at the directory gate:** a fresh wallet key authenticated (DID `did:t3n:4910afd3…d889`, balance 0) but `addOrganisationMember` returned `user_did … does not exist — can't attribute a non-user` (wallet-only DIDs have no verified-email user profile); org balance still 0, `onboard_user.ts` defaults to a dry run | **PENDING** | `proof/step11_onboarding_run.log`, `proof/onboarding_journal.json`, `STEP11_ONBOARDING_ATTEMPT.md`, `BLOCKERS.md`, `STEP9_ONBOARDING.md` |
 | 15 | **Second household agent DID live:** org-owned **Kavach Guard — Amma** (`did:t3n:7782ef2d…fc07`) created with `createAgent`, funded 3,000 (+2,000), granted `check-payment` v0.1.1 only, **5 live receipts** (ALLOW, HOLD, `merchant_blocked`, `amount_above_hold_limit`, self-approve refused), chain verified head `f28e00b6…` — `HOUSEHOLD2: ALL OK` | **LIVE** | `proof/step10_household2_run.log`, `proof/step10_household2_state.json`, `STEP10_HOUSEHOLD2.md`, `step10_household2.ts` |
 
 **Refusals shown live:** agent self-approval (`approval_requires_owner`), replay
@@ -190,12 +190,14 @@ Weights as captured from the grant brief on 2026-12-17 (`~/hermes-work/dorahacks
   DIDs** (`/traction` counts the two contract runs: 22 checks, 8,352.01 credits). Dashboard proof: the guardian dashboard,
   **`/traction`** (unique DIDs × checks × credits, recomputed from the run log) and `/judge` are
   rendered from the same app code and real artifacts, and `./verify.sh` re-checks every pinned
-  hash. **Built, waiting on a household DID:** onboarding for org-funded user DIDs
-  (`addOrganisationMember` + `fundAgent(fromOrg)`) is implemented and tested offline with an
-  idempotent journal (`onboard_user.ts` defaults to a dry run). The org balance is 0 with no
-  self-service org top-up (the tenant is now funded, so `--source tenant` can fund a member), so
-  **no user DID has been onboarded live yet** — that is the one number this criterion still needs
-  (`BLOCKERS.md`).
+  hash. **Onboarding for user DIDs — live attempt refused:** `onboard_user.ts --live --source tenant`
+  was run for a new wallet-authenticated DID (`did:t3n:4910afd3…d889`) and `addOrganisationMember`
+  returned `user_did … does not exist — can't attribute a non-user` — a wallet-only sign-in has no
+  verified-email user profile. A human member needs an email-OTP/OIDC (or claim-page) account
+  first; the org balance is 0 with no self-service org top-up (the tenant is funded, so
+  `--source tenant` can fund a member as soon as membership succeeds), so **no user DID has been
+  onboarded live yet** — that is the one number this criterion still needs
+  (`STEP11_ONBOARDING_ATTEMPT.md`, `BLOCKERS.md`).
 - **Visibility (20%) — X/TG, tag @terminal3io.**
   In the repo today: the 2:48 demo video cut from real runs, `JUDGE.md`, the `/judge` console,
   `llms-full.txt` and this writeup. At submission: an X thread and a post in the T3 developer group
@@ -243,11 +245,15 @@ The full suite is offline: no network, no credits, no secrets.
   `did:t3n:7782ef2d…fc07` (**Kavach Guard — Amma**), funded 3,000 (+2,000), granted `check-payment`
   only, ran 5 live receipts (ALLOW, HOLD, 2 BLOCK, self-approve refused), head `f28e00b6…` —
   `HOUSEHOLD2: ALL OK` (`STEP10_HOUSEHOLD2.md`, `proof/step10_household2_run.log`).
-- **2026-12-18** — household onboarding + traction dashboard (offline onboarding, 16 new tests): the two-call
+- **2026-12-18** — household onboarding + traction dashboard (17 tests): the two-call
   org-funded user-DID flow (`addOrganisationMember` → `fundAgent(fromOrg)`) with an idempotent
   journal, `onboard_user.ts` dry-run CLI, `/traction` page deriving **3 active DIDs × 22 checks ×
-  8,352.01 credits** from the live contract logs; snapshot `proof/traction.json` pinned;
-  live user-DID onboarding still pending (org balance 0, no second human DID) (`STEP9_ONBOARDING.md`).
+  8,352.01 credits** from the live contract logs; snapshot `proof/traction.json` pinned.
+- **2026-12-18** — **live user-DID onboarding attempt:** a fresh wallet key authenticated
+  (`did:t3n:4910afd3…d889`, balance 0) and `onboard_user.ts --live --source tenant` was refused at
+  `addOrganisationMember` (`user_did … does not exist — can't attribute a non-user` — wallet-only
+  DIDs are not registered users). Journal + `/traction` record the failed entry; raw log
+  `proof/step11_onboarding_run.log` (`STEP11_ONBOARDING_ATTEMPT.md`).
 - **Tests:** 73 automated tests (48 TypeScript + 25 Rust) plus the receipt-verifier self-test;
   GitHub Actions CI (`.github/workflows/ci.yml`) runs `./verify.sh` on every push/PR.
 
@@ -258,9 +264,11 @@ The full suite is offline: no network, no credits, no secrets.
   `contract_id`, 0.1.0 → 0.1.1 upgrade); private kv-store map with reader/writer ACL;
   `invoke()` (delegated, PII-DID-scoped) and `executeAndDecode()` (owner self-calls); `forget`
   erasure; activity log.
-- **Household onboarding primitives (implemented and tested offline; live user-DID onboarding pending):**
+- **Household onboarding primitives (implemented and tested; one live attempt refused):**
   `addOrganisationMember(orgDid, userDid)` + `fundAgent(userDid, amount, {fromOrg: orgDid})` with
-  an idempotent journal (`app/src/onboarding.ts`, `onboard_user.ts`, `STEP9_ONBOARDING.md`).
+  an idempotent journal (`app/src/onboarding.ts`, `onboard_user.ts`, `STEP9_ONBOARDING.md`). The
+  live attempt proved the directory gate: a wallet-only DID is refused until a verified email
+  exists (`STEP11_ONBOARDING_ATTEMPT.md`).
 - **Stack:** Rust 1.100.1 → `wasm32-wasip2`, WIT world `z:kavach-vault@0.1.1`,
   `@terminal3/t3n-sdk` 5.49.x, Node 26 + `tsx` + TypeScript; Playwright-core (headless Chromium)
   + ffmpeg for the demo video.
@@ -305,9 +313,12 @@ The full suite is offline: no network, no credits, no secrets.
 
 **Honest limits (also in `JUDGE.md`):**
 
-- **No user DID has been onboarded live yet**: the org balance is 0 and no second human DID is
-  available on this box (the tenant is funded, so `--source tenant` can fund a member once one
-  exists). The onboarding module/CLI is dry-run tested only.
+- **No user DID has been onboarded live yet — the live attempt was refused:** a fresh wallet key
+  authenticated (`did:t3n:4910afd3…d889`, balance 0) but `addOrganisationMember` returned
+  `user_did … does not exist — can't attribute a non-user`: a wallet-only session has no
+  verified-email user profile. A human member needs an email-OTP/OIDC (or claim-page) T3N account
+  first; the tenant is funded so `--source tenant` can fund a member once one exists. Failed
+  entry: `proof/onboarding_journal.json`; raw log: `proof/step11_onboarding_run.log`.
 - **Decline is local-only:** contract 0.1.1 has no on-chain decline; a declined hold stays HOLD for
   the agent until its TTL expires (the app hides the alert).
 - **The offline dashboard and `/judge` run on the TypeScript mock.** Only `createLiveInvokers`
@@ -319,9 +330,9 @@ The full suite is offline: no network, no credits, no secrets.
 - **Notifications are pluggable (Console/Memory)**, not wired to Telegram/push; multi-household
   routing UI is not built yet.
 - **Household 2 is an org-owned agent DID** (`createAgent`), not a human user DID: the
-  `addOrganisationMember → fundAgent` user-DID path is still dry-run tested only (org balance 0; no
-  second human DID on this box; the tenant is funded so `--source tenant` can fund a member once one
-  exists).
+  `addOrganisationMember → fundAgent` user-DID path has one live attempt that was refused because a
+  wallet-only DID is not a registered user (org balance 0; a human member needs a verified-email
+  T3N account; the tenant is funded so `--source tenant` can fund a member once one exists).
 - **Traction numbers cover the two recorded live contract runs** (3 active DIDs, 22 checks, 8,352.01
   credits): 5,400 = 18 delegated calls × 300 (13 household 1 + 5 household 2; rate measured exact
   2026-12-17: 3,300 → 0 over 11 calls); 2,952.01 = observed tenant balance delta (9,992,699.49 →
@@ -331,8 +342,9 @@ The full suite is offline: no network, no credits, no secrets.
 
 **What's next (in order):**
 
-1. Onboard a household DID live once one exists (org top-up, or `--source tenant` now that the
-   tenant is funded): `npx tsx onboard_user.ts --did did:t3n:<40hex> --label "Amma" --credits 3000 --live`
+1. Onboard a household user DID live once a verified-email T3N user DID exists (org top-up, or
+   `--source tenant` now that the tenant is funded):
+   `npx tsx onboard_user.ts --did did:t3n:<40hex> --label "Amma" --credits 3000 --source tenant --live`
    → run its checks → `npm run traction` → update the pin in `proof/manifest.json` → `./verify.sh`.
 2. Submission day: make the repo public, upload the 2:48 video, fill the `[SUBMIT: …]` placeholders,
    send the X thread + T3 developer-group post tagging @terminal3io (needs Raj's per-message OK).
@@ -356,10 +368,11 @@ The full suite is offline: no network, no credits, no secrets.
       OK`) and 6-receipt `KavachVaultApp` smoke (`LIVE SMOKE: ALL OK`); `npm run traction` regenerated
       `proof/traction.json` (3 active DIDs, 22 checks, 8,352.01 credits incl. the second household
       agent DID, 5 receipts); manifest pins + JUDGE.md + this file updated; `./verify.sh` re-run → ALL OK.
-- [ ] **User-DID onboarding live:** once a household DID exists, run `onboard_user.ts --live`
-      (`--source tenant` is funded), add its checks, regenerate `npm run traction`, update
-      `proof/manifest.json`, `JUDGE.md`, this file and `proof/judge_page.html`; re-run `./verify.sh`.
-      Re-record the demo only if it should show live rows.
+- [ ] **User-DID onboarding live (attempted 2026-12-18 — refused: wallet-only DID is not a
+      registered user):** once a verified-email T3N user DID exists, run `onboard_user.ts --live
+      --source tenant`, add its checks, regenerate `npm run traction`, update `proof/manifest.json`,
+      `JUDGE.md`, this file and `proof/judge_page.html`; re-run `./verify.sh`. Re-record the demo
+      only if it should show live rows.
 - [ ] **Visibility posts** (X thread + T3 developer group, tag @terminal3io) — needs Raj's
       per-message OK; paste URLs here once sent.
 - [ ] **Hosted demo:** deploy if time allows; otherwise the BUIDL copy says "try offline with

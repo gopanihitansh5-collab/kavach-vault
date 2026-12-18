@@ -76,6 +76,7 @@ export const RECORDED_CREDITS = {
 export const TRACTION_SOURCE = {
   log: "proof/step7_contract_run.log",
   household2: "proof/step10_household2_run.log",
+  onboarding_attempt: "proof/step11_onboarding_run.log",
   journal: "proof/onboarding_journal.json",
   costs: "STEP7_CONTRACT.md § Credit costs observed",
 } as const;
@@ -286,7 +287,7 @@ export function buildTractionArtifact(repoRoot: string): TractionArtifact {
       short: shortDid(u.userDid),
       kind: "user",
       label: u.label,
-      role: "Household user DID (org-funded)",
+      role: u.funded ? "Household user DID (funded)" : "Household user DID (not onboarded)",
       checks: 0,
       allow: 0,
       hold: 0,
@@ -294,7 +295,7 @@ export function buildTractionArtifact(repoRoot: string): TractionArtifact {
       credits: u.funded ? u.credits : 0,
       credits_note: u.funded
         ? `funded ${u.credits} credits from the ${u.source} balance (ledger seq ${String(u.seq_no ?? "?")})`
-        : "queued — not funded yet",
+        : `not funded — onboarding ${u.status}${u.source === "tenant" ? " (source: admin tenant balance)" : ""}`,
       status: u.funded ? "live" : "queued",
       note: `onboarding journal: ${u.status}${u.error ? ` — ${u.error}` : ""}`,
     });
@@ -324,7 +325,7 @@ export function buildTractionArtifact(repoRoot: string): TractionArtifact {
         `= ${RECORDED_CREDITS.total_consumed} credits consumed in the recorded 0.1.1 live scenarios`,
     },
     unique_dids: {
-      provisioned: 3 + h2Active + journal.users.length,
+      provisioned: 3 + h2Active + journal.users.filter((u) => u.member_added || u.funded).length,
       active: 2 + h2Active + journal.users.filter((u) => u.funded).length,
       user_onboarded: summary.funded,
       user_funded_credits: summary.funded_credits,
@@ -383,7 +384,7 @@ export function renderTractionHtml(model: TractionModel): string {
   const entries = model.journal.users;
   const queueHtml =
     entries.length === 0
-      ? `<p class="empty">No user DIDs onboarded yet. The organisation balance is <strong>0 credits</strong> and only a cluster operator can top an org up, so <code>fundAgent(fromOrg)</code> waits on the next T3 test-credit top-up (<code>BLOCKERS.md</code>).</p>`
+      ? `<p class="empty">No user DIDs onboarded yet. A household user needs a T3N account with a verified email (or the claim page) before the org can attach them; the org balance is <strong>0 credits</strong> (only a cluster operator can top an org up) and the admin tenant balance can fund a member via <code>--source tenant</code> (<code>BLOCKERS.md</code>).</p>`
       : `<table class="table">
           <thead><tr><th>User DID</th><th>Label</th><th class="num">Credits</th><th>Status</th><th>Ledger seq</th><th>Note</th></tr></thead>
           <tbody>
@@ -477,7 +478,7 @@ export function renderTractionHtml(model: TractionModel): string {
   </div>
 </header>
 <main>
-  <div class="banner"><strong>Recorded testnet evidence.</strong> Every number on this page is recomputed at request time from <code>${escapeHtml(model.source.log)}</code>, <code>${escapeHtml(model.source.journal)}</code> and <code>${escapeHtml(model.source.costs)}</code>. This page makes no live calls and counts no offline-mock receipts.</div>
+  <div class="banner"><strong>Recorded testnet evidence.</strong> Every number on this page is recomputed at request time from <code>${escapeHtml(model.source.log)}</code>, <code>${escapeHtml(model.source.household2)}</code>, <code>${escapeHtml(model.source.journal)}</code> and <code>${escapeHtml(model.source.costs)}</code>. This page makes no live calls and counts no offline-mock receipts.</div>
 
   <div class="stats">
     <div class="stat">
@@ -534,7 +535,7 @@ npx tsx onboard_user.ts --did did:t3n:&lt;40-hex&gt; --label "Amma" --credits 30
       <dt>Delegated check-payment</dt><dd>${escapeHtml(formatCredits(model.credits.per_delegated_check))} credits × ${r.agent} calls = <strong>${escapeHtml(formatCredits(model.credits.agent_delegated))}</strong> <span class="dim">(rate measured exact 2026-12-17: 3,300 → 0 over 11 calls; 13 household-1 checks on agent 1 + 5 household-2 checks on agent 2)</span></dd>
       <dt>Owner self-call</dt><dd>${r.owner} approval receipts plus set-policy / status / forget = <strong>${escapeHtml(formatCredits(model.credits.owner_self_calls))}</strong> <span class="dim">(tenant balance 9,992,699.49 → 9,989,747.48; 13 calls; a status call measured ${escapeHtml(formatCredits(model.credits.owner_call_measured))} on 2026-12-17)</span></dd>
       <dt>Phase total</dt><dd><strong>${escapeHtml(formatCredits(model.credits.total_consumed))}</strong> credits — observed balance path 9,992,699.49 → 9,989,747.48 plus ${r.agent} × 300 delegated</dd>
-      <dt>Next DIDs</dt><dd>each funded user DID gets its own credits from the org balance; every delegated check it makes is billed to that DID</dd>
+      <dt>Next DIDs</dt><dd>each funded user DID gets its own credits from the admin tenant balance (or the org balance once topped up); every delegated check it makes is billed to that DID</dd>
     </dl>
     <p class="small dim" style="margin-top:12px">${escapeHtml(model.credits.derivation)}</p>
   </section>
@@ -542,7 +543,7 @@ npx tsx onboard_user.ts --did did:t3n:&lt;40-hex&gt; --label "Amma" --credits 30
   <section class="card" id="limits">
     <h2>Honest limits</h2>
     <ul class="limits">
-      <li><strong>Live user-DID onboarding has not run.</strong> The org balance is still 0 (only a cluster operator can top an org up), so <code>fundAgent(fromOrg)</code> is untested live; the tenant balance is now funded, so the <code>--source tenant</code> fallback can fund a user DID once one is added to the org. <code>onboard_user.ts</code> still defaults to a dry run.</li>
+      <li><strong>No household user DID is onboarded yet — the live attempt was refused.</strong> On 2026-12-18 <code>onboard_user.ts --live --source tenant</code> was run for the wallet-authenticated DID <code>did:t3n:4910afd3…d889</code>: <code>addOrganisationMember</code> refused with <code>user_did … does not exist — can't attribute a non-user</code> because a wallet-only sign-in has no verified-email user profile. A human member needs an email-OTP/OIDC T3N account first (then <code>addOrganisationMember</code> → <code>fundAgent</code>); <code>fundAgent(fromOrg)</code> is also untested live because the org balance is still 0. The attempt is recorded in <code>proof/step11_onboarding_run.log</code> + <code>proof/onboarding_journal.json</code>.</li>
       <li><strong>Counts cover the recorded live contract runs only</strong> (<code>proof/step7_contract_run.log</code> + <code>proof/step10_household2_run.log</code>). The live app smoke (<code>proof/step8_live_smoke.log</code>, 6 receipts, 2,760.86 credits) is separate evidence and not counted here; a new live run must be appended and the artifact regenerated: <code>npm run traction</code>.</li>
       <li><strong>No offline-mock receipts are counted.</strong> The 17-receipt TypeScript demo is a test double and is excluded from every number on this page.</li>
       <li><strong>The owner credit figure is the observed tenant balance delta</strong> (9,992,699.49 → 9,989,747.48) across 13 self-calls, not a per-call invoice; the delegated 5,400 uses the 300-credit rate measured exactly on 2026-12-17.</li>

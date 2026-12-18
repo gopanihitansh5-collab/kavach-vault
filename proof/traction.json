@@ -3,6 +3,7 @@
   "source": {
     "log": "proof/step7_contract_run.log",
     "household2": "proof/step10_household2_run.log",
+    "onboarding_attempt": "proof/step11_onboarding_run.log",
     "journal": "proof/onboarding_journal.json",
     "costs": "STEP7_CONTRACT.md § Credit costs observed"
   },
@@ -110,17 +111,44 @@
       "credits_note": "org balance 0 — funds user DIDs via fundAgent(fromOrg) once T3 tops the cluster org up",
       "status": "queued",
       "note": "administers the org + org-owned agents; no receipts of its own (not a caller)"
+    },
+    {
+      "did": "did:t3n:4910afd3fbe09427b36a6fc50f131f5fc983d889",
+      "short": "did:t3n:4910afd3…d889",
+      "kind": "user",
+      "label": "Amma",
+      "role": "Household user DID (not onboarded)",
+      "checks": 0,
+      "allow": 0,
+      "hold": 0,
+      "block": 0,
+      "credits": 0,
+      "credits_note": "not funded — onboarding failed (source: admin tenant balance)",
+      "status": "queued",
+      "note": "onboarding journal: failed — addOrganisationMember: RPC_ERROR: RPC Error: input: user_did 4910afd3fbe09427b36a6fc50f131f5fc983d889 does not exist — can't attribute a non-user [c96d2404-6b14-4eb6-a8c1-83df5d53c704]"
     }
   ],
   "journal": {
     "org": "did:t3n:ae0f49e27d2c05bbf02c7685d160db02087eadc5",
-    "updated": "2026-12-18",
-    "users": []
+    "updated": "2026-12-18T16:53:08.109Z",
+    "users": [
+      {
+        "userDid": "did:t3n:4910afd3fbe09427b36a6fc50f131f5fc983d889",
+        "label": "Amma",
+        "role": "household",
+        "credits": 3000,
+        "source": "tenant",
+        "status": "failed",
+        "member_added": false,
+        "funded": false,
+        "error": "addOrganisationMember: RPC_ERROR: RPC Error: input: user_did 4910afd3fbe09427b36a6fc50f131f5fc983d889 does not exist — can't attribute a non-user [c96d2404-6b14-4eb6-a8c1-83df5d53c704]"
+      }
+    ]
   },
   "onboarding_summary": {
-    "total": 0,
+    "total": 1,
     "funded": 0,
-    "failed": 0,
+    "failed": 1,
     "pending": 0,
     "funded_credits": 0
   }

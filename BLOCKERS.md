@@ -101,3 +101,16 @@ Append-only. One line per blocked step, with what is needed to unblock.
   (18 agent + 4 owner), 7/7/8 verdicts, 8,352.01 credits**; manifest 15 claims (7 live / 7 verified /
   1 pending), 14 pinned artifacts. Remaining: human user-DID onboarding via
   `addOrganisationMember` (org 0; no second human DID) and submission-day items (need Raj / OK).
+- 2026-12-18 16:55 UTC — **live user-DID onboarding attempted; REFUSED at the directory gate (needs a
+  verified-email T3N user account).** A fresh wallet key authenticated on testnet and received
+  `did:t3n:4910afd3fbe09427b36a6fc50f131f5fc983d889` (balance 0; key only in
+  `~/.hermes/secrets/t3n_runtime.env` as `T3N_USER1_API_KEY`). `onboard_user.ts --did … --label Amma
+  --credits 3000 --source tenant --live` then failed on the first call: `addOrganisationMember` →
+  `RPC_ERROR: input: user_did 4910afd3… does not exist — can't attribute a non-user`. Cause: a
+  wallet-only DID is authenticated but not a registered user; `user-upsert` requires a verified
+  email (email-OTP/OIDC or claim-page login). `fundAgent` was not attempted; 0 credits moved.
+  Journal: `proof/onboarding_journal.json` (1 failed entry, 0 funded); raw log
+  `proof/step11_onboarding_run.log`; write-up `STEP11_ONBOARDING_ATTEMPT.md`. **To unblock:** a
+  human user DID from a verified-email T3N account (claim page / email-OTP / OIDC); then re-run the
+  same `--source tenant` command (tenant balance ~9.98M, org still 0). Traction regenerated with the
+  failed attempt shown (3 active DIDs, 22 checks, 8,352.01 credits; 16 pins); `./verify.sh` ALL OK.

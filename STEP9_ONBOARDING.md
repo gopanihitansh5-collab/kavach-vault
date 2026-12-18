@@ -1,10 +1,13 @@
 # Step 9 — household onboarding (org-funded user DIDs) + traction dashboard
 
-Date: 2026-12-18 (UTC). **Status: module + dashboard built and tested offline; the live onboarding
-calls have still not run** — the org balance is 0 (the tenant was reset/top-upped to ~10M credits on
-2026-12-18, so the `--source tenant` fallback is now usable once a household DID exists). See
-`BLOCKERS.md`. The traction numbers below were regenerated from the completed 2026-12-18 step-7
-run (17 receipts).
+Date: 2026-12-18 (UTC). **Status: module + dashboard built and tested; the live onboarding path was
+exercised once and refused at the directory gate.** The org balance is 0 and the tenant is funded
+(~9.98M credits, so `--source tenant` is ready). A fresh wallet key authenticated OK
+(`did:t3n:4910afd3…d889`) but `addOrganisationMember` refused with `user_did … does not exist —
+can't attribute a non-user`: a wallet-only sign-in is not a registered user (no verified email).
+See `STEP11_ONBOARDING_ATTEMPT.md` and `BLOCKERS.md`. The traction numbers below are derived from
+the recorded 2026-12-18 step-7 + step-10 runs; the onboarding journal holds the 1 failed attempt
+and 0 funded user DIDs.
 
 The grant scores **traction (80%) = T3 credits consumed across unique DIDs + dashboard proof**.
 Before this step only two DIDs had consumed credits (the tenant as guardian owner, the org-owned
@@ -20,7 +23,7 @@ credits from real artifacts.
 | Onboarding CLI | `onboard_user.ts` | `npx tsx onboard_user.ts --did … --label … --credits 3000` — **dry run by default**; `--live` executes against the authenticated T3nClient |
 | Traction model | `app/src/traction.ts` | Parses `proof/step7_contract_run.log`, derives the DID ledger (`unique DIDs × checks × verdicts × credits`), renders `/traction`; deterministic artifact builder |
 | Traction artifact | `proof/traction.json` | Pinned snapshot (9th pinned artifact) of the derived metrics; rebuild with `npm run traction` |
-| Onboarding journal | `proof/onboarding_journal.json` | Per-user-DID record (`pending → member-added → funded`, ledger seq, error); starts empty |
+| Onboarding journal | `proof/onboarding_journal.json` | Per-user-DID record (`pending → member-added → funded`, ledger seq, error); holds the one live attempt (failed at `addOrganisationMember`, 0 funded) |
 | Demo server | `app/src/demoServer.ts` | New routes `GET /traction`, `GET /api/traction`; links from `/` and `/judge` |
 | Tests | `app/tests/onboarding.test.ts`, `app/tests/traction.test.ts` | 16 new tests (9 onboarding + 7 traction) — see below |
 
@@ -123,34 +126,56 @@ What the tests cover:
   `proof/traction.json`; HTML rendering incl. escaping a `<script>` journal label and a funded user
   DID row; demo-server `/traction` + `/api/traction` + links from `/` and `/judge`; number formatting.
 
+## Live attempt — 2026-12-18 (refused, see `STEP11_ONBOARDING_ATTEMPT.md`)
+
+A fresh Ethereum key authenticated on testnet and received `did:t3n:4910afd3fbe09427b36a6fc50f131f5fc983d889`
+(balance 0; key only in `~/.hermes/secrets/t3n_runtime.env`). Running
+
+```bash
+npx tsx onboard_user.ts --did did:t3n:4910afd3fbe09427b36a6fc50f131f5fc983d889 --label "Amma" --credits 3000 --source tenant --live
+```
+
+produced:
+
+```text
+✗ did:t3n:4910afd3…d889 addOrganisationMember — RPC_ERROR: RPC Error: input: user_did 4910afd3fbe09427b36a6fc50f131f5fc983d889 does not exist — can't attribute a non-user
+journal: 0 funded / 1 entries, 0 credits recorded
+```
+
+`fundAgent` was not attempted (`stopOnError` default) and no credits moved. Cause: `addOrganisationMember`
+attaches an **already-registered human user**; a directory user needs a verified email (`user-upsert`
+is gated on `EmailNotVerified` until OTP/OIDC login proves one). A wallet-only session gets an
+opaque DID from `authenticate()` but no user row. Raw output: `proof/step11_onboarding_run.log`.
+
 ## Pending (live user-DID onboarding — `BLOCKERS.md`)
 
-1. **Org balance is still 0**; the tenant balance was reset/top-upped to ~10M credits on 2026-12-18,
-   so the `--source tenant` fallback is now funded. There is no second human DID on this box yet
-   (a human DID comes from a T3N account/API key); `createAgent(orgDid, name)` can mint a second
-   org-owned agent DID + API key if a household-agent identity is acceptable.
+1. **A verified-email human user DID is the missing prerequisite** (not credits): someone signs in
+   at the T3N claim page or with email-OTP/OIDC, yielding a registered user DID. Org balance is
+   still 0 (only a cluster operator can top an org up); the admin tenant balance is funded, so
+   `--source tenant` works as soon as the membership call succeeds.
 2. **Onboard household user DIDs** (e.g. 2–3 DIDs at 3,000 credits each — 10 delegated checks at
-   300 each):
+   300 each) using that DID:
 
    ```bash
-   npx tsx onboard_user.ts --did did:t3n:<40hex> --label "Amma" --credits 3000 --live
+   npx tsx onboard_user.ts --did did:t3n:<40hex> --label "Amma" --credits 3000 --source tenant --live
    # org-funded: needs an org top-up; or add --source tenant to fund from the admin tenant balance
    # budget example: 3 households × 3,000 = 9,000 credits
    ```
 
-   Record the created DIDs/keys outside this repo (`~/.hermes/secrets/t3n_runtime.env`, chmod 600);
-   only the journal DIDs + labels belong in `proof/onboarding_journal.json`.
+   Record any created keys outside this repo (`~/.hermes/secrets/t3n_runtime.env`, chmod 600); only
+   the journal DIDs + labels belong in `proof/onboarding_journal.json`.
 3. **Run checks for the new DIDs** (their own policy + delegated agent checks) so their credits are
    consumed; append the receipts to the evidence and regenerate `npm run traction` + the manifest
    pin + `./verify.sh`.
-4. **`--live` smoke** of the onboarding path itself once a household DID exists; verify the journal
+4. **Re-run `--live`** of the onboarding path once a registered DID exists; verify the journal
    shows `funded` + `seq_no` and `state2.ts` / balance reads confirm the transfer.
 
 ## Honest limits
 
-- **No user DID has been onboarded on testnet yet** — org balance is 0 and no second human DID is
-  available here; the live onboarding calls are untested against the real SDK beyond type
-  compatibility with `T3nClient`.
+- **No user DID has been onboarded on testnet yet.** The one live attempt (wallet-only DID) was
+  refused at `addOrganisationMember` because the DID is not a registered user; org balance is still
+  0 and `fundAgent(fromOrg)` is untested live. The human-member `fundAgent` path (tenant balance)
+  is what the blocked call was meant to prove.
 - **The tenant-balance fallback (`--source tenant`) is from the SDK docs** ("authorisation is
   organisation membership, not a check that agentDid is an agent"); T3 group reports one builder
   seeing `not a user` from personal-balance funding before membership. Membership is added first

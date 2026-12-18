@@ -13,6 +13,8 @@ the org/agent IDs and the agent key).
 | Organisation | `did:t3n:ae0f49e27d2c05bbf02c7685d160db02087eadc5` — "Kavach Labs" |
 | Org-owned agent | `did:t3n:77b06d5c9042d79671334a8d16bd1876b443b566` — "Kavach Guard" (keyId `12f7cc6ae814262f`) |
 | Agent funding | 500 credits from own balance (ledger seq 31133) |
+| Second household agent | `did:t3n:7782ef2d…fc07` — "Kavach Guard — Amma" (org-owned, created 2026-12-18; step 10) |
+| Wallet-authenticated user DID | `did:t3n:4910afd3fbe09427b36a6fc50f131f5fc983d889` — fresh wallet key (2026-12-18), balance 0; authenticated but **not a registered user** (no verified email), so `addOrganisationMember` refused (step 11) |
 | Tenant balance | 12,257.767445 → 11,216.689637 credits after provisioning + one paid call |
 
 ## Existing tenant contracts still registered (from August work)
@@ -38,9 +40,10 @@ an outbound HTTP request and proves host-side resolution.
    (seq 460294), billed to the agent.
 
 ## Pending
-- Step 3 of the guide (register our own TEE contract): the Rust toolchain is not installed on this box
-  and the `rustup` install command was blocked by the terminal approval gate (no user response).
-  Next: either user approves installing Rust (`rustup target add wasm32-wasip2`) or compile the
-  contract in GitHub Actions and download the `.wasm` artifact.
-- Build the Kavach Family Vault contract: `set-policy` / `check-payment` / `forget` over a private
-  per-user map (modeled on Terminal-3/agent-vault-starter, Apache-2.0) and wire it to Kavach Voice.
+- Step 3 of the guide (register our own TEE contract): **done** — `KavachVault` 0.1.1 registered as
+  `pausevault` (contract_id 1315); see `STEP7_CONTRACT.md`.
+- Build the Kavach Family Vault contract: **done** — `set-policy` / `check-payment` / `status` /
+  `forget` over a private per-user map, wired to Kavach Voice (`STEP8_APP.md`).
+- Live human user-DID onboarding: **attempted and refused** (2026-12-18) — a wallet-only DID
+  (`did:t3n:4910afd3…d889`) is not a registered user; a verified-email T3N account is needed first.
+  See `STEP11_ONBOARDING_ATTEMPT.md`.

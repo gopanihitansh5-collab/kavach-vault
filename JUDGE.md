@@ -27,19 +27,19 @@ Judge console (offline, no network, no credits): `npm run dashboard` → `http:/
 → the live proof pack rendered from `proof/manifest.json`, `proof/verify_last.json` and the raw proof
 files (`/proof/<file>`). A rendered snapshot is committed at `proof/judge_page.html`.
 
-### Last recorded run (`proof/verify_last.json`, 2026-12-18 13:41 UTC)
+### Last recorded run (`proof/verify_last.json`, 2026-12-18 17:12 UTC)
 
 ```
-✓ ts-tests             48 passed, 0 failed (46.6s)
-✓ typecheck            clean (2.5s)
-✓ rust-tests           25 passed, 0 failed (5.1s)
-✓ receipts-selftest    all assertions passed (canonical body, tamper, gap, genesis) (0.4s)
-✓ offline-demo         17 receipts, chain verified, forget deleted 9, DEMO: ALL OK (7.2s)
+✓ ts-tests             48 passed, 0 failed (90.2s)
+✓ typecheck            clean (3s)
+✓ rust-tests           25 passed, 0 failed (5.9s)
+✓ receipts-selftest    all assertions passed (canonical body, tamper, gap, genesis) (0.8s)
+✓ offline-demo         17 receipts, chain verified, forget deleted 9, DEMO: ALL OK (12.2s)
 ✓ rust-ts-parity       40/40 steps byte-identical · fixture sha256 4842b8509560…
 ✓ wasm-digest          233,156 B · sha256 bc45907ed900… matches recorded build (0s)
-✓ pinned-artifacts     13 pinned artifacts match sha256 (0.1s)
+✓ pinned-artifacts     15 pinned artifacts match sha256 (0.3s)
 
-VERIFY: ALL OK — 8 checks in 62.4s
+VERIFY: ALL OK — 8 checks in 115.9s
 ```
 
 Environment: node v26.12.1 · npm 11.20.0 · cargo 1.100.1 · rustc 1.100.1 · linux x64.
@@ -63,8 +63,8 @@ Totals: **15 claims — 7 live on testnet, 7 verified offline, 1 pending.**
 | 10 | Remaining live contract proofs ran on 2026-12-18: `monthly_limit_exceeded` BLOCK (p-12), invalid-input refusal (HTTP 400 for `amount_cents: 0`), funded-agent grant-boundary refusal (HTTP 403 for agent `set-policy` and `forget`), after-forget agent check → BLOCK `no_policy` + re-provision. | **live** | `proof/step7_contract_run.log`, `STEP7_CONTRACT.md`, `contract/tests/logic.rs` | `npx tsx step7_invoke.ts` (spends credits) |
 | 11 | Live app path works end-to-end: `KavachVaultApp` → `createLiveInvokers` → contract 1315 — **6 live receipts** (ALLOW, HOLD, self-approve refused, BLOCK, owner approve → ALLOW, replay BLOCK), guardian alert notified, chain verified head `55ec8546…`, `forget` deleted 5, re-provisioned. `LIVE SMOKE: ALL OK`. | **live** | `proof/step8_live_smoke.log`, `proof/step8_live_smoke_state.json`, `STEP8_APP.md`, `app/src/live_smoke.ts` | `npx tsx app/src/live_smoke.ts` (spends credits) |
 | 12 | **Demo video, 2:48** (16 scenes, 1280×720 H.264, sha256 `32b8f230…` pinned in `manifest.pinned`): recorded from real runs — the offline 17-receipt dashboard workflow (hold → guardian approve → two blocks), the real `./verify.sh` summary, the real `app/src/demo.ts` transcript and `/judge`. | **verified** | `demo/pause-kavach-vault-demo.mp4`, `demo/README.md`, `demo/recording.json`, `demo/record.mjs` | watch the mp4 · `node demo/record.mjs` to re-record |
-| 13 | **Household onboarding + traction dashboard:** `addOrganisationMember → fundAgent(fromOrg)` plan/execution with an idempotent journal (funded DIDs skipped, failures resume), and `/traction` derives unique DIDs × checks × credits from the real run logs — **3 active DIDs, 22 checks (18 agent + 4 owner), 7/7/8 verdicts, 8,352.01 credits**; deterministic snapshot `proof/traction.json` pinned (`d413719d…`). | **verified** | `app/src/onboarding.ts`, `app/src/traction.ts`, `app/tests/onboarding.test.ts`, `app/tests/traction.test.ts`, `proof/traction.json`, `STEP9_ONBOARDING.md` | `node --import tsx --test app/tests/onboarding.test.ts app/tests/traction.test.ts` · `npm run traction` · `npm run dashboard` → `/traction` |
-| 14 | **Org-funded user DIDs — live onboarding pending:** org balance is still 0 and only a cluster operator can top an org up; `onboard_user.ts` defaults to a dry run (tenant is now funded, so `--source tenant` can be exercised once a household DID exists). | **pending** | `BLOCKERS.md`, `STEP9_ONBOARDING.md`, `onboard_user.ts` | `npx tsx onboard_user.ts --did did:t3n:<40hex> --label Amma --credits 3000` (dry run) |
+| 13 | **Household onboarding + traction dashboard:** `addOrganisationMember → fundAgent(fromOrg)` plan/execution with an idempotent journal (funded DIDs skipped, failures resume), and `/traction` derives unique DIDs × checks × credits from the real run logs — **3 active DIDs, 22 checks (18 agent + 4 owner), 7/7/8 verdicts, 8,352.01 credits**; the journal holds the one live attempt (failed at the directory gate) and the page renders it as a queued, not-onboarded row; deterministic snapshot `proof/traction.json` pinned (`3ddac4a6…`). | **verified** | `app/src/onboarding.ts`, `app/src/traction.ts`, `app/tests/onboarding.test.ts`, `app/tests/traction.test.ts`, `proof/traction.json`, `proof/onboarding_journal.json`, `STEP9_ONBOARDING.md` | `node --import tsx --test app/tests/onboarding.test.ts app/tests/traction.test.ts` · `npm run traction` · `npm run dashboard` → `/traction` |
+| 14 | **Org-funded user DIDs — live onboarding attempted and refused at the directory gate:** a fresh wallet key authenticated (DID `did:t3n:4910afd3…d889`, balance 0) but `addOrganisationMember` returned `user_did … does not exist — can't attribute a non-user` — a wallet-only session has no verified-email user profile. The org balance is still 0; a human member needs an email-OTP/OIDC (or claim-page) account first, then `onboard_user.ts --live --source tenant` is ready. | **pending** | `proof/step11_onboarding_run.log`, `proof/onboarding_journal.json`, `STEP11_ONBOARDING_ATTEMPT.md`, `BLOCKERS.md`, `STEP9_ONBOARDING.md`, `onboard_user.ts` | `npx tsx onboard_user.ts --did <registered user DID> --label Amma --credits 3000 --source tenant --live` |
 | 15 | **Second household agent DID live:** org-owned **Kavach Guard — Amma** (`did:t3n:7782ef2d…fc07`) created with `createAgent`, funded 3,000 (+2,000), granted `check-payment` v0.1.1 only, ran **5 live receipts** (ALLOW, HOLD, BLOCK `merchant_blocked`, BLOCK `amount_above_hold_limit`, self-approve refused) — chain verified head `f28e00b6…`; `HOUSEHOLD2: ALL OK`. | **live** | `proof/step10_household2_run.log`, `proof/step10_household2_state.json`, `STEP10_HOUSEHOLD2.md`, `step10_household2.ts` | `npx tsx step10_household2.ts` (reuses agent 2; spends credits) |
 
 ## What is on T3N testnet right now
@@ -75,6 +75,7 @@ Totals: **15 claims — 7 live on testnet, 7 verified offline, 1 pending.**
 | Organisation | `did:t3n:ae0f49e27d2c05bbf02c7685d160db02087eadc5` — Kavach Labs |
 | Org-owned agent | `did:t3n:77b06d5c9042d79671334a8d16bd1876b443b566` — Kavach Guard |
 | Second household agent | `did:t3n:7782ef2dba37ae207788ec3543c7f797831dfc07` — Kavach Guard — Amma (created 2026-12-18) |
+| Wallet-authenticated user DID | `did:t3n:4910afd3fbe09427b36a6fc50f131f5fc983d889` — new wallet key, balance 0; **not a registered user** (no verified email), so `addOrganisationMember` refused (`proof/step11_onboarding_run.log`) |
 | Contract | `z:…32ed:pausevault` **0.1.1**, `contract_id` **1315** (0.1.0 / 1314 still registered, no map access) |
 | Private map | `z:…32ed:vault`, readers/writers `{only:[1315]}` |
 | Delegation | agents 1 + 2 → `pausevault::check-payment` v0.1.1 only; `voicepay::authorize-payment` v0.2.0 kept; org → user/contracts profile reads kept |
@@ -130,6 +131,7 @@ guardian (owner DID)                          voice / payment agent (delegated)
 | `STEP7_CONTRACT.md` · `proof/step7_contract_run.log` | Live testnet deployment + 17-receipt scenario |
 | `STEP8_APP.md` · `proof/step8_app_demo.log` · `proof/step8_live_smoke.log` | Offline app workflow (17 receipts), the live app smoke (6 receipts), limits |
 | `STEP9_ONBOARDING.md` · `proof/traction.json` | Org-funded user-DID onboarding + traction dashboard (unique DIDs × checks × credits) |
+| `STEP11_ONBOARDING_ATTEMPT.md` · `proof/step11_onboarding_run.log` | Live user-DID onboarding attempt: refused at `addOrganisationMember` because a wallet-only DID is not a registered user; journal + `/traction` show the failed entry |
 | `STEP10_HOUSEHOLD2.md` · `proof/step10_household2_run.log` | Second household agent DID (Kavach Guard — Amma): 5 live receipts, HOUSEHOLD2: ALL OK |
 | `ONBOARDING.md` | First T3N onboarding: DIDs, delegation, funded agent, `invoke()` proof |
 | `contract/src/logic.rs` · `contract/tests/logic.rs` | The decision rules and their 25 tests |
@@ -143,10 +145,13 @@ No secrets are needed: the suite is fully offline.
 
 ## Honest limits
 
-- **No household user DID has been onboarded live yet**: the org balance is still 0 (only a cluster
-  operator can top an org up) and no second human DID is available on this box. The tenant is now
-  funded, so the `--source tenant` fallback can be exercised as soon as a household DID exists; the
-  onboarding module and CLI remain dry-run tested only.
+- **No household user DID is onboarded live yet — the live attempt was refused:** on 2026-12-18 a
+  new wallet key authenticated (`did:t3n:4910afd3…d889`, balance 0) and
+  `onboard_user.ts --live --source tenant` called `addOrganisationMember(orgDid, userDid)`, which
+  returned `user_did … does not exist — can't attribute a non-user`: a wallet-only session has no
+  verified-email user profile. A human member needs an email-OTP/OIDC (or claim-page) T3N account
+  first; then the onboarding CLI (`--source tenant`, or `fromOrg` after an org top-up) is ready.
+  The failed entry is in `proof/onboarding_journal.json`; raw log in `proof/step11_onboarding_run.log`.
 - **Decline is local-only** — contract 0.1.1 has no on-chain decline; a declined hold stays HOLD for
   the agent until it expires (the app hides the alert).
 - **The offline dashboard and `/judge` run on the TS mock.** Only the live invoker path reaches the
@@ -156,13 +161,15 @@ No secrets are needed: the suite is fully offline.
   host-reported digest at registration; a rebuild elsewhere hashes differently.
 - **Notifications are pluggable (Console/Memory)**, not wired to Telegram/push; multi-household routing UI is not built yet.
 - **Household 2 is an org-owned agent DID** (`createAgent`), not a human user DID: the
-  `addOrganisationMember → fundAgent` onboarding path in `onboard_user.ts` is still dry-run tested
-  only (org balance 0; no second human DID on this box; the tenant is funded so `--source tenant`
-  can fund a member once one exists).
+  `addOrganisationMember → fundAgent` onboarding path in `onboard_user.ts` has one live attempt
+  that was refused because a wallet-only DID is not a registered user (org balance 0; a human
+  member needs a verified-email T3N account; the tenant is funded so `--source tenant` can fund a
+  member once one exists).
 - **Traction numbers cover the two recorded live contract runs** (22 checks, 3 active DIDs,
   8,352.01 credits): 5,400 = 18 delegated calls × 300 (13 household 1 + 5 household 2; rate measured
   exactly on 2026-12-17 when 3,300 → 0 over 11 calls); 2,952.01 = observed tenant balance delta
-  (9,992,699.49 → 9,989,747.48) across 13 owner self-calls. The live app smoke (6 receipts, 2,760.86
+  (9,992,699.49 → 9,989,747.48) across 13 owner self-calls. The onboarding journal holds 1 failed
+  live attempt and 0 funded user DIDs. The live app smoke (6 receipts, 2,760.86
   credits = 1,500 delegated + 1,260.86 owner) is separate evidence in `proof/step8_live_smoke.log`
   and is not counted in `/traction`. Offline-mock receipts are excluded.
 
