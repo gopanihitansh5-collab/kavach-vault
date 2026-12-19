@@ -5,6 +5,7 @@
     "household2": "proof/step10_household2_run.log",
     "household3": "proof/step12_household3_run.log",
     "household4": "proof/step13_household4_run.log",
+    "household5": "proof/step14_household5_run.log",
     "onboarding_attempt": "proof/step11_onboarding_run.log",
     "journal": "proof/onboarding_journal.json",
     "costs": "STEP7_CONTRACT.md § Credit costs observed"
@@ -39,27 +40,32 @@
       "did": "did:t3n:71182db34847ecaf1da59a464a49d6cb508e1228",
       "label": "Kavach Guard — Priya (household 4, student budget)",
       "role": "Fourth household agent DID (org-owned) — delegated check-payment only, student-budget policy with a 60 s hold TTL"
+    },
+    "agent5": {
+      "did": "did:t3n:8e80c680944d7e674bf6bb9994982d524e39a533",
+      "label": "Kavach Guard — Grandad (household 5, elder scam-shield)",
+      "role": "Fifth household agent DID (org-owned) — delegated check-payment only, elder scam-shield policy (allowlist, scam merchants blocked, 4/day)"
     }
   },
   "receipts": {
-    "total": 42,
-    "agent": 38,
+    "total": 54,
+    "agent": 50,
     "owner": 4,
-    "allow": 13,
-    "hold": 12,
-    "block": 17
+    "allow": 17,
+    "hold": 14,
+    "block": 23
   },
   "credits": {
-    "total_consumed": 14352.01,
-    "agent_delegated": 11400,
+    "total_consumed": 17952.01,
+    "agent_delegated": 15000,
     "owner_self_calls": 2952.01,
     "per_delegated_check": 300,
     "owner_call_measured": 90.13,
-    "derivation": "11400 delegated (38 × 300: 13 household 1 + 5 household 2 + 9 household 3 + 11 household 4) + 2952.01 owner self-calls observed (tenant balance path 9,992,699.49 → 9,989,747.48 in the 2026-12-18 run) = 14352.01 credits consumed in the recorded 0.1.1 live scenarios"
+    "derivation": "15000 delegated (50 × 300: 13 household 1 + 5 household 2 + 9 household 3 + 11 household 4 + 12 household 5) + 2952.01 owner self-calls observed (tenant balance path 9,992,699.49 → 9,989,747.48 in the 2026-12-18 run) = 17952.01 credits consumed in the recorded 0.1.1 live scenarios"
   },
   "unique_dids": {
-    "provisioned": 6,
-    "active": 5,
+    "provisioned": 7,
+    "active": 6,
     "user_onboarded": 0,
     "user_funded_credits": 0
   },
@@ -138,6 +144,21 @@
       "credits_note": "11 delegated check-payment calls × 300 credits; household 4 agent created + funded 3,500 (seq 36063)",
       "status": "live",
       "note": "receipts seq 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 — ALLOW / HOLD / BLOCK incl. hold_mismatch, merchant_not_allowed, currency_mismatch, merchant_blocked, hold_expired (60 s TTL), daily_limit_reached"
+    },
+    {
+      "did": "did:t3n:8e80c680944d7e674bf6bb9994982d524e39a533",
+      "short": "did:t3n:8e80c680…a533",
+      "kind": "agent5",
+      "label": "Kavach Guard — Grandad (household 5, elder scam-shield)",
+      "role": "Fifth household agent DID (org-owned) — delegated check-payment only, elder scam-shield policy (allowlist, scam merchants blocked, 4/day)",
+      "checks": 12,
+      "allow": 4,
+      "hold": 2,
+      "block": 6,
+      "credits": 3600,
+      "credits_note": "12 delegated check-payment calls × 300 credits; household 5 agent created + funded 3,500 (seq 36544)",
+      "status": "live",
+      "note": "receipts seq 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 — ALLOW / HOLD / BLOCK incl. merchant_blocked (gift-cards, tech-support), merchant_not_allowed, category_not_allowed, amount_above_hold_limit, approval_requires_owner, daily_limit_reached"
     },
     {
       "did": "did:t3n:ae0f49e27d2c05bbf02c7685d160db02087eadc5",

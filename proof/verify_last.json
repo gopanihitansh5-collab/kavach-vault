@@ -1,7 +1,7 @@
 {
-  "started_at": "2026-12-18T23:59:36.476Z",
-  "finished_at": "2026-12-19T00:01:02.606Z",
-  "duration_s": 86.13,
+  "started_at": "2026-12-19T03:30:34.523Z",
+  "finished_at": "2026-12-19T03:31:36.835Z",
+  "duration_s": 62.31,
   "ok": true,
   "environment": {
     "node": "v26.12.1",
@@ -16,8 +16,8 @@
       "name": "TypeScript test suite (app, mock, server, invokers, parity, judge pack)",
       "cmd": "npm test",
       "status": "pass",
-      "seconds": 64.1,
-      "summary": "50 passed, 0 failed",
+      "seconds": 47.9,
+      "summary": "51 passed, 0 failed",
       "exit_code": 0
     },
     {
@@ -34,7 +34,7 @@
       "name": "Rust contract tests (cargo test, native)",
       "cmd": "cargo test --quiet (contract)",
       "status": "pass",
-      "seconds": 4.6,
+      "seconds": 3.9,
       "summary": "25 passed, 0 failed",
       "exit_code": 0
     },
@@ -52,7 +52,7 @@
       "name": "17-receipt offline household story (app/src/demo.ts)",
       "cmd": "node --import tsx app/src/demo.ts",
       "status": "pass",
-      "seconds": 11.8,
+      "seconds": 7,
       "summary": "17 receipts, chain verified, forget deleted 9, DEMO: ALL OK",
       "exit_code": 0
     },
@@ -61,7 +61,7 @@
       "name": "Rust ↔ TS parity (cargo run --example simulate vs committed fixture)",
       "cmd": "cargo run --quiet --example simulate (contract) → byte-compare fixture",
       "status": "pass",
-      "seconds": 1.9,
+      "seconds": 0.6,
       "summary": "40/40 steps byte-identical · fixture sha256 4842b8509560…",
       "exit_code": 0
     },
@@ -79,8 +79,8 @@
       "name": "Pinned proof artifacts (proof/manifest.json sha256)",
       "cmd": "sha256 check of proof/manifest.json pins",
       "status": "pass",
-      "seconds": 0.4,
-      "summary": "19 pinned artifacts match sha256",
+      "seconds": 0,
+      "summary": "21 pinned artifacts match sha256",
       "exit_code": null
     }
   ]
