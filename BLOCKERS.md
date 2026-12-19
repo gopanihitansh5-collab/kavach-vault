@@ -130,3 +130,20 @@ Append-only. One line per blocked step, with what is needed to unblock.
   49 TS tests; `./verify.sh` → VERIFY: ALL OK (8 checks, 60.9 s). **Still open (needs Raj):** live
   user-DID onboarding (verified-email T3N user DID; the wallet-only DID was refused — step 11);
   submission-day items (repo public, video upload, `[SUBMIT: …]`, visibility posts).
+- 2026-12-19 00:05 UTC — **Fourth household agent DID live (Kavach Guard — Priya, student budget, 60 s hold TTL).**
+  `step13_household4.ts` created org-owned agent `did:t3n:71182db34847ecaf1da59a464a49d6cb508e1228`
+  (`createAgent`), funded **3,500** (seq 36063), granted `pausevault::check-payment` v0.1.1 only,
+  reset the vault (`forget` deleted 7) + installed its own `contract/examples/policy_student.json`
+  (auto ≤ £10, hold ≤ £40, £120/month, 3 txns/day, merchant allowlist, hold TTL 60 s), and ran
+  **11 live receipts** (seq 1–11, head `1d6fba9600d70088…` = status.chain.head): ALLOW×3
+  (`auto_approve`), HOLD×3 (`guardian_approval_required`; `approval_requires_owner`;
+  `hold_expired` after waiting out the real 60 s TTL), BLOCK×5 (`hold_mismatch`,
+  `merchant_not_allowed`, `currency_mismatch`, `merchant_blocked`, `daily_limit_reached`) —
+  **`HOUSEHOLD4: ALL OK`**. Spend 3,300 credits (11 × 300); tenant balance 9,975,801.95 →
+  9,972,301.95 after funding → 9,971,289.99 after owner reset/status calls. Proof:
+  `STEP13_HOUSEHOLD4.md`, `proof/step13_household4_run.log`, `proof/step13_household4_state.json`
+  (pinned). Traction regenerated: **5 active DIDs, 42 checks (38 agent + 4 owner), 13/12/17
+  verdicts, 14,352.01 credits**; manifest 17 claims (9 live / 7 verified / 1 pending), 20 pins;
+  50 TS tests; `./verify.sh` → VERIFY: ALL OK (8 checks, 86.13 s); pushed `7eb169c`. **Still open
+  (needs Raj):** live user-DID onboarding (verified-email T3N user DID; wallet-only DID refused —
+  step 11); submission-day items (repo public, video upload, `[SUBMIT: …]`, visibility posts).
