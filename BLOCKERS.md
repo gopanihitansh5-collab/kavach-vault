@@ -147,3 +147,21 @@ Append-only. One line per blocked step, with what is needed to unblock.
   50 TS tests; `./verify.sh` → VERIFY: ALL OK (8 checks, 86.13 s); pushed `7eb169c`. **Still open
   (needs Raj):** live user-DID onboarding (verified-email T3N user DID; wallet-only DID refused —
   step 11); submission-day items (repo public, video upload, `[SUBMIT: …]`, visibility posts).
+- 2026-12-19 03:35 UTC — **Fifth household agent DID live (Kavach Guard — Grandad, elder scam-shield).**
+  `step14_household5.ts` created org-owned agent `did:t3n:8e80c680944d7e674bf6bb9994982d524e39a533`
+  (`createAgent`), funded **3,500** (seq 36544), granted `pausevault::check-payment` v0.1.1 only,
+  reset the vault (`forget` deleted 7) + installed its own `contract/examples/policy_senior.json`
+  (auto ≤ £8, hold ≤ £50, £200/month, 4 txns/day, six-merchant allowlist, gift-cards / tech-support /
+  prize-draw / crypto-exchange blocked), and ran **12 live receipts** (seq 1–12, head
+  `aac247a08b81ba7b…` = status.chain.head): ALLOW×4 (`auto_approve`), HOLD×2
+  (`guardian_approval_required`; `approval_requires_owner`), BLOCK×6 (`merchant_blocked` for
+  `gift-cards` and `tech-support`, `merchant_not_allowed`, `category_not_allowed`,
+  `amount_above_hold_limit`, `daily_limit_reached`) — **`HOUSEHOLD5: ALL OK`**. Spend 3,600 credits
+  (12 × 300); tenant balance 9,971,289.99 → 9,967,789.99 after funding → 9,966,717.83 after owner
+  reset/status calls. Proof: `STEP14_HOUSEHOLD5.md`, `proof/step14_household5_run.log`,
+  `proof/step14_household5_state.json` (pinned). Traction regenerated: **6 active DIDs, 54 checks
+  (50 agent + 4 owner), 17/14/23 verdicts, 17,952.01 credits**; manifest 18 claims (10 live / 7
+  verified / 1 pending), 22 pins; 51 TS tests; `./verify.sh` → VERIFY: ALL OK (8 checks, 62.31 s);
+  pushed `0cb2045`. **Still open (needs Raj):** live user-DID onboarding (verified-email T3N user
+  DID; wallet-only DID refused — step 11); submission-day items (repo public, video upload,
+  `[SUBMIT: …]`, visibility posts).
