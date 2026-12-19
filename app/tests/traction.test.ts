@@ -10,6 +10,7 @@ import {
   buildTractionModel,
   formatCredits,
   parseHousehold6Log,
+  parseHousehold7Log,
   parseStep7Log,
   RECORDED_CREDITS,
   RECORDED_IDENTITIES,
@@ -146,8 +147,53 @@ test("traction: parse household 6 log reads 15 receipts across TWO agents sharin
   assert.equal(bySeq.get(5)?.caller, "owner");
 });
 
+test("traction: parse household 7 log reads 18 receipts across TWO agents sharing one care pot (9 Nani + 7 Carer + 2 owner)", () => {
+  const text = fs.readFileSync(path.join(repoRoot, TRACTION_SOURCE.household7), "utf8");
+  const all = parseStep7Log(text);
+  assert.equal(all.length, 18);
+  assert.deepEqual(all.map((r) => r.seq), Array.from({ length: 18 }, (_, i) => i + 1));
+
+  const h7 = parseHousehold7Log(text);
+  assert.deepEqual(h7.nani.map((r) => r.seq), [1, 3, 5, 7, 10, 12, 13, 16, 18]);
+  assert.deepEqual(h7.carer.map((r) => r.seq), [2, 6, 8, 9, 11, 15, 17]);
+  assert.deepEqual(h7.owner.map((r) => r.seq), [4, 14]);
+  assert.ok(all.filter((r) => r.caller === "agent").length === 16);
+
+  const v = (list: { verdict: string }[]) =>
+    list.reduce<Record<string, number>>((acc, r) => {
+      acc[r.verdict] = (acc[r.verdict] ?? 0) + 1;
+      return acc;
+    }, {});
+  assert.deepEqual(v(h7.nani), { ALLOW: 2, HOLD: 3, BLOCK: 4 });
+  assert.deepEqual(v(h7.carer), { ALLOW: 2, HOLD: 1, BLOCK: 4 });
+  assert.deepEqual(v(h7.owner), { ALLOW: 2 });
+
+  const bySeq = new Map(all.map((r) => [r.seq, r]));
+  // seq 2: no payment_id in the request -> the contract mints "hold-1" and returns it
+  assert.equal(bySeq.get(2)?.verdict, "HOLD");
+  assert.deepEqual(bySeq.get(2)?.reasons, ["guardian_approval_required"]);
+  assert.equal(bySeq.get(2)?.payment_id, "hold-1");
+  assert.equal(bySeq.get(2)?.caller, "agent");
+  assert.deepEqual(bySeq.get(3)?.reasons, ["guardian_approval_required", "approval_requires_owner"]);
+  assert.equal(bySeq.get(4)?.caller, "owner");
+  assert.deepEqual(bySeq.get(4)?.reasons, ["guardian_approved"]);
+  assert.equal(bySeq.get(4)?.payment_id, "hold-1");
+  assert.deepEqual(bySeq.get(5)?.reasons, ["duplicate_payment"]);
+  assert.deepEqual(bySeq.get(7)?.reasons, ["guardian_approval_required"]);
+  assert.deepEqual(bySeq.get(8)?.reasons, ["hold_mismatch"]);
+  assert.deepEqual(bySeq.get(9)?.reasons, ["merchant_blocked"]);
+  assert.deepEqual(bySeq.get(10)?.reasons, ["merchant_not_allowed"]);
+  assert.deepEqual(bySeq.get(11)?.reasons, ["category_not_allowed"]);
+  assert.deepEqual(bySeq.get(12)?.reasons, ["amount_above_hold_limit"]);
+  assert.deepEqual(bySeq.get(13)?.reasons, ["guardian_approval_required", "hold_expired"]);
+  assert.deepEqual(bySeq.get(14)?.reasons, ["guardian_approved"]);
+  assert.equal(bySeq.get(14)?.caller, "owner");
+  assert.deepEqual(bySeq.get(17)?.reasons, ["daily_limit_reached"]);
+  assert.deepEqual(bySeq.get(18)?.reasons, ["monthly_limit_exceeded"]);
+});
+
 test("traction: recorded credit figures add up and match STEP7_CONTRACT.md", () => {
-  assert.equal(64 * RECORDED_CREDITS.per_delegated_check, RECORDED_CREDITS.agent_delegated);
+  assert.equal(80 * RECORDED_CREDITS.per_delegated_check, RECORDED_CREDITS.agent_delegated);
   assert.equal(
     Math.round((RECORDED_CREDITS.agent_delegated + RECORDED_CREDITS.owner_self_calls) * 100) / 100,
     RECORDED_CREDITS.total_consumed,
@@ -176,9 +222,12 @@ test("traction: recorded credit figures add up and match STEP7_CONTRACT.md", () 
   const step15 = fs.readFileSync(path.join(repoRoot, "STEP15_HOUSEHOLD6.md"), "utf8");
   assert.match(step15, /22,152\.01/);
   assert.match(step15, /4,200/);
+  const step16 = fs.readFileSync(path.join(repoRoot, "STEP16_HOUSEHOLD7.md"), "utf8");
+  assert.match(step16, /26,952\.01/);
+  assert.match(step16, /4,800/);
 
   const onboarding = fs.readFileSync(path.join(repoRoot, "ONBOARDING.md"), "utf8");
-  const recordedDocs = [onboarding, step10, step12, step13, step14, step15];
+  const recordedDocs = [onboarding, step10, step12, step13, step14, step15, step16];
   for (const id of Object.values(RECORDED_IDENTITIES)) {
     assert.ok(recordedDocs.some((d) => d.includes(id.did)), `docs should record ${id.did}`);
   }
@@ -190,17 +239,18 @@ test("traction: model derives unique DIDs × checks × credits from the artifact
   const model = buildTractionModel(repoRoot, { now: T0 });
   assert.equal(model.generated_at, T0);
   assert.equal(model.product, "Pause — Kavach Family Vault");
-  assert.deepEqual(model.receipts, { total: 69, agent: 64, owner: 5, allow: 25, hold: 16, block: 28 });
-  assert.equal(model.credits.total_consumed, 22152.01);
-  assert.equal(model.credits.agent_delegated, 19200);
+  assert.deepEqual(model.receipts, { total: 87, agent: 80, owner: 7, allow: 31, hold: 20, block: 36 });
+  assert.equal(model.credits.total_consumed, 26952.01);
+  assert.equal(model.credits.agent_delegated, 24000);
   assert.equal(model.credits.owner_self_calls, 2952.01);
-  assert.match(model.credits.derivation, /64 × 300/);
+  assert.match(model.credits.derivation, /80 × 300/);
   assert.match(model.credits.derivation, /13 household 1 \+ 5 household 2 \+ 9 household 3 \+ 11 household 4 \+ 12 household 5 \+ 14 household 6/);
   assert.match(model.credits.derivation, /two agents, one shared vault: 8 Mum \+ 6 Dad/);
+  assert.match(model.credits.derivation, /16 household 7 \(two agents, one care pot: 9 Nani \+ 7 Carer\)/);
   assert.match(model.credits.derivation, /9,992,699\.49 → 9,989,747\.48/);
 
-  assert.equal(model.unique_dids.active, 8);
-  assert.equal(model.unique_dids.provisioned, 9);
+  assert.equal(model.unique_dids.active, 10);
+  assert.equal(model.unique_dids.provisioned, 11);
   assert.equal(model.unique_dids.user_onboarded, 0);
   assert.equal(model.unique_dids.user_funded_credits, 0);
 
@@ -277,12 +327,38 @@ test("traction: model derives unique DIDs × checks × credits from the artifact
   assert.match(agent7Row.note, /merchant_blocked \(bet365\)/);
   assert.match(agent7Row.note, /daily_limit_reached/);
 
+  const agent8Row = model.rows.find((r) => r.kind === "agent8");
+  assert.ok(agent8Row);
+  assert.equal(agent8Row.did, RECORDED_IDENTITIES.agent8.did);
+  assert.equal(agent8Row.checks, 9);
+  assert.deepEqual([agent8Row.allow, agent8Row.hold, agent8Row.block], [2, 3, 4]);
+  assert.equal(agent8Row.credits, 2700);
+  assert.equal(agent8Row.status, "live");
+  assert.match(agent8Row.role, /shares one care policy \+ one ledger with Kavach Guard — Carer/);
+  assert.match(agent8Row.note, /MINTED hold id/);
+  assert.match(agent8Row.note, /hold_expired/);
+  assert.match(agent8Row.note, /monthly_limit_exceeded/);
+
+  const agent9Row = model.rows.find((r) => r.kind === "agent9");
+  assert.ok(agent9Row);
+  assert.equal(agent9Row.did, RECORDED_IDENTITIES.agent9.did);
+  assert.equal(agent9Row.checks, 7);
+  assert.deepEqual([agent9Row.allow, agent9Row.hold, agent9Row.block], [2, 1, 4]);
+  assert.equal(agent9Row.credits, 2100);
+  assert.equal(agent9Row.status, "live");
+  assert.match(agent9Row.role, /shares one care policy \+ one ledger with Kavach Guard — Nani/);
+  assert.match(agent9Row.note, /hold-1/);
+  assert.match(agent9Row.note, /hold_mismatch/);
+  assert.match(agent9Row.note, /merchant_blocked/);
+  assert.match(agent9Row.note, /daily_limit_reached/);
+
   const ownerRow = model.rows.find((r) => r.kind === "owner");
   assert.ok(ownerRow);
-  assert.equal(ownerRow.checks, 5);
-  assert.deepEqual([ownerRow.allow, ownerRow.hold, ownerRow.block], [5, 0, 0]);
+  assert.equal(ownerRow.checks, 7);
+  assert.deepEqual([ownerRow.allow, ownerRow.hold, ownerRow.block], [7, 0, 0]);
   assert.equal(ownerRow.credits, 2952.01);
   assert.match(ownerRow.note, /household 6 shared-vault approval/);
+  assert.match(ownerRow.note, /household 7 care-pot approvals/);
 
   const orgRow = model.rows.find((r) => r.kind === "org");
   assert.ok(orgRow);
@@ -322,14 +398,16 @@ test("traction: HTML renders the numbers, the onboarding flow and escapes user l
   const html = renderTractionHtml(model);
   assert.match(html, /DID ledger/);
   assert.match(html, /Household onboarding/);
-  assert.match(html, /22,152\.01/);
-  assert.match(html, /19,200/);
+  assert.match(html, /26,952\.01/);
+  assert.match(html, /24,000/);
   assert.match(html, /2,952\.01/);
-  assert.match(html, /ALLOW 25/);
-  assert.match(html, /HOLD 16/);
-  assert.match(html, /BLOCK 28/);
+  assert.match(html, /ALLOW 31/);
+  assert.match(html, /HOLD 20/);
+  assert.match(html, /BLOCK 36/);
   assert.match(html, /8 on Kavach Guard — Mum, 6 on Kavach Guard — Dad/);
+  assert.match(html, /9 on Kavach Guard — Nani, 7 on Kavach Guard — Carer/);
   assert.match(html, /shared family vault/i);
+  assert.match(html, /care pot/i);
   assert.match(html, /onboarding journal: failed/);
   assert.match(html, /can't attribute a non-user/);
   assert.match(html, /1 failed/);
@@ -398,14 +476,14 @@ test("traction: demo server serves /traction, /api/traction and links it from / 
     assert.match(htmlRes.headers.get("content-type") ?? "", /text\/html/);
     const html = await htmlRes.text();
     assert.match(html, /traction dashboard/);
-    assert.match(html, /22,152\.01/);
+    assert.match(html, /26,952\.01/);
 
     const jsonRes = await fetch(`${base}/api/traction`);
     assert.equal(jsonRes.status, 200);
     const model = (await jsonRes.json()) as any;
-    assert.equal(model.receipts.total, 69);
-    assert.equal(model.unique_dids.active, 8);
-    assert.equal(model.credits.total_consumed, 22152.01);
+    assert.equal(model.receipts.total, 87);
+    assert.equal(model.unique_dids.active, 10);
+    assert.equal(model.credits.total_consumed, 26952.01);
     assert.equal(model.generated_at, T0);
 
     const dash = await (await fetch(`${base}/`)).text();
@@ -425,5 +503,6 @@ test("traction: formatCredits keeps integers clean and decimals at two places", 
   assert.equal(formatCredits(14352.01), "14,352.01");
   assert.equal(formatCredits(17952.01), "17,952.01");
   assert.equal(formatCredits(22152.01), "22,152.01");
+  assert.equal(formatCredits(26952.01), "26,952.01");
   assert.equal(formatCredits(0), "0");
 });

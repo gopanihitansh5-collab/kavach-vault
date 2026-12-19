@@ -7,6 +7,7 @@
     "household4": "proof/step13_household4_run.log",
     "household5": "proof/step14_household5_run.log",
     "household6": "proof/step15_household6_run.log",
+    "household7": "proof/step16_household7_run.log",
     "onboarding_attempt": "proof/step11_onboarding_run.log",
     "journal": "proof/onboarding_journal.json",
     "costs": "STEP7_CONTRACT.md § Credit costs observed"
@@ -56,27 +57,37 @@
       "did": "did:t3n:3f204786506cf693febbd95a93ac68881173c73b",
       "label": "Kavach Guard — Dad (household 6, shared family vault)",
       "role": "Seventh household agent DID (org-owned) — shares one policy + one ledger with Kavach Guard — Mum; delegated check-payment only"
+    },
+    "agent8": {
+      "did": "did:t3n:2501f4c6977de6bdc7754a342a44bb9ddcb39d0b",
+      "label": "Kavach Guard — Nani (household 7, care pot)",
+      "role": "Eighth household agent DID (org-owned) — Nani's own voice agent; shares one care policy + one ledger with Kavach Guard — Carer; delegated check-payment only"
+    },
+    "agent9": {
+      "did": "did:t3n:c273dd4cde2d9d7e33354ba0df334f7d81efe403",
+      "label": "Kavach Guard — Carer (household 7, care pot)",
+      "role": "Ninth household agent DID (org-owned) — the home carer's agent; shares one care policy + one ledger with Kavach Guard — Nani; delegated check-payment only"
     }
   },
   "receipts": {
-    "total": 69,
-    "agent": 64,
-    "owner": 5,
-    "allow": 25,
-    "hold": 16,
-    "block": 28
+    "total": 87,
+    "agent": 80,
+    "owner": 7,
+    "allow": 31,
+    "hold": 20,
+    "block": 36
   },
   "credits": {
-    "total_consumed": 22152.01,
-    "agent_delegated": 19200,
+    "total_consumed": 26952.01,
+    "agent_delegated": 24000,
     "owner_self_calls": 2952.01,
     "per_delegated_check": 300,
     "owner_call_measured": 90.13,
-    "derivation": "19200 delegated (64 × 300: 13 household 1 + 5 household 2 + 9 household 3 + 11 household 4 + 12 household 5 + 14 household 6 (two agents, one shared vault: 8 Mum + 6 Dad)) + 2952.01 owner self-calls observed (tenant balance path 9,992,699.49 → 9,989,747.48 in the 2026-12-18 run) = 22152.01 credits consumed in the recorded 0.1.1 live scenarios"
+    "derivation": "24000 delegated (80 × 300: 13 household 1 + 5 household 2 + 9 household 3 + 11 household 4 + 12 household 5 + 14 household 6 (two agents, one shared vault: 8 Mum + 6 Dad) + 16 household 7 (two agents, one care pot: 9 Nani + 7 Carer)) + 2952.01 owner self-calls observed (tenant balance path 9,992,699.49 → 9,989,747.48 in the 2026-12-18 run) = 26952.01 credits consumed in the recorded 0.1.1 live scenarios"
   },
   "unique_dids": {
-    "provisioned": 9,
-    "active": 8,
+    "provisioned": 11,
+    "active": 10,
     "user_onboarded": 0,
     "user_funded_credits": 0
   },
@@ -87,14 +98,14 @@
       "kind": "owner",
       "label": "Kavach household — tenant / guardian owner",
       "role": "Household owner (self-calls: set-policy, approvals, status, forget)",
-      "checks": 5,
-      "allow": 5,
+      "checks": 7,
+      "allow": 7,
       "hold": 0,
       "block": 0,
       "credits": 2952.01,
       "credits_note": "owner self-calls in the recorded 2026-12-18 run (set-policy ×3, approvals ×4, status ×4, forget ×2); tenant balance 9,992,699.49 → 9,989,747.48",
       "status": "live",
-      "note": "receipts seq 7, 11, 13, 16 (household 1) + seq 5 (household 6 shared-vault approval) — owner approvals (5 ALLOW)"
+      "note": "receipts seq 7, 11, 13, 16 (household 1) + seq 5 (household 6 shared-vault approval) + seq 4, 14 (household 7 care-pot approvals) — owner approvals (7 ALLOW)"
     },
     {
       "did": "did:t3n:77b06d5c9042d79671334a8d16bd1876b443b566",
@@ -200,6 +211,36 @@
       "credits_note": "6 delegated check-payment calls × 300 credits; household 6 agent created + funded 3,000 (seq 36993); shares one policy + one ledger with Mum",
       "status": "live",
       "note": "receipts seq 2, 4, 7, 10, 12, 14 — shared family vault with Mum: approval_requires_owner (a sibling agent cannot approve), merchant_blocked (bet365), daily_limit_reached (cap filled by both agents)"
+    },
+    {
+      "did": "did:t3n:2501f4c6977de6bdc7754a342a44bb9ddcb39d0b",
+      "short": "did:t3n:2501f4c6…9d0b",
+      "kind": "agent8",
+      "label": "Kavach Guard — Nani (household 7, care pot)",
+      "role": "Eighth household agent DID (org-owned) — Nani's own voice agent; shares one care policy + one ledger with Kavach Guard — Carer; delegated check-payment only",
+      "checks": 9,
+      "allow": 2,
+      "hold": 3,
+      "block": 4,
+      "credits": 2700,
+      "credits_note": "9 delegated check-payment calls × 300 credits; household 7 agent created + funded 3,000 (seq 37965); shares one care policy + one ledger with Carer",
+      "status": "live",
+      "note": "receipts seq 1, 3, 5, 7, 10, 12, 13, 16, 18 — care pot with Carer: first live proof of a MINTED hold id (hold-1, approved by owner after an agent self-approve was refused), hold_expired renewal + owner approve after the 60 s TTL, duplicate_payment, merchant_not_allowed, amount_above_hold_limit, monthly_limit_exceeded (shared £90 pot)"
+    },
+    {
+      "did": "did:t3n:c273dd4cde2d9d7e33354ba0df334f7d81efe403",
+      "short": "did:t3n:c273dd4c…e403",
+      "kind": "agent9",
+      "label": "Kavach Guard — Carer (household 7, care pot)",
+      "role": "Ninth household agent DID (org-owned) — the home carer's agent; shares one care policy + one ledger with Kavach Guard — Nani; delegated check-payment only",
+      "checks": 7,
+      "allow": 2,
+      "hold": 1,
+      "block": 4,
+      "credits": 2100,
+      "credits_note": "7 delegated check-payment calls × 300 credits; household 7 agent created + funded 3,000 (seq 37966); shares one care policy + one ledger with Nani",
+      "status": "live",
+      "note": "receipts seq 2, 6, 8, 9, 11, 15, 17 — care pot with Nani: opened the first minted hold (no payment_id → hold-1), hold_mismatch (trying to bump the pending n-4 hold), merchant_blocked (gift-cards), category_not_allowed (cosmetics), daily_limit_reached (cap filled by both agents)"
     },
     {
       "did": "did:t3n:ae0f49e27d2c05bbf02c7685d160db02087eadc5",

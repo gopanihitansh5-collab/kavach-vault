@@ -17,6 +17,10 @@
  *   - `proof/step15_household6_run.log` — the 15-receipt live run of household 6, a SHARED FAMILY VAULT:
  *     two agents (`Kavach Guard — Mum` and `Kavach Guard — Dad`) under ONE policy and ONE ledger, so the
  *     daily count and monthly budget are enforced across both (8 Mum + 6 Dad receipts + 1 owner approval);
+ *   - `proof/step16_household7_run.log` — the 18-receipt live run of household 7, NANI'S CARE POT: two
+ *     agents (`Kavach Guard — Nani` and `Kavach Guard — Carer`) sharing one care policy + ledger with a
+ *     60 s hold TTL — first live proof of the auto-minted hold id (`hold-1`), hold expiry + renewal and
+ *     owner re-approval (9 Nani + 7 Carer receipts + 2 owner approvals);
  *   - `proof/onboarding_journal.json` — the user DIDs onboarded under the Kavach Labs org
  *     (`app/src/onboarding.ts`; one live attempt recorded, refused at the directory gate);
  *   - `STEP7_CONTRACT.md` § Credit costs observed — the observed balance path used for credits.
@@ -88,6 +92,16 @@ export const RECORDED_IDENTITIES = {
     label: "Kavach Guard — Dad (household 6, shared family vault)",
     role: "Seventh household agent DID (org-owned) — shares one policy + one ledger with Kavach Guard — Mum; delegated check-payment only",
   },
+  agent8: {
+    did: "did:t3n:2501f4c6977de6bdc7754a342a44bb9ddcb39d0b",
+    label: "Kavach Guard — Nani (household 7, care pot)",
+    role: "Eighth household agent DID (org-owned) — Nani's own voice agent; shares one care policy + one ledger with Kavach Guard — Carer; delegated check-payment only",
+  },
+  agent9: {
+    did: "did:t3n:c273dd4cde2d9d7e33354ba0df334f7d81efe403",
+    label: "Kavach Guard — Carer (household 7, care pot)",
+    role: "Ninth household agent DID (org-owned) — the home carer's agent; shares one care policy + one ledger with Kavach Guard — Nani; delegated check-payment only",
+  },
 } as const;
 
 /**
@@ -102,9 +116,9 @@ export const RECORDED_IDENTITIES = {
  *     run is higher because owner `check-payment` approvals cost more than `status`.
  */
 export const RECORDED_CREDITS = {
-  agent_delegated: 19200,
+  agent_delegated: 24000,
   owner_self_calls: 2952.01,
-  total_consumed: 22152.01,
+  total_consumed: 26952.01,
   per_delegated_check: 300,
   owner_call_measured: 90.13,
 } as const;
@@ -116,6 +130,7 @@ export const TRACTION_SOURCE = {
   household4: "proof/step13_household4_run.log",
   household5: "proof/step14_household5_run.log",
   household6: "proof/step15_household6_run.log",
+  household7: "proof/step16_household7_run.log",
   onboarding_attempt: "proof/step11_onboarding_run.log",
   journal: "proof/onboarding_journal.json",
   costs: "STEP7_CONTRACT.md § Credit costs observed",
@@ -137,7 +152,7 @@ export interface ParsedReceipt {
 export interface TractionRow {
   did: string;
   short: string;
-  kind: "owner" | "agent" | "agent2" | "agent3" | "agent4" | "agent5" | "agent6" | "agent7" | "org" | "user";
+  kind: "owner" | "agent" | "agent2" | "agent3" | "agent4" | "agent5" | "agent6" | "agent7" | "agent8" | "agent9" | "org" | "user";
   label: string;
   role: string;
   checks: number;
@@ -249,6 +264,24 @@ export function parseHousehold6Log(text: string): {
   return out;
 }
 
+/**
+ * Household 7 runs TWO agents under one care policy + ledger: lines starting `nani ` belong to
+ * Kavach Guard — Nani, `carer ` to Kavach Guard — Carer, `owner approve` is the guardian's self-call.
+ */
+export function parseHousehold7Log(text: string): {
+  nani: ParsedReceipt[];
+  carer: ParsedReceipt[];
+  owner: ParsedReceipt[];
+} {
+  const out = { nani: [] as ParsedReceipt[], carer: [] as ParsedReceipt[], owner: [] as ParsedReceipt[] };
+  for (const { label, ...receipt } of parseLabelledReceipts(text)) {
+    if (/^nani\b/.test(label)) out.nani.push(receipt);
+    else if (/^carer\b/.test(label)) out.carer.push(receipt);
+    else if (/^owner approve\b/.test(label)) out.owner.push(receipt);
+  }
+  return out;
+}
+
 // ---------------------------------------------------------------------------
 // Model
 // ---------------------------------------------------------------------------
@@ -279,10 +312,14 @@ export function buildTractionArtifact(repoRoot: string): TractionArtifact {
   const h6 = fs.existsSync(h6Path)
     ? parseHousehold6Log(fs.readFileSync(h6Path, "utf8"))
     : { mum: [] as ParsedReceipt[], dad: [] as ParsedReceipt[], owner: [] as ParsedReceipt[] };
+  const h7Path = path.join(repoRoot, TRACTION_SOURCE.household7);
+  const h7 = fs.existsSync(h7Path)
+    ? parseHousehold7Log(fs.readFileSync(h7Path, "utf8"))
+    : { nani: [] as ParsedReceipt[], carer: [] as ParsedReceipt[], owner: [] as ParsedReceipt[] };
 
   const agentReceipts = receipts.filter((r) => r.caller === "agent");
   const ownerReceipts = receipts.filter((r) => r.caller === "owner");
-  const ownerAll = [...ownerReceipts, ...h6.owner];
+  const ownerAll = [...ownerReceipts, ...h6.owner, ...h7.owner];
   const agentVerdicts = countVerdicts(agentReceipts);
   const ownerVerdicts = countVerdicts(ownerAll);
   const h2Verdicts = countVerdicts(h2Receipts);
@@ -291,6 +328,8 @@ export function buildTractionArtifact(repoRoot: string): TractionArtifact {
   const h5Verdicts = countVerdicts(h5Receipts);
   const h6MumVerdicts = countVerdicts(h6.mum);
   const h6DadVerdicts = countVerdicts(h6.dad);
+  const h7NaniVerdicts = countVerdicts(h7.nani);
+  const h7CarerVerdicts = countVerdicts(h7.carer);
   const allVerdicts = countVerdicts([
     ...receipts,
     ...h2Receipts,
@@ -300,6 +339,9 @@ export function buildTractionArtifact(repoRoot: string): TractionArtifact {
     ...h6.mum,
     ...h6.dad,
     ...h6.owner,
+    ...h7.nani,
+    ...h7.carer,
+    ...h7.owner,
   ]);
   const delegatedChecks =
     agentReceipts.length +
@@ -308,7 +350,9 @@ export function buildTractionArtifact(repoRoot: string): TractionArtifact {
     h4Receipts.length +
     h5Receipts.length +
     h6.mum.length +
-    h6.dad.length;
+    h6.dad.length +
+    h7.nani.length +
+    h7.carer.length;
   const h2Active = h2Receipts.length > 0 ? 1 : 0;
   const h3Active = h3Receipts.length > 0 ? 1 : 0;
   const h4Active = h4Receipts.length > 0 ? 1 : 0;
@@ -316,6 +360,9 @@ export function buildTractionArtifact(repoRoot: string): TractionArtifact {
   const h6MumActive = h6.mum.length > 0 ? 1 : 0;
   const h6DadActive = h6.dad.length > 0 ? 1 : 0;
   const h6AgentsActive = h6MumActive + h6DadActive;
+  const h7NaniActive = h7.nani.length > 0 ? 1 : 0;
+  const h7CarerActive = h7.carer.length > 0 ? 1 : 0;
+  const h7AgentsActive = h7NaniActive + h7CarerActive;
 
   const journal: OnboardingJournal =
     readJournal(path.join(repoRoot, TRACTION_SOURCE.journal)) ??
@@ -336,7 +383,7 @@ export function buildTractionArtifact(repoRoot: string): TractionArtifact {
       credits: RECORDED_CREDITS.owner_self_calls,
       credits_note: `owner self-calls in the recorded 2026-12-18 run (set-policy ×3, approvals ×4, status ×4, forget ×2); tenant balance 9,992,699.49 → 9,989,747.48`,
       status: "live",
-      note: `receipts seq ${ownerReceipts.map((r) => r.seq).join(", ")} (household 1)${h6.owner.length ? ` + seq ${h6.owner.map((r) => r.seq).join(", ")} (household 6 shared-vault approval)` : ""} — owner approvals (${ownerVerdicts.allow} ALLOW${ownerVerdicts.hold ? `, ${ownerVerdicts.hold} HOLD` : ""}${ownerVerdicts.block ? `, ${ownerVerdicts.block} BLOCK` : ""})`,
+      note: `receipts seq ${ownerReceipts.map((r) => r.seq).join(", ")} (household 1)${h6.owner.length ? ` + seq ${h6.owner.map((r) => r.seq).join(", ")} (household 6 shared-vault approval)` : ""}${h7.owner.length ? ` + seq ${h7.owner.map((r) => r.seq).join(", ")} (household 7 care-pot approvals)` : ""} — owner approvals (${ownerVerdicts.allow} ALLOW${ownerVerdicts.hold ? `, ${ownerVerdicts.hold} HOLD` : ""}${ownerVerdicts.block ? `, ${ownerVerdicts.block} BLOCK` : ""})`,
     },
     {
       did: RECORDED_IDENTITIES.agent.did,
@@ -456,6 +503,40 @@ export function buildTractionArtifact(repoRoot: string): TractionArtifact {
         : "not run yet (step15_household6.ts)",
     },
     {
+      did: RECORDED_IDENTITIES.agent8.did,
+      short: shortDid(RECORDED_IDENTITIES.agent8.did),
+      kind: "agent8",
+      label: RECORDED_IDENTITIES.agent8.label,
+      role: RECORDED_IDENTITIES.agent8.role,
+      checks: h7.nani.length,
+      allow: h7NaniVerdicts.allow,
+      hold: h7NaniVerdicts.hold,
+      block: h7NaniVerdicts.block,
+      credits: h7.nani.length * RECORDED_CREDITS.per_delegated_check,
+      credits_note: `${h7.nani.length} delegated check-payment calls × ${RECORDED_CREDITS.per_delegated_check} credits; household 7 agent created + funded 3,000 (seq 37965); shares one care policy + one ledger with Carer`,
+      status: h7NaniActive ? "live" : "queued",
+      note: h7NaniActive
+        ? `receipts seq ${h7.nani.map((r) => r.seq).join(", ")} — care pot with Carer: first live proof of a MINTED hold id (hold-1, approved by owner after an agent self-approve was refused), hold_expired renewal + owner approve after the 60 s TTL, duplicate_payment, merchant_not_allowed, amount_above_hold_limit, monthly_limit_exceeded (shared £90 pot)`
+        : "not run yet (step16_household7.ts)",
+    },
+    {
+      did: RECORDED_IDENTITIES.agent9.did,
+      short: shortDid(RECORDED_IDENTITIES.agent9.did),
+      kind: "agent9",
+      label: RECORDED_IDENTITIES.agent9.label,
+      role: RECORDED_IDENTITIES.agent9.role,
+      checks: h7.carer.length,
+      allow: h7CarerVerdicts.allow,
+      hold: h7CarerVerdicts.hold,
+      block: h7CarerVerdicts.block,
+      credits: h7.carer.length * RECORDED_CREDITS.per_delegated_check,
+      credits_note: `${h7.carer.length} delegated check-payment calls × ${RECORDED_CREDITS.per_delegated_check} credits; household 7 agent created + funded 3,000 (seq 37966); shares one care policy + one ledger with Nani`,
+      status: h7CarerActive ? "live" : "queued",
+      note: h7CarerActive
+        ? `receipts seq ${h7.carer.map((r) => r.seq).join(", ")} — care pot with Nani: opened the first minted hold (no payment_id → hold-1), hold_mismatch (trying to bump the pending n-4 hold), merchant_blocked (gift-cards), category_not_allowed (cosmetics), daily_limit_reached (cap filled by both agents)`
+        : "not run yet (step16_household7.ts)",
+    },
+    {
       did: RECORDED_IDENTITIES.org.did,
       short: shortDid(RECORDED_IDENTITIES.org.did),
       kind: "org",
@@ -505,7 +586,10 @@ export function buildTractionArtifact(repoRoot: string): TractionArtifact {
         h5Receipts.length +
         h6.mum.length +
         h6.dad.length +
-        h6.owner.length,
+        h6.owner.length +
+        h7.nani.length +
+        h7.carer.length +
+        h7.owner.length,
       agent: delegatedChecks,
       owner: ownerAll.length,
       allow: allVerdicts.allow,
@@ -519,7 +603,7 @@ export function buildTractionArtifact(repoRoot: string): TractionArtifact {
       per_delegated_check: RECORDED_CREDITS.per_delegated_check,
       owner_call_measured: RECORDED_CREDITS.owner_call_measured,
       derivation:
-        `${RECORDED_CREDITS.agent_delegated} delegated (${delegatedChecks} × ${RECORDED_CREDITS.per_delegated_check}: ${agentReceipts.length} household 1 + ${h2Receipts.length} household 2 + ${h3Receipts.length} household 3 + ${h4Receipts.length} household 4 + ${h5Receipts.length} household 5 + ${h6.mum.length + h6.dad.length} household 6 (two agents, one shared vault: ${h6.mum.length} Mum + ${h6.dad.length} Dad)) + ` +
+        `${RECORDED_CREDITS.agent_delegated} delegated (${delegatedChecks} × ${RECORDED_CREDITS.per_delegated_check}: ${agentReceipts.length} household 1 + ${h2Receipts.length} household 2 + ${h3Receipts.length} household 3 + ${h4Receipts.length} household 4 + ${h5Receipts.length} household 5 + ${h6.mum.length + h6.dad.length} household 6 (two agents, one shared vault: ${h6.mum.length} Mum + ${h6.dad.length} Dad) + ${h7.nani.length + h7.carer.length} household 7 (two agents, one care pot: ${h7.nani.length} Nani + ${h7.carer.length} Carer)) + ` +
         `${RECORDED_CREDITS.owner_self_calls} owner self-calls observed (tenant balance path 9,992,699.49 → 9,989,747.48 in the 2026-12-18 run) ` +
         `= ${RECORDED_CREDITS.total_consumed} credits consumed in the recorded 0.1.1 live scenarios`,
     },
@@ -531,8 +615,10 @@ export function buildTractionArtifact(repoRoot: string): TractionArtifact {
         h4Active +
         h5Active +
         h6AgentsActive +
+        h7AgentsActive +
         journal.users.filter((u) => u.member_added || u.funded).length,
-      active: 2 + h2Active + h3Active + h4Active + h5Active + h6AgentsActive + journal.users.filter((u) => u.funded).length,
+      active:
+        2 + h2Active + h3Active + h4Active + h5Active + h6AgentsActive + h7AgentsActive + journal.users.filter((u) => u.funded).length,
       user_onboarded: summary.funded,
       user_funded_credits: summary.funded_credits,
     },
@@ -684,7 +770,7 @@ export function renderTractionHtml(model: TractionModel): string {
   </div>
 </header>
 <main>
-  <div class="banner"><strong>Recorded testnet evidence.</strong> Every number on this page is recomputed at request time from <code>${escapeHtml(model.source.log)}</code>, <code>${escapeHtml(model.source.household2)}</code>, <code>${escapeHtml(model.source.household3)}</code>, <code>${escapeHtml(model.source.household4)}</code>, <code>${escapeHtml(model.source.household5)}</code>, <code>${escapeHtml(model.source.household6)}</code>, <code>${escapeHtml(model.source.journal)}</code> and <code>${escapeHtml(model.source.costs)}</code>. This page makes no live calls and counts no offline-mock receipts.</div>
+  <div class="banner"><strong>Recorded testnet evidence.</strong> Every number on this page is recomputed at request time from <code>${escapeHtml(model.source.log)}</code>, <code>${escapeHtml(model.source.household2)}</code>, <code>${escapeHtml(model.source.household3)}</code>, <code>${escapeHtml(model.source.household4)}</code>, <code>${escapeHtml(model.source.household5)}</code>, <code>${escapeHtml(model.source.household6)}</code>, <code>${escapeHtml(model.source.household7)}</code>, <code>${escapeHtml(model.source.journal)}</code> and <code>${escapeHtml(model.source.costs)}</code>. This page makes no live calls and counts no offline-mock receipts.</div>
 
   <div class="stats">
     <div class="stat">
@@ -721,7 +807,7 @@ export function renderTractionHtml(model: TractionModel): string {
 ${rowsHtml}
       </tbody>
     </table>
-    <p class="small dim" style="margin-top:12px">Credits are the observed spend of the recorded 0.1.1 live scenarios (<code>STEP7_CONTRACT.md</code> + <code>STEP10_HOUSEHOLD2.md</code> + <code>STEP12_HOUSEHOLD3.md</code> + <code>STEP13_HOUSEHOLD4.md</code> + <code>STEP14_HOUSEHOLD5.md</code> + <code>STEP15_HOUSEHOLD6.md</code>, 2026-12-18/19: ${r.total} receipts = 17 household 1 + 5 household 2 + 9 household 3 + 11 household 4 + 12 household 5 + 15 household 6 [8 Mum + 6 Dad + 1 owner approval]): the delegated amount is ${r.agent} × ${escapeHtml(formatCredits(model.credits.per_delegated_check))} at the measured 300-credit rate (2026-12-17 phase: agent 3,300 → 0 over 11 calls); the owner figure is the tenant balance delta 9,992,699.49 → 9,989,747.48 across 13 self-calls (<code>set-policy</code> ×3, approvals ×4, <code>status</code> ×4, <code>forget</code> ×2).</p>
+    <p class="small dim" style="margin-top:12px">Credits are the observed spend of the recorded 0.1.1 live scenarios (<code>STEP7_CONTRACT.md</code> + <code>STEP10_HOUSEHOLD2.md</code> + <code>STEP12_HOUSEHOLD3.md</code> + <code>STEP13_HOUSEHOLD4.md</code> + <code>STEP14_HOUSEHOLD5.md</code> + <code>STEP15_HOUSEHOLD6.md</code> + <code>STEP16_HOUSEHOLD7.md</code>, 2026-12-18/19: ${r.total} receipts = 17 household 1 + 5 household 2 + 9 household 3 + 11 household 4 + 12 household 5 + 15 household 6 [8 Mum + 6 Dad + 1 owner approval] + 18 household 7 [9 Nani + 7 Carer + 2 owner approvals]): the delegated amount is ${r.agent} × ${escapeHtml(formatCredits(model.credits.per_delegated_check))} at the measured 300-credit rate (2026-12-17 phase: agent 3,300 → 0 over 11 calls); the owner figure is the tenant balance delta 9,992,699.49 → 9,989,747.48 across 13 self-calls (<code>set-policy</code> ×3, approvals ×4, <code>status</code> ×4, <code>forget</code> ×2).</p>
   </section>
 
   <section class="card" id="onboarding">
@@ -738,7 +824,7 @@ npx tsx onboard_user.ts --did did:t3n:&lt;40-hex&gt; --label "Amma" --credits 30
   <section class="card" id="credits">
     <h2>Credits consumed — how the number is built</h2>
     <dl class="kv">
-      <dt>Delegated check-payment</dt><dd>${escapeHtml(formatCredits(model.credits.per_delegated_check))} credits × ${r.agent} calls = <strong>${escapeHtml(formatCredits(model.credits.agent_delegated))}</strong> <span class="dim">(rate measured exact 2026-12-17: 3,300 → 0 over 11 calls; 13 household-1 checks on agent 1 + 5 household-2 checks on agent 2 + 9 household-3 checks on agent 3, teen allowance policy + 11 household-4 checks on agent 4, student budget with a 60 s hold TTL + 12 household-5 checks on agent 5, elder scam-shield policy + 14 household-6 checks across TWO agents sharing one policy and one ledger: 8 on Kavach Guard — Mum, 6 on Kavach Guard — Dad)</span></dd>
+      <dt>Delegated check-payment</dt><dd>${escapeHtml(formatCredits(model.credits.per_delegated_check))} credits × ${r.agent} calls = <strong>${escapeHtml(formatCredits(model.credits.agent_delegated))}</strong> <span class="dim">(rate measured exact 2026-12-17: 3,300 → 0 over 11 calls; 13 household-1 checks on agent 1 + 5 household-2 checks on agent 2 + 9 household-3 checks on agent 3, teen allowance policy + 11 household-4 checks on agent 4, student budget with a 60 s hold TTL + 12 household-5 checks on agent 5, elder scam-shield policy + 14 household-6 checks across TWO agents sharing one policy and one ledger: 8 on Kavach Guard — Mum, 6 on Kavach Guard — Dad + 16 household-7 checks across TWO agents sharing one care pot with a 60 s hold TTL: 9 on Kavach Guard — Nani, 7 on Kavach Guard — Carer — incl. the first live minted hold id hold-1 and its hold_expired renewal)</span></dd>
       <dt>Owner self-call</dt><dd>${r.owner} approval receipts plus set-policy / status / forget = <strong>${escapeHtml(formatCredits(model.credits.owner_self_calls))}</strong> <span class="dim">(tenant balance 9,992,699.49 → 9,989,747.48; 13 calls; a status call measured ${escapeHtml(formatCredits(model.credits.owner_call_measured))} on 2026-12-17)</span></dd>
       <dt>Phase total</dt><dd><strong>${escapeHtml(formatCredits(model.credits.total_consumed))}</strong> credits — observed balance path 9,992,699.49 → 9,989,747.48 plus ${r.agent} × 300 delegated</dd>
       <dt>Next DIDs</dt><dd>each funded user DID gets its own credits from the admin tenant balance (or the org balance once topped up); every delegated check it makes is billed to that DID</dd>
@@ -750,9 +836,9 @@ npx tsx onboard_user.ts --did did:t3n:&lt;40-hex&gt; --label "Amma" --credits 30
     <h2>Honest limits</h2>
     <ul class="limits">
       <li><strong>No household user DID is onboarded yet — the live attempt was refused.</strong> On 2026-12-18 <code>onboard_user.ts --live --source tenant</code> was run for the wallet-authenticated DID <code>did:t3n:4910afd3…d889</code>: <code>addOrganisationMember</code> refused with <code>user_did … does not exist — can't attribute a non-user</code> because a wallet-only sign-in has no verified-email user profile. A human member needs an email-OTP/OIDC T3N account first (then <code>addOrganisationMember</code> → <code>fundAgent</code>); <code>fundAgent(fromOrg)</code> is also untested live because the org balance is still 0. The attempt is recorded in <code>proof/step11_onboarding_run.log</code> + <code>proof/onboarding_journal.json</code>.</li>
-      <li><strong>Counts cover the recorded live contract runs only</strong> (<code>proof/step7_contract_run.log</code> + <code>proof/step10_household2_run.log</code> + <code>proof/step12_household3_run.log</code> + <code>proof/step13_household4_run.log</code> + <code>proof/step14_household5_run.log</code> + <code>proof/step15_household6_run.log</code>). The live app smoke (<code>proof/step8_live_smoke.log</code>, 6 receipts, 2,760.86 credits) is separate evidence and not counted here; a new live run must be appended and the artifact regenerated: <code>npm run traction</code>.</li>
+      <li><strong>Counts cover the recorded live contract runs only</strong> (<code>proof/step7_contract_run.log</code> + <code>proof/step10_household2_run.log</code> + <code>proof/step12_household3_run.log</code> + <code>proof/step13_household4_run.log</code> + <code>proof/step14_household5_run.log</code> + <code>proof/step15_household6_run.log</code> + <code>proof/step16_household7_run.log</code>). The live app smoke (<code>proof/step8_live_smoke.log</code>, 6 receipts, 2,760.86 credits) is separate evidence and not counted here; a new live run must be appended and the artifact regenerated: <code>npm run traction</code>.</li>
       <li><strong>No offline-mock receipts are counted.</strong> The 17-receipt TypeScript demo is a test double and is excluded from every number on this page.</li>
-      <li><strong>The owner credit figure is the observed tenant balance delta</strong> (9,992,699.49 → 9,989,747.48) across 13 self-calls, not a per-call invoice; the delegated ${escapeHtml(formatCredits(model.credits.agent_delegated))} uses the 300-credit rate measured exactly on 2026-12-17. Household 6's owner approval is counted as a receipt, but its owner self-calls (forget / set-policy / approve / status / two grant updates: 2,184.39 credits observed in the tenant balance 9,966,717.83 → 9,958,533.45) are not added to the owner figure — the same convention as households 2–5.</li>
+      <li><strong>The owner credit figure is the observed tenant balance delta</strong> (9,992,699.49 → 9,989,747.48) across 13 self-calls, not a per-call invoice; the delegated ${escapeHtml(formatCredits(model.credits.agent_delegated))} uses the 300-credit rate measured exactly on 2026-12-17. Household 6's owner approval is counted as a receipt, but its owner self-calls (forget / set-policy / approve / status / two grant updates: 2,184.39 credits observed in the tenant balance 9,966,717.83 → 9,958,533.45) are not added to the owner figure — the same convention as households 2–5. Household 7's two owner approvals are counted as receipts; its owner/admin calls (2 createAgent + 2 delegation updates — the 11th delegatee was refused by the 10-delegatee cap, so the org profile-read grants were retired — forget / set-policy / 2 approvals / status: 8,996.94 credits observed in the tenant balance 9,958,533.45 → 9,949,536.51, of which 6,000 is the agent funding transfer) are likewise not added.</li>
     </ul>
   </section>
 </main>
