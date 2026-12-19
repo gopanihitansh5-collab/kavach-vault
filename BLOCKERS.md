@@ -165,3 +165,19 @@ Append-only. One line per blocked step, with what is needed to unblock.
   pushed `0cb2045`. **Still open (needs Raj):** live user-DID onboarding (verified-email T3N user
   DID; wallet-only DID refused — step 11); submission-day items (repo public, video upload,
   `[SUBMIT: …]`, visibility posts).
+- 2026-12-19 11:41 UTC — **Sixth household live — one shared family vault, TWO agents (not a blocker; run log).**
+  `step15_household6.ts` created org-owned agents `did:t3n:ee73dce031cb8009095b8cf0fcef6264fcdb5265`
+  (**Kavach Guard — Mum**) and `did:t3n:3f204786506cf693febbd95a93ac68881173c73b` (**Kavach Guard — Dad**),
+  funded **3,000 each** (seq 36992, 36993), granted `pausevault::check-payment` v0.1.1 only, installed ONE
+  shared policy (`contract/examples/policy_family.json`: auto ≤ £12, hold ≤ £50, £120/mo, 8 payments/day,
+  six-merchant allowlist, bet365 / casino / crypto-exchange blocked) over ONE ledger, and ran **15 live
+  receipts** alternating both agents (Mum 8 + Dad 6 + 1 owner approval: ALLOW×8, HOLD×2 incl.
+  `approval_requires_owner`, BLOCK×5 incl. `daily_limit_reached` and `monthly_limit_exceeded` enforced
+  across both agents) — chain verified head `8022bf13…`, **`HOUSEHOLD6: ALL OK`**. Spend 4,200 credits
+  (14 delegated × 300); tenant balance 9,966,717.83 → 9,958,533.45. Proof: `STEP15_HOUSEHOLD6.md`,
+  `proof/step15_household6_{run.log,state.json}` (pinned). Traction parser splits the two-agent log
+  (`parseHousehold6Log`) → **8 active DIDs, 69 checks (64 agent + 5 owner), 25/16/28 verdicts, 22,152.01
+  credits**; manifest 19 claims (11 live / 7 verified / 1 pending), 24 pins; 52 TS tests; `./verify.sh` →
+  VERIFY: ALL OK (8 checks, 60.01 s); pushed `d34c399`. **Still open (needs Raj):** live user-DID onboarding
+  (verified-email T3N user DID; wallet-only DID refused — step 11); submission-day items (repo public,
+  video upload, `[SUBMIT: …]`, visibility posts).
