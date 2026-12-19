@@ -50,7 +50,7 @@ the Rust contract logic by `tests/rust_parity.test.ts` using
 
 ```bash
 export PATH=/home/ubuntu/.hermes/tools/node-26.12.1-linux-x64/bin:$PATH   # node ≥ 22 on this box
-npm test                  # 51 tests
+npm test                  # 52 tests
 npm run typecheck         # tsc -p tsconfig.json
 ./verify.sh               # one-command proof pack check (tests, tsc, Rust, parity, demo, pins)
 npm run demo              # offline 17-receipt scenario → proof/step8_*
@@ -102,7 +102,7 @@ agent before the run (`fund_agent.ts`).
   (`did:t3n:4910afd3…d889`, wallet-only) was refused by `addOrganisationMember` because a
   wallet-only DID is not a registered user — a verified-email T3N account is needed first
   (`../STEP11_ONBOARDING_ATTEMPT.md`, `../STEP9_ONBOARDING.md`, `../BLOCKERS.md`).
-- **`/traction` covers the recorded live contract runs** (6 active DIDs, 54 checks, 17,952.01 credits)
+- **`/traction` covers the recorded live contract runs** (8 active DIDs, 69 checks, 22,152.01 credits)
   and excludes offline-mock receipts and the separate live app smoke; see `../STEP9_ONBOARDING.md`,
-  `../STEP10_HOUSEHOLD2.md`, `../STEP12_HOUSEHOLD3.md`, `../STEP13_HOUSEHOLD4.md` and
-  `../STEP14_HOUSEHOLD5.md` for the derivation.
+  `../STEP10_HOUSEHOLD2.md`, `../STEP12_HOUSEHOLD3.md`, `../STEP13_HOUSEHOLD4.md`,
+  `../STEP14_HOUSEHOLD5.md` and `../STEP15_HOUSEHOLD6.md` for the derivation.

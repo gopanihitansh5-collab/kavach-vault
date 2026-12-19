@@ -6,6 +6,7 @@
     "household3": "proof/step12_household3_run.log",
     "household4": "proof/step13_household4_run.log",
     "household5": "proof/step14_household5_run.log",
+    "household6": "proof/step15_household6_run.log",
     "onboarding_attempt": "proof/step11_onboarding_run.log",
     "journal": "proof/onboarding_journal.json",
     "costs": "STEP7_CONTRACT.md § Credit costs observed"
@@ -45,27 +46,37 @@
       "did": "did:t3n:8e80c680944d7e674bf6bb9994982d524e39a533",
       "label": "Kavach Guard — Grandad (household 5, elder scam-shield)",
       "role": "Fifth household agent DID (org-owned) — delegated check-payment only, elder scam-shield policy (allowlist, scam merchants blocked, 4/day)"
+    },
+    "agent6": {
+      "did": "did:t3n:ee73dce031cb8009095b8cf0fcef6264fcdb5265",
+      "label": "Kavach Guard — Mum (household 6, shared family vault)",
+      "role": "Sixth household agent DID (org-owned) — shares one policy + one ledger with Kavach Guard — Dad; delegated check-payment only"
+    },
+    "agent7": {
+      "did": "did:t3n:3f204786506cf693febbd95a93ac68881173c73b",
+      "label": "Kavach Guard — Dad (household 6, shared family vault)",
+      "role": "Seventh household agent DID (org-owned) — shares one policy + one ledger with Kavach Guard — Mum; delegated check-payment only"
     }
   },
   "receipts": {
-    "total": 54,
-    "agent": 50,
-    "owner": 4,
-    "allow": 17,
-    "hold": 14,
-    "block": 23
+    "total": 69,
+    "agent": 64,
+    "owner": 5,
+    "allow": 25,
+    "hold": 16,
+    "block": 28
   },
   "credits": {
-    "total_consumed": 17952.01,
-    "agent_delegated": 15000,
+    "total_consumed": 22152.01,
+    "agent_delegated": 19200,
     "owner_self_calls": 2952.01,
     "per_delegated_check": 300,
     "owner_call_measured": 90.13,
-    "derivation": "15000 delegated (50 × 300: 13 household 1 + 5 household 2 + 9 household 3 + 11 household 4 + 12 household 5) + 2952.01 owner self-calls observed (tenant balance path 9,992,699.49 → 9,989,747.48 in the 2026-12-18 run) = 17952.01 credits consumed in the recorded 0.1.1 live scenarios"
+    "derivation": "19200 delegated (64 × 300: 13 household 1 + 5 household 2 + 9 household 3 + 11 household 4 + 12 household 5 + 14 household 6 (two agents, one shared vault: 8 Mum + 6 Dad)) + 2952.01 owner self-calls observed (tenant balance path 9,992,699.49 → 9,989,747.48 in the 2026-12-18 run) = 22152.01 credits consumed in the recorded 0.1.1 live scenarios"
   },
   "unique_dids": {
-    "provisioned": 7,
-    "active": 6,
+    "provisioned": 9,
+    "active": 8,
     "user_onboarded": 0,
     "user_funded_credits": 0
   },
@@ -76,14 +87,14 @@
       "kind": "owner",
       "label": "Kavach household — tenant / guardian owner",
       "role": "Household owner (self-calls: set-policy, approvals, status, forget)",
-      "checks": 4,
-      "allow": 4,
+      "checks": 5,
+      "allow": 5,
       "hold": 0,
       "block": 0,
       "credits": 2952.01,
       "credits_note": "owner self-calls in the recorded 2026-12-18 run (set-policy ×3, approvals ×4, status ×4, forget ×2); tenant balance 9,992,699.49 → 9,989,747.48",
       "status": "live",
-      "note": "receipts seq 7, 11, 13, 16 — owner approvals (4 ALLOW)"
+      "note": "receipts seq 7, 11, 13, 16 (household 1) + seq 5 (household 6 shared-vault approval) — owner approvals (5 ALLOW)"
     },
     {
       "did": "did:t3n:77b06d5c9042d79671334a8d16bd1876b443b566",
@@ -159,6 +170,36 @@
       "credits_note": "12 delegated check-payment calls × 300 credits; household 5 agent created + funded 3,500 (seq 36544)",
       "status": "live",
       "note": "receipts seq 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 — ALLOW / HOLD / BLOCK incl. merchant_blocked (gift-cards, tech-support), merchant_not_allowed, category_not_allowed, amount_above_hold_limit, approval_requires_owner, daily_limit_reached"
+    },
+    {
+      "did": "did:t3n:ee73dce031cb8009095b8cf0fcef6264fcdb5265",
+      "short": "did:t3n:ee73dce0…5265",
+      "kind": "agent6",
+      "label": "Kavach Guard — Mum (household 6, shared family vault)",
+      "role": "Sixth household agent DID (org-owned) — shares one policy + one ledger with Kavach Guard — Dad; delegated check-payment only",
+      "checks": 8,
+      "allow": 4,
+      "hold": 1,
+      "block": 3,
+      "credits": 2400,
+      "credits_note": "8 delegated check-payment calls × 300 credits; household 6 agent created + funded 3,000 (seq 36992); shares one policy + one ledger with Dad",
+      "status": "live",
+      "note": "receipts seq 1, 3, 6, 8, 9, 11, 13, 15 — shared family vault with Dad: ALLOW / HOLD / BLOCK incl. duplicate_payment, amount_above_hold_limit, monthly_limit_exceeded (shared £120 budget)"
+    },
+    {
+      "did": "did:t3n:3f204786506cf693febbd95a93ac68881173c73b",
+      "short": "did:t3n:3f204786…c73b",
+      "kind": "agent7",
+      "label": "Kavach Guard — Dad (household 6, shared family vault)",
+      "role": "Seventh household agent DID (org-owned) — shares one policy + one ledger with Kavach Guard — Mum; delegated check-payment only",
+      "checks": 6,
+      "allow": 3,
+      "hold": 1,
+      "block": 2,
+      "credits": 1800,
+      "credits_note": "6 delegated check-payment calls × 300 credits; household 6 agent created + funded 3,000 (seq 36993); shares one policy + one ledger with Mum",
+      "status": "live",
+      "note": "receipts seq 2, 4, 7, 10, 12, 14 — shared family vault with Mum: approval_requires_owner (a sibling agent cannot approve), merchant_blocked (bet365), daily_limit_reached (cap filled by both agents)"
     },
     {
       "did": "did:t3n:ae0f49e27d2c05bbf02c7685d160db02087eadc5",
