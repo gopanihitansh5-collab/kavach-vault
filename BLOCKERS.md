@@ -205,3 +205,33 @@ Append-only. One line per blocked step, with what is needed to unblock.
   video upload, `[SUBMIT: …]`, visibility posts). **Note for further households:** the 10-delegatee cap is
   now full — household 8+ needs a second owner identity (new tenant) or an org-owned vault, not another
   grant on the current tenant's delegation doc.
+- 2026-12-19 19:20 UTC — **Eighth household live — the renovation pot, ONE agent, 60 s hold TTL (not a blocker; run log).**
+  `step17_household8.ts` created org-owned agent `did:t3n:8ab5207492f5f1427bcaf0ea578986a0c2ad0952`
+  (**Kavach Guard — Builder**) via `createAgent`, funded **3,000** (seq 38389) + **4,000 top-up**
+  (seq 38411) from the tenant balance, granted `pausevault::check-payment` v0.1.1 only, installed
+  `contract/examples/policy_renovation.json` (auto ≤ £50, hold ≤ £500, £1,000/month, 4 payments/day,
+  six-merchant allowlist, `crypto-exchange` / `gift-cards` blocked, 60 s hold TTL) over the one
+  ledger, and ran **17 live receipts** (Builder 13 + 4 owner: ALLOW×4, HOLD×5, BLOCK×8) — incl. the
+  **first live proof that an expired hold cannot be approved even by the owner** (the owner's
+  post-TTL approval at seq 9 returns HOLD `guardian_approval_required, hold_expired` and renews the
+  hold; approved inside the fresh TTL at seq 10), a **minted hold id** `hold-1` (seq 12, no
+  `payment_id`), `hold_mismatch`, `merchant_blocked`, `merchant_not_allowed`, `category_not_allowed`,
+  `amount_above_hold_limit`, `duplicate_payment`, `daily_limit_reached` and `monthly_limit_exceeded`
+  — chain verified head `0c8a58c77220dbcb…`, `HOUSEHOLD8: ALL OK`. **Platform finding / workaround:**
+  the 10-delegatee cap was full after step 16, so the script **retired the tenant's onboarding-era
+  `voicepay::authorize-payment` self-grant row** to free one slot for the Builder (11 rows / 10
+  delegatees — the cap is full again; agent 1 keeps its `voicepay` row; the original voicepay proof
+  stays in `ONBOARDING.md`). **First attempt** ran out of agent credit at the 12th delegated call of
+  13 (HTTP 403 on 3,000 funded; 11 calls had succeeded) → topped up +4,000 (seq 38411), vault reset
+  with `forget`, full 17-receipt scenario re-run; only the recorded run is counted. Spend: 3,900
+  credits (13 delegated × 300); tenant balance 9,949,505.97 → 9,937,460.02 across both attempts
+  (incl. 7,000 funding + 5,045.94 owner/admin/probe). Proof: `STEP17_HOUSEHOLD8.md`,
+  `proof/step17_household8_{run.log,state.json}` (pinned). Traction parser splits the log
+  (`parseHousehold8Log`) → **11 active DIDs, 104 checks (93 agent + 11 owner), 35/25/44 verdicts,
+  30,852.01 credits**; manifest 21 claims (13 live / 7 verified / 1 pending), 28 pins; 54 TS tests;
+  `./verify.sh` → VERIFY: ALL OK (8 checks, 144.53 s, 27 pinned artifacts). **Still open (needs
+  Raj):** live user-DID onboarding (verified-email T3N user DID; wallet-only DID refused — step
+  11); submission-day items (repo public, video upload, `[SUBMIT: …]`, visibility posts).
+  **Note for a ninth household:** the 10-delegatee cap is full again — it needs a second owner
+  identity (new tenant) or retiring an existing agent's `pausevault` grant (e.g. agent 1); the
+  tenant's own self-grant slot is already gone.

@@ -22,6 +22,7 @@ const files = [
   ["STEP14_HOUSEHOLD5.md", "Fifth household agent DID live proof (12 receipts, elder scam-shield policy)"],
   ["STEP15_HOUSEHOLD6.md", "Sixth household — shared family vault, TWO agents (15 receipts, one policy + one ledger)"],
   ["STEP16_HOUSEHOLD7.md", "Seventh household — Nani's care pot, TWO agents, 60 s hold TTL (18 receipts, minted hold id hold-1)"],
+  ["STEP17_HOUSEHOLD8.md", "Eighth household — the renovation pot, ONE agent, 60 s hold TTL (17 receipts, expired-hold owner approval refused)"],
   ["contract/README.md", "Contract crate README"],
   ["app/README.md", "App layer README"],
   ["demo/README.md", "Demo video scene → source table"],

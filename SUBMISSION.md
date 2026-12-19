@@ -4,7 +4,7 @@
 > drafted 2026-12-18 · deadline **2026-12-24 21:29 IST**.
 > Paste the sections below into the BUIDL form. Anything inside `[SUBMIT: …]` is a placeholder that
 > must be filled on submission day — nothing marked that way is claimed as done.
-> Proof source of truth: `JUDGE.md` + `proof/manifest.json` (19 claims: 11 live, 7 verified, 1 pending).
+> Proof source of truth: `JUDGE.md` + `proof/manifest.json` (21 claims: 13 live, 7 verified, 1 pending).
 
 ---
 
@@ -107,7 +107,7 @@ Machine-readable: `proof/manifest.json` (19 entries: **11 live on testnet · 7 v
 | 10 | **Demo video, 2:48** (16 scenes, 1280×720 H.264, sha256 `32b8f230…` pinned): recorded from real runs — dashboard hold → approve → 2 blocks, real `app/src/demo.ts` + `./verify.sh` stdout, `/judge` | **VERIFIED** | `demo/pause-kavach-vault-demo.mp4`, `demo/README.md`, `demo/record.mjs`, `demo/recording.json` |
 | 11 | Remaining live contract proofs ran (2026-12-18): `monthly_limit_exceeded` BLOCK, invalid-input HTTP 400, funded-agent 403 grant-boundary refusals (`set-policy`, `forget`), after-forget `no_policy` + re-provision — `EXPECTATIONS: ALL OK` | **LIVE** | `proof/step7_contract_run.log`, `STEP7_CONTRACT.md`, `contract/tests/logic.rs` |
 | 12 | Live app path works end-to-end: `KavachVaultApp` → `createLiveInvokers` → contract 1315 — **6 live receipts** (ALLOW, HOLD alert, self-approve refused, BLOCK, owner approve → ALLOW, replay BLOCK), head `55ec8546…`, `forget` deleted 5, re-provisioned — `LIVE SMOKE: ALL OK` | **LIVE** | `proof/step8_live_smoke.log`, `proof/step8_live_smoke_state.json`, `app/src/live_smoke.ts`, `STEP8_APP.md` |
-| 13 | **Household onboarding + traction dashboard:** `addOrganisationMember → fundAgent(fromOrg)` with an idempotent journal (funded DIDs skipped, failures resume); `/traction` derives unique DIDs × checks × credits from the live contract logs — **10 active DIDs, 87 checks (80 agent + 7 owner), 31/20/36 verdicts, 26,952.01 credits**; the journal holds the one live attempt (failed at the directory gate) and the page shows it as a queued row; snapshot `proof/traction.json` pinned | **VERIFIED** | `app/src/onboarding.ts`, `app/src/traction.ts`, `app/tests/onboarding.test.ts`, `app/tests/traction.test.ts`, `proof/traction.json`, `STEP9_ONBOARDING.md` |
+| 13 | **Household onboarding + traction dashboard:** `addOrganisationMember → fundAgent(fromOrg)` with an idempotent journal (funded DIDs skipped, failures resume); `/traction` derives unique DIDs × checks × credits from the live contract logs — **11 active DIDs, 104 checks (93 agent + 11 owner), 35/25/44 verdicts, 30,852.01 credits**; the journal holds the one live attempt (failed at the directory gate) and the page shows it as a queued row; snapshot `proof/traction.json` pinned | **VERIFIED** | `app/src/onboarding.ts`, `app/src/traction.ts`, `app/tests/onboarding.test.ts`, `app/tests/traction.test.ts`, `proof/traction.json`, `STEP9_ONBOARDING.md` |
 | 14 | Org-funded user DIDs — **live onboarding attempted and refused at the directory gate:** a fresh wallet key authenticated (DID `did:t3n:4910afd3…d889`, balance 0) but `addOrganisationMember` returned `user_did … does not exist — can't attribute a non-user` (wallet-only DIDs have no verified-email user profile); org balance still 0, `onboard_user.ts` defaults to a dry run | **PENDING** | `proof/step11_onboarding_run.log`, `proof/onboarding_journal.json`, `STEP11_ONBOARDING_ATTEMPT.md`, `BLOCKERS.md`, `STEP9_ONBOARDING.md` |
 | 15 | **Second household agent DID live:** org-owned **Kavach Guard — Amma** (`did:t3n:7782ef2d…fc07`) created with `createAgent`, funded 3,000 (+2,000), granted `check-payment` v0.1.1 only, **5 live receipts** (ALLOW, HOLD, `merchant_blocked`, `amount_above_hold_limit`, self-approve refused), chain verified head `f28e00b6…` — `HOUSEHOLD2: ALL OK` | **LIVE** | `proof/step10_household2_run.log`, `proof/step10_household2_state.json`, `STEP10_HOUSEHOLD2.md`, `step10_household2.ts` |
 | 16 | **Third household agent DID live, own teen-allowance policy:** org-owned **Kavach Guard — Rohan** (`did:t3n:ec13a5f0…2e99`) created with `createAgent`, funded 3,500, granted `check-payment` v0.1.1 only, policy `policy_teen.json` (auto ≤ £5, hold ≤ £15, £40/month, 3 txns/day, `vape-shop` blocked), **9 live receipts** (ALLOW ×3, HOLD ×2 incl. `approval_requires_owner`, BLOCK `merchant_blocked` / `amount_above_hold_limit` / `category_not_allowed` / `daily_limit_reached`), chain verified head `8bd94d45…` — `HOUSEHOLD3: ALL OK` | **LIVE** | `proof/step12_household3_run.log`, `proof/step12_household3_state.json`, `STEP12_HOUSEHOLD3.md`, `step12_household3.ts`, `contract/examples/policy_teen.json` |
@@ -186,7 +186,7 @@ Weights as captured from the grant brief on 2026-12-17 (`~/hermes-work/dorahacks
 — `[SUBMIT: verify the exact wording on the DoraHacks page before pasting]`:
 
 - **Traction (80%) — T3 credits consumed across unique DIDs + dashboard proof.**
-  Live today (2026-12-18): one tenant, one organisation (**Kavach Labs**) and one org-owned agent
+  Live today (2026-12-19): one tenant, one organisation (**Kavach Labs**) and one org-owned agent
   (**Kavach Guard**) on T3N testnet; the agent is delegated exactly one function
   (`check-payment` on `pausevault` 0.1.1, contract_id 1315); the live scenario wrote **17
   hash-chained receipts** covering ALLOW, HOLD, BLOCK, self-approval refusal, replay, daily cap,
@@ -206,9 +206,13 @@ Weights as captured from the grant brief on 2026-12-17 (`~/hermes-work/dorahacks
   (**Kavach Guard — Nani** + **Kavach Guard — Carer**, 60 s hold TTL) under one care policy and one
   ledger — and ran **18 more live receipts** (4,800 credits), proving the first live auto-minted
   hold id (`hold-1`), a `hold_expired` renewal + owner approval after the real 60 s TTL and shared
-  daily/monthly caps; and the live app smoke added
-  **6 receipts** (2,760.86 credits) — **32,472.87 credits across eight recorded live runs, 10 active
-  DIDs** (`/traction` counts the seven contract runs: 87 checks, 26,952.01 credits). Dashboard proof: the guardian dashboard,
+  daily/monthly caps; an eighth household is **the renovation pot** — one agent
+  (**Kavach Guard — Builder**, 60 s hold TTL) under a £1,000 renovation policy — and ran **17 more
+  live receipts** (3,900 credits), proving the first live refusal of an owner's post-TTL approval
+  (`hold_expired`, hold renewed), a minted hold id and the shared caps; and the live app smoke added
+  **6 receipts** (2,760.86 credits) — **33,612.87 credits across the eight contract runs + the live
+  app smoke, 11 active DIDs** (`/traction` counts the eight contract runs: 104 checks, 30,852.01
+  credits). Dashboard proof: the guardian dashboard,
   **`/traction`** (unique DIDs × checks × credits, recomputed from the run log) and `/judge` are
   rendered from the same app code and real artifacts, and `./verify.sh` re-checks every pinned
   hash. **Onboarding for user DIDs — live attempt refused:** `onboard_user.ts --live --source tenant`
@@ -230,10 +234,10 @@ Weights as captured from the grant brief on 2026-12-17 (`~/hermes-work/dorahacks
 ```bash
 git clone <repo-url> && cd kavach-vault      # [SUBMIT: repo links work once public]
 npm ci && ./verify.sh
-# → VERIFY: ALL OK — 8 checks in ~65 s:
-#   ts-tests 52 passed · typecheck clean · rust-tests 25 passed · receipts-selftest
+# → VERIFY: ALL OK — 8 checks in ~2.5 min:
+#   ts-tests 54 passed · typecheck clean · rust-tests 25 passed · receipts-selftest
 #   offline-demo 17 receipts · rust-ts-parity 40/40 byte-identical · wasm-digest matches
-#   pinned-artifacts 23/23 sha256 match
+#   pinned-artifacts 27/27 sha256 match
 npm run dashboard                          # → http://127.0.0.1:8787/judge and /traction (offline, no sign-up)
 ```
 
@@ -319,12 +323,27 @@ The full suite is offline: no network, no credits, no secrets.
   finding: member delegation caps at **10 delegatees** (the 11th grant was refused; the two
   onboarding-era org profile-read grants were retired to onboard Carer). `/traction` regenerated:
   **10 active DIDs, 87 checks (80 agent + 7 owner), 31/20/36 verdicts, 26,952.01 credits**.
+- **2026-12-19 — eighth household — the renovation pot, ONE agent (60 s hold TTL):** org-owned
+  **Kavach Guard — Builder** (`did:t3n:8ab52074…0952`) created with `createAgent`, funded 3,000
+  (seq 38389) + 4,000 top-up (seq 38411), granted `check-payment` v0.1.1 only, acting under
+  `contract/examples/policy_renovation.json` (auto ≤ £50, hold ≤ £500, £1,000/month, 4/day,
+  six-merchant allowlist, `crypto-exchange` / `gift-cards` blocked, 60 s hold TTL), ran **17 live
+  receipts** (13 Builder + 4 owner; ALLOW ×4, HOLD ×5, BLOCK ×8) incl. the **first live proof that
+  an expired hold cannot be approved even by the owner** (post-TTL approval → HOLD `hold_expired`,
+  hold renewed; approved inside the fresh TTL), a minted hold id (`hold-1`), `hold_mismatch`,
+  `merchant_blocked`, `merchant_not_allowed`, `category_not_allowed`, `amount_above_hold_limit`,
+  `duplicate_payment`, `daily_limit_reached` and `monthly_limit_exceeded`, head `0c8a58c7…` —
+  `HOUSEHOLD8: ALL OK` (`STEP17_HOUSEHOLD8.md`, `proof/step17_household8_run.log`). Platform
+  finding: the 10-delegatee cap was full after step 16, so the tenant's own onboarding-era
+  `voicepay` self-grant row was retired to free a slot for the Builder (11 rows / 10 delegatees —
+  the cap is full again). `/traction` regenerated: **11 active DIDs, 104 checks (93 agent + 11
+  owner), 35/25/44 verdicts, 30,852.01 credits**.
 - **2026-12-18** — **live user-DID onboarding attempt:** a fresh wallet key authenticated
   (`did:t3n:4910afd3…d889`, balance 0) and `onboard_user.ts --live --source tenant` was refused at
   `addOrganisationMember` (`user_did … does not exist — can't attribute a non-user` — wallet-only
   DIDs are not registered users). Journal + `/traction` record the failed entry; raw log
   `proof/step11_onboarding_run.log` (`STEP11_ONBOARDING_ATTEMPT.md`).
-- **Tests:** 78 automated tests (53 TypeScript + 25 Rust) plus the receipt-verifier self-test;
+- **Tests:** 79 automated tests (54 TypeScript + 25 Rust) plus the receipt-verifier self-test;
   GitHub Actions CI (`.github/workflows/ci.yml`) runs `./verify.sh` on every push/PR.
 
 ## Built with Terminal 3
@@ -399,24 +418,27 @@ The full suite is offline: no network, no credits, no secrets.
   registration.
 - **Notifications are pluggable (Console/Memory)**, not wired to Telegram/push; multi-household
   routing UI is not built yet.
-- **Households 2–7 are org-owned agent DIDs** (`createAgent`), not human user DIDs: the
+- **Households 2–8 are org-owned agent DIDs** (`createAgent`), not human user DIDs: the
   `addOrganisationMember → fundAgent` user-DID path has one live attempt that was refused because a
   wallet-only DID is not a registered user (org balance 0; a human member needs a verified-email
   T3N account; the tenant is funded so `--source tenant` can fund a member once one exists).
   Households 6 and 7 are two agents each (Mum + Dad; Nani + Carer) sharing one policy and one
   ledger. Member delegation accepts at most 10 delegatees (the 11th grant was refused live at step
   16: `delegatees exceeds maximum of 10 entries`); the two onboarding-era org profile-read grants
-  were retired to onboard the 9th agent.
-- **Traction numbers cover the seven recorded live contract runs** (10 active DIDs, 87 checks,
-  26,952.01 credits): 24,000 = 80 delegated calls × 300 (13 household 1 + 5 household 2 + 9
+  were retired at step 16 and the tenant's own `voicepay` self-grant row at step 17 to onboard the
+  10th agent — the cap is full again.
+- **Traction numbers cover the eight recorded live contract runs** (11 active DIDs, 104 checks,
+  30,852.01 credits): 27,900 = 93 delegated calls × 300 (13 household 1 + 5 household 2 + 9
   household 3 + 11 household 4 + 12 household 5 + 14 household 6 [8 Mum + 6 Dad] + 16 household 7
-  [9 Nani + 7 Carer]; rate measured exact 2026-12-17: 3,300 → 0 over 11 calls); 2,952.01 = observed
-  tenant balance delta (9,992,699.49 → 9,989,747.48) across 13 owner self-calls. The owner
-  self-calls of households 2–7 are not added to that 2,952.01 figure (household 6: 2,184.39 credits
-  observed; household 7: 2,996.94 credits observed incl. 2 createAgent + 2 delegation updates and
-  the 6,000 funding transfer); their receipts are counted. The live app smoke (6 receipts, 2,760.86
-  credits = 1,500 delegated + 1,260.86 owner) is separate evidence and not counted in `/traction`.
-  Offline-mock receipts are excluded from `/traction`.
+  [9 Nani + 7 Carer] + 13 household 8 [Builder]; rate measured exact 2026-12-17: 3,300 → 0 over
+  11 calls); 2,952.01 = observed tenant balance delta (9,992,699.49 → 9,989,747.48) across 13 owner
+  self-calls. The owner self-calls of households 2–8 are not added to that 2,952.01 figure
+  (household 6: 2,184.39 credits observed; household 7: 2,996.94 credits observed incl. 2
+  createAgent + 2 delegation updates and the 6,000 funding transfer; household 8: 5,045.94 credits
+  observed across two attempts incl. the 7,000 funding 3,000 + 4,000 top-up and a 30.54 read-only
+  probe); their receipts are counted. The live app smoke (6 receipts, 2,760.86 credits = 1,500
+  delegated + 1,260.86 owner) is separate evidence and not counted in `/traction`. Offline-mock
+  receipts are excluded from `/traction`.
 
 **What's next (in order):**
 
@@ -450,10 +472,12 @@ The full suite is offline: no network, no credits, no secrets.
       household agent **Priya** with a student-budget policy + 60 s hold TTL (11 receipts,
       `HOUSEHOLD4: ALL OK`), fifth household agent **Grandad** with an elder scam-shield policy
       (12 receipts, `HOUSEHOLD5: ALL OK`), sixth household — a shared family vault with TWO
-      agents, **Mum** + **Dad** (15 receipts, `HOUSEHOLD6: ALL OK`) and seventh household —
-      Nani's care pot with TWO agents, **Nani** + **Carer** (18 receipts, `HOUSEHOLD7: ALL OK`);
+      agents, **Mum** + **Dad** (15 receipts, `HOUSEHOLD6: ALL OK`), seventh household —
+      Nani's care pot with TWO agents, **Nani** + **Carer** (18 receipts, `HOUSEHOLD7: ALL OK`)
+      and eighth household — the renovation pot with one agent, **Builder** (17 receipts,
+      `HOUSEHOLD8: ALL OK`);
       `npm run traction` regenerated
-      `proof/traction.json` (10 active DIDs, 87 checks, 26,952.01 credits); manifest pins + JUDGE.md
+      `proof/traction.json` (11 active DIDs, 104 checks, 30,852.01 credits); manifest pins + JUDGE.md
       + this file updated; `./verify.sh` re-run → ALL OK.
 - [ ] **User-DID onboarding live (attempted 2026-12-18 — refused: wallet-only DID is not a
       registered user):** once a verified-email T3N user DID exists, run `onboard_user.ts --live

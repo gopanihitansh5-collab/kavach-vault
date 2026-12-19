@@ -8,6 +8,7 @@
     "household5": "proof/step14_household5_run.log",
     "household6": "proof/step15_household6_run.log",
     "household7": "proof/step16_household7_run.log",
+    "household8": "proof/step17_household8_run.log",
     "onboarding_attempt": "proof/step11_onboarding_run.log",
     "journal": "proof/onboarding_journal.json",
     "costs": "STEP7_CONTRACT.md § Credit costs observed"
@@ -67,27 +68,32 @@
       "did": "did:t3n:c273dd4cde2d9d7e33354ba0df334f7d81efe403",
       "label": "Kavach Guard — Carer (household 7, care pot)",
       "role": "Ninth household agent DID (org-owned) — the home carer's agent; shares one care policy + one ledger with Kavach Guard — Nani; delegated check-payment only"
+    },
+    "agent10": {
+      "did": "did:t3n:8ab5207492f5f1427bcaf0ea578986a0c2ad0952",
+      "label": "Kavach Guard — Builder (household 8, renovation pot)",
+      "role": "Tenth household agent DID (org-owned) — the builder's payment agent drawing on the homeowner's £1,000 renovation pot; delegated check-payment only; onboarded by retiring the tenant's voicepay self-grant row to free a slot at the 10-delegatee platform cap"
     }
   },
   "receipts": {
-    "total": 87,
-    "agent": 80,
-    "owner": 7,
-    "allow": 31,
-    "hold": 20,
-    "block": 36
+    "total": 104,
+    "agent": 93,
+    "owner": 11,
+    "allow": 35,
+    "hold": 25,
+    "block": 44
   },
   "credits": {
-    "total_consumed": 26952.01,
-    "agent_delegated": 24000,
+    "total_consumed": 30852.01,
+    "agent_delegated": 27900,
     "owner_self_calls": 2952.01,
     "per_delegated_check": 300,
     "owner_call_measured": 90.13,
-    "derivation": "24000 delegated (80 × 300: 13 household 1 + 5 household 2 + 9 household 3 + 11 household 4 + 12 household 5 + 14 household 6 (two agents, one shared vault: 8 Mum + 6 Dad) + 16 household 7 (two agents, one care pot: 9 Nani + 7 Carer)) + 2952.01 owner self-calls observed (tenant balance path 9,992,699.49 → 9,989,747.48 in the 2026-12-18 run) = 26952.01 credits consumed in the recorded 0.1.1 live scenarios"
+    "derivation": "27900 delegated (93 × 300: 13 household 1 + 5 household 2 + 9 household 3 + 11 household 4 + 12 household 5 + 14 household 6 (two agents, one shared vault: 8 Mum + 6 Dad) + 16 household 7 (two agents, one care pot: 9 Nani + 7 Carer) + 13 household 8 (one agent, renovation pot: 13 Builder)) + 2952.01 owner self-calls observed (tenant balance path 9,992,699.49 → 9,989,747.48 in the 2026-12-18 run) = 30852.01 credits consumed in the recorded 0.1.1 live scenarios"
   },
   "unique_dids": {
-    "provisioned": 11,
-    "active": 10,
+    "provisioned": 12,
+    "active": 11,
     "user_onboarded": 0,
     "user_funded_credits": 0
   },
@@ -98,14 +104,14 @@
       "kind": "owner",
       "label": "Kavach household — tenant / guardian owner",
       "role": "Household owner (self-calls: set-policy, approvals, status, forget)",
-      "checks": 7,
-      "allow": 7,
-      "hold": 0,
+      "checks": 11,
+      "allow": 10,
+      "hold": 1,
       "block": 0,
       "credits": 2952.01,
       "credits_note": "owner self-calls in the recorded 2026-12-18 run (set-policy ×3, approvals ×4, status ×4, forget ×2); tenant balance 9,992,699.49 → 9,989,747.48",
       "status": "live",
-      "note": "receipts seq 7, 11, 13, 16 (household 1) + seq 5 (household 6 shared-vault approval) + seq 4, 14 (household 7 care-pot approvals) — owner approvals (7 ALLOW)"
+      "note": "receipts seq 7, 11, 13, 16 (household 1) + seq 5 (household 6 shared-vault approval) + seq 4, 14 (household 7 care-pot approvals) + seq 9, 10, 13, 15 (household 8 renovation-pot approvals incl. one refused after hold TTL) — owner approvals (10 ALLOW, 1 HOLD)"
     },
     {
       "did": "did:t3n:77b06d5c9042d79671334a8d16bd1876b443b566",
@@ -241,6 +247,21 @@
       "credits_note": "7 delegated check-payment calls × 300 credits; household 7 agent created + funded 3,000 (seq 37966); shares one care policy + one ledger with Nani",
       "status": "live",
       "note": "receipts seq 2, 6, 8, 9, 11, 15, 17 — care pot with Nani: opened the first minted hold (no payment_id → hold-1), hold_mismatch (trying to bump the pending n-4 hold), merchant_blocked (gift-cards), category_not_allowed (cosmetics), daily_limit_reached (cap filled by both agents)"
+    },
+    {
+      "did": "did:t3n:8ab5207492f5f1427bcaf0ea578986a0c2ad0952",
+      "short": "did:t3n:8ab52074…0952",
+      "kind": "agent10",
+      "label": "Kavach Guard — Builder (household 8, renovation pot)",
+      "role": "Tenth household agent DID (org-owned) — the builder's payment agent drawing on the homeowner's £1,000 renovation pot; delegated check-payment only; onboarded by retiring the tenant's voicepay self-grant row to free a slot at the 10-delegatee platform cap",
+      "checks": 13,
+      "allow": 1,
+      "hold": 4,
+      "block": 8,
+      "credits": 3900,
+      "credits_note": "13 delegated check-payment calls × 300 credits; household 8 agent created + funded 3,000 (+4,000 top-up after a 403 at the 12th call of the first attempt)",
+      "status": "live",
+      "note": "receipts seq 1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 14, 16, 17 — renovation pot: allowlist/category/hold-limit blocks, first live proof that an EXPIRED hold cannot be approved even by the owner (renewed instead), delegated self-approve refused, minted hold-1 on a no-payment_id invoice, duplicate_payment, daily_limit_reached, monthly_limit_exceeded; onboarded by retiring the tenant voicepay self-grant row at the 10-delegatee cap"
     },
     {
       "did": "did:t3n:ae0f49e27d2c05bbf02c7685d160db02087eadc5",

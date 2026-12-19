@@ -21,6 +21,7 @@ the org/agent IDs and the agent key).
 | Seventh household agent | `did:t3n:3f204786506cf693febbd95a93ac68881173c73b` — "Kavach Guard — Dad" (org-owned, shares the one policy + one ledger with Mum, created 2026-12-19; step 15) |
 | Eighth household agent | `did:t3n:2501f4c6977de6bdc7754a342a44bb9ddcb39d0b` — "Kavach Guard — Nani" (org-owned, care pot `contract/examples/policy_care.json` with 60 s hold TTL, created 2026-12-19; step 16) |
 | Ninth household agent | `did:t3n:c273dd4cde2d9d7e33354ba0df334f7d81efe403` — "Kavach Guard — Carer" (org-owned, shares the one care policy + one ledger with Nani, created 2026-12-19; step 16) |
+| Tenth household agent | `did:t3n:8ab5207492f5f1427bcaf0ea578986a0c2ad0952` — "Kavach Guard — Builder" (org-owned, renovation pot `contract/examples/policy_renovation.json` with 60 s hold TTL, created 2026-12-19; step 17) |
 | Wallet-authenticated user DID | `did:t3n:4910afd3fbe09427b36a6fc50f131f5fc983d889` — fresh wallet key (2026-12-18), balance 0; authenticated but **not a registered user** (no verified email), so `addOrganisationMember` refused (step 11) |
 | Tenant balance | 12,257.767445 → 11,216.689637 credits after provisioning + one paid call |
 

@@ -102,8 +102,10 @@ agent before the run (`fund_agent.ts`).
   (`did:t3n:4910afd3…d889`, wallet-only) was refused by `addOrganisationMember` because a
   wallet-only DID is not a registered user — a verified-email T3N account is needed first
   (`../STEP11_ONBOARDING_ATTEMPT.md`, `../STEP9_ONBOARDING.md`, `../BLOCKERS.md`).
-- **`/traction` covers the recorded live contract runs** (10 active DIDs, 87 checks, 26,952.01 credits)
+- **`/traction` covers the recorded live contract runs** (11 active DIDs, 104 checks, 30,852.01 credits)
   and excludes offline-mock receipts and the separate live app smoke; see `../STEP9_ONBOARDING.md`,
   `../STEP10_HOUSEHOLD2.md`, `../STEP12_HOUSEHOLD3.md`, `../STEP13_HOUSEHOLD4.md`,
-  `../STEP14_HOUSEHOLD5.md`, `../STEP15_HOUSEHOLD6.md` and `../STEP16_HOUSEHOLD7.md` for the
-  derivation. Step 16 also records a live platform limit: member delegation caps at **10 delegatees**.
+  `../STEP14_HOUSEHOLD5.md`, `../STEP15_HOUSEHOLD6.md`, `../STEP16_HOUSEHOLD7.md` and
+  `../STEP17_HOUSEHOLD8.md` for the derivation. Steps 16–17 record a live platform limit: member
+  delegation caps at **10 delegatees** (the org profile-read grants were retired at step 16 and the
+  tenant's `voicepay` self-grant row at step 17 to stay under the cap).
