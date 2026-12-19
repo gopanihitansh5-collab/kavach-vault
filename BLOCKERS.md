@@ -181,3 +181,27 @@ Append-only. One line per blocked step, with what is needed to unblock.
   VERIFY: ALL OK (8 checks, 60.01 s); pushed `d34c399`. **Still open (needs Raj):** live user-DID onboarding
   (verified-email T3N user DID; wallet-only DID refused — step 11); submission-day items (repo public,
   video upload, `[SUBMIT: …]`, visibility posts).
+- 2026-12-19 15:45 UTC — **Seventh household live — Nani's care pot, TWO agents, 60 s hold TTL (not a blocker; run log).**
+  `step16_household7.ts` created org-owned agents `did:t3n:2501f4c6977de6bdc7754a342a44bb9ddcb39d0b`
+  (**Kavach Guard — Nani**) and `did:t3n:c273dd4cde2d9d7e33354ba0df334f7d81efe403` (**Kavach Guard — Carer**),
+  funded **3,000 each** (seq 37965, 37966), granted `pausevault::check-payment` v0.1.1 only, installed ONE
+  shared care policy (`contract/examples/policy_care.json`: auto ≤ £10, hold ≤ £45, £90/mo, 6/day,
+  six-merchant allowlist, gift-cards / crypto-exchange / bet365 blocked, 60 s hold TTL) over ONE ledger,
+  and ran **18 live receipts** alternating both agents (Nani 9 + Carer 7 + 2 owner approvals: ALLOW×6,
+  HOLD×4, BLOCK×8) — incl. the **first live auto-minted hold id** (`hold-1`, requested with no `payment_id`,
+  delegated self-approve refused `approval_requires_owner`, owner-approved → ALLOW, replay `duplicate_payment`),
+  a real `hold_expired` renewal + owner approval after the 60 s TTL, `hold_mismatch`, `merchant_blocked`,
+  `merchant_not_allowed`, `category_not_allowed`, `amount_above_hold_limit`, shared `daily_limit_reached` +
+  `monthly_limit_exceeded` — chain verified head `bc54b978…`, **`HOUSEHOLD7: ALL OK`**. Spend 4,800 credits
+  (16 delegated × 300); tenant balance 9,958,533.45 → 9,949,536.51 (incl. 6,000 funding + 2,996.94 owner/admin
+  calls). **Platform finding:** member delegation caps at **10 delegatees** — the first attempt refused the
+  11th (`delegatees exceeds maximum of 10 entries`); the two onboarding-era org profile-read grants were
+  retired to onboard Carer (11 rows / 10 delegatees remain). Proof: `STEP16_HOUSEHOLD7.md`,
+  `proof/step16_household7_{run.log,state.json}` (pinned). Traction parser splits the two-agent log
+  (`parseHousehold7Log`) → **10 active DIDs, 87 checks (80 agent + 7 owner), 31/20/36 verdicts, 26,952.01
+  credits**; manifest 20 claims (12 live / 7 verified / 1 pending), 26 pins; 53 TS tests; `./verify.sh` →
+  VERIFY: ALL OK (8 checks, 70.73 s); pushed `b9bc59f`. **Still open (needs Raj):** live user-DID onboarding
+  (verified-email T3N user DID; wallet-only DID refused — step 11); submission-day items (repo public,
+  video upload, `[SUBMIT: …]`, visibility posts). **Note for further households:** the 10-delegatee cap is
+  now full — household 8+ needs a second owner identity (new tenant) or an org-owned vault, not another
+  grant on the current tenant's delegation doc.
