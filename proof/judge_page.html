@@ -89,7 +89,7 @@
     <h1>Everything is real — claim by claim</h1>
     <p>A family payment policy sealed inside a T3N enclave: the AI/voice agent can only ask check-payment and gets ALLOW | HOLD | BLOCK + reason codes + a hash-chained receipt. Policies, trusted payees, limits and the safe word never leave the vault.</p>
     <div class="chips">
-      <span class="pbadge p-live">8 live on T3N testnet</span>
+      <span class="pbadge p-live">9 live on T3N testnet</span>
       <span class="pbadge p-verified">7 verified offline</span>
       <span class="pbadge p-pending">1 pending credits</span>
       <span class="chip">Terminal 3 Build+Scale Agent Micro Grant · deadline 2026-12-24 21:29 IST</span>
@@ -100,25 +100,25 @@
 
   <section class="card" id="verify">
     <h2>One-command verification</h2>
-    <div class="verdict-line v-ok"><span class="vbig">VERIFY: ALL OK</span><span class="dim">ran 2026-12-18T20:37:18.559Z · 8 checks · 60.88s · record <code>proof/verify_last.json</code></span></div>
+    <div class="verdict-line v-ok"><span class="vbig">VERIFY: ALL OK</span><span class="dim">ran 2026-12-18T23:59:36.476Z · 8 checks · 86.13s · record <code>proof/verify_last.json</code></span></div>
     <table class="table"><thead><tr><th>Result</th><th>Check</th><th>Summary</th><th class="num">Time</th></tr></thead><tbody>
         <tr>
           <td><span class="ck ck-pass">✓ pass</span></td>
           <td><strong>TypeScript test suite (app, mock, server, invokers, parity, judge pack)</strong><div class="dim small"><code>npm test</code></div></td>
-          <td>49 passed, 0 failed</td>
-          <td class="num">45.8s</td>
+          <td>50 passed, 0 failed</td>
+          <td class="num">64.1s</td>
         </tr>
         <tr>
           <td><span class="ck ck-pass">✓ pass</span></td>
           <td><strong>TypeScript typecheck (tsc -p tsconfig.json)</strong><div class="dim small"><code>npm run typecheck</code></div></td>
           <td>clean</td>
-          <td class="num">2.2s</td>
+          <td class="num">2.4s</td>
         </tr>
         <tr>
           <td><span class="ck ck-pass">✓ pass</span></td>
           <td><strong>Rust contract tests (cargo test, native)</strong><div class="dim small"><code>cargo test --quiet (contract)</code></div></td>
           <td>25 passed, 0 failed</td>
-          <td class="num">4.7s</td>
+          <td class="num">4.6s</td>
         </tr>
         <tr>
           <td><span class="ck ck-pass">✓ pass</span></td>
@@ -130,13 +130,13 @@
           <td><span class="ck ck-pass">✓ pass</span></td>
           <td><strong>17-receipt offline household story (app/src/demo.ts)</strong><div class="dim small"><code>node --import tsx app/src/demo.ts</code></div></td>
           <td>17 receipts, chain verified, forget deleted 9, DEMO: ALL OK</td>
-          <td class="num">7.2s</td>
+          <td class="num">11.8s</td>
         </tr>
         <tr>
           <td><span class="ck ck-pass">✓ pass</span></td>
           <td><strong>Rust ↔ TS parity (cargo run --example simulate vs committed fixture)</strong><div class="dim small"><code>cargo run --quiet --example simulate (contract) → byte-compare fixture</code></div></td>
           <td>40/40 steps byte-identical · fixture sha256 4842b8509560…</td>
-          <td class="num">0.5s</td>
+          <td class="num">1.9s</td>
         </tr>
         <tr>
           <td><span class="ck ck-pass">✓ pass</span></td>
@@ -147,8 +147,8 @@
         <tr>
           <td><span class="ck ck-pass">✓ pass</span></td>
           <td><strong>Pinned proof artifacts (proof/manifest.json sha256)</strong><div class="dim small"><code>sha256 check of proof/manifest.json pins</code></div></td>
-          <td>17 pinned artifacts match sha256</td>
-          <td class="num">0s</td>
+          <td>19 pinned artifacts match sha256</td>
+          <td class="num">0.4s</td>
         </tr></tbody></table><p class="note">Environment: node <code>v26.12.1</code> · npm <code>11.20.0</code> · cargo <code>cargo 1.100.1 (3acc79c0c 2026-11-05)</code> · rustc <code>rustc 1.100.1 (20ddd0171 2026-11-25)</code> · platform <code>linux x64</code></p>
   </section>
 
@@ -164,7 +164,7 @@
   </section>
 
   <section class="card" id="claims">
-    <h2>Proof table <span class="dim small">(16 claims)</span></h2>
+    <h2>Proof table <span class="dim small">(17 claims)</span></h2>
     <table class="table">
       <thead><tr><th>Status</th><th>Claim</th><th>Evidence</th><th>How to reproduce</th></tr></thead>
       <tbody>
@@ -246,6 +246,12 @@
         <td><a href="/proof/step12_household3_run.log"><code>proof/step12_household3_run.log</code></a><br><a href="/proof/step12_household3_state.json"><code>proof/step12_household3_state.json</code></a><br><code>STEP12_HOUSEHOLD3.md</code><br><code>step12_household3.ts</code><br><code>contract/examples/policy_teen.json</code></td>
         <td><code>set -a; . ~/.hermes/secrets/master.env; set +a; npx tsx step12_household3.ts  (reuses agent 3; spends credits)</code></td>
       </tr>
+      <tr data-entry="household4-agent">
+        <td><span class="pbadge p-live">live on testnet</span><div class="dim small" style="margin-top:4px">Traction</div></td>
+        <td><strong>A fourth household agent DID (org-owned Kavach Guard — Priya, did:t3n:71182db3…1228) was created under Kavach Labs, funded 3,500 from the tenant balance, given its own student-budget policy (auto ≤ £10, hold ≤ £40, £120/month, 3 txns/day, merchant allowlist, 60 s hold TTL) and ran 11 live receipts on contract 1315 — chain verified head 1d6fba96… — including the first live proofs of hold_mismatch, merchant_not_allowed, currency_mismatch and hold_expired.</strong><div class="dim small" style="margin-top:4px">step13_household4.ts: createAgent(orgDid, &#39;Kavach Guard — Priya&#39;) → fundAgent(3500, seq 36063) → delegation grant check-payment v0.1.1 only → owner forget deleted 7 + set-policy(policy_student.json) → 11 delegated checks h4-1..h4-8 (ALLOW×3, HOLD×3 incl. approval_requires_owner and the hold_expired renewal after the 60 s TTL, BLOCK×5: hold_mismatch, merchant_not_allowed, currency_mismatch, merchant_blocked, daily_limit_reached). Receipts seq 1–11, head 1d6fba9600d70088… = status.chain.head; spent 2,150 / txn_count 3 / day_txn_count 3 / monthly_remaining 9,850. Spend 3,300 credits (11 × 300). Result: HOUSEHOLD4: ALL OK.</div></td>
+        <td><a href="/proof/step13_household4_run.log"><code>proof/step13_household4_run.log</code></a><br><a href="/proof/step13_household4_state.json"><code>proof/step13_household4_state.json</code></a><br><code>STEP13_HOUSEHOLD4.md</code><br><code>step13_household4.ts</code><br><code>contract/examples/policy_student.json</code></td>
+        <td><code>set -a; . ~/.hermes/secrets/master.env; set +a; npx tsx step13_household4.ts  (reuses agent 4; spends credits; holds a 60 s TTL pause)</code></td>
+      </tr>
       <tr data-entry="demo-video">
         <td><span class="pbadge p-verified">verified offline</span><div class="dim small" style="margin-top:4px">Demo</div></td>
         <td><strong>The ≤3 min demo video (2:48, 16 scenes, 1280×720 H.264) was generated from real runs: the offline 17-receipt dashboard workflow, the ./verify.sh summary, the app/src/demo.ts transcript and the /judge proof pack.</strong><div class="dim small" style="margin-top:4px">demo/record.mjs ran bash verify.sh and node --import tsx app/src/demo.ts, drove the offline demo server (hold → guardian approve → two blocks) in headless Chromium, screenshotted /judge, and rendered the terminal scenes from the captured stdout. sha256 32b8f230… is pinned in manifest.pinned; demo/recording.json lists every scene, duration and the ffprobe record. The dashboard is the offline TypeScript mock of the Rust logic and says so on screen.</div></td>
@@ -254,7 +260,7 @@
       </tr>
       <tr data-entry="onboarding-traction">
         <td><span class="pbadge p-verified">verified offline</span><div class="dim small" style="margin-top:4px">Traction</div></td>
-        <td><strong>Household onboarding for user DIDs (addOrganisationMember → fundAgent) and the traction dashboard (unique DIDs × checks × credits) are implemented and tested; every number on the dashboard is derived from recorded artifacts, not typed in. One live onboarding attempt is recorded in the journal and was refused at the directory gate (0 funded user DIDs).</strong><div class="dim small" style="margin-top:4px">app/src/onboarding.ts plans/executes the two org-admin calls with an idempotent journal (funded DIDs skipped, failed DIDs resume at the failed step) and an injectable transport; 9 tests cover order, base units, tenant fallback, already-member, failures and journal round-trip. app/src/traction.ts parses proof/step7_contract_run.log (17 receipts: 13 delegated agent + 4 owner approvals), proof/step10_household2_run.log (5 delegated receipts from the second household agent DID) and proof/step12_household3_run.log (9 delegated receipts from the third household agent DID, teen allowance policy), derives 4 active DIDs, 10/9/12 verdicts and 11,052.01 credits consumed (8,100 delegated = 27 × 300 at the measured rate + 2,952.01 owner self-calls from the tenant balance path 9,992,699.49 → 9,989,747.48), and renders /traction; proof/onboarding_journal.json holds the one live attempt (did:t3n:4910afd3…d889, failed at addOrganisationMember) and the page shows it as a queued, not-onboarded row; the deterministic snapshot is proof/traction.json (pinned). No offline-mock receipts are counted.</div></td>
+        <td><strong>Household onboarding for user DIDs (addOrganisationMember → fundAgent) and the traction dashboard (unique DIDs × checks × credits) are implemented and tested; every number on the dashboard is derived from recorded artifacts, not typed in. One live onboarding attempt is recorded in the journal and was refused at the directory gate (0 funded user DIDs).</strong><div class="dim small" style="margin-top:4px">app/src/onboarding.ts plans/executes the two org-admin calls with an idempotent journal (funded DIDs skipped, failed DIDs resume at the failed step) and an injectable transport; 9 tests cover order, base units, tenant fallback, already-member, failures and journal round-trip. app/src/traction.ts parses proof/step7_contract_run.log (17 receipts: 13 delegated agent + 4 owner approvals), proof/step10_household2_run.log (5 delegated receipts from the second household agent DID), proof/step12_household3_run.log (9 delegated receipts from the third household agent DID, teen allowance policy) and proof/step13_household4_run.log (11 delegated receipts from the fourth household agent DID, student budget with a 60 s hold TTL), derives 5 active DIDs, 13/12/17 verdicts and 14,352.01 credits consumed (11,400 delegated = 38 × 300 at the measured rate + 2,952.01 owner self-calls from the tenant balance path 9,992,699.49 → 9,989,747.48), and renders /traction; proof/onboarding_journal.json holds the one live attempt (did:t3n:4910afd3…d889, failed at addOrganisationMember) and the page shows it as a queued, not-onboarded row; the deterministic snapshot is proof/traction.json (pinned). No offline-mock receipts are counted.</div></td>
         <td><code>app/src/onboarding.ts</code><br><code>app/src/traction.ts</code><br><code>app/tests/onboarding.test.ts</code><br><code>app/tests/traction.test.ts</code><br><a href="/proof/traction.json"><code>proof/traction.json</code></a><br><a href="/proof/onboarding_journal.json"><code>proof/onboarding_journal.json</code></a><br><code>STEP9_ONBOARDING.md</code></td>
         <td><code>node --import tsx --test app/tests/onboarding.test.ts app/tests/traction.test.ts · npm run traction · npm run dashboard → http://127.0.0.1:8787/traction</code></td>
       </tr>
@@ -274,8 +280,8 @@
       <tbody>
         <tr>
           <td><code>BLOCKERS.md</code></td>
-          <td class="num">10,286</td>
-          <td><code title="b8fe6bbb9fdb29e4d8b6e95b07102b539b34a3cf598ae638c3f0bc0f80a15356">b8fe6bbb9fdb…80a15356</code></td>
+          <td class="num">11,836</td>
+          <td><code title="9b9273a125ab377f01f6c9d1bb0e9ea55fcc6ea47a8b5154484684bcef612e5f">9b9273a125ab…ef612e5f</code></td>
           <td><span class="dim">—</span></td>
         </tr>
         <tr>
@@ -286,8 +292,8 @@
         </tr>
         <tr>
           <td><code>ONBOARDING.md</code></td>
-          <td class="num">3,741</td>
-          <td><code title="087fe45078a37d483d9b9f037283dbe307da93985579b5b243fb57a507e8319c">087fe45078a3…07e8319c</code></td>
+          <td class="num">3,973</td>
+          <td><code title="535bc9871cf8c9714cf01efac0878b02c79c23fa140d4639e2bdbcfa4b42cf3d">535bc9871cf8…4b42cf3d</code></td>
           <td><span class="dim">—</span></td>
         </tr>
         <tr>
@@ -300,6 +306,12 @@
           <td><code>STEP12_HOUSEHOLD3.md</code></td>
           <td class="num">5,952</td>
           <td><code title="5d075b321c75a0e30e3046051f06726caa215f4f5179dcd362dd90d07f2c1756">5d075b321c75…7f2c1756</code></td>
+          <td><span class="dim">—</span></td>
+        </tr>
+        <tr>
+          <td><code>STEP13_HOUSEHOLD4.md</code></td>
+          <td class="num">7,064</td>
+          <td><code title="db4da57a453a37a2be8ecc505da264038306f9a29af5536813a709eeef7e1de4">db4da57a453a…ef7e1de4</code></td>
           <td><span class="dim">—</span></td>
         </tr>
         <tr>
@@ -316,8 +328,8 @@
         </tr>
         <tr>
           <td><code>STEP9_ONBOARDING.md</code></td>
-          <td class="num">13,396</td>
-          <td><code title="14d5a97bf6e1aef03ba6b72f93f06d6cddc0a2487b195f7873a7ebacfb4986ee">14d5a97bf6e1…fb4986ee</code></td>
+          <td class="num">13,558</td>
+          <td><code title="d562d3a34a5404d9fc18fb9a318d12aa6ad029c1455f398a15b4a2dd567a2835">d562d3a34a54…567a2835</code></td>
           <td><span class="dim">—</span></td>
         </tr>
         <tr>
@@ -358,8 +370,8 @@
         </tr>
         <tr>
           <td><code>app/src/traction.ts</code></td>
-          <td class="num">31,341</td>
-          <td><code title="e1acd9f552387655fd6a9ba6d03bd7488890a30adb3d1ae19e5f4d48074f78a5">e1acd9f55238…074f78a5</code></td>
+          <td class="num">33,464</td>
+          <td><code title="f321ada12261ef2231fe6f18faf98c8f31815c847291939b413d2bc868bd5305">f321ada12261…68bd5305</code></td>
           <td><span class="dim">—</span></td>
         </tr>
         <tr>
@@ -406,14 +418,20 @@
         </tr>
         <tr>
           <td><code>app/tests/traction.test.ts</code></td>
-          <td class="num">12,983</td>
-          <td><code title="4bb0e19edc70c9e3c8d2042b1f787cdcdcdc53be9df22f1782c77d255a5ac90f">4bb0e19edc70…5a5ac90f</code></td>
+          <td class="num">14,866</td>
+          <td><code title="37a8aa154feb8c300a58040ad5d547a5044123aa13319a49c2cfdd557e8b6a30">37a8aa154feb…7e8b6a30</code></td>
           <td><span class="dim">—</span></td>
         </tr>
         <tr>
           <td><code>contract/README.md</code></td>
           <td class="num">2,522</td>
           <td><code title="3c1efd89316f793ccab29976bc3044282f674c9ef548b0dc02a9e9b3d8da53fd">3c1efd89316f…d8da53fd</code></td>
+          <td><span class="dim">—</span></td>
+        </tr>
+        <tr>
+          <td><code>contract/examples/policy_student.json</code></td>
+          <td class="num">401</td>
+          <td><code title="73c6608c9f4b575e8d92e4415b7936c87ea68851a626ccfb67659ac090099850">73c6608c9f4b…90099850</code></td>
           <td><span class="dim">—</span></td>
         </tr>
         <tr>
@@ -490,14 +508,14 @@
         </tr>
         <tr>
           <td><a href="/proof/judge_page.html"><code>proof/judge_page.html</code></a></td>
-          <td class="num">49,204</td>
-          <td><code title="316da9464f6a21ed0a05019597ca6e4fc81c678d6f817cc1ab588d7d1cf7f976">316da9464f6a…1cf7f976</code></td>
+          <td class="num">56,483</td>
+          <td><code title="5fc3a048ea033bbcb40fb80071b2cb78f9061754aeeb7a7a99f0b3794b28de0a">5fc3a048ea03…4b28de0a</code></td>
           <td><span class="dim">—</span></td>
         </tr>
         <tr>
           <td><a href="/proof/manifest.json"><code>proof/manifest.json</code></a></td>
-          <td class="num">22,003</td>
-          <td><code title="524f82ddffd85f81b113ad234d290c5d0079d5fb701ae85ae632fb4ac92af084">524f82ddffd8…c92af084</code></td>
+          <td class="num">24,051</td>
+          <td><code title="5fc885f46bf94608cf203e1f7d4cf8e11d18778d4bb6660123bc7f2e6fab2000">5fc885f46bf9…6fab2000</code></td>
           <td><span class="dim">—</span></td>
         </tr>
         <tr>
@@ -534,6 +552,18 @@
           <td><a href="/proof/step12_household3_state.json"><code>proof/step12_household3_state.json</code></a></td>
           <td class="num">5,290</td>
           <td><code title="cb7c46cd495fb305b2f746023ea9593bb173e023c67e1d1aeb1da22290b33e96">cb7c46cd495f…90b33e96</code></td>
+          <td><span class="chip chip-ok">pinned ✓ match</span></td>
+        </tr>
+        <tr>
+          <td><a href="/proof/step13_household4_run.log"><code>proof/step13_household4_run.log</code></a></td>
+          <td class="num">4,189</td>
+          <td><code title="5027932a1e90895a7a90df7bf38a1bcd43c4efe41ede7cd52527a2a5a44b6714">5027932a1e90…a44b6714</code></td>
+          <td><span class="chip chip-ok">pinned ✓ match</span></td>
+        </tr>
+        <tr>
+          <td><a href="/proof/step13_household4_state.json"><code>proof/step13_household4_state.json</code></a></td>
+          <td class="num">6,201</td>
+          <td><code title="101a9548f2d9fc9ed7889b54b75337e4db032626ebe821dc16e2fe50c43fa3da">101a9548f2d9…c43fa3da</code></td>
           <td><span class="chip chip-ok">pinned ✓ match</span></td>
         </tr>
         <tr>
@@ -580,20 +610,20 @@
         </tr>
         <tr>
           <td><a href="/proof/traction.json"><code>proof/traction.json</code></a></td>
-          <td class="num">7,126</td>
-          <td><code title="e0d76449a59a5781989bfbe49c504cc9d1b80996e11e65e1b49dbc9913f82ddb">e0d76449a59a…13f82ddb</code></td>
+          <td class="num">8,298</td>
+          <td><code title="1c3e5ce0fa87b9e5d6bb5ce9a5b4321d8fe667c7bda0c698b0bd10b973bf81cb">1c3e5ce0fa87…73bf81cb</code></td>
           <td><span class="chip chip-ok">pinned ✓ match</span></td>
         </tr>
         <tr>
           <td><a href="/proof/verify_last.json"><code>proof/verify_last.json</code></a></td>
-          <td class="num">2,697</td>
-          <td><code title="fb3e7ff04b16d5c464a9a5bb86593e63bf10f237d24c76ac910b150dc781f3a5">fb3e7ff04b16…c781f3a5</code></td>
+          <td class="num">2,700</td>
+          <td><code title="ff63f3d7edbfabb4674035413370a9a2e7bd81b073acc3a553bfc17326a00db8">ff63f3d7edbf…26a00db8</code></td>
           <td><span class="dim">—</span></td>
         </tr>
         <tr>
           <td><a href="/proof/verify_last.log"><code>proof/verify_last.log</code></a></td>
-          <td class="num">13,694</td>
-          <td><code title="311dfb170e88b49f48b491c1848bf3dc77dc87eb524a2f3f73590cd85b221bd4">311dfb170e88…5b221bd4</code></td>
+          <td class="num">13,810</td>
+          <td><code title="1e5f64dd891c28b259e1bf3285fc002e234d7eace6ad0006e2b442a7bbeef7a9">1e5f64dd891c…bbeef7a9</code></td>
           <td><span class="dim">—</span></td>
         </tr>
         <tr>
@@ -613,6 +643,12 @@
           <td class="num">12,783</td>
           <td><code title="82c6ca40e6bfba86d85545a2812a3c20b8a4d5688aed2cae0e868090b5a2e261">82c6ca40e6bf…b5a2e261</code></td>
           <td><span class="dim">—</span></td>
+        </tr>
+        <tr>
+          <td><code>step13_household4.ts</code></td>
+          <td class="num">14,239</td>
+          <td><code title="6b1842fe1867271ba9cdfb3272b61d09f5173b83218a6cd2432359ef3486ecc2">6b1842fe1867…3486ecc2</code></td>
+          <td><span class="dim">—</span></td>
         </tr></tbody>
     </table>
   </section>
@@ -629,11 +665,11 @@
 
   <section class="card" id="limits">
     <h2>Honest limits</h2>
-    <ul class="limits"><li>The tenant balance was reset/top-upped to ~10M testnet credits on 2026-12-18, so the contract proofs and live app smoke ran; the org balance is still 0 and no household user DID has been onboarded live — the one live attempt (wallet-authenticated did:t3n:4910…d889) was refused at addOrganisationMember because a wallet-only DID is not a registered user (proof/step11_onboarding_run.log).</li><li>Decline is local-only: contract 0.1.1 has no on-chain decline, so a declined hold stays HOLD for the agent until it expires (the app hides the alert).</li><li>The offline dashboard and this /judge page run on the TypeScript mock; only the live invoker path reaches the enclave. The mock is cross-checked against the Rust logic by the 40-step parity fixture — it is a test double, not a security boundary.</li><li>forget resets the receipt chain inside the enclave, so the app clears its local receipt book after an erasure (export a snapshot first if the history is needed).</li><li>The WASM sha256 bc45907e… is the digest of the recorded build on this host and matched the host-reported wasm_sha256 at registration; a rebuild on another host embeds different dependency paths and hashes differently.</li><li>Traction numbers (31 checks, 4 active DIDs, 11,052.01 credits) cover the three recorded live contract runs (proof/step7_contract_run.log + proof/step10_household2_run.log + proof/step12_household3_run.log) and are recomputed from them + STEP7_CONTRACT.md; the onboarding journal holds 1 failed live attempt and 0 funded user DIDs; the live app smoke (6 receipts; 1,260.86 owner self-calls + 5 × 300 delegated = 2,760.86 credits) is recorded separately in proof/step8_live_smoke.log and not counted in /traction; offline-mock receipts are excluded.</li><li>Households 2 and 3 (did:t3n:7782ef2d…fc07, did:t3n:ec13a5f0…2e99) are org-owned agent DIDs minted with createAgent — additional DIDs consuming credits with their own policies — not human user DIDs onboarded via addOrganisationMember (a human member requires a verified-email T3N account; the wallet-only attempt was refused, see proof/step11_onboarding_run.log).</li><li>Notification delivery is pluggable (Console/Memory today) — Telegram/push is not wired; multi-household routing UI is not built yet (the onboarding module + journal support multiple user DIDs).</li></ul>
+    <ul class="limits"><li>The tenant balance was reset/top-upped to ~10M testnet credits on 2026-12-18, so the contract proofs and live app smoke ran; the org balance is still 0 and no household user DID has been onboarded live — the one live attempt (wallet-authenticated did:t3n:4910…d889) was refused at addOrganisationMember because a wallet-only DID is not a registered user (proof/step11_onboarding_run.log).</li><li>Decline is local-only: contract 0.1.1 has no on-chain decline, so a declined hold stays HOLD for the agent until it expires (the app hides the alert).</li><li>The offline dashboard and this /judge page run on the TypeScript mock; only the live invoker path reaches the enclave. The mock is cross-checked against the Rust logic by the 40-step parity fixture — it is a test double, not a security boundary.</li><li>forget resets the receipt chain inside the enclave, so the app clears its local receipt book after an erasure (export a snapshot first if the history is needed).</li><li>The WASM sha256 bc45907e… is the digest of the recorded build on this host and matched the host-reported wasm_sha256 at registration; a rebuild on another host embeds different dependency paths and hashes differently.</li><li>Traction numbers (42 checks, 5 active DIDs, 14,352.01 credits) cover the four recorded live contract runs (proof/step7_contract_run.log + proof/step10_household2_run.log + proof/step12_household3_run.log + proof/step13_household4_run.log) and are recomputed from them + STEP7_CONTRACT.md; the onboarding journal holds 1 failed live attempt and 0 funded user DIDs; the live app smoke (6 receipts; 1,260.86 owner self-calls + 5 × 300 delegated = 2,760.86 credits) is recorded separately in proof/step8_live_smoke.log and not counted in /traction; offline-mock receipts are excluded.</li><li>Households 2, 3 and 4 (did:t3n:7782ef2d…fc07, did:t3n:ec13a5f0…2e99, did:t3n:71182db3…1228) are org-owned agent DIDs minted with createAgent — additional DIDs consuming credits with their own policies — not human user DIDs onboarded via addOrganisationMember (a human member requires a verified-email T3N account; the wallet-only attempt was refused, see proof/step11_onboarding_run.log).</li><li>Notification delivery is pluggable (Console/Memory today) — Telegram/push is not wired; multi-household routing UI is not built yet (the onboarding module + journal support multiple user DIDs).</li></ul>
   </section>
 </main>
 <footer>
-  Pause — Kavach Family Vault · proof pack generated 2026-12-18 20:39 UTC · contract <code>pausevault</code> 0.1.1 (id 1315) · no secrets in this repo.
+  Pause — Kavach Family Vault · proof pack generated 2026-12-19 00:01 UTC · contract <code>pausevault</code> 0.1.1 (id 1315) · no secrets in this repo.
 </footer>
 </body>
 </html>

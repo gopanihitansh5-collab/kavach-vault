@@ -4,6 +4,7 @@
     "log": "proof/step7_contract_run.log",
     "household2": "proof/step10_household2_run.log",
     "household3": "proof/step12_household3_run.log",
+    "household4": "proof/step13_household4_run.log",
     "onboarding_attempt": "proof/step11_onboarding_run.log",
     "journal": "proof/onboarding_journal.json",
     "costs": "STEP7_CONTRACT.md § Credit costs observed"
@@ -33,27 +34,32 @@
       "did": "did:t3n:ec13a5f04fb1d59a478dac8c66c6076560922e99",
       "label": "Kavach Guard — Rohan (household 3, teen allowance)",
       "role": "Third household agent DID (org-owned) — delegated check-payment only, tighter teen-allowance policy"
+    },
+    "agent4": {
+      "did": "did:t3n:71182db34847ecaf1da59a464a49d6cb508e1228",
+      "label": "Kavach Guard — Priya (household 4, student budget)",
+      "role": "Fourth household agent DID (org-owned) — delegated check-payment only, student-budget policy with a 60 s hold TTL"
     }
   },
   "receipts": {
-    "total": 31,
-    "agent": 27,
+    "total": 42,
+    "agent": 38,
     "owner": 4,
-    "allow": 10,
-    "hold": 9,
-    "block": 12
+    "allow": 13,
+    "hold": 12,
+    "block": 17
   },
   "credits": {
-    "total_consumed": 11052.01,
-    "agent_delegated": 8100,
+    "total_consumed": 14352.01,
+    "agent_delegated": 11400,
     "owner_self_calls": 2952.01,
     "per_delegated_check": 300,
     "owner_call_measured": 90.13,
-    "derivation": "8100 delegated (27 × 300: 13 household 1 + 5 household 2 + 9 household 3) + 2952.01 owner self-calls observed (tenant balance path 9,992,699.49 → 9,989,747.48 in the 2026-12-18 run) = 11052.01 credits consumed in the recorded 0.1.1 live scenarios"
+    "derivation": "11400 delegated (38 × 300: 13 household 1 + 5 household 2 + 9 household 3 + 11 household 4) + 2952.01 owner self-calls observed (tenant balance path 9,992,699.49 → 9,989,747.48 in the 2026-12-18 run) = 14352.01 credits consumed in the recorded 0.1.1 live scenarios"
   },
   "unique_dids": {
-    "provisioned": 5,
-    "active": 4,
+    "provisioned": 6,
+    "active": 5,
     "user_onboarded": 0,
     "user_funded_credits": 0
   },
@@ -117,6 +123,21 @@
       "credits_note": "9 delegated check-payment calls × 300 credits; household 3 agent created + funded 3,500 (seq 35654)",
       "status": "live",
       "note": "receipts seq 1, 2, 3, 4, 5, 6, 7, 8, 9 — ALLOW / HOLD / BLOCK incl. merchant_blocked, amount_above_hold_limit, category_not_allowed, daily_limit_reached"
+    },
+    {
+      "did": "did:t3n:71182db34847ecaf1da59a464a49d6cb508e1228",
+      "short": "did:t3n:71182db3…1228",
+      "kind": "agent4",
+      "label": "Kavach Guard — Priya (household 4, student budget)",
+      "role": "Fourth household agent DID (org-owned) — delegated check-payment only, student-budget policy with a 60 s hold TTL",
+      "checks": 11,
+      "allow": 3,
+      "hold": 3,
+      "block": 5,
+      "credits": 3300,
+      "credits_note": "11 delegated check-payment calls × 300 credits; household 4 agent created + funded 3,500 (seq 36063)",
+      "status": "live",
+      "note": "receipts seq 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 — ALLOW / HOLD / BLOCK incl. hold_mismatch, merchant_not_allowed, currency_mismatch, merchant_blocked, hold_expired (60 s TTL), daily_limit_reached"
     },
     {
       "did": "did:t3n:ae0f49e27d2c05bbf02c7685d160db02087eadc5",

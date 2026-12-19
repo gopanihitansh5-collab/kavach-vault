@@ -38,19 +38,19 @@ the Rust contract logic by `tests/rust_parity.test.ts` using
 | `src/notifiers.ts` | `GuardianNotifier` interface + `MemoryNotifier` / `ConsoleNotifier` (Telegram/push later) |
 | `src/dashboard.ts` | `buildDashboardModel` + self-contained HTML renderer (guardian alert screen + dashboard) |
 | `src/onboarding.ts` | Org-funded user-DID onboarding: `planOnboarding` / `runOnboarding` (`addOrganisationMember` → `fundAgent(fromOrg)`), validation, base units, idempotent journal, tenant fallback |
-| `src/traction.ts` | Traction dashboard: parses `proof/step7_contract_run.log`, `proof/step10_household2_run.log` + `proof/step12_household3_run.log`, derives unique DIDs × checks × verdicts × credits, renders `/traction`; deterministic `proof/traction.json` |
+| `src/traction.ts` | Traction dashboard: parses `proof/step7_contract_run.log`, `proof/step10_household2_run.log`, `proof/step12_household3_run.log` + `proof/step13_household4_run.log`, derives unique DIDs × checks × verdicts × credits, renders `/traction`; deterministic `proof/traction.json` |
 | `src/demoServer.ts` | `node:http` server for the offline dashboard + judge pack + traction (`/`, `/judge`, `/api/judge`, `/traction`, `/api/traction`, `/api/state`, `/api/check`, `/api/approve`, `/api/dismiss`, `/api/reset`, `/api/set-policy`, read-only `/proof/<name>`) |
 | `src/judge.ts` | Judge proof pack: reads `proof/manifest.json` + `proof/verify_last.json`, recomputes artifact sha256, renders `/judge` |
 | `src/demo.ts` | 17-receipt offline household story → writes `proof/step8_*` |
 | `src/live_smoke.ts` | LIVE testnet smoke of `KavachVaultApp` via `createLiveInvokers` → writes `proof/step8_live_smoke.{log,json}` (spends credits) |
 | `src/clock.ts` | `ManualClock` for deterministic tests/demos |
-| `tests/` | 49 `node:test` tests (mock, workflow, dashboard server, invokers, Rust parity, judge pack, onboarding, traction) + fixtures |
+| `tests/` | 50 `node:test` tests (mock, workflow, dashboard server, invokers, Rust parity, judge pack, onboarding, traction) + fixtures |
 
 ## Run
 
 ```bash
 export PATH=/home/ubuntu/.hermes/tools/node-26.12.1-linux-x64/bin:$PATH   # node ≥ 22 on this box
-npm test                  # 49 tests
+npm test                  # 50 tests
 npm run typecheck         # tsc -p tsconfig.json
 ./verify.sh               # one-command proof pack check (tests, tsc, Rust, parity, demo, pins)
 npm run demo              # offline 17-receipt scenario → proof/step8_*
@@ -102,6 +102,6 @@ agent before the run (`fund_agent.ts`).
   (`did:t3n:4910afd3…d889`, wallet-only) was refused by `addOrganisationMember` because a
   wallet-only DID is not a registered user — a verified-email T3N account is needed first
   (`../STEP11_ONBOARDING_ATTEMPT.md`, `../STEP9_ONBOARDING.md`, `../BLOCKERS.md`).
-- **`/traction` covers the recorded live contract runs** (4 active DIDs, 31 checks, 11,052.01 credits)
+- **`/traction` covers the recorded live contract runs** (5 active DIDs, 42 checks, 14,352.01 credits)
   and excludes offline-mock receipts and the separate live app smoke; see `../STEP9_ONBOARDING.md`,
-  `../STEP10_HOUSEHOLD2.md` and `../STEP12_HOUSEHOLD3.md` for the derivation.
+  `../STEP10_HOUSEHOLD2.md`, `../STEP12_HOUSEHOLD3.md` and `../STEP13_HOUSEHOLD4.md` for the derivation.
