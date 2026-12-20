@@ -366,3 +366,44 @@ Append-only. One line per blocked step, with what is needed to unblock.
   posts). **Note for a thirteenth household:** the 10-delegatee cap is full again — it needs a
   second owner identity (a verified-email T3N account / new tenant) or retiring another existing
   agent's `pausevault` grant.
+- 2026-12-20 23:01 UTC — **Thirteenth household live — Kiran's workshop pot, the FIRST CAD policy, the FIRST live default hold TTL (86,400 s), the FIRST hold-limit tightening that invalidates a pending hold, and the FIRST daily-cap boundary pair (not a blocker; run log).**
+  `step22_household13.ts` created org-owned agent `did:t3n:d8e09ab9026e2440bd0e48b45793ca8f808e007b`
+  (**Kavach Guard — Kiran**) via `createAgent`, funded **5,000** (seq 41794) from the tenant balance,
+  granted `pausevault::check-payment` v0.1.1 only, and installed
+  `contract/examples/policy_workshop_cad.json` (CAD: auto ≤ C$30, hold ≤ C$150, C$400/month, 5/day,
+  categories timber/hardware/tools/delivery/paint, allowed merchants canadian-tire/home-depot/rona/
+  home-hardware/post-canada, `casino` / `crypto-exchange` / `gift-cards` blocked, **no
+  `hold_ttl_secs` key → contract default 86,400 s**) over the one ledger; ran **22 live receipts**
+  (Kiran 14 + 8 owner: ALLOW×5, HOLD×5, BLOCK×12) — the first CAD policy; the first live default
+  hold TTL (`hold.expires_at − receipt.at = 86,400 s`, seq 2); the FIRST live mid-run `set-policy`
+  hold-limit tightening that invalidates an already-pending hold (seq 5 `k-3` C$120 HOLD → tighten
+  hold_limit C$150 → C$100, no `forget` → seq 6 owner approval BLOCK `amount_above_hold_limit`, hold
+  NOT consumed → restore C$150, no `forget` → seq 8 the SAME hold ALLOW → seq 9 replay BLOCK
+  `duplicate_payment`); the FIRST explicit daily-cap boundary pair (seq 18 `k-13` HOLD with day count
+  still 4 → seq 19 the owner's own C$15 payment ALLOW `auto_approve` = 5th charge → seq 20 owner
+  approval of `k-13` BLOCK `daily_limit_reached`, hold NOT consumed → seq 21 `k-12` BLOCK
+  `daily_limit_reached`); the FIRST proof the guardian's own payment obeys the same policy (seq 19
+  owner auto-band ALLOW; seq 22 owner C$150.01 BLOCK `amount_above_hold_limit` — ceiling checked
+  before daily cap); boundary pairs at the auto line (`== C$30` ALLOW, +1 cent HOLD) and hold line
+  (`== C$150` HOLD, +1 cent BLOCK); GBP-vs-CAD `currency_mismatch`; `hold_mismatch`; delegated
+  self-approve refused (`approval_requires_owner`); `merchant_blocked`, `merchant_not_allowed`,
+  `category_not_allowed` — chain verified head
+  `3f31b271aebf72624d86dc25e26098904d7a3cfa172d0a2cc3ffe993518f8a38`, **`HOUSEHOLD13: ALL OK`**.
+  **Platform finding (new):** the 10-delegatee cap counts **unique grantees**, so the first attempt
+  — retiring ONLY agent 1's `pausevault::check-payment` row while its `voicepay` row stayed — did
+  not free a slot and was refused (`delegatees exceeds maximum of 10 entries`); the refused update
+  was atomic (delegation unchanged) and the re-run reused the funded agent. The fix retired **ALL
+  grant rows of household 6's agent (Kavach Guard — Mum, `T3N_AGENT6_DID`)** to free one slot
+  (11 rows / 10 unique delegatees — cap full again; Mum's 8 receipts stay pinned and every code she
+  proved is re-proved by later households). Spend: 4,200 credits (14 delegated × 300); tenant
+  balance 9,903,884.63 → 9,894,508.26 (incl. 5,000 funding + 4,376.37 owner/admin across two
+  attempts). Proof: `STEP22_HOUSEHOLD13.md`, `proof/step22_household13_{run.log,state.json}`,
+  `contract/examples/policy_workshop_cad{,_tight}.json`. Traction parser handles the log
+  (`parseHousehold13Log`) → **16 active DIDs, 205 checks (166 agent + 39 owner), 62/53/90 verdicts,
+  52,752.01 credits**; manifest 26 claims (18 live / 7 verified / 1 pending), 38 pins; 59 TS tests;
+  `./verify.sh` → VERIFY: ALL OK (8 checks, 63.32 s, 37 pinned artifacts).
+  **Still open (needs Raj):** live user-DID onboarding (verified-email T3N user DID; wallet-only DID
+  refused — step 11); submission-day items (repo public, video upload, `[SUBMIT: …]`, visibility
+  posts). **Note for a fourteenth household:** the 10-unique-delegatee cap is full again — it needs
+  a second owner identity (a verified-email T3N account / new tenant) or retiring another existing
+  agent's grant rows.
