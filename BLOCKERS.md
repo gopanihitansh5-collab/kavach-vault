@@ -331,3 +331,38 @@ Append-only. One line per blocked step, with what is needed to unblock.
   posts). **Note for a twelfth household:** the 10-delegatee cap is full again — it needs a second
   owner identity (a verified-email T3N account / new tenant) or retiring another existing agent's
   `pausevault` grant.
+- 2026-12-20 12:45 UTC — **Twelfth household live — Anya's share-house pot, the FIRST AUD policy, the FIRST policy with NO merchant allowlist (open payee list), and the FIRST live boundary proofs at every amount line (commit pending; run log).**
+  `step21_household12.ts` created org-owned agent `did:t3n:6238c6c64729ed0277f35ef2b8de91874a6228e6`
+  (**Kavach Guard — Anya**) via `createAgent`, funded **5,000** (seq 40396) from the tenant balance,
+  granted `pausevault::check-payment` v0.1.1 only, and installed
+  `contract/examples/policy_sharehouse_aud.json` (AUD: auto ≤ A$20, hold ≤ A$200, A$500/month,
+  10 payments/day, categories rent / groceries / transport / utilities / food, `casino` /
+  `crypto-exchange` / `gift-cards` blocked, **no `allowed_merchants` key**, 60 s hold TTL) over the
+  one ledger; ran **22 live receipts** (Anya 14 + 8 owner: ALLOW ×8, HOLD ×7, BLOCK ×7) — the
+  **first AUD policy**, the **first live open-payee-list branch** (never-listed `opal-card` ALLOW
+  at seq 5 while `casino` is still BLOCK `merchant_blocked` at seq 6), the **FIRST live boundary
+  pairs at every amount line** (`== auto` A$20.00 → ALLOW seq 1 vs +1 cent → HOLD seq 2; `== hold
+  line` A$200.00 → HOLD seq 8 vs +1 cent → BLOCK `amount_above_hold_limit` seq 9; spent 48,000 +
+  2,000 == the A$500.00 monthly cap → ALLOW seq 21 vs +1 cent → BLOCK `monthly_limit_exceeded`
+  seq 22), the **FIRST live owner pre-approve with no pending hold** (seq 15 owner `a-9` +
+  `guardian_approved:true` → HOLD `guardian_approval_required`, hold created, NOT executed; seq 16
+  approves), a live GBP-vs-AUD `currency_mismatch` (seq 10), an expired-hold owner approval refused
+  (`hold_expired`, renewed, seq 12 → 13), a minted hold id `hold-1` (seq 17–18), `hold_mismatch`
+  (seq 11), delegated self-approve refused (`approval_requires_owner`, seq 3), `duplicate_payment`
+  (seq 14), `category_not_allowed` (seq 7) — chain verified head
+  `067ca36b7329207c6ca7dcb7e7e1c7643e925622664d1c741e5b5a3475b2356d`, **`HOUSEHOLD12: ALL OK`**.
+  **Platform finding / workaround:** the 10-delegatee cap was full again, so the script **retired
+  household 5's agent (Kavach Guard — Grandad, `T3N_AGENT5_DID`) grant row** to free a slot for Anya
+  (11 rows / 10 delegatees — cap full again; Grandad's 12 receipts stay pinned and every code he
+  proved is re-proved by later households). Spend: 4,200 credits (14 delegated × 300); tenant
+  balance 9,913,159.14 → 9,903,884.63 (incl. the 5,000 funding + 4,274.51 owner/admin). Proof:
+  `STEP21_HOUSEHOLD12.md`, `proof/step21_household12_{run.log,state.json}` (pinned),
+  `contract/examples/policy_sharehouse_aud.json`. Traction parser splits the log
+  (`parseHousehold12Log`) → **15 active DIDs, 183 checks (152 agent + 31 owner), 57/48/78 verdicts,
+  48,552.01 credits**; manifest 25 claims (17 live / 7 verified / 1 pending), 36 pins; 58 TS tests;
+  `./verify.sh` → VERIFY: ALL OK (8 checks, 70.22 s, 35 pinned artifacts).
+  **Still open (needs Raj):** live user-DID onboarding (verified-email T3N user DID; wallet-only DID
+  refused — step 11); submission-day items (repo public, video upload, `[SUBMIT: …]`, visibility
+  posts). **Note for a thirteenth household:** the 10-delegatee cap is full again — it needs a
+  second owner identity (a verified-email T3N account / new tenant) or retiring another existing
+  agent's `pausevault` grant.

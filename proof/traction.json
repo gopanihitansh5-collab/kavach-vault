@@ -12,6 +12,7 @@
     "household9": "proof/step18_household9_run.log",
     "household10": "proof/step19_household10_run.log",
     "household11": "proof/step20_household11_run.log",
+    "household12": "proof/step21_household12_run.log",
     "onboarding_attempt": "proof/step11_onboarding_run.log",
     "journal": "proof/onboarding_journal.json",
     "costs": "STEP7_CONTRACT.md § Credit costs observed"
@@ -91,27 +92,32 @@
       "did": "did:t3n:839b60239fda1d3e6cd2f8b28bbd91bc95ac126b",
       "label": "Kavach Guard — Sam (household 11, USD campus pot)",
       "role": "Thirteenth household agent DID (org-owned) — the first USD household — Sam's $600/month USD campus pot (US-cent amounts), with the FIRST live mid-run set-policy loosening (auto ≤ $10 → ≤ $40, no reset) right after a tightening ($25 → $10); delegated check-payment only; onboarded by retiring household 4's agent (Kavach Guard — Priya) to free a slot at the 10-delegatee platform cap"
+    },
+    "agent14": {
+      "did": "did:t3n:6238c6c64729ed0277f35ef2b8de91874a6228e6",
+      "label": "Kavach Guard — Anya (household 12, AUD share-house pot)",
+      "role": "Fourteenth household agent DID (org-owned) — the first AUD household and the FIRST policy with NO merchant allowlist (open payee list: only the blocked list applies), Anya's A$500/month share-house pot (Australian-cent amounts), with the FIRST live boundary proofs at every amount line (== auto ALLOW, auto+1 HOLD, == hold line HOLD, hold+1 BLOCK, spent + amount == monthly cap ALLOW, +1 cent BLOCK) and the FIRST live proof that an owner guardian_approved request for an unknown payment creates a HOLD instead of executing; delegated check-payment only; onboarded by retiring household 5's agent (Kavach Guard — Grandad) to free a slot at the 10-delegatee platform cap"
     }
   },
   "receipts": {
-    "total": 161,
-    "agent": 138,
-    "owner": 23,
-    "allow": 49,
-    "hold": 41,
-    "block": 71
+    "total": 183,
+    "agent": 152,
+    "owner": 31,
+    "allow": 57,
+    "hold": 48,
+    "block": 78
   },
   "credits": {
-    "total_consumed": 44352.01,
-    "agent_delegated": 41400,
+    "total_consumed": 48552.01,
+    "agent_delegated": 45600,
     "owner_self_calls": 2952.01,
     "per_delegated_check": 300,
     "owner_call_measured": 90.13,
-    "derivation": "41400 delegated (138 × 300: 13 household 1 + 5 household 2 + 9 household 3 + 11 household 4 + 12 household 5 + 14 household 6 (two agents, one shared vault: 8 Mum + 6 Dad) + 16 household 7 (two agents, one care pot: 9 Nani + 7 Carer) + 13 household 8 (one agent, renovation pot: 13 Builder) + 14 household 9 (one agent, INR pension pot: 14 Papa) + 15 household 10 (one agent, EUR travel pot: 15 Léa) + 16 household 11 (one agent, USD campus pot: 16 Sam)) + 2952.01 owner self-calls observed (tenant balance path 9,992,699.49 → 9,989,747.48 in the 2026-12-18 run) = 44352.01 credits consumed in the recorded 0.1.1 live scenarios"
+    "derivation": "45600 delegated (152 × 300: 13 household 1 + 5 household 2 + 9 household 3 + 11 household 4 + 12 household 5 + 14 household 6 (two agents, one shared vault: 8 Mum + 6 Dad) + 16 household 7 (two agents, one care pot: 9 Nani + 7 Carer) + 13 household 8 (one agent, renovation pot: 13 Builder) + 14 household 9 (one agent, INR pension pot: 14 Papa) + 15 household 10 (one agent, EUR travel pot: 15 Léa) + 16 household 11 (one agent, USD campus pot: 16 Sam) + 14 household 12 (one agent, AUD share-house pot: 14 Anya)) + 2952.01 owner self-calls observed (tenant balance path 9,992,699.49 → 9,989,747.48 in the 2026-12-18 run) = 48552.01 credits consumed in the recorded 0.1.1 live scenarios"
   },
   "unique_dids": {
-    "provisioned": 15,
-    "active": 14,
+    "provisioned": 16,
+    "active": 15,
     "user_onboarded": 0,
     "user_funded_credits": 0
   },
@@ -122,14 +128,14 @@
       "kind": "owner",
       "label": "Kavach household — tenant / guardian owner",
       "role": "Household owner (self-calls: set-policy, approvals, status, forget)",
-      "checks": 23,
-      "allow": 19,
-      "hold": 4,
-      "block": 0,
+      "checks": 31,
+      "allow": 24,
+      "hold": 6,
+      "block": 1,
       "credits": 2952.01,
       "credits_note": "owner self-calls in the recorded 2026-12-18 run (set-policy ×3, approvals ×4, status ×4, forget ×2); tenant balance 9,992,699.49 → 9,989,747.48",
       "status": "live",
-      "note": "receipts seq 7, 11, 13, 16 (household 1) + seq 5 (household 6 shared-vault approval) + seq 4, 14 (household 7 care-pot approvals) + seq 9, 10, 13, 15 (household 8 renovation-pot approvals incl. one refused after hold TTL) + seq 10, 11, 14, 16 (household 9 pension-pot approvals incl. one refused after hold TTL) + seq 10, 11, 14, 16, 18 (household 10 travel-pot approvals incl. one refused after hold TTL) + seq 10, 11, 14 (household 11 campus-pot approvals incl. one refused after hold TTL) — owner approvals (19 ALLOW, 4 HOLD)"
+      "note": "receipts seq 7, 11, 13, 16 (household 1) + seq 5 (household 6 shared-vault approval) + seq 4, 14 (household 7 care-pot approvals) + seq 9, 10, 13, 15 (household 8 renovation-pot approvals incl. one refused after hold TTL) + seq 10, 11, 14, 16 (household 9 pension-pot approvals incl. one refused after hold TTL) + seq 10, 11, 14, 16, 18 (household 10 travel-pot approvals incl. one refused after hold TTL) + seq 10, 11, 14 (household 11 campus-pot approvals incl. one refused after hold TTL) + seq 4, 11, 12, 13, 15, 16, 18, 20 (household 12 share-house-pot approvals incl. one refused after hold TTL and the first owner pre-approve of an unknown payment: HOLD created, not executed) — owner approvals (24 ALLOW, 6 HOLD, 1 BLOCK)"
     },
     {
       "did": "did:t3n:77b06d5c9042d79671334a8d16bd1876b443b566",
@@ -325,6 +331,21 @@
       "credits_note": "16 delegated check-payment calls × 300 credits; household 11 agent created + funded 5,500 (first USD household; onboarded by retiring household 4's Priya grant at the 10-delegatee cap)",
       "status": "live",
       "note": "receipts seq 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 15, 16, 17, 18, 19 — USD campus pot: first live currency_mismatch (GBP request against a USD policy), FIRST live mid-run set-policy LOOSENING (auto ≤ $10 → ≤ $40 with no reset, right after a tightening $25 → $10: the same $18 canteen charge that HOLDs in the tight band auto-approves in the loose band, ledger + chain preserved), allowlist/category/hold-limit blocks, delegated self-approve refused, EXPIRED hold cannot be approved even by the owner, minted hold-1, duplicate_payment, daily_limit_reached, monthly_limit_exceeded"
+    },
+    {
+      "did": "did:t3n:6238c6c64729ed0277f35ef2b8de91874a6228e6",
+      "short": "did:t3n:6238c6c6…28e6",
+      "kind": "agent14",
+      "label": "Kavach Guard — Anya (household 12, AUD share-house pot)",
+      "role": "Fourteenth household agent DID (org-owned) — the first AUD household and the FIRST policy with NO merchant allowlist (open payee list: only the blocked list applies), Anya's A$500/month share-house pot (Australian-cent amounts), with the FIRST live boundary proofs at every amount line (== auto ALLOW, auto+1 HOLD, == hold line HOLD, hold+1 BLOCK, spent + amount == monthly cap ALLOW, +1 cent BLOCK) and the FIRST live proof that an owner guardian_approved request for an unknown payment creates a HOLD instead of executing; delegated check-payment only; onboarded by retiring household 5's agent (Kavach Guard — Grandad) to free a slot at the 10-delegatee platform cap",
+      "checks": 14,
+      "allow": 3,
+      "hold": 5,
+      "block": 6,
+      "credits": 4200,
+      "credits_note": "14 delegated check-payment calls × 300 credits; household 12 agent created + funded 5,000 (first AUD household + first policy with NO merchant allowlist; onboarded by retiring household 5's Grandad grant at the 10-delegatee cap)",
+      "status": "live",
+      "note": "receipts seq 1, 2, 3, 5, 6, 7, 8, 9, 10, 14, 17, 19, 21, 22 — AUD share-house pot: first AUD policy and FIRST policy with NO merchant allowlist (open payee list: never-listed opal-card accepted, casino still blocked), FIRST live boundary proofs at every amount line (== auto A$20 ALLOW, auto+1 HOLD, == hold line A$200 HOLD, hold+1 BLOCK, spent + amount == A$500 monthly cap exactly ALLOW, +1 cent BLOCK monthly_limit_exceeded), first live proof that an owner pre-approve with NO pending hold creates a HOLD instead of executing, delegated self-approve refused, EXPIRED hold cannot be approved even by the owner, minted hold-1, hold_mismatch, currency_mismatch (GBP vs AUD), duplicate_payment, merchant_blocked, category_not_allowed"
     },
     {
       "did": "did:t3n:ae0f49e27d2c05bbf02c7685d160db02087eadc5",
