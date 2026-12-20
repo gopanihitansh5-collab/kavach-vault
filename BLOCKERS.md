@@ -331,7 +331,7 @@ Append-only. One line per blocked step, with what is needed to unblock.
   posts). **Note for a twelfth household:** the 10-delegatee cap is full again — it needs a second
   owner identity (a verified-email T3N account / new tenant) or retiring another existing agent's
   `pausevault` grant.
-- 2026-12-20 12:45 UTC — **Twelfth household live — Anya's share-house pot, the FIRST AUD policy, the FIRST policy with NO merchant allowlist (open payee list), and the FIRST live boundary proofs at every amount line (commit pending; run log).**
+- 2026-12-20 12:45 UTC — **Twelfth household live — Anya's share-house pot, the FIRST AUD policy, the FIRST policy with NO merchant allowlist (open payee list), and the FIRST live boundary proofs at every amount line (commit `8e58e9b`; run log).**
   `step21_household12.ts` created org-owned agent `did:t3n:6238c6c64729ed0277f35ef2b8de91874a6228e6`
   (**Kavach Guard — Anya**) via `createAgent`, funded **5,000** (seq 40396) from the tenant balance,
   granted `pausevault::check-payment` v0.1.1 only, and installed
