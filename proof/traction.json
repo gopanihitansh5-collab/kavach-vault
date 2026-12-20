@@ -10,6 +10,7 @@
     "household7": "proof/step16_household7_run.log",
     "household8": "proof/step17_household8_run.log",
     "household9": "proof/step18_household9_run.log",
+    "household10": "proof/step19_household10_run.log",
     "onboarding_attempt": "proof/step11_onboarding_run.log",
     "journal": "proof/onboarding_journal.json",
     "costs": "STEP7_CONTRACT.md § Credit costs observed"
@@ -79,27 +80,32 @@
       "did": "did:t3n:1ee5f349ed3312681cc4ed644300c1b4163f1ccd",
       "label": "Kavach Guard — Papa (household 9, INR pension pot)",
       "role": "Eleventh household agent DID (org-owned) — the first INR household — Papa's ₹15,000/month INR pension pot (paise amounts); delegated check-payment only; onboarded by retiring household 2's agent (Kavach Guard — Amma) to free a slot at the 10-delegatee platform cap"
+    },
+    "agent12": {
+      "did": "did:t3n:d9313dd667674515d5bca98f0029c061b56f4893",
+      "label": "Kavach Guard — Léa (household 10, EUR travel pot)",
+      "role": "Twelfth household agent DID (org-owned) — the first EUR household — Léa's €1,200/month EUR travel pot (euro-cent amounts), with the first live mid-run set-policy tightening (auto ≤ €30 → ≤ €10, no reset); delegated check-payment only; onboarded by retiring household 3's agent (Kavach Guard — Rohan) to free a slot at the 10-delegatee platform cap"
     }
   },
   "receipts": {
-    "total": 122,
-    "agent": 107,
-    "owner": 15,
-    "allow": 39,
-    "hold": 30,
-    "block": 53
+    "total": 142,
+    "agent": 122,
+    "owner": 20,
+    "allow": 44,
+    "hold": 36,
+    "block": 62
   },
   "credits": {
-    "total_consumed": 35052.01,
-    "agent_delegated": 32100,
+    "total_consumed": 39552.01,
+    "agent_delegated": 36600,
     "owner_self_calls": 2952.01,
     "per_delegated_check": 300,
     "owner_call_measured": 90.13,
-    "derivation": "32100 delegated (107 × 300: 13 household 1 + 5 household 2 + 9 household 3 + 11 household 4 + 12 household 5 + 14 household 6 (two agents, one shared vault: 8 Mum + 6 Dad) + 16 household 7 (two agents, one care pot: 9 Nani + 7 Carer) + 13 household 8 (one agent, renovation pot: 13 Builder) + 14 household 9 (one agent, INR pension pot: 14 Papa)) + 2952.01 owner self-calls observed (tenant balance path 9,992,699.49 → 9,989,747.48 in the 2026-12-18 run) = 35052.01 credits consumed in the recorded 0.1.1 live scenarios"
+    "derivation": "36600 delegated (122 × 300: 13 household 1 + 5 household 2 + 9 household 3 + 11 household 4 + 12 household 5 + 14 household 6 (two agents, one shared vault: 8 Mum + 6 Dad) + 16 household 7 (two agents, one care pot: 9 Nani + 7 Carer) + 13 household 8 (one agent, renovation pot: 13 Builder) + 14 household 9 (one agent, INR pension pot: 14 Papa) + 15 household 10 (one agent, EUR travel pot: 15 Léa)) + 2952.01 owner self-calls observed (tenant balance path 9,992,699.49 → 9,989,747.48 in the 2026-12-18 run) = 39552.01 credits consumed in the recorded 0.1.1 live scenarios"
   },
   "unique_dids": {
-    "provisioned": 13,
-    "active": 12,
+    "provisioned": 14,
+    "active": 13,
     "user_onboarded": 0,
     "user_funded_credits": 0
   },
@@ -110,14 +116,14 @@
       "kind": "owner",
       "label": "Kavach household — tenant / guardian owner",
       "role": "Household owner (self-calls: set-policy, approvals, status, forget)",
-      "checks": 15,
-      "allow": 13,
-      "hold": 2,
+      "checks": 20,
+      "allow": 17,
+      "hold": 3,
       "block": 0,
       "credits": 2952.01,
       "credits_note": "owner self-calls in the recorded 2026-12-18 run (set-policy ×3, approvals ×4, status ×4, forget ×2); tenant balance 9,992,699.49 → 9,989,747.48",
       "status": "live",
-      "note": "receipts seq 7, 11, 13, 16 (household 1) + seq 5 (household 6 shared-vault approval) + seq 4, 14 (household 7 care-pot approvals) + seq 9, 10, 13, 15 (household 8 renovation-pot approvals incl. one refused after hold TTL) + seq 10, 11, 14, 16 (household 9 pension-pot approvals incl. one refused after hold TTL) — owner approvals (13 ALLOW, 2 HOLD)"
+      "note": "receipts seq 7, 11, 13, 16 (household 1) + seq 5 (household 6 shared-vault approval) + seq 4, 14 (household 7 care-pot approvals) + seq 9, 10, 13, 15 (household 8 renovation-pot approvals incl. one refused after hold TTL) + seq 10, 11, 14, 16 (household 9 pension-pot approvals incl. one refused after hold TTL) + seq 10, 11, 14, 16, 18 (household 10 travel-pot approvals incl. one refused after hold TTL) — owner approvals (17 ALLOW, 3 HOLD)"
     },
     {
       "did": "did:t3n:77b06d5c9042d79671334a8d16bd1876b443b566",
@@ -283,6 +289,21 @@
       "credits_note": "14 delegated check-payment calls × 300 credits; household 9 agent created + funded 4,500 (first INR household; onboarded by retiring household 2's Amma grant at the 10-delegatee cap)",
       "status": "live",
       "note": "receipts seq 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 15, 17, 18 — INR pension pot: first live currency_mismatch (GBP request against an INR policy), allowlist/category/hold-limit blocks, delegated self-approve refused, EXPIRED hold cannot be approved even by the owner, minted hold-1, duplicate_payment, daily_limit_reached, monthly_limit_exceeded"
+    },
+    {
+      "did": "did:t3n:d9313dd667674515d5bca98f0029c061b56f4893",
+      "short": "did:t3n:d9313dd6…4893",
+      "kind": "agent12",
+      "label": "Kavach Guard — Léa (household 10, EUR travel pot)",
+      "role": "Twelfth household agent DID (org-owned) — the first EUR household — Léa's €1,200/month EUR travel pot (euro-cent amounts), with the first live mid-run set-policy tightening (auto ≤ €30 → ≤ €10, no reset); delegated check-payment only; onboarded by retiring household 3's agent (Kavach Guard — Rohan) to free a slot at the 10-delegatee platform cap",
+      "checks": 15,
+      "allow": 1,
+      "hold": 5,
+      "block": 9,
+      "credits": 4500,
+      "credits_note": "15 delegated check-payment calls × 300 credits; household 10 agent created + funded 5,500 (first EUR household; onboarded by retiring household 3's Rohan grant at the 10-delegatee cap)",
+      "status": "live",
+      "note": "receipts seq 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 15, 17, 19, 20 — EUR travel pot: first live currency_mismatch (GBP request against a EUR policy), FIRST live mid-run set-policy tightening (auto ≤ €30 → ≤ €10 with no reset: the €18 cafe charge that auto-approved at seq 1 opens a HOLD at seq 15, ledger + chain preserved), allowlist/category/hold-limit blocks, delegated self-approve refused, EXPIRED hold cannot be approved even by the owner, minted hold-1, duplicate_payment, daily_limit_reached, monthly_limit_exceeded"
     },
     {
       "did": "did:t3n:ae0f49e27d2c05bbf02c7685d160db02087eadc5",

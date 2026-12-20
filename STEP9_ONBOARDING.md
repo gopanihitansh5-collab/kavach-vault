@@ -89,20 +89,20 @@ from `proof/step7_contract_run.log`, `proof/step10_household2_run.log`,
 `proof/step14_household5_run.log`, `proof/step15_household6_run.log`,
 `proof/step16_household7_run.log`, `proof/step17_household8_run.log`, `proof/onboarding_journal.json` and the cost table in
 `STEP7_CONTRACT.md`; the page makes no live calls and counts no offline-mock receipts.
-(Refreshed after step 17; the step-9 snapshot had 3 active DIDs / 22 checks / 8,352.01 credits.)
+(Refreshed after step 19; the step-9 snapshot had 3 active DIDs / 22 checks / 8,352.01 credits.)
 
 | Metric | Value | How it is derived |
 |---|---|---|
-| Unique DIDs with activity | **12** (13 provisioned incl. the org) | receipts by caller: tenant DID (owner self-calls) + agent 1 (household 1) + agent 2 (household 2) + agent 3 (household 3) + agent 4 (household 4) + agent 5 (household 5) + agent 6 (household 6, Mum) + agent 7 (household 6, Dad) + agent 8 (household 7, Nani) + agent 9 (household 7, Carer) + agent 10 (household 8, Builder) + agent 11 (household 9, Papa) |
+| Unique DIDs with activity | **13** (14 provisioned incl. the org) | receipts by caller: tenant DID (owner self-calls) + agent 1 (household 1) + agent 2 (household 2) + agent 3 (household 3) + agent 4 (household 4) + agent 5 (household 5) + agent 6 (household 6, Mum) + agent 7 (household 6, Dad) + agent 8 (household 7, Nani) + agent 9 (household 7, Carer) + agent 10 (household 8, Builder) + agent 11 (household 9, Papa) + agent 12 (household 10, Léa) |
 | Household user DIDs funded | **0** (org balance 0) | `proof/onboarding_journal.json` |
-| Payment checks | **122** | 17 receipt lines in `proof/step7_contract_run.log` + 5 in `proof/step10_household2_run.log` + 9 in `proof/step12_household3_run.log` + 11 in `proof/step13_household4_run.log` + 12 in `proof/step14_household5_run.log` + 15 in `proof/step15_household6_run.log` (8 Mum + 6 Dad + 1 owner) + 18 in `proof/step16_household7_run.log` (9 Nani + 7 Carer + 2 owner) + 17 in `proof/step17_household8_run.log` (13 Builder + 4 owner) + 18 in `proof/step18_household9_run.log` (14 Papa + 4 owner) |
-| — delegated agent | **107** | 13 household 1 (seq 1–6, 8–10, 12, 14, 15, 17) + 5 household 2 (seq 1–5) + 9 household 3 (seq 1–9) + 11 household 4 (seq 1–11) + 12 household 5 (seq 1–12) + 14 household 6 (8 Mum: seq 1, 3, 6, 8, 9, 11, 13, 15; 6 Dad: seq 2, 4, 7, 10, 12, 14) + 16 household 7 (9 Nani: seq 1, 3, 5, 7, 10, 12, 13, 16, 18; 7 Carer: seq 2, 6, 8, 9, 11, 15, 17) + 13 household 8 (Builder: seq 1–8, 11, 12, 14, 16, 17) + 14 household 9 (Papa: seq 1–9, 12, 13, 15, 17, 18) |
-| — owner approvals | **15** | `owner approve …` lines (seq 7, 11, 13, 16) + the household-6 shared-vault approval (seq 5) + the household-7 care-pot approvals (seq 4, 14) + the household-8 renovation-pot calls (seq 9 refused after TTL, 10, 13, 15) + the household-9 pension-pot calls (seq 10 refused after TTL, 11, 14, 16) |
-| Verdicts | **ALLOW 39 · HOLD 30 · BLOCK 53** | aggregated from the same lines (household 1 agent 2/5/6, owner 4/0/0; household 2 agent 1/2/2; household 3 agent 3/2/4; household 4 agent 3/3/5; household 5 agent 4/2/6; household 6 Mum 4/1/3, Dad 3/1/2, owner 1/0/0; household 7 Nani 2/3/4, Carer 2/1/4, owner 2/0/0; household 8 Builder 1/4/8, owner 3/1/0; household 9 Papa 1/4/9, owner 3/1/0) |
-| Credits consumed | **35,052.01** | delegated **32,100** = 107 × 300 (rate measured exact 2026-12-17: 3,300 → 0 over 11 calls) + owner **2,952.01** = tenant balance delta 9,992,699.49 → 9,989,747.48 across 13 self-calls |
+| Payment checks | **142** | 17 receipt lines in `proof/step7_contract_run.log` + 5 in `proof/step10_household2_run.log` + 9 in `proof/step12_household3_run.log` + 11 in `proof/step13_household4_run.log` + 12 in `proof/step14_household5_run.log` + 15 in `proof/step15_household6_run.log` (8 Mum + 6 Dad + 1 owner) + 18 in `proof/step16_household7_run.log` (9 Nani + 7 Carer + 2 owner) + 17 in `proof/step17_household8_run.log` (13 Builder + 4 owner) + 18 in `proof/step18_household9_run.log` (14 Papa + 4 owner) + 20 in `proof/step19_household10_run.log` (15 Léa + 5 owner) |
+| — delegated agent | **122** | 13 household 1 (seq 1–6, 8–10, 12, 14, 15, 17) + 5 household 2 (seq 1–5) + 9 household 3 (seq 1–9) + 11 household 4 (seq 1–11) + 12 household 5 (seq 1–12) + 14 household 6 (8 Mum: seq 1, 3, 6, 8, 9, 11, 13, 15; 6 Dad: seq 2, 4, 7, 10, 12, 14) + 16 household 7 (9 Nani: seq 1, 3, 5, 7, 10, 12, 13, 16, 18; 7 Carer: seq 2, 6, 8, 9, 11, 15, 17) + 13 household 8 (Builder: seq 1–8, 11, 12, 14, 16, 17) + 14 household 9 (Papa: seq 1–9, 12, 13, 15, 17, 18) + 15 household 10 (Léa: seq 1–9, 12, 13, 15, 17, 19, 20) |
+| — owner approvals | **20** | `owner approve …` lines (seq 7, 11, 13, 16) + the household-6 shared-vault approval (seq 5) + the household-7 care-pot approvals (seq 4, 14) + the household-8 renovation-pot calls (seq 9 refused after TTL, 10, 13, 15) + the household-9 pension-pot calls (seq 10 refused after TTL, 11, 14, 16) + the household-10 travel-pot calls (seq 10 refused after TTL, 11, 14, 16, 18) |
+| Verdicts | **ALLOW 44 · HOLD 36 · BLOCK 62** | aggregated from the same lines (household 1 agent 2/5/6, owner 4/0/0; household 2 agent 1/2/2; household 3 agent 3/2/4; household 4 agent 3/3/5; household 5 agent 4/2/6; household 6 Mum 4/1/3, Dad 3/1/2, owner 1/0/0; household 7 Nani 2/3/4, Carer 2/1/4, owner 2/0/0; household 8 Builder 1/4/8, owner 3/1/0; household 9 Papa 1/4/9, owner 3/1/0; household 10 Léa 1/5/9, owner 4/1/0) |
+| Credits consumed | **39,552.01** | delegated **36,600** = 122 × 300 (rate measured exact 2026-12-17: 3,300 → 0 over 11 calls) + owner **2,952.01** = tenant balance delta 9,992,699.49 → 9,989,747.48 across 13 self-calls |
 
 `proof/traction.json` is the deterministic snapshot of the same model (no timestamp) and is pinned
-in `proof/manifest.json` (`sha256 f783d7c9…`). After a live run or an onboarding run:
+in `proof/manifest.json` (`sha256 58a6125d…`). After a live run or an onboarding run:
 `npm run traction` → update the pin in `proof/manifest.json` → `./verify.sh`.
 
 ## Verification (real output)
@@ -110,9 +110,9 @@ in `proof/manifest.json` (`sha256 f783d7c9…`). After a live run or an onboardi
 | Check | Command | Result |
 |---|---|---|
 | New tests | `node --import tsx --test app/tests/onboarding.test.ts app/tests/traction.test.ts` | **17 passed, 0 failed** (9 onboarding + 8 traction) |
-| Full TS suite | `npm test` | **48 passed, 0 failed** at step 9 (now 55 with the household-2…9 traction tests) |
+| Full TS suite | `npm test` | **48 passed, 0 failed** at step 9 (now 56 with the household-2…10 traction tests) |
 | Typecheck | `npm run typecheck` | clean (includes `onboard_user.ts`, `scripts/build_traction.ts`) |
-| Artifact build | `npm run traction` | at step 9: `active=3, checks=22, verdicts 7/7/8, credits=8352.01` — now `active=12, checks=122 (107 agent + 15 owner), verdicts 39/30/53, credits=35052.01` |
+| Artifact build | `npm run traction` | at step 9: `active=3, checks=22, verdicts 7/7/8, credits=8352.01` — now `active=13, checks=142 (122 agent + 20 owner), verdicts 44/36/62, credits=39552.01` |
 | Artifact in sync | `app/tests/traction.test.ts` | committed `proof/traction.json` deep-equals a fresh build |
 | Cross-check | `app/tests/traction.test.ts` | constants match `STEP7_CONTRACT.md` (`6,852.01`, `300 credits each`, `90.13`) and `STEP10_HOUSEHOLD2.md` (`1,500`, total `8,352.01`) + identity DIDs in docs |
 | One-command verify | `./verify.sh` | **VERIFY: ALL OK** — see `proof/verify_last.json` |

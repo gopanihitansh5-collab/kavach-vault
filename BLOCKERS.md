@@ -268,3 +268,34 @@ Append-only. One line per blocked step, with what is needed to unblock.
   posts). **Note for a tenth household:** the 10-delegatee cap is full again — it needs a second owner
   identity (a verified-email T3N account / new tenant) or retiring another existing agent's
   `pausevault` grant.
+- 2026-12-20 04:41 UTC — **Tenth household live — Léa's travel pot, the FIRST EUR policy, ONE agent, 60 s hold TTL, and the FIRST live mid-run `set-policy` tightening (not a blocker; run log).**
+  `step19_household10.ts` created org-owned agent `did:t3n:d9313dd667674515d5bca98f0029c061b56f4893`
+  (**Kavach Guard — Léa**) via `createAgent`, funded **5,500** (seq 39473) from the tenant balance,
+  granted `pausevault::check-payment` v0.1.1 only, and installed `contract/examples/policy_travel_eur.json`
+  (EUR: auto ≤ €30, hold ≤ €300, €1,200/month, 5 payments/day, six-merchant allowlist, `casino` /
+  `crypto-exchange` / `gift-cards` / `atm-cash` blocked, 60 s hold TTL) over the one ledger; ran **20 live
+  receipts** (Léa 15 + 5 owner: ALLOW×5, HOLD×6, BLOCK×9) — the **first EUR household** and the **first
+  live mid-run `set-policy` tightening** (after seq 14 the owner lowers auto ≤ €30 → ≤ €10 with **no
+  `forget`**: the same €18 cafe charge that auto-approved at seq 1 opens a HOLD at seq 15 while the
+  ledger at 60,800 spent and the chain continue untouched; final status `policy.auto_approve_cents:1000`,
+  `spent_cents:91600`, `day_txn_count:5`, `monthly_remaining_cents:28400`, chain seq 20) — plus a live
+  `currency_mismatch` of a GBP request against the EUR pot (seq 9), an expired-hold owner approval
+  refused (`hold_expired`, hold renewed, seq 10 → 11), a minted hold id `hold-1` (seq 13–14), delegated
+  self-approve refused (`approval_requires_owner`), `hold_mismatch`, `merchant_blocked`,
+  `merchant_not_allowed`, `category_not_allowed`, `amount_above_hold_limit`, `duplicate_payment`,
+  `daily_limit_reached` and `monthly_limit_exceeded` — chain verified head `054eba6631d4457f…`,
+  **`HOUSEHOLD10: ALL OK`**. **Platform finding / workaround:** the 10-delegatee cap was full again, so
+  the script **retired household 3's agent (Kavach Guard — Rohan, `T3N_AGENT3_DID`) grant row** to free a
+  slot for Léa (11 rows / 10 delegatees — cap full again; Rohan's 9 receipts stay pinned and every code
+  it proved is re-proved by later households). Spend: 4,500 credits (15 delegated × 300); tenant balance
+  9,930,126.47 → 9,921,292.57 (incl. the 5,500 funding + 3,333.90 owner/admin). Proof:
+  `STEP19_HOUSEHOLD10.md`, `proof/step19_household10_{run.log,state.json}` (pinned), the two policy
+  files. Traction parser splits the log (`parseHousehold10Log`) → **13 active DIDs, 142 checks (122
+  agent + 20 owner), 44/36/62 verdicts, 39,552.01 credits**; manifest 23 claims (15 live / 7 verified /
+  1 pending), 32 pins; 56 TS tests; `./verify.sh` → VERIFY: ALL OK (8 checks, 69.8 s, 31 pinned
+  artifacts); pushed `STEP19_COMMIT`.
+  **Still open (needs Raj):** live user-DID onboarding (verified-email T3N user DID; wallet-only DID
+  refused — step 11); submission-day items (repo public, video upload, `[SUBMIT: …]`, visibility
+  posts). **Note for an eleventh household:** the 10-delegatee cap is full again — it needs a second
+  owner identity (a verified-email T3N account / new tenant) or retiring another existing agent's
+  `pausevault` grant.
