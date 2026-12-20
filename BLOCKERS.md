@@ -299,7 +299,7 @@ Append-only. One line per blocked step, with what is needed to unblock.
   posts). **Note for an eleventh household:** the 10-delegatee cap is full again — it needs a second
   owner identity (a verified-email T3N account / new tenant) or retiring another existing agent's
   `pausevault` grant.
-- 2026-12-20 08:26 UTC — **Eleventh household live — Sam's campus pot, the FIRST USD policy, ONE agent, 60 s hold TTL, and the FIRST live mid-run `set-policy` loosening (commit pending; run log).**
+- 2026-12-20 08:26 UTC — **Eleventh household live — Sam's campus pot, the FIRST USD policy, ONE agent, 60 s hold TTL, and the FIRST live mid-run `set-policy` loosening (commit `8ea13dd`; run log).**
   `step20_household11.ts` created org-owned agent `did:t3n:839b60239fda1d3e6cd2f8b28bbd91bc95ac126b`
   (**Kavach Guard — Sam**) via `createAgent`, funded **5,500** (seq 39898) from the tenant balance,
   granted `pausevault::check-payment` v0.1.1 only, and installed `contract/examples/policy_campus_usd.json`
