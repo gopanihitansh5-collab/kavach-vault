@@ -293,7 +293,7 @@ Append-only. One line per blocked step, with what is needed to unblock.
   files. Traction parser splits the log (`parseHousehold10Log`) → **13 active DIDs, 142 checks (122
   agent + 20 owner), 44/36/62 verdicts, 39,552.01 credits**; manifest 23 claims (15 live / 7 verified /
   1 pending), 32 pins; 56 TS tests; `./verify.sh` → VERIFY: ALL OK (8 checks, 69.8 s, 31 pinned
-  artifacts); pushed `STEP19_COMMIT`.
+  artifacts); pushed `0fba84c`.
   **Still open (needs Raj):** live user-DID onboarding (verified-email T3N user DID; wallet-only DID
   refused — step 11); submission-day items (repo public, video upload, `[SUBMIT: …]`, visibility
   posts). **Note for an eleventh household:** the 10-delegatee cap is full again — it needs a second
