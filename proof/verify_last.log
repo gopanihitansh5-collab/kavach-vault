@@ -1,7 +1,7 @@
 Pause / Kavach Family Vault — verification transcript
-started: 2026-12-20T04:35:30.229Z
-finished: 2026-12-20T04:36:40.028Z
-duration: 69.8s
+started: 2026-12-20T08:24:43.792Z
+finished: 2026-12-20T08:26:58.807Z
+duration: 135.01s
 environment: node=v26.12.1 · npm=11.20.0 · cargo=cargo 1.100.1 (3acc79c0c 2026-11-05) · rustc=rustc 1.100.1 (20ddd0171 2026-11-25) · platform=linux x64
 result: ALL OK
 
@@ -12,71 +12,72 @@ $ npm test
 > t3-vault@1.0.0 test
 > node --import tsx --test app/tests/*.test.ts
 
-✔ HOLD creates a guardian alert, notifies once, and owner approval resolves it (44.749359ms)
-✔ a declined hold is local-only: the contract keeps the hold until TTL (1.546063ms)
-✔ pending alerts expire with the hold TTL and are re-notified when the contract refreshes them (1.149706ms)
-✔ ALLOW/BLOCK flows, chain verification, tamper detection and state round-trip (2.420629ms)
-✔ forget clears both the enclave vault and the local alert/receipt state (1.081476ms)
-✔ transport errors are normalised to VaultError with a stable code (0.809415ms)
-✔ notification failures never lose a verdict (0.775841ms)
-✔ owner invoker role is validated (0.444497ms)
-✔ demo server: dashboard renders, check → HOLD → approve → ALLOW, reset works (310.20963ms)
-✔ demo server: set-policy action seals the demo policy when none exists (95.489442ms)
-✔ owner invoker sends the expected executeAndDecode request and unwraps errors (5.888612ms)
-✔ agent invoker calls stateless invoke with pii_did and only allows check-payment (75.224682ms)
-✔ 403 errors map to insufficient_credit or function_not_delegated (0.617723ms)
-✔ createLiveInvokers refuses an incomplete configuration (0.571958ms)
-✔ proof manifest: entries are complete, evidence exists, statuses are honest (6.883105ms)
-✔ judge model: artifact hashes are recomputed and match the manifest pins (169.205377ms)
-✔ demo server serves /judge, /api/judge and the raw proof files safely (805.325445ms)
-✔ judge renderer: missing verify record hints at ./verify.sh, records render check statuses (115.26544ms)
-✔ policy validation mirrors the contract rules (5.321123ms)
-✔ payment validation mirrors the contract rules (1.724669ms)
-✔ allow band charges the ledger, sets a marker and yields a verifiable receipt (2.579599ms)
-✔ hold lifecycle: create, self-approval refused, owner approves, mismatch blocks (1.507489ms)
-✔ hard blocks and the two spend ceilings (with reason codes) (1.832652ms)
-✔ no policy: BLOCK no_policy without a receipt or chain advance (0.420191ms)
-✔ minted hold ids and hold cache scoping (0.660665ms)
-✔ forget erases policy, chain, ledgers, holds, markers and the 0.1.0 legacy row (0.827619ms)
-✔ the delegated agent is refused every owner-only function (1.346545ms)
-✔ receipts form a tamper-evident chain verified by receipts.ts (1.120591ms)
-✔ onboarding: DID normalisation, validation and short form (6.762016ms)
-✔ onboarding: plan is exactly addOrganisationMember → fundAgent(fromOrg) in base units (1.409856ms)
-✔ onboarding: run executes both calls, records the ledger seq and the journal (1.742492ms)
-✔ onboarding: idempotent — a funded DID is skipped on re-run (0.734313ms)
-✔ onboarding: 'already a member' is tolerated and funding still runs (9.289016ms)
-✔ onboarding: fund failure is recorded and a re-run resumes at the funding step only (1.357066ms)
-✔ onboarding: stopOnError stops the batch; continue mode processes the rest (1.167238ms)
-✔ onboarding: a bad request rejects the whole batch before any call (76.949535ms)
-✔ onboarding: journal file round-trip is atomic and validates its shape (9.804978ms)
-✔ TS mock matches the Rust contract logic byte-for-byte on all parity scenario steps (13.477774ms)
-✔ parity fixture covers every verdict, reason code and the erasure reset (2.885766ms)
-✔ parity fixture receipts form one verified chain matching the on-chain head before forget (1.514823ms)
-✔ traction: parseStep7Log reads the 17 real receipts with callers and verdicts (81.105369ms)
-✔ traction: parse household 2 log reads the 5 real receipts (0.71676ms)
-✔ traction: parse household 3 log reads the 9 real receipts (teen allowance policy) (0.598247ms)
-✔ traction: parse household 4 log reads the 11 real receipts (student budget, 60 s hold TTL) (0.524507ms)
-✔ traction: parse household 5 log reads the 12 real receipts (elder scam-shield) (0.7541ms)
-✔ traction: parse household 6 log reads 15 receipts across TWO agents sharing one vault (8 Mum + 6 Dad + 1 owner) (1.123676ms)
-✔ traction: parse household 7 log reads 18 receipts across TWO agents sharing one care pot (9 Nani + 7 Carer + 2 owner) (3.229964ms)
-✔ traction: parse household 8 log reads 17 receipts (13 Builder + 4 owner) on the renovation pot (1.356395ms)
-✔ traction: parse household 9 log reads 18 receipts (14 Papa + 4 owner) on the INR pension pot (1.866645ms)
-✔ traction: parse household 10 log reads 20 receipts (15 Léa + 5 owner) on the EUR travel pot, incl. the first live set-policy tightening (1.655548ms)
-✔ traction: recorded credit figures add up and match STEP7_CONTRACT.md (1.414806ms)
-✔ traction: model derives unique DIDs × checks × credits from the artifacts (81.606754ms)
-✔ traction: proof/traction.json is the deterministic artifact and is in sync (2.187911ms)
-✔ traction: HTML renders the numbers, the onboarding flow and escapes user labels (117.602633ms)
-✔ traction: demo server serves /traction, /api/traction and links it from / and /judge (983.61588ms)
-✔ traction: formatCredits keeps integers clean and decimals at two places (1.342599ms)
-ℹ tests 56
+✔ HOLD creates a guardian alert, notifies once, and owner approval resolves it (20.982584ms)
+✔ a declined hold is local-only: the contract keeps the hold until TTL (1.481411ms)
+✔ pending alerts expire with the hold TTL and are re-notified when the contract refreshes them (2.122367ms)
+✔ ALLOW/BLOCK flows, chain verification, tamper detection and state round-trip (73.638886ms)
+✔ forget clears both the enclave vault and the local alert/receipt state (1.005674ms)
+✔ transport errors are normalised to VaultError with a stable code (0.781032ms)
+✔ notification failures never lose a verdict (0.621261ms)
+✔ owner invoker role is validated (0.423218ms)
+✔ demo server: dashboard renders, check → HOLD → approve → ALLOW, reset works (591.643852ms)
+✔ demo server: set-policy action seals the demo policy when none exists (106.566468ms)
+✔ owner invoker sends the expected executeAndDecode request and unwraps errors (7.351548ms)
+✔ agent invoker calls stateless invoke with pii_did and only allows check-payment (0.850502ms)
+✔ 403 errors map to insufficient_credit or function_not_delegated (0.521432ms)
+✔ createLiveInvokers refuses an incomplete configuration (0.547762ms)
+✔ proof manifest: entries are complete, evidence exists, statuses are honest (34.299057ms)
+✔ judge model: artifact hashes are recomputed and match the manifest pins (965.935225ms)
+✔ demo server serves /judge, /api/judge and the raw proof files safely (1301.241714ms)
+✔ judge renderer: missing verify record hints at ./verify.sh, records render check statuses (207.702556ms)
+✔ policy validation mirrors the contract rules (4.060318ms)
+✔ payment validation mirrors the contract rules (1.784201ms)
+✔ allow band charges the ledger, sets a marker and yields a verifiable receipt (4.841258ms)
+✔ hold lifecycle: create, self-approval refused, owner approves, mismatch blocks (1.891322ms)
+✔ hard blocks and the two spend ceilings (with reason codes) (68.901433ms)
+✔ no policy: BLOCK no_policy without a receipt or chain advance (0.490273ms)
+✔ minted hold ids and hold cache scoping (0.635297ms)
+✔ forget erases policy, chain, ledgers, holds, markers and the 0.1.0 legacy row (0.814794ms)
+✔ the delegated agent is refused every owner-only function (6.616974ms)
+✔ receipts form a tamper-evident chain verified by receipts.ts (1.553096ms)
+✔ onboarding: DID normalisation, validation and short form (13.118381ms)
+✔ onboarding: plan is exactly addOrganisationMember → fundAgent(fromOrg) in base units (1.407572ms)
+✔ onboarding: run executes both calls, records the ledger seq and the journal (2.196868ms)
+✔ onboarding: idempotent — a funded DID is skipped on re-run (0.782053ms)
+✔ onboarding: 'already a member' is tolerated and funding still runs (79.224818ms)
+✔ onboarding: fund failure is recorded and a re-run resumes at the funding step only (1.208677ms)
+✔ onboarding: stopOnError stops the batch; continue mode processes the rest (1.595805ms)
+✔ onboarding: a bad request rejects the whole batch before any call (0.902039ms)
+✔ onboarding: journal file round-trip is atomic and validates its shape (13.624583ms)
+✔ TS mock matches the Rust contract logic byte-for-byte on all parity scenario steps (92.331537ms)
+✔ parity fixture covers every verdict, reason code and the erasure reset (1.795431ms)
+✔ parity fixture receipts form one verified chain matching the on-chain head before forget (1.003771ms)
+✔ traction: parseStep7Log reads the 17 real receipts with callers and verdicts (82.133035ms)
+✔ traction: parse household 2 log reads the 5 real receipts (1.33241ms)
+✔ traction: parse household 3 log reads the 9 real receipts (teen allowance policy) (1.281463ms)
+✔ traction: parse household 4 log reads the 11 real receipts (student budget, 60 s hold TTL) (1.402622ms)
+✔ traction: parse household 5 log reads the 12 real receipts (elder scam-shield) (1.5239ms)
+✔ traction: parse household 6 log reads 15 receipts across TWO agents sharing one vault (8 Mum + 6 Dad + 1 owner) (2.076732ms)
+✔ traction: parse household 7 log reads 18 receipts across TWO agents sharing one care pot (9 Nani + 7 Carer + 2 owner) (2.374753ms)
+✔ traction: parse household 8 log reads 17 receipts (13 Builder + 4 owner) on the renovation pot (1.863831ms)
+✔ traction: parse household 9 log reads 18 receipts (14 Papa + 4 owner) on the INR pension pot (1.73652ms)
+✔ traction: parse household 10 log reads 20 receipts (15 Léa + 5 owner) on the EUR travel pot, incl. the first live set-policy tightening (2.375775ms)
+✔ traction: parse household 11 log reads 19 receipts (16 Sam + 3 owner) on the USD campus pot, incl. the first live set-policy loosening (84.293334ms)
+✔ traction: recorded credit figures add up and match STEP7_CONTRACT.md (6.796532ms)
+✔ traction: model derives unique DIDs × checks × credits from the artifacts (8.614867ms)
+✔ traction: proof/traction.json is the deterministic artifact and is in sync (85.376788ms)
+✔ traction: HTML renders the numbers, the onboarding flow and escapes user labels (600.480449ms)
+✔ traction: demo server serves /traction, /api/traction and links it from / and /judge (1706.556349ms)
+✔ traction: formatCredits keeps integers clean and decimals at two places (1.832983ms)
+ℹ tests 57
 ℹ suites 0
-ℹ pass 56
+ℹ pass 57
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 54312.06285
---- exit=0 · status=pass · 55s · 56 passed, 0 failed
+ℹ duration_ms 83494.927485
+--- exit=0 · status=pass · 88.3s · 57 passed, 0 failed
 
 === typecheck — TypeScript typecheck (tsc -p tsconfig.json) ===
 $ npm run typecheck   [cwd: .]
@@ -84,7 +85,7 @@ $ npm run typecheck
 
 > t3-vault@1.0.0 typecheck
 > tsc -p tsconfig.json
---- exit=0 · status=pass · 2.7s · clean
+--- exit=0 · status=pass · 5.2s · clean
 
 === rust-tests — Rust contract tests (cargo test, native) ===
 $ cargo test --quiet (contract)   [cwd: contract]
@@ -97,7 +98,7 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 
 running 25 tests
 .........................
-test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.70s
 
 
 running 0 tests
@@ -112,13 +113,13 @@ warning: unused dependency `wit-bindgen`
    |
    = note: `cargo::unused_dependencies` is set to `warn` by default
 help: consider removing the dependency on `wit-bindgen`
---- exit=0 · status=pass · 4.1s · 25 passed, 0 failed
+--- exit=0 · status=pass · 13.1s · 25 passed, 0 failed
 
 === receipts-selftest — Receipt-chain verifier self-test (receipts_check.ts) ===
 $ node --import tsx receipts_check.ts   [cwd: .]
 $ node --import tsx receipts_check.ts
 receipts verifier: all assertions passed
---- exit=0 · status=pass · 0.3s · all assertions passed (canonical body, tamper, gap, genesis)
+--- exit=0 · status=pass · 3.1s · all assertions passed (canonical body, tamper, gap, genesis)
 
 === offline-demo — 17-receipt offline household story (app/src/demo.ts) ===
 $ node --import tsx app/src/demo.ts   [cwd: .]
@@ -211,12 +212,12 @@ AGENT  p-99 tesco groceries 500 (no policy): verdict=BLOCK reasons=["no_policy"]
 set-policy: {"policy_set":true,"custom":{"vault_op":"set-policy"}}  status: has_policy=true spent=0 chain.seq=0
 
 DEMO: ALL OK
---- exit=0 · status=pass · 7.2s · 17 receipts, chain verified, forget deleted 9, DEMO: ALL OK
+--- exit=0 · status=pass · 21s · 17 receipts, chain verified, forget deleted 9, DEMO: ALL OK
 
 === rust-ts-parity — Rust ↔ TS parity (cargo run --example simulate vs committed fixture) ===
 $ cargo run --quiet --example simulate (contract) → byte-compare fixture   [cwd: contract]
-$ cargo run --quiet --example simulate -- ../app/tests/fixtures/parity_scenario.json /home/ubuntu/.hermes/cache/scratch/kavach-parity-1074768.json
---- exit=0 · status=pass · 0.4s · 40/40 steps byte-identical · fixture sha256 4842b8509560…
+$ cargo run --quiet --example simulate -- ../app/tests/fixtures/parity_scenario.json /home/ubuntu/.hermes/cache/scratch/kavach-parity-1108984.json
+--- exit=0 · status=pass · 2.3s · 40/40 steps byte-identical · fixture sha256 4842b8509560…
 
 === wasm-digest — Contract WASM digest (local build artifact) ===
 $ sha256sum contract/target/wasm32-wasip2/release/kavach_vault.wasm   [cwd: .]
@@ -229,7 +230,7 @@ match: true
 
 === pinned-artifacts — Pinned proof artifacts (proof/manifest.json sha256) ===
 $ sha256 check of proof/manifest.json pins   [cwd: .]
-checked 31 pinned files
+checked 33 pinned files
 mismatched: none
 missing: none
---- exit=null · status=pass · 0s · 31 pinned artifacts match sha256
+--- exit=null · status=pass · 0.4s · 33 pinned artifacts match sha256

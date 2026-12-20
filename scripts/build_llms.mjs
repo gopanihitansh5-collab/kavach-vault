@@ -25,6 +25,7 @@ const files = [
   ["STEP17_HOUSEHOLD8.md", "Eighth household — the renovation pot, ONE agent, 60 s hold TTL (17 receipts, expired-hold owner approval refused)"],
   ["STEP18_HOUSEHOLD9.md", "Ninth household — Papa's pension pot, ONE agent, first INR policy, 60 s hold TTL (18 receipts)"],
   ["STEP19_HOUSEHOLD10.md", "Tenth household — Léa's travel pot, ONE agent, first EUR policy, first live mid-run set-policy tightening (20 receipts)"],
+  ["STEP20_HOUSEHOLD11.md", "Eleventh household — Sam's campus pot, ONE agent, first USD policy, first live mid-run set-policy loosening (19 receipts)"],
   ["contract/README.md", "Contract crate README"],
   ["app/README.md", "App layer README"],
   ["demo/README.md", "Demo video scene → source table"],
