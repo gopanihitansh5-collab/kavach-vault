@@ -1,0 +1,11 @@
+== probe — becomeDevTenant on the wallet-only DID ==
+time: 2026-12-19T23:23:34.109Z
+did: did:t3n:4910afd3fbe09427b36a6fc50f131f5fc983d889
+balance: 0
+otpRequest ERR: RPC Error: Failed to verify OTP via host: host/otp.verify: Email provider temporarily unavailable [282915b6-c0e9-47a0-9685-3ca7c0130aaa]
+submitUserInput ERR: email_not_verified: caller has no verified email and supplied no proving authenticator. Run otp-request + otp-verify first to bind an email to this DID.
+  kind: EmailNotVerified
+  code: email_not_verified
+  detail: caller has no verified email and supplied no proving authenticator. Run otp-request + otp-verify first to bind an email to this DID.
+balance after: 0
+myOrgs: []

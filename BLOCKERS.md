@@ -235,3 +235,36 @@ Append-only. One line per blocked step, with what is needed to unblock.
   **Note for a ninth household:** the 10-delegatee cap is full again — it needs a second owner
   identity (new tenant) or retiring an existing agent's `pausevault` grant (e.g. agent 1); the
   tenant's own self-grant slot is already gone.
+- 2026-12-20 00:15 UTC — **Ninth household live — Papa's pension pot, the FIRST INR policy, ONE agent, 60 s hold TTL (not a blocker; run log).**
+  `step18_household9.ts` created org-owned agent `did:t3n:1ee5f349ed3312681cc4ed644300c1b4163f1ccd`
+  (**Kavach Guard — Papa**) via `createAgent`, funded **4,500** (seq 39014) from the tenant balance,
+  granted `pausevault::check-payment` v0.1.1 only, and installed `contract/examples/policy_inr_pot.json`
+  (INR: auto ≤ ₹500, hold ≤ ₹5,000, ₹15,000/month, 4 payments/day, six-merchant allowlist, `zerodha` /
+  `dream11` / `crypto-exchange` / `gift-cards` blocked, 60 s hold TTL) over the one ledger; ran **18 live
+  receipts** (Papa 14 + 4 owner: ALLOW×4, HOLD×5, BLOCK×9) — the **first live `currency_mismatch` of a
+  GBP request against an INR policy** (seq 9), an expired-hold owner approval refused at seq 10
+  (`hold_expired`, hold renewed) then approved at seq 11, a minted hold id `hold-1` (seq 13),
+  `hold_mismatch`, `merchant_blocked`, `merchant_not_allowed`, `category_not_allowed`,
+  `amount_above_hold_limit`, `duplicate_payment`, `daily_limit_reached` and `monthly_limit_exceeded`
+  — chain verified head `aa874db00694622b…`, `HOUSEHOLD9: ALL OK`. Run started at 00:01 UTC on
+  2026-12-20 so the whole scenario sits in one UTC day (`day:"2026-12-20"`). **Platform finding /
+  workaround:** the 10-delegatee cap was full again after step 17, so the script **retired household 2's
+  agent (Kavach Guard — Amma, `T3N_AGENT2_DID`) grant row** to free a slot for Papa (11 rows / 10
+  delegatees — cap full again; Amma's 5 receipts stay pinned and every code it proved is re-proved
+  later). **Second-tenant probe (2026-12-19, blocked):** the wallet-only DID from step 11
+  (`did:t3n:4910afd3…d889`, `T3N_USER1_API_KEY`, balance 0) was used to call `otpRequest` +
+  `submitUserInput({becomeDevTenant: true})` to try to self-admit a second owner identity
+  (`proof/probe_devtenant.log`, `probe_devtenant.ts`): `otpRequest` failed with `host/otp.verify:
+  Email provider temporarily unavailable` and `submitUserInput` returned `email_not_verified` — a
+  second tenant needs a verified-email T3N account (or T3 to fix/restore the OTP email provider).
+  Spend: 4,200 credits (14 delegated × 300); tenant balance 9,937,460.02 → 9,930,126.47 (incl. the
+  4,500 funding + 2,833.56 owner/admin). Proof: `STEP18_HOUSEHOLD9.md`,
+  `proof/step18_household9_{run.log,state.json}` (pinned). Traction parser splits the log
+  (`parseHousehold9Log`) → **12 active DIDs, 122 checks (107 agent + 15 owner), 39/30/53 verdicts,
+  35,052.01 credits**; manifest 22 claims (14 live / 7 verified / 1 pending), 30 pins; 55 TS tests;
+  `./verify.sh` → VERIFY: ALL OK (8 checks, 61.89 s, 29 pinned artifacts); pushed (commit to follow).
+  **Still open (needs Raj):** live user-DID onboarding (verified-email T3N user DID; wallet-only DID
+  refused — step 11); submission-day items (repo public, video upload, `[SUBMIT: …]`, visibility
+  posts). **Note for a tenth household:** the 10-delegatee cap is full again — it needs a second owner
+  identity (a verified-email T3N account / new tenant) or retiring another existing agent's
+  `pausevault` grant.

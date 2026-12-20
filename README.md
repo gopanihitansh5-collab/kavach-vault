@@ -8,7 +8,23 @@ A family-defined payment policy sealed inside a T3N enclave. The AI / voice agen
 "should this payment go through?" and receives `ALLOW | HOLD | BLOCK` + a reason code and a receipt.
 The family's rules, trusted payees, limits and panic phrase never leave the vault.
 
-## Status — 2026-12-19
+## Status — 2026-12-20
+- **Ninth household live — Papa's pension pot, the first INR policy, ONE agent, 60 s hold TTL (2026-12-20):**
+  `step18_household9.ts` created org-owned agent **Kavach Guard — Papa**
+  (`did:t3n:1ee5f349ed3312681cc4ed644300c1b4163f1ccd`) via `createAgent`, funded 4,500 (seq 39014),
+  granted `check-payment` v0.1.1 only, and installed the first **INR** policy
+  (`contract/examples/policy_inr_pot.json`: auto ≤ ₹500, hold ≤ ₹5,000, ₹15,000/month, 4 payments/day,
+  six-merchant allowlist, `zerodha` / `dream11` / `crypto-exchange` / `gift-cards` blocked, **60 s hold
+  TTL**). Eighteen live receipts — ALLOW ×4, HOLD ×5, BLOCK ×9 — prove a live **`currency_mismatch`**
+  (a GBP request against the INR pot), a **minted hold id** (`hold-1`), an owner approval refused after
+  the TTL (`hold_expired`, hold renewed), `hold_mismatch`, `merchant_blocked`, `merchant_not_allowed`,
+  `category_not_allowed`, `amount_above_hold_limit`, `duplicate_payment`, `daily_limit_reached` and
+  `monthly_limit_exceeded` — chain verified head `aa874db0…`, **`HOUSEHOLD9: ALL OK`**. Platform
+  finding: the 10-delegatee cap was full again after step 17, so **household 2's agent (Kavach Guard —
+  Amma) was retired** to free a slot for Papa (11 rows / 10 delegatees — the cap is full again; Amma's
+  5 receipts stay pinned). Took `/traction` to **12 active DIDs, 122 checks (107 agent + 15 owner),
+  39/30/53 verdicts, 35,052.01 credits**; snapshot `proof/traction.json` pinned `f783d7c9…`. Proof:
+  `STEP18_HOUSEHOLD9.md`, `proof/step18_household9_run.log`.
 - **Eighth household live — the renovation pot, ONE agent, 60 s hold TTL (2026-12-19):**
   `step17_household8.ts` created org-owned agent **Kavach Guard — Builder**
   (`did:t3n:8ab5207492f5f1427bcaf0ea578986a0c2ad0952`) via `createAgent`, funded 3,000 (seq 38389) +
@@ -114,9 +130,9 @@ The family's rules, trusted payees, limits and panic phrase never leave the vaul
   (`addOrganisationMember` → `fundAgent(userDid, toBaseUnits(credits), {fromOrg: orgDid})`,
   tenant-balance fallback, idempotent `proof/onboarding_journal.json`, dry-run by default);
   `app/src/traction.ts` derives **unique DIDs × checks × credits** from the live contract logs —
-  **11 active DIDs, 104 checks (93 agent + 11 owner), 35/25/44 verdicts, 30,852.01 credits** — rendered
+  **12 active DIDs, 122 checks (107 agent + 15 owner), 39/30/53 verdicts, 35,052.01 credits** — rendered
   at `/traction` + `/api/traction` (1 failed onboarding attempt shown as a queued row) and
-  snapshotted to `proof/traction.json` (pinned `44e29914…`). **54 TS tests** total, `./verify.sh`
+  snapshotted to `proof/traction.json` (pinned `f783d7c9…`). **55 TS tests** total, `./verify.sh`
   → **VERIFY: ALL OK** (8 checks, 27 pinned files + WASM). `STEP9_ONBOARDING.md`,
   `BLOCKERS.md`. `LICENSE` (MIT) added.
 
@@ -192,6 +208,7 @@ The family's rules, trusted payees, limits and panic phrase never leave the vaul
 | `STEP15_HOUSEHOLD6.md`, `step15_household6.ts`, `contract/examples/policy_family.json` | Sixth household — shared family vault, TWO agents (Kavach Guard — Mum + Kavach Guard — Dad): 15 live receipts, shared daily cap + monthly budget enforced across both agents, `HOUSEHOLD6: ALL OK` |
 | `STEP16_HOUSEHOLD7.md`, `step16_household7.ts`, `contract/examples/policy_care.json` | Seventh household — Nani's care pot, TWO agents (Kavach Guard — Nani + Kavach Guard — Carer, 60 s hold TTL): 18 live receipts incl. first live minted hold id `hold-1`, `hold_expired` renewal + owner approval, `hold_mismatch`, shared daily/monthly caps, `HOUSEHOLD7: ALL OK` |
 | `STEP17_HOUSEHOLD8.md`, `step17_household8.ts`, `contract/examples/policy_renovation.json` | Eighth household — the renovation pot, ONE agent (Kavach Guard — Builder, 60 s hold TTL): 17 live receipts incl. the first live refusal of an owner's post-TTL approval (`hold_expired`), minted `hold-1`, allowlist/category/hold-limit blocks, daily + monthly caps; onboarded by freeing the tenant's voicepay self-grant slot at the 10-delegatee cap, `HOUSEHOLD8: ALL OK` |
+| `STEP18_HOUSEHOLD9.md`, `step18_household9.ts`, `contract/examples/policy_inr_pot.json` | Ninth household — Papa's pension pot, ONE agent (Kavach Guard — Papa, first INR policy, 60 s hold TTL): 18 live receipts incl. a live `currency_mismatch` on a GBP request, minted `hold-1`, owner approval refused after the TTL (`hold_expired`), allowlist/category/hold-limit blocks, daily + monthly caps; onboarded by retiring household 2's Amma grant at the 10-delegatee cap, `HOUSEHOLD9: ALL OK` |
 | `app/tests/fixtures/` | 40-step Rust↔TS parity scenario + Rust-generated expected replies |
 | `contract/examples/simulate.rs` | Rust simulator reusing `logic.rs` to generate the parity fixture |
 | `JUDGE.md` | **Judge guide + "everything is real" proof table** (live / verified / pending) |

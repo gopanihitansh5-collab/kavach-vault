@@ -9,6 +9,7 @@
     "household6": "proof/step15_household6_run.log",
     "household7": "proof/step16_household7_run.log",
     "household8": "proof/step17_household8_run.log",
+    "household9": "proof/step18_household9_run.log",
     "onboarding_attempt": "proof/step11_onboarding_run.log",
     "journal": "proof/onboarding_journal.json",
     "costs": "STEP7_CONTRACT.md § Credit costs observed"
@@ -73,27 +74,32 @@
       "did": "did:t3n:8ab5207492f5f1427bcaf0ea578986a0c2ad0952",
       "label": "Kavach Guard — Builder (household 8, renovation pot)",
       "role": "Tenth household agent DID (org-owned) — the builder's payment agent drawing on the homeowner's £1,000 renovation pot; delegated check-payment only; onboarded by retiring the tenant's voicepay self-grant row to free a slot at the 10-delegatee platform cap"
+    },
+    "agent11": {
+      "did": "did:t3n:1ee5f349ed3312681cc4ed644300c1b4163f1ccd",
+      "label": "Kavach Guard — Papa (household 9, INR pension pot)",
+      "role": "Eleventh household agent DID (org-owned) — the first INR household — Papa's ₹15,000/month INR pension pot (paise amounts); delegated check-payment only; onboarded by retiring household 2's agent (Kavach Guard — Amma) to free a slot at the 10-delegatee platform cap"
     }
   },
   "receipts": {
-    "total": 104,
-    "agent": 93,
-    "owner": 11,
-    "allow": 35,
-    "hold": 25,
-    "block": 44
+    "total": 122,
+    "agent": 107,
+    "owner": 15,
+    "allow": 39,
+    "hold": 30,
+    "block": 53
   },
   "credits": {
-    "total_consumed": 30852.01,
-    "agent_delegated": 27900,
+    "total_consumed": 35052.01,
+    "agent_delegated": 32100,
     "owner_self_calls": 2952.01,
     "per_delegated_check": 300,
     "owner_call_measured": 90.13,
-    "derivation": "27900 delegated (93 × 300: 13 household 1 + 5 household 2 + 9 household 3 + 11 household 4 + 12 household 5 + 14 household 6 (two agents, one shared vault: 8 Mum + 6 Dad) + 16 household 7 (two agents, one care pot: 9 Nani + 7 Carer) + 13 household 8 (one agent, renovation pot: 13 Builder)) + 2952.01 owner self-calls observed (tenant balance path 9,992,699.49 → 9,989,747.48 in the 2026-12-18 run) = 30852.01 credits consumed in the recorded 0.1.1 live scenarios"
+    "derivation": "32100 delegated (107 × 300: 13 household 1 + 5 household 2 + 9 household 3 + 11 household 4 + 12 household 5 + 14 household 6 (two agents, one shared vault: 8 Mum + 6 Dad) + 16 household 7 (two agents, one care pot: 9 Nani + 7 Carer) + 13 household 8 (one agent, renovation pot: 13 Builder) + 14 household 9 (one agent, INR pension pot: 14 Papa)) + 2952.01 owner self-calls observed (tenant balance path 9,992,699.49 → 9,989,747.48 in the 2026-12-18 run) = 35052.01 credits consumed in the recorded 0.1.1 live scenarios"
   },
   "unique_dids": {
-    "provisioned": 12,
-    "active": 11,
+    "provisioned": 13,
+    "active": 12,
     "user_onboarded": 0,
     "user_funded_credits": 0
   },
@@ -104,14 +110,14 @@
       "kind": "owner",
       "label": "Kavach household — tenant / guardian owner",
       "role": "Household owner (self-calls: set-policy, approvals, status, forget)",
-      "checks": 11,
-      "allow": 10,
-      "hold": 1,
+      "checks": 15,
+      "allow": 13,
+      "hold": 2,
       "block": 0,
       "credits": 2952.01,
       "credits_note": "owner self-calls in the recorded 2026-12-18 run (set-policy ×3, approvals ×4, status ×4, forget ×2); tenant balance 9,992,699.49 → 9,989,747.48",
       "status": "live",
-      "note": "receipts seq 7, 11, 13, 16 (household 1) + seq 5 (household 6 shared-vault approval) + seq 4, 14 (household 7 care-pot approvals) + seq 9, 10, 13, 15 (household 8 renovation-pot approvals incl. one refused after hold TTL) — owner approvals (10 ALLOW, 1 HOLD)"
+      "note": "receipts seq 7, 11, 13, 16 (household 1) + seq 5 (household 6 shared-vault approval) + seq 4, 14 (household 7 care-pot approvals) + seq 9, 10, 13, 15 (household 8 renovation-pot approvals incl. one refused after hold TTL) + seq 10, 11, 14, 16 (household 9 pension-pot approvals incl. one refused after hold TTL) — owner approvals (13 ALLOW, 2 HOLD)"
     },
     {
       "did": "did:t3n:77b06d5c9042d79671334a8d16bd1876b443b566",
@@ -262,6 +268,21 @@
       "credits_note": "13 delegated check-payment calls × 300 credits; household 8 agent created + funded 3,000 (+4,000 top-up after a 403 at the 12th call of the first attempt)",
       "status": "live",
       "note": "receipts seq 1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 14, 16, 17 — renovation pot: allowlist/category/hold-limit blocks, first live proof that an EXPIRED hold cannot be approved even by the owner (renewed instead), delegated self-approve refused, minted hold-1 on a no-payment_id invoice, duplicate_payment, daily_limit_reached, monthly_limit_exceeded; onboarded by retiring the tenant voicepay self-grant row at the 10-delegatee cap"
+    },
+    {
+      "did": "did:t3n:1ee5f349ed3312681cc4ed644300c1b4163f1ccd",
+      "short": "did:t3n:1ee5f349…1ccd",
+      "kind": "agent11",
+      "label": "Kavach Guard — Papa (household 9, INR pension pot)",
+      "role": "Eleventh household agent DID (org-owned) — the first INR household — Papa's ₹15,000/month INR pension pot (paise amounts); delegated check-payment only; onboarded by retiring household 2's agent (Kavach Guard — Amma) to free a slot at the 10-delegatee platform cap",
+      "checks": 14,
+      "allow": 1,
+      "hold": 4,
+      "block": 9,
+      "credits": 4200,
+      "credits_note": "14 delegated check-payment calls × 300 credits; household 9 agent created + funded 4,500 (first INR household; onboarded by retiring household 2's Amma grant at the 10-delegatee cap)",
+      "status": "live",
+      "note": "receipts seq 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 15, 17, 18 — INR pension pot: first live currency_mismatch (GBP request against an INR policy), allowlist/category/hold-limit blocks, delegated self-approve refused, EXPIRED hold cannot be approved even by the owner, minted hold-1, duplicate_payment, daily_limit_reached, monthly_limit_exceeded"
     },
     {
       "did": "did:t3n:ae0f49e27d2c05bbf02c7685d160db02087eadc5",
