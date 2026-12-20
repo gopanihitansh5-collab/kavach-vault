@@ -366,7 +366,7 @@ Append-only. One line per blocked step, with what is needed to unblock.
   posts). **Note for a thirteenth household:** the 10-delegatee cap is full again — it needs a
   second owner identity (a verified-email T3N account / new tenant) or retiring another existing
   agent's `pausevault` grant.
-- 2026-12-20 23:01 UTC — **Thirteenth household live — Kiran's workshop pot, the FIRST CAD policy, the FIRST live default hold TTL (86,400 s), the FIRST hold-limit tightening that invalidates a pending hold, and the FIRST daily-cap boundary pair (not a blocker; run log).**
+- 2026-12-20 23:01 UTC — **Thirteenth household live — Kiran's workshop pot, the FIRST CAD policy, the FIRST live default hold TTL (86,400 s), the FIRST hold-limit tightening that invalidates a pending hold, and the FIRST daily-cap boundary pair (commit `d4d7362`; run log).**
   `step22_household13.ts` created org-owned agent `did:t3n:d8e09ab9026e2440bd0e48b45793ca8f808e007b`
   (**Kavach Guard — Kiran**) via `createAgent`, funded **5,000** (seq 41794) from the tenant balance,
   granted `pausevault::check-payment` v0.1.1 only, and installed
