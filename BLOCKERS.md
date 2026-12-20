@@ -262,7 +262,7 @@ Append-only. One line per blocked step, with what is needed to unblock.
   `proof/step18_household9_{run.log,state.json}` (pinned). Traction parser splits the log
   (`parseHousehold9Log`) → **12 active DIDs, 122 checks (107 agent + 15 owner), 39/30/53 verdicts,
   35,052.01 credits**; manifest 22 claims (14 live / 7 verified / 1 pending), 30 pins; 55 TS tests;
-  `./verify.sh` → VERIFY: ALL OK (8 checks, 61.89 s, 29 pinned artifacts); pushed (commit to follow).
+  `./verify.sh` → VERIFY: ALL OK (8 checks, 61.89 s, 29 pinned artifacts); pushed `4748ada` (+ `a6a1f8a` docs fix).
   **Still open (needs Raj):** live user-DID onboarding (verified-email T3N user DID; wallet-only DID
   refused — step 11); submission-day items (repo public, video upload, `[SUBMIT: …]`, visibility
   posts). **Note for a tenth household:** the 10-delegatee cap is full again — it needs a second owner
