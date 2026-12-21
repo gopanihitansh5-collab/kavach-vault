@@ -407,3 +407,43 @@ Append-only. One line per blocked step, with what is needed to unblock.
   posts). **Note for a fourteenth household:** the 10-unique-delegatee cap is full again — it needs
   a second owner identity (a verified-email T3N account / new tenant) or retiring another existing
   agent's grant rows.
+- 2026-12-21 03:05 UTC — **Fourteenth household live — Yuki's Tokyo allowance, the FIRST JPY policy, the FIRST live policy with NO `daily_limit` key, the FIRST live invalid-policy rejections at `set-policy`, and the FIRST 60 s MINIMUM hold TTL boundary (commit `79362f8`; run log).**
+  `step23_household14.ts` created org-owned agent `did:t3n:a1928a7ca392c1aff5f887048ff1acef15db4180`
+  (**Kavach Guard — Yuki**) via `createAgent`, funded **7,000** (seq 42190) from the tenant balance,
+  granted `pausevault::check-payment` v0.1.1 only, and installed
+  `contract/examples/policy_tokyo_jpy.json` (JPY: whole yen, auto ≤ ¥1,000, hold ≤ ¥10,000,
+  ¥30,000/month, categories groceries/transport/books/electronics/food, allowed merchants
+  seven-eleven/lawson/family-mart/jr-east/kinokuniya, `casino` / `crypto-exchange` / `gift-cards` /
+  `pachinko` blocked, `hold_ttl_secs: 60` = the minimum, **NO `daily_limit` key**); ran **27 live
+  receipts** (Yuki 19 + owner 8: ALLOW ×10, HOLD ×7, BLOCK ×10) — the first JPY policy (seventh
+  currency); the FIRST live policy with no daily cap (8 same-day charges ALLOW — the 4th–8th at seq
+  15–19; `status.policy` JSON has no `daily_limit` key); the FIRST live rejection of invalid policies
+  at `set-policy` (six malformed policies refused with field-naming contract errors — auto > hold,
+  `hold_ttl_secs` 30, unknown `daily_limits` key, `daily_limit` 0, duplicate category, upper-case
+  merchant slug; an agent check then returned BLOCK `no_policy` with `receipt:null`, so nothing was
+  stored); the FIRST live 60 s MIN hold TTL boundary (`hold.expires_at − receipt.at = 60 s` at seq 2;
+  after a 63 s wait the owner's approval was refused `hold_expired`, the renewed hold was also 60 s,
+  then approved); the exact ¥30,000 monthly-cap boundary pair (remaining 5,499 + 1 yen BLOCK;
+  `== 5,499` HOLD → owner-approved → spent exactly ¥30,000; +1 yen BLOCK `monthly_limit_exceeded`);
+  boundary pairs at the auto line (`== ¥1,000` ALLOW, +1 yen HOLD) and hold line (`== ¥10,000` HOLD,
+  +1 yen BLOCK); a GBP-vs-JPY `currency_mismatch`; a minted `hold-1`; `hold_mismatch`,
+  `duplicate_payment`, `merchant_blocked`, `merchant_not_allowed`, `category_not_allowed`,
+  `approval_requires_owner` and the owner's own 10,001-yen above-ceiling BLOCK; two HTTP 400 invalid
+  payments refused (amount 0, upper-case merchant) — head
+  `04dcfab138d198470fd1a4352fd4d3048ccb41dfc438b4cc359385b256fa6ee5`, **`HOUSEHOLD14: ALL OK`**.
+  **Platform finding / workaround:** the 10-unique-delegatee cap was full again, so the script
+  **retired ALL grant rows of household 7's co-agent (Kavach Guard — Carer, `T3N_AGENT9_DID`)** to
+  free a slot (11 rows / 10 unique delegatees — cap full again; Carer's 7 receipts stay pinned,
+  co-agent Nani keeps household 7's care-pot receipts). Spend: 5,700 credits (19 delegated × 300);
+  tenant balance 9,894,508.26 → 9,883,243.58 (incl. 7,000 funding + 4,264.68 owner/admin across the
+  six refused set-policy calls, two refused 400s and the no-policy probe). Proof:
+  `STEP23_HOUSEHOLD14.md`, `proof/step23_household14_{run.log,state.json}`,
+  `contract/examples/policy_tokyo_jpy.json`. Traction parser handles the log
+  (`parseHousehold14Log`) → **17 active DIDs, 232 checks (185 agent + 47 owner), 72/60/100 verdicts,
+  58,452.01 credits**; manifest 27 claims (19 live / 7 verified / 1 pending), 40 pins; 60 TS tests;
+  `./verify.sh` → VERIFY: ALL OK (8 checks, 89.92 s, 39 pinned artifacts).
+  **Still open (needs Raj):** live user-DID onboarding (verified-email T3N user DID; wallet-only DID
+  refused — step 11); submission-day items (repo public, video upload, `[SUBMIT: …]`, visibility
+  posts). **Note for a fifteenth household:** the 10-unique-delegatee cap is full again — it needs
+  a second owner identity (a verified-email T3N account / new tenant) or retiring another existing
+  agent's grant rows.
