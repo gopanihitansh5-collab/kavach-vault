@@ -15,15 +15,15 @@
 | **Project name** | Pause — Kavach Family Vault |
 | **One-liner** | The AI can't see your money, your rules, or your family's safe word. It can only hear ALLOW, HOLD or BLOCK — and every verdict leaves a receipt. |
 | **Short description** | Pause seals a family's payment policy inside a T3N enclave. Before a transfer, the payment agent can only call `check-payment` and gets ALLOW \| HOLD \| BLOCK with reason codes and a hash-chained receipt. A HOLD needs the guardian's own DID to approve; the policy, payees, limits and safe word never leave the vault. Rust→WASM contract `pausevault` 0.1.1 (id 1315) is live on T3N testnet. |
-| **GitHub repo** | `https://github.com/gopanihitansh5-collab/kavach-vault` — currently private → **`[SUBMIT: make public, paste link]`** |
-| **Demo video (2:48, ≤ 3 min)** | `demo/pause-kavach-vault-demo.mp4` in the repo → **`[SUBMIT: upload URL]`** |
+| **GitHub repo** | `https://github.com/gopanihitansh5-collab/kavach-vault` — currently private → **`[SUBMIT: make public on GitHub; paste the repository URL]`** |
+| **Demo video (2:48, ≤ 3 min)** | `demo/pause-kavach-vault-demo.mp4` in the repo → **`[SUBMIT: upload unlisted video URL; keep sha256 pin in proof/manifest.json]`** |
 | **Judges' guide** | `JUDGE.md` (in repo) · `llms-full.txt` (one-file context for AI reviewers) |
 | **Try it (no sign-up, offline)** | `npm run dashboard` → `http://127.0.0.1:8787/judge` · `/traction` |
 | **Hosted demo** | **`[SUBMIT: only if deployed — do not claim a live URL before it exists]`** |
 | **Tags** | ai · agent · payments · privacy · security · tee · t3n |
 
 **Link bar for the top of the BUIDL page:**
-Demo video `[SUBMIT: URL]` · Live repo `[SUBMIT: URL]` · Judges' guide `JUDGE.md` ·
+Demo video `[SUBMIT: URL]` · Live repo `[SUBMIT: make public on GitHub]` · Judges' guide `JUDGE.md` ·
 One-command verify `./verify.sh` · Try offline: `npm run dashboard` → `/judge` · `/traction`
 
 **Tracks:** T3 Build+Scale Agent Micro Grant (main track). `[SUBMIT: check the DoraHacks page for
@@ -271,8 +271,7 @@ Weights as captured from the grant brief on 2026-12-17 (`~/hermes-work/dorahacks
 - **Visibility (20%) — X/TG, tag @terminal3io.**
   In the repo today: the 2:48 demo video cut from real runs, `JUDGE.md`, the `/judge` console,
   `llms-full.txt` and this writeup. At submission: an X thread and a post in the T3 developer group
-  tagging @terminal3io with the video and repo link. `[SUBMIT: paste post URLs once sent — posts
-  need Raj's per-message OK and are not claimed before they exist.]`
+  tagging @terminal3io with the video and repo link. `[SUBMIT: paste post URLs once sent — posts need Raj's per-message OK and are not claimed before they exist.]`
 
 ## Verify it yourself
 
@@ -548,7 +547,7 @@ The full suite is offline: no network, no credits, no secrets.
 - **Public repo with setup README:** `[SUBMIT: make `gopanihitansh5-collab/kavach-vault` public and
   paste the link]` — README has the one-command verify and the live runbook.
 - **Demo video ≤ 3 min:** recorded, **2:48** (`demo/pause-kavach-vault-demo.mp4`) →
-  `[SUBMIT: upload URL]`.
+  `[SUBMIT: upload unlisted video URL; keep sha256 pin in proof/manifest.json]`.
 - **Built during the event:** first commit `cec1a85`, 2026-12-17 07:49 UTC — everything in this
   repo was written inside the grant window. Prior context: the `voicepay.authorize-payment`
   contract on the same testnet account (contract 517, 0.2.0) predates the entry and is only
