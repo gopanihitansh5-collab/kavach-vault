@@ -447,3 +447,20 @@ Append-only. One line per blocked step, with what is needed to unblock.
   posts). **Note for a fifteenth household:** the 10-unique-delegatee cap is full again — it needs
   a second owner identity (a verified-email T3N account / new tenant) or retiring another existing
   agent's grant rows.
+
+- 2026-12-21 11:41 UTC — **Build loop**: regenerated llms-full.txt (26 document sections via Python); Pause / Kavach Family Vault — verify
+node v26.12.1 · cargo 1.100.1 (3acc79c0c 2026-11-05) · linux x64
+
+✓ ts-tests             60 passed, 0 failed (44.9s)
+✓ typecheck            clean (2.2s)
+✓ rust-tests           25 passed, 0 failed (2.1s)
+✓ receipts-selftest    all assertions passed (canonical body, tamper, gap, genesis) (0.5s)
+✓ offline-demo         17 receipts, chain verified, forget deleted 9, DEMO: ALL OK (6.9s)
+✓ rust-ts-parity       40/40 steps byte-identical · fixture sha256 4842b8509560… (0.2s)
+✓ wasm-digest          233,156 B · sha256 bc45907ed900… matches recorded build (0s)
+✓ pinned-artifacts     39 pinned artifacts match sha256 (0.1s)
+
+VERIFY: ALL OK — 8 checks in 56.97s
+record: proof/verify_last.json · transcript: proof/verify_last.log → VERIFY: ALL OK (8 checks, 66.7s, 39 pinned artifacts). 14 households complete. Next: submission-day items (repo public, video upload,  placeholders, visibility posts need Raj's per-message OK).
+
+- 2026-12-21 11:41 UTC — Build loop: regenerated llms-full.txt (26 document sections via Python); ./verify.sh → VERIFY: ALL OK (8 checks, 66.7s, 39 pinned artifacts). 14 households complete. Next: submission-day items (repo public, video upload, [SUBMIT: …] placeholders, visibility posts need Raj's per-message OK).
