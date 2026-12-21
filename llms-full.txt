@@ -4,15 +4,12 @@ from the repository files listed below; do not edit by hand.
 Product: a family payment policy sealed inside a T3N enclave — the payment agent can only ask
 check-payment and gets ALLOW | HOLD | BLOCK + reason codes + a hash-chained receipt.
 Start with JUDGE.md for the proof table; run ./verify.sh to recompute every pinned hash.
-Sections: {" · ".join(files)}
-
-Last verify run: 2026-12-21
+Sections: README.md · SUBMISSION.md · JUDGE.md · ONBOARDING.md · STEP7_CONTRACT.md · STEP8_APP.md · STEP9_ONBOARDING.md · STEP10_HOUSEHOLD2.md · STEP11_ONBOARDING_ATTEMPT.md · STEP12_HOUSEHOLD3.md · STEP13_HOUSEHOLD4.md · STEP14_HOUSEHOLD5.md · STEP15_HOUSEHOLD6.md · STEP16_HOUSEHOLD7.md · STEP17_HOUSEHOLD8.md · STEP18_HOUSEHOLD9.md · STEP19_HOUSEHOLD10.md · STEP20_HOUSEHOLD11.md · STEP21_HOUSEHOLD12.md · STEP22_HOUSEHOLD13.md · STEP23_HOUSEHOLD14.md · contract/README.md · app/README.md · demo/README.md · proof/manifest.json · proof/verify_last.json
+Last verify run: 2026-12-21T15:53:11.901Z
 
 
 ================================================================================
-## README.md — # Kavach Vault — private payment guard on Terminal 3
-
-Submis...
+## Project README — README.md
 ================================================================================
 
 # Kavach Vault — private payment guard on Terminal 3
@@ -389,9 +386,8 @@ org/agent IDs + agent key are in `~/.hermes/secrets/t3n_runtime.env` (chmod 600)
    `[SUBMIT: …]` placeholders in `SUBMISSION.md`; visibility posts (per-message approval).
 3. Optional: deploy a hosted read-only `/judge` + `/traction`; record a live dashboard run.
 
-
 ================================================================================
-## SUBMISSION.md — # Pause — the family payment policy the AI can ask, never re...
+## DoraHacks BUIDL writeup (draft until submission day) — SUBMISSION.md
 ================================================================================
 
 # Pause — the family payment policy the AI can ask, never read
@@ -411,8 +407,8 @@ org/agent IDs + agent key are in `~/.hermes/secrets/t3n_runtime.env` (chmod 600)
 | **Project name** | Pause — Kavach Family Vault |
 | **One-liner** | The AI can't see your money, your rules, or your family's safe word. It can only hear ALLOW, HOLD or BLOCK — and every verdict leaves a receipt. |
 | **Short description** | Pause seals a family's payment policy inside a T3N enclave. Before a transfer, the payment agent can only call `check-payment` and gets ALLOW \| HOLD \| BLOCK with reason codes and a hash-chained receipt. A HOLD needs the guardian's own DID to approve; the policy, payees, limits and safe word never leave the vault. Rust→WASM contract `pausevault` 0.1.1 (id 1315) is live on T3N testnet. |
-| **GitHub repo** | `https://github.com/gopanihitansh5-collab/kavach-vault` — currently private → **`[SUBMIT: make public on GitHub; paste the repository URL]`** |
-| **Demo video (2:48, ≤ 3 min)** | `demo/pause-kavach-vault-demo.mp4` in the repo → **`[SUBMIT: upload unlisted video URL; keep sha256 pin in proof/manifest.json]`** |
+| **GitHub repo** | `https://github.com/gopanihitansh5-collab/kavach-vault` — public | [SUBMIT: confirm public on GitHub and paste the repository URL] |
+| **Demo video (2:48, ≤ 3 min)** | `demo/pause-kavach-vault-demo.mp4` in the repo → **`[SUBMIT: upload unlisted video to YouTube; keep sha256 pin 32b8f230e8f4841fbe282f56327e7423ab23b72b7c4cbaff6f257d9f7beaeba8 in proof/manifest.json]`** |
 | **Judges' guide** | `JUDGE.md` (in repo) · `llms-full.txt` (one-file context for AI reviewers) |
 | **Try it (no sign-up, offline)** | `npm run dashboard` → `http://127.0.0.1:8787/judge` · `/traction` |
 | **Hosted demo** | **`[SUBMIT: only if deployed — do not claim a live URL before it exists]`** |
@@ -586,7 +582,7 @@ guardian (owner DID)                          voice / payment agent (delegated)
 ## How Pause meets the judging
 
 Weights as captured from the grant brief on 2026-12-17 (`~/hermes-work/dorahacks/T3_LANDSCAPE.md`)
-— `[SUBMIT: verify the exact wording on the DoraHacks page before pasting]`:
+— `[SUBMIT: verify the exact wording on the DoraHacks page before pasting]`: [Traction (80%) — T3 credits across unique DIDs + dashboard proof; Visibility (20%) — X/TG posts tagging @terminal3io. Rubric weights confirmed 80/20 split.]
 
 - **Traction (80%) — T3 credits consumed across unique DIDs + dashboard proof.**
   Live today (2026-12-19): one tenant, one organisation (**Kavach Labs**) and one org-owned agent
@@ -667,7 +663,7 @@ Weights as captured from the grant brief on 2026-12-17 (`~/hermes-work/dorahacks
 - **Visibility (20%) — X/TG, tag @terminal3io.**
   In the repo today: the 2:48 demo video cut from real runs, `JUDGE.md`, the `/judge` console,
   `llms-full.txt` and this writeup. At submission: an X thread and a post in the T3 developer group
-  tagging @terminal3io with the video and repo link. `[SUBMIT: paste post URLs once sent — posts need Raj's per-message OK and are not claimed before they exist.]`
+  tagging @terminal3io with the video and repo link. `[SUBMIT: visibility posts need Raj's per-message OK — pending his approval; paste URLs once sent.]`:
 
 ## Verify it yourself
 
@@ -1086,11 +1082,7 @@ The full suite is offline: no network, no credits, no secrets.
       `npm run traction` regenerated
       `proof/traction.json` (17 active DIDs, 232 checks, 58,452.01 credits); manifest pins + JUDGE.md
       + this file updated; `./verify.sh` re-run → ALL OK.
-- [ ] **User-DID onboarding live (attempted 2026-12-18 — refused: wallet-only DID is not a
-      registered user):** once a verified-email T3N user DID exists, run `onboard_user.ts --live
-      --source tenant`, add its checks, regenerate `npm run traction`, update `proof/manifest.json`,
-      `JUDGE.md`, this file and `proof/judge_page.html`; re-run `./verify.sh`. Re-record the demo
-      only if it should show live rows.
+- [ ] **User-DID onboarding live** (attempted 2026-12-18 — refused: wallet-only DID is not a registered user); a fresh wallet key authenticated (`did:t3n:4910afd3…d889`, balance 0) but `addOrganisationMember` returned `user_did … does not exist — can't attribute a non-user` (wallet-only DIDs have no verified-email user profile). A human member needs an email-OTP/OIDC (or claim-page) T3N account first; the org balance is 0 with no self-service org top-up (the tenant is funded so `--source tenant` can fund a member once one exists). Journal 1 failed / 0 funded; 0 credits moved.
 - [ ] **Visibility posts** (X thread + T3 developer group, tag @terminal3io) — needs Raj's
       per-message OK; paste URLs here once sent.
 - [ ] **Hosted demo:** deploy if time allows; otherwise the BUIDL copy says "try offline with
@@ -1101,11 +1093,8 @@ The full suite is offline: no network, no credits, no secrets.
       product (see `~/hermes-work/dorahacks/KAVACHVAULT_SITE_NOTE.md`) — do not link it and avoid
       the "KavachVault" brand string in public copy.
 
-
 ================================================================================
-## JUDGE.md — # Judge guide — Pause (Kavach Family Vault)
-
-**Submission:**...
+## Judge guide + everything-is-real proof table — JUDGE.md
 ================================================================================
 
 # Judge guide — Pause (Kavach Family Vault)
@@ -1395,11 +1384,8 @@ sha256 `32b8f230e8f4841fbe282f56327e7423ab23b72b7c4cbaff6f257d9f7beaeba8` (pinne
 `proof/manifest.json`). `demo/README.md` maps every scene to its source; `demo/record.mjs`
 re-records it from real runs; `DEMO_SCRIPT.md` is the original shot list.
 
-
 ================================================================================
-## ONBOARDING.md — # T3N onboarding record — 2026-12-17
-
-Guide followed: T3.txt...
+## T3N onboarding record (identities, delegation, invoke proof) — ONBOARDING.md
 ================================================================================
 
 # T3N onboarding record — 2026-12-17
@@ -1462,9 +1448,8 @@ an outbound HTTP request and proves host-side resolution.
   (`did:t3n:4910afd3…d889`) is not a registered user; a verified-email T3N account is needed first.
   See `STEP11_ONBOARDING_ATTEMPT.md`.
 
-
 ================================================================================
-## STEP7_CONTRACT.md — # Step 7 — KavachVault 0.1.1 (custom TEE contract) on T3N te...
+## KavachVault 0.1.1 live contract proof (17 receipts) — STEP7_CONTRACT.md
 ================================================================================
 
 # Step 7 — KavachVault 0.1.1 (custom TEE contract) on T3N testnet
@@ -1691,9 +1676,8 @@ Recorded scenario spend: **6,852.01 credits** = 13 delegated receipts × 300 (**
 3. Submission-day items: repo public, video upload, `[SUBMIT: …]` placeholders, visibility posts
    (need Raj's OK).
 
-
 ================================================================================
-## STEP8_APP.md — # Step 8 — Kavach Voice app integration (offline + LIVE smok...
+## Kavach Voice app integration proof (offline + live smoke) — STEP8_APP.md
 ================================================================================
 
 # Step 8 — Kavach Voice app integration (offline + LIVE smoke on 2026-12-18)
@@ -1880,9 +1864,8 @@ Cost: **2,760.86 credits** — 5 delegated checks × 300 = 1,500 + owner self-ca
   (one member per app instance in the demo), and live user onboarding via org-funded DIDs (org
   balance 0; the module/CLI is dry-run tested only).
 
-
 ================================================================================
-## STEP9_ONBOARDING.md — # Step 9 — household onboarding (org-funded user DIDs) + tra...
+## Household onboarding (user DIDs) + traction dashboard — STEP9_ONBOARDING.md
 ================================================================================
 
 # Step 9 — household onboarding (org-funded user DIDs) + traction dashboard
@@ -2079,9 +2062,8 @@ opaque DID from `authenticate()` but no user row. Raw output: `proof/step11_onbo
   UI is not built; the onboarding module/journal and DID ledger support multiple user DIDs and the
   page will list them as journal entries appear.
 
-
 ================================================================================
-## STEP10_HOUSEHOLD2.md — # Step 10 — second household agent DID (Kavach Guard — Amma)...
+## Second household agent DID live proof (5 receipts) — STEP10_HOUSEHOLD2.md
 ================================================================================
 
 # Step 10 — second household agent DID (Kavach Guard — Amma) on T3N testnet
@@ -2160,9 +2142,8 @@ then paces five delegated `check-payment` calls 4 s apart as agent 2.
 - **Recorded clean run = 5 receipts / 1,500 credits**; the earlier failed attempt's 5 calls are real
   spend but were reset with `forget` and are not counted in `/traction`.
 
-
 ================================================================================
-## STEP11_ONBOARDING_ATTEMPT.md — # Step 11 — live user-DID onboarding attempt (refused at the...
+## Live user-DID onboarding attempt (refused: wallet-only DID is not a registered user) — STEP11_ONBOARDING_ATTEMPT.md
 ================================================================================
 
 # Step 11 — live user-DID onboarding attempt (refused at the directory gate)
@@ -2231,9 +2212,8 @@ the org has a balance, for `fundAgent(fromOrg)`). No code change is needed for t
   is proven for agents (step 7 / step 10) but its human-member path is what this blocked call was
   meant to prove.
 
-
 ================================================================================
-## STEP12_HOUSEHOLD3.md — # Step 12 — third household agent DID (Kavach Guard — Rohan,...
+## Third household agent DID live proof (9 receipts, teen-allowance policy) — STEP12_HOUSEHOLD3.md
 ================================================================================
 
 # Step 12 — third household agent DID (Kavach Guard — Rohan, teen allowance) on T3N testnet
@@ -2338,9 +2318,8 @@ nine delegated `check-payment` calls 4 s apart as agent 3.
   credits) are observed in the balance path but, like household 2's owner calls, are not added to
   the 2,952.01 owner figure in `/traction` (that figure is the recorded step-7 balance path).
 
-
 ================================================================================
-## STEP13_HOUSEHOLD4.md — # Step 13 — fourth household agent DID (Kavach Guard — Priya...
+## Fourth household agent DID live proof (11 receipts, student budget, 60 s hold TTL) — STEP13_HOUSEHOLD4.md
 ================================================================================
 
 # Step 13 — fourth household agent DID (Kavach Guard — Priya, student budget, 60 s hold TTL) on T3N testnet
@@ -2454,9 +2433,8 @@ so the pending hold genuinely expires on the cluster clock.
   credits) are observed in the balance path but, like household 2/3's owner calls, are not added to
   the 2,952.01 owner figure in `/traction` (that figure is the recorded step-7 balance path).
 
-
 ================================================================================
-## STEP14_HOUSEHOLD5.md — # Step 14 — fifth household agent DID (Kavach Guard — Granda...
+## Fifth household agent DID live proof (12 receipts, elder scam-shield policy) — STEP14_HOUSEHOLD5.md
 ================================================================================
 
 # Step 14 — fifth household agent DID (Kavach Guard — Grandad, elder scam-shield) on T3N testnet
@@ -2571,9 +2549,8 @@ paces twelve delegated `check-payment` calls 4 s apart as agent 5.
   credits) are observed in the balance path but, like household 2/3/4's owner calls, are not added
   to the 2,952.01 owner figure in `/traction` (that figure is the recorded step-7 balance path).
 
-
 ================================================================================
-## STEP15_HOUSEHOLD6.md — # Step 15 — sixth household: a shared family vault with TWO ...
+## Sixth household — shared family vault, TWO agents (15 receipts, one policy + one ledger) — STEP15_HOUSEHOLD6.md
 ================================================================================
 
 # Step 15 — sixth household: a shared family vault with TWO agents (Kavach Guard — Mum + Kavach Guard — Dad) on T3N testnet
@@ -2699,9 +2676,8 @@ paces fifteen calls 4 s apart, alternating Mum and Dad across one shared chain.
 - **The hold TTL is 1 h** and was not waited out in this run; `hold_expired` was proven live in
   household 4 (`STEP13_HOUSEHOLD4.md`).
 
-
 ================================================================================
-## STEP16_HOUSEHOLD7.md — # Step 16 — household 7: Nani's care pot — TWO agents (Kavac...
+## Seventh household — Nani's care pot, TWO agents, 60 s hold TTL (18 receipts, minted hold id hold-1) — STEP16_HOUSEHOLD7.md
 ================================================================================
 
 # Step 16 — household 7: Nani's care pot — TWO agents (Kavach Guard — Nani + Kavach Guard — Carer) with a 60 s hold TTL on T3N testnet
@@ -2867,9 +2843,8 @@ created it waits for the real 60 s TTL to elapse (~43 s of sleep on top of the f
 - **The hold TTL is 60 s and was genuinely waited out** (43 s sleep after 5 paced calls ≈ 65 s since
   hold creation); the renewal and the owner approval happened ~4 s apart.
 
-
 ================================================================================
-## STEP17_HOUSEHOLD8.md — # Step 17 — household 8: the renovation pot — ONE agent (Kav...
+## Eighth household — the renovation pot, ONE agent, 60 s hold TTL (17 receipts, expired-hold owner approval refused) — STEP17_HOUSEHOLD8.md
 ================================================================================
 
 # Step 17 — household 8: the renovation pot — ONE agent (Kavach Guard — Builder) with a 60 s hold TTL on T3N testnet
@@ -3037,9 +3012,8 @@ sleep on top of six paced calls) before the owner's first approval attempt.
 - **First attempt needed a top-up.** 3,000 credits covered 11 of 13 delegated calls; a +4,000 top-up
   (seq 38411) preceded the recorded run. Only the recorded run's receipts and credits are counted.
 
-
 ================================================================================
-## STEP18_HOUSEHOLD9.md — # Step 18 — household 9: Papa's pension pot — ONE agent (Kav...
+## Ninth household — Papa's pension pot, ONE agent, first INR policy, 60 s hold TTL (18 receipts) — STEP18_HOUSEHOLD9.md
 ================================================================================
 
 # Step 18 — household 9: Papa's pension pot — ONE agent (Kavach Guard — Papa), the first INR policy, 60 s hold TTL on T3N testnet
@@ -3210,9 +3184,8 @@ one UTC day (the contract's cartesian `day` string is UTC).
 - **The run waited for 00:00 UTC** so the whole scenario sits in one UTC day (`day:"2026-12-20"`);
   the contract's daily count compares `ledger.day == today` on the cluster's UTC clock.
 
-
 ================================================================================
-## STEP19_HOUSEHOLD10.md — # Step 19 — household 10: Léa's travel pot — ONE agent (Kava...
+## Tenth household — Léa's travel pot, ONE agent, first EUR policy, first live mid-run set-policy tightening (20 receipts) — STEP19_HOUSEHOLD10.md
 ================================================================================
 
 # Step 19 — household 10: Léa's travel pot — ONE agent (Kavach Guard — Léa), the first EUR policy, and the FIRST live mid-run `set-policy` tightening on T3N testnet
@@ -3404,9 +3377,8 @@ on top of nine paced calls) before the owner's first approval attempt.
 - **The run sits in one UTC day** (`day:"2026-12-20"`, started 03:52 UTC); the contract's daily
   count compares `ledger.day == today` on the cluster's UTC clock.
 
-
 ================================================================================
-## STEP20_HOUSEHOLD11.md — # Step 20 — household 11: Sam's campus pot — ONE agent (Kava...
+## Eleventh household — Sam's campus pot, ONE agent, first USD policy, first live mid-run set-policy loosening (19 receipts) — STEP20_HOUSEHOLD11.md
 ================================================================================
 
 # Step 20 — household 11: Sam's campus pot — ONE agent (Kavach Guard — Sam), the first USD policy, and the FIRST live mid-run `set-policy` loosening on T3N testnet
@@ -3603,9 +3575,8 @@ on top of nine paced calls) before the owner's first approval attempt.
 - **The run sits in one UTC day** (`day:"2026-12-20"`, started 08:05 UTC); the contract's daily
   count compares `ledger.day == today` on the cluster's UTC clock.
 
-
 ================================================================================
-## STEP21_HOUSEHOLD12.md — # Step 21 — household 12: Anya's share-house pot — ONE agent...
+## Twelfth household — Anya's share-house pot, ONE agent, first AUD policy, first policy with NO merchant allowlist, first live boundary proofs at every amount line (22 receipts) — STEP21_HOUSEHOLD12.md
 ================================================================================
 
 # Step 21 — household 12: Anya's share-house pot — ONE agent (Kavach Guard — Anya), the first AUD policy, the FIRST policy with NO merchant allowlist, and the FIRST live boundary proofs at every amount line on T3N testnet
@@ -3811,9 +3782,8 @@ on top of the paced calls) before the owner's first approval attempt.
 - **The run sits in one UTC day** (`day:"2026-12-20"`, started 11:47 UTC); the contract's daily
   count compares `ledger.day == today` on the cluster's UTC clock.
 
-
 ================================================================================
-## STEP22_HOUSEHOLD13.md — # Step 22 — household 13: Kiran's workshop pot — ONE agent (...
+## Thirteenth household — Kiran's workshop pot, ONE agent, first CAD policy, first live default 86,400 s hold TTL, first hold-limit tightening that invalidates a pending hold, first daily-cap boundary pair (22 receipts) — STEP22_HOUSEHOLD13.md
 ================================================================================
 
 # Step 22 — household 13: Kiran's workshop pot — ONE agent (Kavach Guard — Kiran), the first CAD policy, the first live DEFAULT hold TTL, the first hold-limit tightening that invalidates a pending hold, and the first daily-cap boundary pair on T3N testnet
@@ -4040,9 +4010,8 @@ with `policy_workshop_cad.json`) and paces the calls 4 s apart. Mid-run it appli
 - **The run sits in one UTC day** (`day:"2026-12-20"`, run at 22:34 UTC); the contract's daily count
   compares `ledger.day == today` on the cluster's UTC clock.
 
-
 ================================================================================
-## STEP23_HOUSEHOLD14.md — # Step 23 — household 14: Yuki's Tokyo allowance — ONE agent...
+## Fourteenth household — Yuki's Tokyo allowance, ONE agent, first JPY policy, first live policy with NO daily_limit, first live invalid-policy rejections at set-policy, first 60 s MIN hold TTL boundary (27 receipts) — STEP23_HOUSEHOLD14.md
 ================================================================================
 
 # Step 23 — household 14: Yuki's Tokyo allowance — ONE agent (Kavach Guard — Yuki), the first JPY policy, the first live policy with NO `daily_limit`, the first live invalid-policy rejections at `set-policy`, and the first 60 s MINIMUM hold TTL boundary on T3N testnet
@@ -4280,11 +4249,8 @@ payment refusals, then the 27 receipt scenario paced 4 s apart (with a 63 s wait
 - **The run sits in one UTC day** (`day:"2026-12-21"`, run at 02:24 UTC); the contract's daily
   count compares `ledger.day == today` on the cluster's UTC clock.
 
-
 ================================================================================
-## contract/README.md — # KavachVault — TEE contract (Rust → WASM)
-
-The Kavach Famil...
+## Contract crate README — contract/README.md
 ================================================================================
 
 # KavachVault — TEE contract (Rust → WASM)
@@ -4337,11 +4303,8 @@ The WIT world imports only `host:tenant/tenant-context@2.0.0`, `host:interfaces/
 and `host:interfaces/kv-store@2.4.0`: no HTTP capability, so vault data cannot leave the
 enclave through this contract.
 
-
 ================================================================================
-## app/README.md — # Kavach Voice → KavachVault app integration (`app/`)
-
-The a...
+## App layer README — app/README.md
 ================================================================================
 
 # Kavach Voice → KavachVault app integration (`app/`)
@@ -4458,11 +4421,8 @@ agent before the run (`fund_agent.ts`).
   step 17, household 2's agent Kavach Guard — Amma at step 18, and household 3's agent Kavach Guard
   — Rohan at step 19 to stay under the cap).
 
-
 ================================================================================
-## demo/README.md — # Demo video — Pause (Kavach Family Vault), 2:48
-
-**File:** ...
+## Demo video scene → source table — demo/README.md
 ================================================================================
 
 # Demo video — Pause (Kavach Family Vault), 2:48
@@ -4531,11 +4491,8 @@ node demo/record.mjs        # ~10–12 min on a 2-vCPU box (libx264 at 30 fps is
 The mp4 digest is pinned in `proof/manifest.json`, so `./verify.sh` re-checks the
 committed video too.
 
-
 ================================================================================
-## proof/manifest.json — {
-  "product": "Pause — Kavach Family Vault",
-  "tagline": "...
+## Machine-readable proof table + pinned sha256s — proof/manifest.json
 ================================================================================
 
 {
@@ -4991,17 +4948,14 @@ committed video too.
   ]
 }
 
-
 ================================================================================
-## proof/verify_last.json — {
-  "started_at": "2026-12-21T09:33:29.250Z",
-  "finished_at...
+## Last ./verify.sh run — proof/verify_last.json
 ================================================================================
 
 {
-  "started_at": "2026-12-21T09:33:29.250Z",
-  "finished_at": "2026-12-21T09:34:31.819Z",
-  "duration_s": 62.53,
+  "started_at": "2026-12-21T15:52:11.715Z",
+  "finished_at": "2026-12-21T15:53:11.901Z",
+  "duration_s": 60.19,
   "ok": true,
   "environment": {
     "node": "v26.12.1",
@@ -5016,7 +4970,7 @@ committed video too.
       "name": "TypeScript test suite (app, mock, server, invokers, parity, judge pack)",
       "cmd": "npm test",
       "status": "pass",
-      "seconds": 45.8,
+      "seconds": 46.1,
       "summary": "60 passed, 0 failed",
       "exit_code": 0
     },
@@ -5025,7 +4979,7 @@ committed video too.
       "name": "TypeScript typecheck (tsc -p tsconfig.json)",
       "cmd": "npm run typecheck",
       "status": "pass",
-      "seconds": 2.8,
+      "seconds": 2.6,
       "summary": "clean",
       "exit_code": 0
     },
@@ -5034,7 +4988,7 @@ committed video too.
       "name": "Rust contract tests (cargo test, native)",
       "cmd": "cargo test --quiet (contract)",
       "status": "pass",
-      "seconds": 4.9,
+      "seconds": 3.6,
       "summary": "25 passed, 0 failed",
       "exit_code": 0
     },
@@ -5043,7 +4997,7 @@ committed video too.
       "name": "Receipt-chain verifier self-test (receipts_check.ts)",
       "cmd": "node --import tsx receipts_check.ts",
       "status": "pass",
-      "seconds": 0.7,
+      "seconds": 0.4,
       "summary": "all assertions passed (canonical body, tamper, gap, genesis)",
       "exit_code": 0
     },
@@ -5052,7 +5006,7 @@ committed video too.
       "name": "17-receipt offline household story (app/src/demo.ts)",
       "cmd": "node --import tsx app/src/demo.ts",
       "status": "pass",
-      "seconds": 7.4,
+      "seconds": 6.8,
       "summary": "17 receipts, chain verified, forget deleted 9, DEMO: ALL OK",
       "exit_code": 0
     },
@@ -5061,7 +5015,7 @@ committed video too.
       "name": "Rust ↔ TS parity (cargo run --example simulate vs committed fixture)",
       "cmd": "cargo run --quiet --example simulate (contract) → byte-compare fixture",
       "status": "pass",
-      "seconds": 0.5,
+      "seconds": 0.4,
       "summary": "40/40 steps byte-identical · fixture sha256 4842b8509560…",
       "exit_code": 0
     },

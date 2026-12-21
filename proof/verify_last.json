@@ -1,7 +1,7 @@
 {
-  "started_at": "2026-12-21T09:33:29.250Z",
-  "finished_at": "2026-12-21T09:34:31.819Z",
-  "duration_s": 62.53,
+  "started_at": "2026-12-21T15:52:11.715Z",
+  "finished_at": "2026-12-21T15:53:11.901Z",
+  "duration_s": 60.19,
   "ok": true,
   "environment": {
     "node": "v26.12.1",
@@ -16,7 +16,7 @@
       "name": "TypeScript test suite (app, mock, server, invokers, parity, judge pack)",
       "cmd": "npm test",
       "status": "pass",
-      "seconds": 45.8,
+      "seconds": 46.1,
       "summary": "60 passed, 0 failed",
       "exit_code": 0
     },
@@ -25,7 +25,7 @@
       "name": "TypeScript typecheck (tsc -p tsconfig.json)",
       "cmd": "npm run typecheck",
       "status": "pass",
-      "seconds": 2.8,
+      "seconds": 2.6,
       "summary": "clean",
       "exit_code": 0
     },
@@ -34,7 +34,7 @@
       "name": "Rust contract tests (cargo test, native)",
       "cmd": "cargo test --quiet (contract)",
       "status": "pass",
-      "seconds": 4.9,
+      "seconds": 3.6,
       "summary": "25 passed, 0 failed",
       "exit_code": 0
     },
@@ -43,7 +43,7 @@
       "name": "Receipt-chain verifier self-test (receipts_check.ts)",
       "cmd": "node --import tsx receipts_check.ts",
       "status": "pass",
-      "seconds": 0.7,
+      "seconds": 0.4,
       "summary": "all assertions passed (canonical body, tamper, gap, genesis)",
       "exit_code": 0
     },
@@ -52,7 +52,7 @@
       "name": "17-receipt offline household story (app/src/demo.ts)",
       "cmd": "node --import tsx app/src/demo.ts",
       "status": "pass",
-      "seconds": 7.4,
+      "seconds": 6.8,
       "summary": "17 receipts, chain verified, forget deleted 9, DEMO: ALL OK",
       "exit_code": 0
     },
@@ -61,7 +61,7 @@
       "name": "Rust ↔ TS parity (cargo run --example simulate vs committed fixture)",
       "cmd": "cargo run --quiet --example simulate (contract) → byte-compare fixture",
       "status": "pass",
-      "seconds": 0.5,
+      "seconds": 0.4,
       "summary": "40/40 steps byte-identical · fixture sha256 4842b8509560…",
       "exit_code": 0
     },

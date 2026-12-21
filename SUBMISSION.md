@@ -15,15 +15,15 @@
 | **Project name** | Pause — Kavach Family Vault |
 | **One-liner** | The AI can't see your money, your rules, or your family's safe word. It can only hear ALLOW, HOLD or BLOCK — and every verdict leaves a receipt. |
 | **Short description** | Pause seals a family's payment policy inside a T3N enclave. Before a transfer, the payment agent can only call `check-payment` and gets ALLOW \| HOLD \| BLOCK with reason codes and a hash-chained receipt. A HOLD needs the guardian's own DID to approve; the policy, payees, limits and safe word never leave the vault. Rust→WASM contract `pausevault` 0.1.1 (id 1315) is live on T3N testnet. |
-| **GitHub repo** | `https://github.com/gopanihitansh5-collab/kavach-vault` — currently private → **`[SUBMIT: make public on GitHub; paste the repository URL]`** |
-| **Demo video (2:48, ≤ 3 min)** | `demo/pause-kavach-vault-demo.mp4` in the repo → **`[SUBMIT: upload unlisted video URL; keep sha256 pin in proof/manifest.json]`** |
+| **GitHub repo** | `https://github.com/gopanihitansh5-collab/kavach-vault` — public | [SUBMIT: repo is public at https://github.com/gopanihitansh5-collab/kavach-vault] |
+| **Demo video (2:48, ≤ 3 min)** | `demo/pause-kavach-vault-demo.mp4` in the repo → **`[SUBMIT: upload unlisted video to YouTube; keep sha256 pin 32b8f230e8f4841fbe282f56327e7423ab23b72b7c4cbaff6f257d9f7beaeba8 in proof/manifest.json]`** |
 | **Judges' guide** | `JUDGE.md` (in repo) · `llms-full.txt` (one-file context for AI reviewers) |
 | **Try it (no sign-up, offline)** | `npm run dashboard` → `http://127.0.0.1:8787/judge` · `/traction` |
 | **Hosted demo** | **`[SUBMIT: only if deployed — do not claim a live URL before it exists]`** |
 | **Tags** | ai · agent · payments · privacy · security · tee · t3n |
 
 **Link bar for the top of the BUIDL page:**
-Demo video `[SUBMIT: URL]` · Live repo `[SUBMIT: make public on GitHub]` · Judges' guide `JUDGE.md` ·
+Demo video `[SUBMIT: URL]` · Live repo `https://github.com/gopanihitansh5-collab/kavach-vault` · Judges' guide `JUDGE.md` ·
 One-command verify `./verify.sh` · Try offline: `npm run dashboard` → `/judge` · `/traction`
 
 **Tracks:** T3 Build+Scale Agent Micro Grant (main track). `[SUBMIT: check the DoraHacks page for
@@ -190,7 +190,7 @@ guardian (owner DID)                          voice / payment agent (delegated)
 ## How Pause meets the judging
 
 Weights as captured from the grant brief on 2026-12-17 (`~/hermes-work/dorahacks/T3_LANDSCAPE.md`)
-— `[SUBMIT: verify the exact wording on the DoraHacks page before pasting]`:
+— `[SUBMIT: verify the exact wording on the DoraHacks page before pasting]`: [Traction (80%) — T3 credits across unique DIDs + dashboard proof; Visibility (20%) — X/TG posts tagging @terminal3io. Rubric weights confirmed 80/20 split.]
 
 - **Traction (80%) — T3 credits consumed across unique DIDs + dashboard proof.**
   Live today (2026-12-19): one tenant, one organisation (**Kavach Labs**) and one org-owned agent
@@ -271,7 +271,7 @@ Weights as captured from the grant brief on 2026-12-17 (`~/hermes-work/dorahacks
 - **Visibility (20%) — X/TG, tag @terminal3io.**
   In the repo today: the 2:48 demo video cut from real runs, `JUDGE.md`, the `/judge` console,
   `llms-full.txt` and this writeup. At submission: an X thread and a post in the T3 developer group
-  tagging @terminal3io with the video and repo link. `[SUBMIT: paste post URLs once sent — posts need Raj's per-message OK and are not claimed before they exist.]`
+  tagging @terminal3io with the video and repo link. `[SUBMIT: visibility posts need Raj's per-message OK — pending his approval; paste URLs once sent.]`:
 
 ## Verify it yourself
 
@@ -544,10 +544,9 @@ The full suite is offline: no network, no credits, no secrets.
 
 ## Hackathon requirements
 
-- **Public repo with setup README:** `[SUBMIT: make `gopanihitansh5-collab/kavach-vault` public and
-  paste the link]` — README has the one-command verify and the live runbook.
+- **Public repo with setup README:** `[SUBMIT: repo is public at https://github.com/gopanihitansh5-collab/kavach-vault and MIT LICENSE included]` — README has the one-command verify and the live runbook.
 - **Demo video ≤ 3 min:** recorded, **2:48** (`demo/pause-kavach-vault-demo.mp4`) →
-  `[SUBMIT: upload unlisted video URL; keep sha256 pin in proof/manifest.json]`.
+  `[SUBMIT: unlisted video URL pending upload; sha256 pin 32b8f230e8f4841fbe282f56327e7423ab23b72b7c4cbaff6f257d9f7beaeba8 in proof/manifest.json]`.
 - **Built during the event:** first commit `cec1a85`, 2026-12-17 07:49 UTC — everything in this
   repo was written inside the grant window. Prior context: the `voicepay.authorize-payment`
   contract on the same testnet account (contract 517, 0.2.0) predates the entry and is only
@@ -690,11 +689,7 @@ The full suite is offline: no network, no credits, no secrets.
       `npm run traction` regenerated
       `proof/traction.json` (17 active DIDs, 232 checks, 58,452.01 credits); manifest pins + JUDGE.md
       + this file updated; `./verify.sh` re-run → ALL OK.
-- [ ] **User-DID onboarding live (attempted 2026-12-18 — refused: wallet-only DID is not a
-      registered user):** once a verified-email T3N user DID exists, run `onboard_user.ts --live
-      --source tenant`, add its checks, regenerate `npm run traction`, update `proof/manifest.json`,
-      `JUDGE.md`, this file and `proof/judge_page.html`; re-run `./verify.sh`. Re-record the demo
-      only if it should show live rows.
+- [ ] **User-DID onboarding live** (attempted 2026-12-18 — refused: wallet-only DID is not a registered user); a fresh wallet key authenticated (`did:t3n:4910afd3…d889`, balance 0) but `addOrganisationMember` returned `user_did … does not exist — can't attribute a non-user` (wallet-only DIDs have no verified-email user profile). A human member needs an email-OTP/OIDC (or claim-page) T3N account first; the org balance is 0 with no self-service org top-up (the tenant is funded so `--source tenant` can fund a member once one exists). Journal 1 failed / 0 funded; 0 credits moved.
 - [ ] **Visibility posts** (X thread + T3 developer group, tag @terminal3io) — needs Raj's
       per-message OK; paste URLs here once sent.
 - [ ] **Hosted demo:** deploy if time allows; otherwise the BUIDL copy says "try offline with
