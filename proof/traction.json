@@ -14,6 +14,7 @@
     "household11": "proof/step20_household11_run.log",
     "household12": "proof/step21_household12_run.log",
     "household13": "proof/step22_household13_run.log",
+    "household14": "proof/step23_household14_run.log",
     "onboarding_attempt": "proof/step11_onboarding_run.log",
     "journal": "proof/onboarding_journal.json",
     "costs": "STEP7_CONTRACT.md § Credit costs observed"
@@ -103,27 +104,32 @@
       "did": "did:t3n:d8e09ab9026e2440bd0e48b45793ca8f808e007b",
       "label": "Kavach Guard — Kiran (household 13, CAD workshop pot)",
       "role": "Fifteenth household agent DID (org-owned) — the first CAD household, Kiran's C$400/month workshop pot (Canadian-cent amounts), with the FIRST live exercise of the contract's DEFAULT 86,400 s hold TTL (policy omits hold_ttl_secs), the FIRST live hold-limit tightening that invalidates an already-pending hold (owner approval blocked amount_above_hold_limit, hold survives, restored limit approves the same hold), the FIRST live explicit daily-cap boundary (5th charge ALLOW, next BLOCK daily_limit_reached), the FIRST live proof the daily cap also refuses an owner approval of a pending hold (hold not consumed), and the FIRST live proof the guardian's own payment obeys the same policy (owner auto-band ALLOW, owner above ceiling BLOCK); delegated check-payment only; onboarded by retiring all grant rows of household 6's agent (Kavach Guard — Mum) at the 10-unique-delegatee platform cap"
+    },
+    "agent16": {
+      "did": "did:t3n:a1928a7ca392c1aff5f887048ff1acef15db4180",
+      "label": "Kavach Guard — Yuki (household 14, JPY Tokyo allowance)",
+      "role": "Sixteenth household agent DID (org-owned) — the first JPY household (seventh currency, whole yen), Yuki's ¥30,000/month Tokyo allowance with the FIRST live policy that has NO daily_limit key (eight same-day charges ALLOW — no daily cap), the FIRST live rejection of invalid policies at set-policy (six malformed policies refused, vault stays empty → BLOCK no_policy), the FIRST live 60 s MINIMUM hold_ttl_secs boundary (expiry + renewal at exactly 60 s), and the exact ¥30,000 monthly-cap boundary pair; delegated check-payment only; onboarded by retiring all grant rows of household 7's co-agent (Kavach Guard — Carer) at the 10-unique-delegatee platform cap"
     }
   },
   "receipts": {
-    "total": 205,
-    "agent": 166,
-    "owner": 39,
-    "allow": 62,
-    "hold": 53,
-    "block": 90
+    "total": 232,
+    "agent": 185,
+    "owner": 47,
+    "allow": 72,
+    "hold": 60,
+    "block": 100
   },
   "credits": {
-    "total_consumed": 52752.01,
-    "agent_delegated": 49800,
+    "total_consumed": 58452.01,
+    "agent_delegated": 55500,
     "owner_self_calls": 2952.01,
     "per_delegated_check": 300,
     "owner_call_measured": 90.13,
-    "derivation": "49800 delegated (166 × 300: 13 household 1 + 5 household 2 + 9 household 3 + 11 household 4 + 12 household 5 + 14 household 6 (two agents, one shared vault: 8 Mum + 6 Dad) + 16 household 7 (two agents, one care pot: 9 Nani + 7 Carer) + 13 household 8 (one agent, renovation pot: 13 Builder) + 14 household 9 (one agent, INR pension pot: 14 Papa) + 15 household 10 (one agent, EUR travel pot: 15 Léa) + 16 household 11 (one agent, USD campus pot: 16 Sam) + 14 household 12 (one agent, AUD share-house pot: 14 Anya) + 14 household 13 (one agent, CAD workshop pot: 14 Kiran)) + 2952.01 owner self-calls observed (tenant balance path 9,992,699.49 → 9,989,747.48 in the 2026-12-18 run) = 52752.01 credits consumed in the recorded 0.1.1 live scenarios"
+    "derivation": "55500 delegated (185 × 300: 13 household 1 + 5 household 2 + 9 household 3 + 11 household 4 + 12 household 5 + 14 household 6 (two agents, one shared vault: 8 Mum + 6 Dad) + 16 household 7 (two agents, one care pot: 9 Nani + 7 Carer) + 13 household 8 (one agent, renovation pot: 13 Builder) + 14 household 9 (one agent, INR pension pot: 14 Papa) + 15 household 10 (one agent, EUR travel pot: 15 Léa) + 16 household 11 (one agent, USD campus pot: 16 Sam) + 14 household 12 (one agent, AUD share-house pot: 14 Anya) + 14 household 13 (one agent, CAD workshop pot: 14 Kiran) + 19 household 14 (one agent, JPY Tokyo allowance: 19 Yuki)) + 2952.01 owner self-calls observed (tenant balance path 9,992,699.49 → 9,989,747.48 in the 2026-12-18 run) = 58452.01 credits consumed in the recorded 0.1.1 live scenarios"
   },
   "unique_dids": {
-    "provisioned": 17,
-    "active": 16,
+    "provisioned": 18,
+    "active": 17,
     "user_onboarded": 0,
     "user_funded_credits": 0
   },
@@ -134,14 +140,14 @@
       "kind": "owner",
       "label": "Kavach household — tenant / guardian owner",
       "role": "Household owner (self-calls: set-policy, approvals, status, forget)",
-      "checks": 39,
-      "allow": 28,
-      "hold": 6,
-      "block": 5,
+      "checks": 47,
+      "allow": 33,
+      "hold": 7,
+      "block": 7,
       "credits": 2952.01,
       "credits_note": "owner self-calls in the recorded 2026-12-18 run (set-policy ×3, approvals ×4, status ×4, forget ×2); tenant balance 9,992,699.49 → 9,989,747.48",
       "status": "live",
-      "note": "receipts seq 7, 11, 13, 16 (household 1) + seq 5 (household 6 shared-vault approval) + seq 4, 14 (household 7 care-pot approvals) + seq 9, 10, 13, 15 (household 8 renovation-pot approvals incl. one refused after hold TTL) + seq 10, 11, 14, 16 (household 9 pension-pot approvals incl. one refused after hold TTL) + seq 10, 11, 14, 16, 18 (household 10 travel-pot approvals incl. one refused after hold TTL) + seq 10, 11, 14 (household 11 campus-pot approvals incl. one refused after hold TTL) + seq 4, 11, 12, 13, 15, 16, 18, 20 (household 12 share-house-pot approvals incl. one refused after hold TTL and the first owner pre-approve of an unknown payment: HOLD created, not executed) + seq 4, 6, 8, 16, 17, 19, 20, 22 (household 13 workshop-pot approvals incl. one blocked by a tightened hold limit and one blocked by the full daily cap, plus the owner's own auto-band ALLOW and above-ceiling BLOCK) — owner approvals (28 ALLOW, 6 HOLD, 5 BLOCK)"
+      "note": "receipts seq 7, 11, 13, 16 (household 1) + seq 5 (household 6 shared-vault approval) + seq 4, 14 (household 7 care-pot approvals) + seq 9, 10, 13, 15 (household 8 renovation-pot approvals incl. one refused after hold TTL) + seq 10, 11, 14, 16 (household 9 pension-pot approvals incl. one refused after hold TTL) + seq 10, 11, 14, 16, 18 (household 10 travel-pot approvals incl. one refused after hold TTL) + seq 10, 11, 14 (household 11 campus-pot approvals incl. one refused after hold TTL) + seq 4, 11, 12, 13, 15, 16, 18, 20 (household 12 share-house-pot approvals incl. one refused after hold TTL and the first owner pre-approve of an unknown payment: HOLD created, not executed) + seq 4, 6, 8, 16, 17, 19, 20, 22 (household 13 workshop-pot approvals incl. one blocked by a tightened hold limit and one blocked by the full daily cap, plus the owner's own auto-band ALLOW and above-ceiling BLOCK) + seq 4, 5, 13, 14, 19, 22, 25, 27 (household 14 Tokyo-allowance approvals incl. the 60 s expired-hold renewal, a hold_mismatch, the guardian's own o-1 auto-band ALLOW as the 8th same-day charge, and the owner's above-ceiling o-2 BLOCK) — owner approvals (33 ALLOW, 7 HOLD, 7 BLOCK)"
     },
     {
       "did": "did:t3n:77b06d5c9042d79671334a8d16bd1876b443b566",
@@ -367,6 +373,21 @@
       "credits_note": "14 delegated check-payment calls × 300 credits; household 13 agent created + funded 5,000 (first CAD household, first live default 86,400 s hold TTL; onboarded by retiring all grant rows of household 6's Mum agent at the 10-unique-delegatee cap)",
       "status": "live",
       "note": "receipts seq 1, 2, 3, 5, 7, 9, 10, 11, 12, 13, 14, 15, 18, 21 — CAD workshop pot: first CAD policy and FIRST live exercise of the contract's DEFAULT hold TTL (policy omits hold_ttl_secs: hold.expires_at − receipt.at = 86,400 s), FIRST live mid-run set-policy HOLD-LIMIT tightening that invalidates an already-pending hold (owner approval refused amount_above_hold_limit; after restoring the limit the SAME holding payment is approved), FIRST live explicit daily-cap boundary pair (5th charge ALLOW, next check BLOCK daily_limit_reached), FIRST live proof the daily cap also refuses an owner approval of a pending hold (hold not consumed), FIRST live proof the guardian's own payment obeys the same policy (owner auto-band ALLOW, owner above ceiling BLOCK), boundary pairs at the auto line (== C$30 ALLOW, +1 cent HOLD) and hold line (== C$150 HOLD, +1 cent BLOCK), delegated self-approve refused, hold_mismatch, currency_mismatch (GBP vs CAD), duplicate_payment, merchant_blocked, merchant_not_allowed, category_not_allowed"
+    },
+    {
+      "did": "did:t3n:a1928a7ca392c1aff5f887048ff1acef15db4180",
+      "short": "did:t3n:a1928a7c…4180",
+      "kind": "agent16",
+      "label": "Kavach Guard — Yuki (household 14, JPY Tokyo allowance)",
+      "role": "Sixteenth household agent DID (org-owned) — the first JPY household (seventh currency, whole yen), Yuki's ¥30,000/month Tokyo allowance with the FIRST live policy that has NO daily_limit key (eight same-day charges ALLOW — no daily cap), the FIRST live rejection of invalid policies at set-policy (six malformed policies refused, vault stays empty → BLOCK no_policy), the FIRST live 60 s MINIMUM hold_ttl_secs boundary (expiry + renewal at exactly 60 s), and the exact ¥30,000 monthly-cap boundary pair; delegated check-payment only; onboarded by retiring all grant rows of household 7's co-agent (Kavach Guard — Carer) at the 10-unique-delegatee platform cap",
+      "checks": 19,
+      "allow": 5,
+      "hold": 6,
+      "block": 8,
+      "credits": 5700,
+      "credits_note": "19 delegated check-payment calls × 300 credits; household 14 agent created + funded 7,000 (first JPY household, first live policy with NO daily_limit, first live invalid-policy rejections at set-policy, first 60 s MIN hold TTL boundary; onboarded by retiring all grant rows of household 7's co-agent Carer at the 10-unique-delegatee cap)",
+      "status": "live",
+      "note": "receipts seq 1, 2, 3, 6, 7, 8, 9, 10, 11, 12, 15, 16, 17, 18, 20, 21, 23, 24, 26 — JPY Tokyo allowance: first JPY policy (whole yen, seventh currency) and FIRST live policy with NO daily_limit key (a HOLD does not consume a daily slot; eight same-day charges ALLOW — 6th/7th passed where every earlier policy would have blocked), FIRST live rejection of six invalid policies at set-policy (field-naming contract errors; agent check then BLOCK no_policy — nothing stored), FIRST live 60 s MIN hold TTL boundary (hold.expires_at − receipt.at = 60 s; hold_expired renewal also 60 s), exact ¥30,000 monthly-cap boundary pair (spent == ¥30,000 ALLOW, +1 yen BLOCK monthly_limit_exceeded), auto line (== ¥1,000 ALLOW, +1 yen HOLD) and hold line (== ¥10,000 HOLD, +1 yen BLOCK), minted hold-1, delegated self-approve refused, hold_mismatch, currency_mismatch (GBP vs JPY), duplicate_payment, merchant_blocked, merchant_not_allowed, category_not_allowed, amount_above_hold_limit"
     },
     {
       "did": "did:t3n:ae0f49e27d2c05bbf02c7685d160db02087eadc5",

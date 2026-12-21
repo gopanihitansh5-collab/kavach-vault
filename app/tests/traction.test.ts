@@ -17,6 +17,7 @@ import {
   parseHousehold11Log,
   parseHousehold12Log,
   parseHousehold13Log,
+  parseHousehold14Log,
   parseStep7Log,
   RECORDED_CREDITS,
   RECORDED_IDENTITIES,
@@ -571,8 +572,96 @@ test("traction: parse household 13 log reads 22 receipts (14 Kiran + 8 owner) on
   assert.deepEqual(bySeq.get(22)?.reasons, ["amount_above_hold_limit"]);
 });
 
+test("traction: parse household 14 log reads 27 receipts (19 Yuki + 8 owner) on the JPY Tokyo allowance — the first policy with NO daily_limit (8 same-day charges ALLOW), six refused invalid policies, the 60 s MIN hold TTL boundary and the exact ¥30,000 monthly-cap boundary", () => {
+  const text = fs.readFileSync(path.join(repoRoot, TRACTION_SOURCE.household14), "utf8");
+  const all = parseStep7Log(text);
+  assert.equal(all.length, 27);
+  assert.deepEqual(all.map((r) => r.seq), Array.from({ length: 27 }, (_, i) => i + 1));
+
+  const h14 = parseHousehold14Log(text);
+  assert.deepEqual(h14.yuki.map((r) => r.seq), [1, 2, 3, 6, 7, 8, 9, 10, 11, 12, 15, 16, 17, 18, 20, 21, 23, 24, 26]);
+  assert.deepEqual(h14.owner.map((r) => r.seq), [4, 5, 13, 14, 19, 22, 25, 27]);
+  assert.equal(h14.yuki.length, 19);
+  assert.equal(h14.owner.length, 8);
+  // The six refused invalid-policy attempts, the no-policy probe and the two HTTP 400 invalid
+  // payments carry no receipt, so they are not counted in the 27 receipts.
+  assert.equal(all.some((r) => r.payment_id === "pre-1" || r.payment_id === "bad-1" || r.payment_id === "bad-2"), false);
+  assert.match(text, /no-policy probe: verdict=BLOCK reasons=\["no_policy"\] receipt=null/);
+  assert.match(text, /invalid policy \[auto_approve_cents above hold_limit_cents\] refused: .*invalid policy: auto_approve_cents must not exceed hold_limit_cents/);
+  assert.match(text, /invalid policy \[hold_ttl_secs 30 below the 60 s minimum\] refused: .*hold_ttl_secs must be between 60 and 604800/);
+  assert.match(text, /invalid policy \[unknown key daily_limits \(deny_unknown_fields\)\] refused: .*not a policy document/);
+  assert.match(text, /invalid policy \[daily_limit 0 \(below the 1\.\.1000 range\)\] refused: .*daily_limit must be between 1 and 1000/);
+  assert.match(text, /invalid policy \[duplicate category\] refused: .*allowed_categories must not repeat a category/);
+  assert.match(text, /invalid policy \[uppercase merchant slug\] refused: .*each merchant must be a lowercase slug/);
+  assert.match(text, /invalid payment \[amount_cents 0\] refused: status=400/);
+  assert.match(text, /invalid payment \[uppercase merchant slug\] refused: status=400/);
+
+  const v = (list: { verdict: string }[]) =>
+    list.reduce<Record<string, number>>((acc, r) => {
+      acc[r.verdict] = (acc[r.verdict] ?? 0) + 1;
+      return acc;
+    }, {});
+  assert.deepEqual(v(h14.yuki), { ALLOW: 5, HOLD: 6, BLOCK: 8 });
+  assert.deepEqual(v(h14.owner), { ALLOW: 5, HOLD: 1, BLOCK: 2 });
+  assert.deepEqual(v(all), { ALLOW: 10, HOLD: 7, BLOCK: 10 });
+
+  // First live 60 s MINIMUM hold TTL boundary: expiry and renewal are exactly 60 s.
+  assert.match(text, /min hold TTL check: hold\.expires_at \d+ − receipt\.at \d+ = 60 s \(expected 60\)/);
+  assert.match(text, /renewed hold TTL check: hold\.expires_at \d+ − receipt\.at \d+ = 60 s \(expected 60\)/);
+
+  const bySeq = new Map(all.map((r) => [r.seq, r]));
+  assert.equal(bySeq.get(1)?.verdict, "ALLOW");
+  assert.deepEqual(bySeq.get(1)?.reasons, ["auto_approve"]);
+  assert.equal(bySeq.get(2)?.verdict, "HOLD");
+  assert.deepEqual(bySeq.get(3)?.reasons, ["guardian_approval_required", "approval_requires_owner"]);
+  // The owner's approval after the 60 s TTL is refused with hold_expired (renewed), then approved.
+  assert.ok(h14.owner.some((r) => r.seq === 4), "seq 4 is an owner self-call (expired-hold renewal)");
+  assert.equal(bySeq.get(4)?.verdict, "HOLD");
+  assert.deepEqual(bySeq.get(4)?.reasons, ["guardian_approval_required", "hold_expired"]);
+  assert.ok(h14.owner.some((r) => r.seq === 5), "seq 5 is an owner self-call (fresh-window approval)");
+  assert.deepEqual(bySeq.get(5)?.reasons, ["guardian_approved"]);
+  assert.deepEqual(bySeq.get(6)?.reasons, ["duplicate_payment"]);
+  assert.deepEqual(bySeq.get(7)?.reasons, ["merchant_blocked"]);
+  assert.deepEqual(bySeq.get(8)?.reasons, ["category_not_allowed"]);
+  assert.deepEqual(bySeq.get(9)?.reasons, ["currency_mismatch"]);
+  assert.deepEqual(bySeq.get(10)?.reasons, ["merchant_not_allowed"]);
+  assert.deepEqual(bySeq.get(11)?.reasons, ["amount_above_hold_limit"]);
+  // Hold line: == ¥10,000 HOLD; a 9,999 approval is a hold_mismatch; the exact 10,000 approves.
+  assert.equal(bySeq.get(12)?.verdict, "HOLD");
+  assert.equal(bySeq.get(13)?.caller, "owner");
+  assert.deepEqual(bySeq.get(13)?.reasons, ["hold_mismatch"]);
+  assert.equal(bySeq.get(14)?.caller, "owner");
+  assert.deepEqual(bySeq.get(14)?.reasons, ["guardian_approved"]);
+  // NO daily_limit: the 4th–8th same-day charges all ALLOW (every earlier policy capped the day).
+  for (const seq of [15, 16, 17, 18, 19]) {
+    assert.equal(bySeq.get(seq)?.verdict, "ALLOW");
+    assert.deepEqual(bySeq.get(seq)?.reasons, ["auto_approve"]);
+  }
+  assert.ok(h14.owner.some((r) => r.seq === 19), "seq 19 is an owner self-call (owner o-1 …)");
+  // No payment_id -> the contract mints hold-1; the agent cannot self-approve; the owner approves.
+  assert.equal(bySeq.get(20)?.payment_id, "hold-1");
+  assert.equal(bySeq.get(20)?.verdict, "HOLD");
+  assert.equal(bySeq.get(21)?.payment_id, "hold-1");
+  assert.deepEqual(bySeq.get(21)?.reasons, ["guardian_approval_required", "approval_requires_owner"]);
+  assert.equal(bySeq.get(22)?.caller, "owner");
+  assert.deepEqual(bySeq.get(22)?.reasons, ["guardian_approved"]);
+  // Monthly-cap boundary: remaining 5,499 -> +1 yen BLOCK; == ¥5,499 HOLD then owner-approved;
+  // spent == ¥30,000 exactly; +1 yen BLOCK.
+  assert.deepEqual(bySeq.get(23)?.reasons, ["monthly_limit_exceeded"]);
+  assert.equal(bySeq.get(24)?.verdict, "HOLD");
+  assert.equal(bySeq.get(25)?.caller, "owner");
+  assert.deepEqual(bySeq.get(25)?.reasons, ["guardian_approved"]);
+  assert.deepEqual(bySeq.get(26)?.reasons, ["monthly_limit_exceeded"]);
+  assert.ok(h14.owner.some((r) => r.seq === 27), "seq 27 is an owner self-call (owner o-2 …)");
+  assert.equal(bySeq.get(27)?.verdict, "BLOCK");
+  assert.deepEqual(bySeq.get(27)?.reasons, ["amount_above_hold_limit"]);
+  // The JPY policy has NO daily_limit key; the status line returned by the contract confirms it.
+  assert.match(text, /status\.policy \(JSON — no daily_limit key\): \{[^}]*"hold_ttl_secs":60[^}]*\}/);
+  assert.equal(/"daily_limit"/.test(text.split("status.policy (JSON")[1]?.split("\n")[0] ?? ""), false);
+});
+
 test("traction: recorded credit figures add up and match STEP7_CONTRACT.md", () => {
-  assert.equal(166 * RECORDED_CREDITS.per_delegated_check, RECORDED_CREDITS.agent_delegated);
+  assert.equal(185 * RECORDED_CREDITS.per_delegated_check, RECORDED_CREDITS.agent_delegated);
   assert.equal(
     Math.round((RECORDED_CREDITS.agent_delegated + RECORDED_CREDITS.owner_self_calls) * 100) / 100,
     RECORDED_CREDITS.total_consumed,
@@ -622,9 +711,12 @@ test("traction: recorded credit figures add up and match STEP7_CONTRACT.md", () 
   const step22 = fs.readFileSync(path.join(repoRoot, "STEP22_HOUSEHOLD13.md"), "utf8");
   assert.match(step22, /52,752\.01/);
   assert.match(step22, /4,200/);
+  const step23 = fs.readFileSync(path.join(repoRoot, "STEP23_HOUSEHOLD14.md"), "utf8");
+  assert.match(step23, /58,452\.01/);
+  assert.match(step23, /5,700/);
 
   const onboarding = fs.readFileSync(path.join(repoRoot, "ONBOARDING.md"), "utf8");
-  const recordedDocs = [onboarding, step10, step12, step13, step14, step15, step16, step17, step18, step19, step20, step21, step22];
+  const recordedDocs = [onboarding, step10, step12, step13, step14, step15, step16, step17, step18, step19, step20, step21, step22, step23];
   for (const id of Object.values(RECORDED_IDENTITIES)) {
     assert.ok(recordedDocs.some((d) => d.includes(id.did)), `docs should record ${id.did}`);
   }
@@ -636,11 +728,11 @@ test("traction: model derives unique DIDs × checks × credits from the artifact
   const model = buildTractionModel(repoRoot, { now: T0 });
   assert.equal(model.generated_at, T0);
   assert.equal(model.product, "Pause — Kavach Family Vault");
-  assert.deepEqual(model.receipts, { total: 205, agent: 166, owner: 39, allow: 62, hold: 53, block: 90 });
-  assert.equal(model.credits.total_consumed, 52752.01);
-  assert.equal(model.credits.agent_delegated, 49800);
+  assert.deepEqual(model.receipts, { total: 232, agent: 185, owner: 47, allow: 72, hold: 60, block: 100 });
+  assert.equal(model.credits.total_consumed, 58452.01);
+  assert.equal(model.credits.agent_delegated, 55500);
   assert.equal(model.credits.owner_self_calls, 2952.01);
-  assert.match(model.credits.derivation, /166 × 300/);
+  assert.match(model.credits.derivation, /185 × 300/);
   assert.match(model.credits.derivation, /13 household 1 \+ 5 household 2 \+ 9 household 3 \+ 11 household 4 \+ 12 household 5 \+ 14 household 6/);
   assert.match(model.credits.derivation, /two agents, one shared vault: 8 Mum \+ 6 Dad/);
   assert.match(model.credits.derivation, /16 household 7 \(two agents, one care pot: 9 Nani \+ 7 Carer\)/);
@@ -650,10 +742,11 @@ test("traction: model derives unique DIDs × checks × credits from the artifact
   assert.match(model.credits.derivation, /16 household 11 \(one agent, USD campus pot: 16 Sam\)/);
   assert.match(model.credits.derivation, /14 household 12 \(one agent, AUD share-house pot: 14 Anya\)/);
   assert.match(model.credits.derivation, /14 household 13 \(one agent, CAD workshop pot: 14 Kiran\)/);
+  assert.match(model.credits.derivation, /19 household 14 \(one agent, JPY Tokyo allowance: 19 Yuki\)/);
   assert.match(model.credits.derivation, /9,992,699\.49 → 9,989,747\.48/);
 
-  assert.equal(model.unique_dids.active, 16);
-  assert.equal(model.unique_dids.provisioned, 17);
+  assert.equal(model.unique_dids.active, 17);
+  assert.equal(model.unique_dids.provisioned, 18);
   assert.equal(model.unique_dids.user_onboarded, 0);
   assert.equal(model.unique_dids.user_funded_credits, 0);
 
@@ -770,8 +863,8 @@ test("traction: model derives unique DIDs × checks × credits from the artifact
 
   const ownerRow = model.rows.find((r) => r.kind === "owner");
   assert.ok(ownerRow);
-  assert.equal(ownerRow.checks, 39);
-  assert.deepEqual([ownerRow.allow, ownerRow.hold, ownerRow.block], [28, 6, 5]);
+  assert.equal(ownerRow.checks, 47);
+  assert.deepEqual([ownerRow.allow, ownerRow.hold, ownerRow.block], [33, 7, 7]);
   assert.equal(ownerRow.credits, 2952.01);
   assert.match(ownerRow.note, /household 6 shared-vault approval/);
   assert.match(ownerRow.note, /household 7 care-pot approvals/);
@@ -781,6 +874,7 @@ test("traction: model derives unique DIDs × checks × credits from the artifact
   assert.match(ownerRow.note, /household 11 campus-pot approvals incl\. one refused after hold TTL/);
   assert.match(ownerRow.note, /household 12 share-house-pot approvals incl\. one refused after hold TTL and the first owner pre-approve of an unknown payment: HOLD created, not executed/);
   assert.match(ownerRow.note, /household 13 workshop-pot approvals incl\. one blocked by a tightened hold limit and one blocked by the full daily cap/);
+  assert.match(ownerRow.note, /household 14 Tokyo-allowance approvals incl\. the 60 s expired-hold renewal/);
 
   const agent11Row = model.rows.find((r) => r.kind === "agent11");
   assert.ok(agent11Row);
@@ -855,6 +949,23 @@ test("traction: model derives unique DIDs × checks × credits from the artifact
   assert.match(agent15Row.note, /guardian's own payment obeys the same policy/);
   assert.match(agent15Row.note, /currency_mismatch \(GBP vs CAD\)/);
 
+  const agent16Row = model.rows.find((r) => r.kind === "agent16");
+  assert.ok(agent16Row);
+  assert.equal(agent16Row.did, RECORDED_IDENTITIES.agent16.did);
+  assert.equal(agent16Row.checks, 19);
+  assert.deepEqual([agent16Row.allow, agent16Row.hold, agent16Row.block], [5, 6, 8]);
+  assert.equal(agent16Row.credits, 5700);
+  assert.equal(agent16Row.status, "live");
+  assert.match(agent16Row.role, /first JPY household/);
+  assert.match(agent16Row.role, /NO daily_limit/);
+  assert.match(agent16Row.role, /60 s MINIMUM hold_ttl_secs boundary/);
+  assert.match(agent16Row.note, /NO daily_limit key/);
+  assert.match(agent16Row.note, /eight same-day charges ALLOW/);
+  assert.match(agent16Row.note, /six invalid policies at set-policy/);
+  assert.match(agent16Row.note, /60 s MIN hold TTL boundary/);
+  assert.match(agent16Row.note, /exact ¥30,000 monthly-cap boundary pair/);
+  assert.match(agent16Row.note, /currency_mismatch \(GBP vs JPY\)/);
+
   const orgRow = model.rows.find((r) => r.kind === "org");
   assert.ok(orgRow);
   assert.equal(orgRow.checks, 0);
@@ -893,12 +1004,12 @@ test("traction: HTML renders the numbers, the onboarding flow and escapes user l
   const html = renderTractionHtml(model);
   assert.match(html, /DID ledger/);
   assert.match(html, /Household onboarding/);
-  assert.match(html, /52,752\.01/);
-  assert.match(html, /49,800/);
+  assert.match(html, /58,452\.01/);
+  assert.match(html, /55,500/);
   assert.match(html, /2,952\.01/);
-  assert.match(html, /ALLOW 62/);
-  assert.match(html, /HOLD 53/);
-  assert.match(html, /BLOCK 90/);
+  assert.match(html, /ALLOW 72/);
+  assert.match(html, /HOLD 60/);
+  assert.match(html, /BLOCK 100/);
   assert.match(html, /8 on Kavach Guard — Mum, 6 on Kavach Guard — Dad/);
   assert.match(html, /9 on Kavach Guard — Nani, 7 on Kavach Guard — Carer/);
   assert.match(html, /13 household-8 checks on agent 10, Kavach Guard — Builder/);
@@ -907,6 +1018,8 @@ test("traction: HTML renders the numbers, the onboarding flow and escapes user l
   assert.match(html, /16 household-11 checks on agent 13, Kavach Guard — Sam, the first USD household/);
   assert.match(html, /14 household-12 checks on agent 14, Kavach Guard — Anya, the first AUD household and the FIRST policy with NO merchant allowlist/);
   assert.match(html, /14 household-13 checks on agent 15, Kavach Guard — Kiran, the first CAD household/);
+  assert.match(html, /19 household-14 checks on agent 16, Kavach Guard — Yuki, the first JPY household/);
+  assert.match(html, /NO daily_limit key and hold_ttl_secs 60 = the minimum/);
   assert.match(html, /shared family vault/i);
   assert.match(html, /care pot/i);
   assert.match(html, /renovation pot/i);
@@ -914,6 +1027,7 @@ test("traction: HTML renders the numbers, the onboarding flow and escapes user l
   assert.match(html, /campus pot/i);
   assert.match(html, /share-house pot/i);
   assert.match(html, /workshop pot/i);
+  assert.match(html, /Tokyo allowance/i);
   assert.match(html, /onboarding journal: failed/);
   assert.match(html, /can't attribute a non-user/);
   assert.match(html, /1 failed/);
@@ -982,14 +1096,14 @@ test("traction: demo server serves /traction, /api/traction and links it from / 
     assert.match(htmlRes.headers.get("content-type") ?? "", /text\/html/);
     const html = await htmlRes.text();
     assert.match(html, /traction dashboard/);
-    assert.match(html, /52,752\.01/);
+    assert.match(html, /58,452\.01/);
 
     const jsonRes = await fetch(`${base}/api/traction`);
     assert.equal(jsonRes.status, 200);
     const model = (await jsonRes.json()) as any;
-    assert.equal(model.receipts.total, 205);
-    assert.equal(model.unique_dids.active, 16);
-    assert.equal(model.credits.total_consumed, 52752.01);
+    assert.equal(model.receipts.total, 232);
+    assert.equal(model.unique_dids.active, 17);
+    assert.equal(model.credits.total_consumed, 58452.01);
     assert.equal(model.generated_at, T0);
 
     const dash = await (await fetch(`${base}/`)).text();
@@ -1016,5 +1130,6 @@ test("traction: formatCredits keeps integers clean and decimals at two places", 
   assert.equal(formatCredits(44352.01), "44,352.01");
   assert.equal(formatCredits(48552.01), "48,552.01");
   assert.equal(formatCredits(52752.01), "52,752.01");
+  assert.equal(formatCredits(58452.01), "58,452.01");
   assert.equal(formatCredits(0), "0");
 });
