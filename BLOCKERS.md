@@ -464,3 +464,4 @@ VERIFY: ALL OK — 8 checks in 56.97s
 record: proof/verify_last.json · transcript: proof/verify_last.log → VERIFY: ALL OK (8 checks, 66.7s, 39 pinned artifacts). 14 households complete. Next: submission-day items (repo public, video upload,  placeholders, visibility posts need Raj's per-message OK).
 
 - 2026-12-21 11:41 UTC — Build loop: regenerated llms-full.txt (26 document sections via Python); ./verify.sh → VERIFY: ALL OK (8 checks, 66.7s, 39 pinned artifacts). 14 households complete. Next: submission-day items (repo public, video upload, [SUBMIT: …] placeholders, visibility posts need Raj's per-message OK).
+- 2026-12-21 09:31 UTC — Submission-day items are next: flip repo public, upload demo video, fill `[SUBMIT: …]` placeholders in SUBMISSION.md, verify DoraHacks rubric weights, user-DID onboarding, visibility posts tagging @terminal3io (need Raj's per-message OK).
