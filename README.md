@@ -1,7 +1,11 @@
-# Kavach Vault — private payment guard on Terminal 3
+# Pause — Kavach Family Vault
 
-Submission workspace for the **Terminal 3 Build+Scale Agent Micro Grant** (deadline 2026-12-24 21:29 IST).
-Private repo until submission; will be made public with the proof pack at entry time.
+A private payment guard on **Terminal 3**. Entry for the **Terminal 3 Build+Scale Agent Micro Grant**
+(deadline 2026-12-24 21:29 IST) — public repo, MIT `LICENSE`.
+
+- **Demo video (2:48):** [`demo/pause-kavach-vault-demo.mp4`](demo/pause-kavach-vault-demo.mp4)
+- **Judges:** start with [`JUDGE.md`](JUDGE.md) or the one-file [`llms-full.txt`](llms-full.txt)
+- **One-command verify:** `npm ci && ./verify.sh` → `VERIFY: ALL OK`
 
 ## Idea (short)
 A family-defined payment policy sealed inside a T3N enclave. The AI / voice agent can only ask
@@ -296,9 +300,11 @@ The family's rules, trusted payees, limits and panic phrase never leave the vaul
   Proof: `STEP8_APP.md`, `proof/step8_*`.
 - **Remaining (needs Raj / submission-day):** live user-DID onboarding (the one live attempt was
   refused: a wallet-only DID is not a registered user — needs a verified-email T3N user DID; the
-  tenant `--source tenant` path is funded), repo public, video upload, `[SUBMIT: …]` placeholders
-  and visibility posts — `BLOCKERS.md`, `SUBMISSION.md`. Cost data: delegated call = 300 credits,
-  owner self-call ≈ 90–300.
+  tenant `--source tenant` path is funded); the DoraHacks BUIDL submit; visibility posts (need
+  Raj's per-message OK); optional unlisted YouTube upload (no YouTube credentials on the build
+  host — the public repo hosts the demo video and the submission copy links it). Repo is public
+  (MIT), rubric wording verified 2026-12-22. See `BLOCKERS.md`, `SUBMISSION.md`. Cost data:
+  delegated call = 300 credits, owner self-call ≈ 90–300.
 
 ## Files
 | File | Purpose |
@@ -332,7 +338,7 @@ The family's rules, trusted payees, limits and panic phrase never leave the vaul
 | `app/tests/fixtures/` | 40-step Rust↔TS parity scenario + Rust-generated expected replies |
 | `contract/examples/simulate.rs` | Rust simulator reusing `logic.rs` to generate the parity fixture |
 | `JUDGE.md` | **Judge guide + "everything is real" proof table** (live / verified / pending) |
-| `SUBMISSION.md` | **DoraHacks BUIDL writeup draft** — form quick-copy + BUIDL page + submission-day checklist (`[SUBMIT: …]` = fill at submission) |
+| `SUBMISSION.md` | **DoraHacks BUIDL writeup** — form quick-copy + BUIDL page + submission-day checklist (repo public + rubric wording filled 2026-12-22; `[SUBMIT: …]` block = visibility posts pending Raj's per-message OK) |
 | `llms-full.txt`, `scripts/build_llms.mjs` | One-file context for AI-assisted judges; rebuild with `npm run llms` |
 | `proof/manifest.json` | Machine-readable proof table + pinned sha256 of proof artifacts |
 | `verify.sh`, `verify.ts` | One-command verification (`./verify.sh`) → `proof/verify_last.{json,log}` |
@@ -368,6 +374,8 @@ org/agent IDs + agent key are in `~/.hermes/secrets/t3n_runtime.env` (chmod 600)
    wallet-only attempt was refused as `not a user`; the tenant is funded so `--source tenant` works
    once a registered DID exists). Run its checks, `npm run traction`, update the
    `proof/traction.json` pin in `proof/manifest.json`, `./verify.sh`.
-2. Submission: make the repo public (MIT `LICENSE` is in place), upload the demo video, fill the
-   `[SUBMIT: …]` placeholders in `SUBMISSION.md`; visibility posts (per-message approval).
-3. Optional: deploy a hosted read-only `/judge` + `/traction`; record a live dashboard run.
+2. Submission (deadline 2026-12-24 21:29 IST): paste `SUBMISSION.md` into the DoraHacks BUIDL form
+   (repo public, rubric wording verified, demo-video link = the public repo mp4); visibility posts
+   need Raj's per-message OK.
+3. Optional: deploy a hosted read-only `/judge` + `/traction`; unlisted YouTube upload if Raj has
+   Google/YouTube credentials.

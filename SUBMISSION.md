@@ -4,7 +4,7 @@
 > drafted 2026-12-18 · deadline **2026-12-24 21:29 IST**.
 > Paste the sections below into the BUIDL form. Anything inside `[SUBMIT: …]` is a placeholder that
 > must be filled on submission day — nothing marked that way is claimed as done.
-> Proof source of truth: `JUDGE.md` + `proof/manifest.json` (26 claims: 18 live, 7 verified, 1 pending).
+> Proof source of truth: `JUDGE.md` + `proof/manifest.json` (27 claims: 19 live, 7 verified, 1 pending).
 
 ---
 
@@ -15,19 +15,23 @@
 | **Project name** | Pause — Kavach Family Vault |
 | **One-liner** | The AI can't see your money, your rules, or your family's safe word. It can only hear ALLOW, HOLD or BLOCK — and every verdict leaves a receipt. |
 | **Short description** | Pause seals a family's payment policy inside a T3N enclave. Before a transfer, the payment agent can only call `check-payment` and gets ALLOW \| HOLD \| BLOCK with reason codes and a hash-chained receipt. A HOLD needs the guardian's own DID to approve; the policy, payees, limits and safe word never leave the vault. Rust→WASM contract `pausevault` 0.1.1 (id 1315) is live on T3N testnet. |
-| **GitHub repo** | `https://github.com/gopanihitansh5-collab/kavach-vault` — public | [SUBMIT: repo is public at https://github.com/gopanihitansh5-collab/kavach-vault] |
-| **Demo video (2:48, ≤ 3 min)** | `demo/pause-kavach-vault-demo.mp4` in the repo → **`[SUBMIT: upload unlisted video to YouTube; keep sha256 pin 32b8f230e8f4841fbe282f56327e7423ab23b72b7c4cbaff6f257d9f7beaeba8 in proof/manifest.json]`** |
+| **GitHub repo** | `https://github.com/gopanihitansh5-collab/kavach-vault` — **public**, MIT (`private:false` verified via GitHub API 2026-12-22) |
+| **Demo video (2:48, ≤ 3 min)** | Watch in the repo: `https://github.com/gopanihitansh5-collab/kavach-vault/blob/main/demo/pause-kavach-vault-demo.mp4` (file `demo/pause-kavach-vault-demo.mp4`, sha256 `32b8f230e8f4841fbe282f56327e7423ab23b72b7c4cbaff6f257d9f7beaeba8` pinned in `proof/manifest.json`). Unlisted YouTube upload not done — no YouTube OAuth/API credentials on the build host. |
 | **Judges' guide** | `JUDGE.md` (in repo) · `llms-full.txt` (one-file context for AI reviewers) |
 | **Try it (no sign-up, offline)** | `npm run dashboard` → `http://127.0.0.1:8787/judge` · `/traction` |
-| **Hosted demo** | **`[SUBMIT: only if deployed — do not claim a live URL before it exists]`** |
+| **Hosted demo** | None claimed — try it offline with `npm run dashboard`; the repo is public. |
 | **Tags** | ai · agent · payments · privacy · security · tee · t3n |
 
 **Link bar for the top of the BUIDL page:**
-Demo video `[SUBMIT: URL]` · Live repo `https://github.com/gopanihitansh5-collab/kavach-vault` · Judges' guide `JUDGE.md` ·
+Demo video `https://github.com/gopanihitansh5-collab/kavach-vault/blob/main/demo/pause-kavach-vault-demo.mp4` · Live repo `https://github.com/gopanihitansh5-collab/kavach-vault` · Judges' guide `JUDGE.md` ·
 One-command verify `./verify.sh` · Try offline: `npm run dashboard` → `/judge` · `/traction`
 
-**Tracks:** T3 Build+Scale Agent Micro Grant (main track). `[SUBMIT: check the DoraHacks page for
-any special prizes / additional tracks and enter every eligible one.]`
+**Tracks:** T3 Build+Scale Agent Micro Grant — **single track** (top 2 share the US$1,800 pool).
+Wording verified 2026-12-22 via two independent mirror listings of the DoraHacks page
+(ainave.com/events/hackathons/terminal-3-build-scale-agent-micro-grant and
+hackathonradar.com/database/hackathon/terminal-3-build-scale-agent-micro-grant-2026); the DoraHacks
+page itself sits behind a bot-check for headless fetch from this host. No special prizes or extra
+tracks are listed — enter the main track only.
 
 ---
 
@@ -90,7 +94,7 @@ change, not a code change.
 
 ## Everything is real
 
-Machine-readable: `proof/manifest.json` (26 entries: **18 live on testnet · 7 verified offline ·
+Machine-readable: `proof/manifest.json` (27 entries: **19 live on testnet · 7 verified offline ·
 1 pending**). Run `./verify.sh` to recompute every pin.
 
 | # | Feature | Status | Proof |
@@ -189,8 +193,24 @@ guardian (owner DID)                          voice / payment agent (delegated)
 
 ## How Pause meets the judging
 
-Weights as captured from the grant brief on 2026-12-17 (`~/hermes-work/dorahacks/T3_LANDSCAPE.md`)
-— `[SUBMIT: verify the exact wording on the DoraHacks page before pasting]`: [Traction (80%) — T3 credits across unique DIDs + dashboard proof; Visibility (20%) — X/TG posts tagging @terminal3io. Rubric weights confirmed 80/20 split.]
+Weights **verified 2026-12-22** against the DoraHacks listing via two independent mirror captures
+(ainave.com and hackathonradar.com — the DoraHacks page itself is bot-gated for headless fetch from
+this host; the wording matches the 2026-12-17 grant brief in
+`~/hermes-work/dorahacks/T3_LANDSCAPE.md`):
+
+- **Traction (80%):** "the solution with the highest user adoption during this period scores
+  highest. Gauged by: the credits consumed (provided by us) across your set of unique DIDs and your
+  submitted user dashboard / analytics or any other proof."
+- **Visibility (20%):** "the submission with the highest hype and visibility online scores highest.
+  Gauged by: following our X and participating in our Developer TG group (@terminal3developer) and
+  social media content impressions, engagement for your solution (remember to tag @terminal3io so
+  that we can help you amplify!)."
+
+Requirements confirmed in the same mirrors: GitHub/GitLab/Bitbucket repository link required; demo
+video required; existing builds allowed if they integrate the Terminal 3 Developer Platform SDK;
+credits consumed during the program period are fully covered by Terminal 3; questions and extra
+credits via the Terminal 3 Developer Telegram group (**@terminal3developer**). Prize: top 2 share
+the **US$1,800** pool. No special prizes or extra tracks are listed.
 
 - **Traction (80%) — T3 credits consumed across unique DIDs + dashboard proof.**
   Live today (2026-12-19): one tenant, one organisation (**Kavach Labs**) and one org-owned agent
@@ -276,7 +296,7 @@ Weights as captured from the grant brief on 2026-12-17 (`~/hermes-work/dorahacks
 ## Verify it yourself
 
 ```bash
-git clone <repo-url> && cd kavach-vault      # [SUBMIT: repo links work once public]
+git clone https://github.com/gopanihitansh5-collab/kavach-vault.git && cd kavach-vault
 npm ci && ./verify.sh
 # → VERIFY: ALL OK — 8 checks in ~65 s:
 #   ts-tests 60 passed · typecheck clean · rust-tests 25 passed · receipts-selftest
@@ -544,9 +564,12 @@ The full suite is offline: no network, no credits, no secrets.
 
 ## Hackathon requirements
 
-- **Public repo with setup README:** `[SUBMIT: repo is public at https://github.com/gopanihitansh5-collab/kavach-vault and MIT LICENSE included]` — README has the one-command verify and the live runbook.
-- **Demo video ≤ 3 min:** recorded, **2:48** (`demo/pause-kavach-vault-demo.mp4`) →
-  `[SUBMIT: unlisted video URL pending upload; sha256 pin 32b8f230e8f4841fbe282f56327e7423ab23b72b7c4cbaff6f257d9f7beaeba8 in proof/manifest.json]`.
+- **Public repo with setup README:** public at `https://github.com/gopanihitansh5-collab/kavach-vault` (MIT `LICENSE` included; `private:false` checked via GitHub API 2026-12-22) — README has the one-command verify and the live runbook.
+- **Demo video ≤ 3 min:** recorded, **2:48** — watch/download in the public repo:
+  `https://github.com/gopanihitansh5-collab/kavach-vault/blob/main/demo/pause-kavach-vault-demo.mp4`
+  (sha256 `32b8f230e8f4841fbe282f56327e7423ab23b72b7c4cbaff6f257d9f7beaeba8` pinned in
+  `proof/manifest.json`). An unlisted YouTube upload is optional and not done — no YouTube
+  OAuth/API credentials on the build host.
 - **Built during the event:** first commit `cec1a85`, 2026-12-17 07:49 UTC — everything in this
   repo was written inside the grant window. Prior context: the `voicepay.authorize-payment`
   contract on the same testnet account (contract 517, 0.2.0) predates the entry and is only
@@ -641,10 +664,12 @@ The full suite is offline: no network, no credits, no secrets.
    `--source tenant` now that the tenant is funded):
    `npx tsx onboard_user.ts --did did:t3n:<40hex> --label "Amma" --credits 3000 --source tenant --live`
    → run its checks → `npm run traction` → update the pin in `proof/manifest.json` → `./verify.sh`.
-2. Submission day: make the repo public, upload the 2:48 video, fill the `[SUBMIT: …]` placeholders,
-   send the X thread + T3 developer-group post tagging @terminal3io (needs Raj's per-message OK).
-3. Hosted demo (read-only `/judge` + `/traction` + dashboard) and a WhatsApp/Telegram intake for
-   "forward the payment request".
+2. Submit the DoraHacks BUIDL (repo is public; rubric wording verified 2026-12-22; demo-video link =
+   the public repo mp4; the only remaining `[SUBMIT: …]` is the visibility-post block, which needs
+   Raj's per-message OK): paste the form copy above, then send the X thread + T3 developer-group
+   post tagging @terminal3io.
+3. Hosted demo (read-only `/judge` + `/traction` + dashboard — deploy is a publish step, needs
+   Raj's ok) and a WhatsApp/Telegram intake for "forward the payment request".
 4. INR policy preset + hosted multi-household demo (the two-agent shared family vault is already
    proven live in `STEP15_HOUSEHOLD6.md`).
 
@@ -652,14 +677,24 @@ The full suite is offline: no network, no credits, no secrets.
 
 ## Submission-day checklist (not part of the BUIDL copy — do these before / on 2026-12-24)
 
-- [ ] **Flip repo public** and confirm no secrets: `.env*` is ignored, runtime keys live only in
-      `~/.hermes/secrets/t3n_runtime.env` (never committed). Paste the repo URL above.
+- [x] **Flip repo public** — done (verified via GitHub API 2026-12-22: `private:false`,
+      `visibility:public`, default branch `main`); `.env*` is ignored, runtime keys live only in
+      `~/.hermes/secrets/t3n_runtime.env` (never committed). MIT `LICENSE` present.
 - [x] **Add a `LICENSE`** — MIT added at repo root (2026-12-18).
-- [ ] **Upload the demo video** (unlisted) and paste the URL; keep the sha256 pin in
-      `proof/manifest.json`.
-- [ ] **Verify the rubric wording/weights** on the DoraHacks page (we only have the 80/20 summary
-      captured 2026-12-17); update "How Pause meets the judging" and enter every eligible track /
-      special prize.
+- [ ] **Upload the demo video** (unlisted) — **not done: no YouTube OAuth/API credentials on this
+      host** (credential index 2026-12-22: only `GOOGLE_OAUTH_CLIENT_ID/SECRET`, no refresh token,
+      no YouTube API key; uploading needs an interactive Google consent). The public repo already
+      hosts the 2:48 video at
+      `https://github.com/gopanihitansh5-collab/kavach-vault/blob/main/demo/pause-kavach-vault-demo.mp4`
+      (HTTP 200 verified 2026-12-22; GitHub renders it in-page) and that URL is in the form copy;
+      the sha256 pin stays in `proof/manifest.json`. Add a YouTube URL only if Raj uploads one.
+- [x] **Verify the rubric wording/weights** — done 2026-12-22 via two independent mirror captures
+      (ainave.com, hackathonradar.com) because the DoraHacks page is bot-gated for headless fetch
+      from this host: Traction 80% (credits consumed across unique DIDs + submitted user dashboard /
+      analytics or other proof) · Visibility 20% (follow on X, Developer TG group
+      @terminal3developer, social impressions/engagement, tag @terminal3io) · one track, top 2 share
+      US$1,800 · repo link + demo video required · existing builds allowed with the T3 SDK.
+      "How Pause meets the judging" updated with the quoted wording.
 - [x] **Live proofs + live app smoke + household agents (2026-12-18/19):** 17-receipt contract scenario
       (`EXPECTATIONS: ALL OK`), 6-receipt `KavachVaultApp` smoke (`LIVE SMOKE: ALL OK`), second
       household agent **Amma** (5 receipts, `HOUSEHOLD2: ALL OK`), third household agent
@@ -692,10 +727,12 @@ The full suite is offline: no network, no credits, no secrets.
 - [ ] **User-DID onboarding live** (attempted 2026-12-18 — refused: wallet-only DID is not a registered user); a fresh wallet key authenticated (`did:t3n:4910afd3…d889`, balance 0) but `addOrganisationMember` returned `user_did … does not exist — can't attribute a non-user` (wallet-only DIDs have no verified-email user profile). A human member needs an email-OTP/OIDC (or claim-page) T3N account first; the org balance is 0 with no self-service org top-up (the tenant is funded so `--source tenant` can fund a member once one exists). Journal 1 failed / 0 funded; 0 credits moved.
 - [ ] **Visibility posts** (X thread + T3 developer group, tag @terminal3io) — needs Raj's
       per-message OK; paste URLs here once sent.
-- [ ] **Hosted demo:** deploy if time allows; otherwise the BUIDL copy says "try offline with
-      `npm run dashboard`" and never claims a hosted URL.
-- [ ] **Regenerate `llms-full.txt`** (`npm run llms`) after any of the above so the reviewer context
-      file matches the final repo (it includes this file — remove or resolve placeholders first).
+- [ ] **Hosted demo:** not deployed — a public deployment is a publish step the autonomous loop
+      does not take without Raj's ok. The BUIDL copy says "try offline with `npm run dashboard`"
+      and never claims a hosted URL.
+- [x] **Regenerate `llms-full.txt`** — done 2026-12-22 after this edit (`npm run llms`, 26 document
+      sections, 0 missing); re-run after any further edit so the reviewer context matches the final
+      repo.
 - [ ] **Naming note:** public name is **Pause**; `kavachvault.com` is an unrelated external
       product (see `~/hermes-work/dorahacks/KAVACHVAULT_SITE_NOTE.md`) — do not link it and avoid
       the "KavachVault" brand string in public copy.
