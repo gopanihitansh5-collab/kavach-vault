@@ -5,7 +5,7 @@ Product: a family payment policy sealed inside a T3N enclave — the payment age
 check-payment and gets ALLOW | HOLD | BLOCK + reason codes + a hash-chained receipt.
 Start with JUDGE.md for the proof table; run ./verify.sh to recompute every pinned hash.
 Sections: README.md · SUBMISSION.md · JUDGE.md · ONBOARDING.md · STEP7_CONTRACT.md · STEP8_APP.md · STEP9_ONBOARDING.md · STEP10_HOUSEHOLD2.md · STEP11_ONBOARDING_ATTEMPT.md · STEP12_HOUSEHOLD3.md · STEP13_HOUSEHOLD4.md · STEP14_HOUSEHOLD5.md · STEP15_HOUSEHOLD6.md · STEP16_HOUSEHOLD7.md · STEP17_HOUSEHOLD8.md · STEP18_HOUSEHOLD9.md · STEP19_HOUSEHOLD10.md · STEP20_HOUSEHOLD11.md · STEP21_HOUSEHOLD12.md · STEP22_HOUSEHOLD13.md · STEP23_HOUSEHOLD14.md · contract/README.md · app/README.md · demo/README.md · proof/manifest.json · proof/verify_last.json
-Last verify run: 2026-12-22T04:37:12.526Z
+Last verify run: 2026-12-22T11:04:21.227Z
 
 
 ================================================================================
@@ -13,6 +13,8 @@ Last verify run: 2026-12-22T04:37:12.526Z
 ================================================================================
 
 # Pause — Kavach Family Vault
+
+[![CI](https://github.com/gopanihitansh5-collab/kavach-vault/actions/workflows/ci.yml/badge.svg)](https://github.com/gopanihitansh5-collab/kavach-vault/actions/workflows/ci.yml)
 
 A private payment guard on **Terminal 3**. Entry for the **Terminal 3 Build+Scale Agent Micro Grant**
 (deadline 2026-12-24 21:29 IST) — public repo, MIT `LICENSE`.
@@ -1149,7 +1151,7 @@ The full suite is offline: no network, no credits, no secrets.
 # Judge guide — Pause (Kavach Family Vault)
 
 **Submission:** Terminal 3 Build+Scale Agent Micro Grant · deadline 2026-12-24 21:29 IST
-**Repo:** `gopanihitansh5-collab/kavach-vault` (private until submission, then public)
+**Repo:** `gopanihitansh5-collab/kavach-vault` (public, MIT)
 **One-line pitch:** a family payment policy sealed inside a T3N enclave — the AI/voice agent can only
 ask `check-payment` and gets `ALLOW | HOLD | BLOCK` + reason codes + a hash-chained receipt; the
 rules, trusted payees, limits and safe word never leave the vault.
@@ -5002,9 +5004,9 @@ committed video too.
 ================================================================================
 
 {
-  "started_at": "2026-12-22T04:36:05.094Z",
-  "finished_at": "2026-12-22T04:37:12.526Z",
-  "duration_s": 67.18,
+  "started_at": "2026-12-22T11:03:12.609Z",
+  "finished_at": "2026-12-22T11:04:21.227Z",
+  "duration_s": 68.21,
   "ok": true,
   "environment": {
     "node": "v26.12.1",
@@ -5019,7 +5021,7 @@ committed video too.
       "name": "TypeScript test suite (app, mock, server, invokers, parity, judge pack)",
       "cmd": "npm test",
       "status": "pass",
-      "seconds": 50.4,
+      "seconds": 52.5,
       "summary": "60 passed, 0 failed",
       "exit_code": 0
     },
@@ -5028,7 +5030,7 @@ committed video too.
       "name": "TypeScript typecheck (tsc -p tsconfig.json)",
       "cmd": "npm run typecheck",
       "status": "pass",
-      "seconds": 3.1,
+      "seconds": 2.7,
       "summary": "clean",
       "exit_code": 0
     },
@@ -5037,7 +5039,7 @@ committed video too.
       "name": "Rust contract tests (cargo test, native)",
       "cmd": "cargo test --quiet (contract)",
       "status": "pass",
-      "seconds": 5.2,
+      "seconds": 5,
       "summary": "25 passed, 0 failed",
       "exit_code": 0
     },
@@ -5046,7 +5048,7 @@ committed video too.
       "name": "Receipt-chain verifier self-test (receipts_check.ts)",
       "cmd": "node --import tsx receipts_check.ts",
       "status": "pass",
-      "seconds": 0.7,
+      "seconds": 0.4,
       "summary": "all assertions passed (canonical body, tamper, gap, genesis)",
       "exit_code": 0
     },
@@ -5055,7 +5057,7 @@ committed video too.
       "name": "17-receipt offline household story (app/src/demo.ts)",
       "cmd": "node --import tsx app/src/demo.ts",
       "status": "pass",
-      "seconds": 7.1,
+      "seconds": 6.8,
       "summary": "17 receipts, chain verified, forget deleted 9, DEMO: ALL OK",
       "exit_code": 0
     },

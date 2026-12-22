@@ -1,5 +1,7 @@
 # Pause — Kavach Family Vault
 
+[![CI](https://github.com/gopanihitansh5-collab/kavach-vault/actions/workflows/ci.yml/badge.svg)](https://github.com/gopanihitansh5-collab/kavach-vault/actions/workflows/ci.yml)
+
 A private payment guard on **Terminal 3**. Entry for the **Terminal 3 Build+Scale Agent Micro Grant**
 (deadline 2026-12-24 21:29 IST) — public repo, MIT `LICENSE`.
 
