@@ -4,7 +4,7 @@
 > drafted 2026-12-18 · deadline **2026-12-24 21:29 IST**.
 > Paste the sections below into the BUIDL form. Anything inside `[SUBMIT: …]` is a placeholder that
 > must be filled on submission day — nothing marked that way is claimed as done.
-> Proof source of truth: `JUDGE.md` + `proof/manifest.json` (27 claims: 19 live, 7 verified, 1 pending).
+> Proof source of truth: `JUDGE.md` + `proof/manifest.json` (28 claims: 20 live, 7 verified, 1 pending).
 
 ---
 
@@ -94,7 +94,7 @@ change, not a code change.
 
 ## Everything is real
 
-Machine-readable: `proof/manifest.json` (27 entries: **19 live on testnet · 7 verified offline ·
+Machine-readable: `proof/manifest.json` (28 entries: **20 live on testnet · 7 verified offline ·
 1 pending**). Run `./verify.sh` to recompute every pin.
 
 | # | Feature | Status | Proof |
@@ -111,7 +111,7 @@ Machine-readable: `proof/manifest.json` (27 entries: **19 live on testnet · 7 v
 | 10 | **Demo video, 2:48** (16 scenes, 1280×720 H.264, sha256 `32b8f230…` pinned): recorded from real runs — dashboard hold → approve → 2 blocks, real `app/src/demo.ts` + `./verify.sh` stdout, `/judge` | **VERIFIED** | `demo/pause-kavach-vault-demo.mp4`, `demo/README.md`, `demo/record.mjs`, `demo/recording.json` |
 | 11 | Remaining live contract proofs ran (2026-12-18): `monthly_limit_exceeded` BLOCK, invalid-input HTTP 400, funded-agent 403 grant-boundary refusals (`set-policy`, `forget`), after-forget `no_policy` + re-provision — `EXPECTATIONS: ALL OK` | **LIVE** | `proof/step7_contract_run.log`, `STEP7_CONTRACT.md`, `contract/tests/logic.rs` |
 | 12 | Live app path works end-to-end: `KavachVaultApp` → `createLiveInvokers` → contract 1315 — **6 live receipts** (ALLOW, HOLD alert, self-approve refused, BLOCK, owner approve → ALLOW, replay BLOCK), head `55ec8546…`, `forget` deleted 5, re-provisioned — `LIVE SMOKE: ALL OK` | **LIVE** | `proof/step8_live_smoke.log`, `proof/step8_live_smoke_state.json`, `app/src/live_smoke.ts`, `STEP8_APP.md` |
-| 13 | **Household onboarding + traction dashboard:** `addOrganisationMember → fundAgent(fromOrg)` with an idempotent journal (funded DIDs skipped, failures resume); `/traction` derives unique DIDs × checks × credits from the live contract logs — **17 active DIDs, 232 checks (185 agent + 47 owner), 72/60/100 verdicts, 58,452.01 credits**; the journal holds the one live attempt (failed at the directory gate) and the page shows it as a queued row; snapshot `proof/traction.json` pinned | **VERIFIED** | `app/src/onboarding.ts`, `app/src/traction.ts`, `app/tests/onboarding.test.ts`, `app/tests/traction.test.ts`, `proof/traction.json`, `STEP9_ONBOARDING.md` |
+| 13 | **Household onboarding + traction dashboard:** `addOrganisationMember → fundAgent(fromOrg)` with an idempotent journal (funded DIDs skipped, failures resume); `/traction` derives unique DIDs × checks × credits from the live contract logs — **18 active DIDs, 255 checks (200 agent + 55 owner), 78/68/109 verdicts, 62,952.01 credits**; the journal holds the one live attempt (failed at the directory gate) and the page shows it as a queued row; snapshot `proof/traction.json` pinned | **VERIFIED** | `app/src/onboarding.ts`, `app/src/traction.ts`, `app/tests/onboarding.test.ts`, `app/tests/traction.test.ts`, `proof/traction.json`, `STEP9_ONBOARDING.md` |
 | 14 | Org-funded user DIDs — **live onboarding attempted and refused at the directory gate:** a fresh wallet key authenticated (DID `did:t3n:4910afd3…d889`, balance 0) but `addOrganisationMember` returned `user_did … does not exist — can't attribute a non-user` (wallet-only DIDs have no verified-email user profile); org balance still 0, `onboard_user.ts` defaults to a dry run | **PENDING** | `proof/step11_onboarding_run.log`, `proof/onboarding_journal.json`, `STEP11_ONBOARDING_ATTEMPT.md`, `BLOCKERS.md`, `STEP9_ONBOARDING.md` |
 | 15 | **Second household agent DID live:** org-owned **Kavach Guard — Amma** (`did:t3n:7782ef2d…fc07`) created with `createAgent`, funded 3,000 (+2,000), granted `check-payment` v0.1.1 only, **5 live receipts** (ALLOW, HOLD, `merchant_blocked`, `amount_above_hold_limit`, self-approve refused), chain verified head `f28e00b6…` — `HOUSEHOLD2: ALL OK` | **LIVE** | `proof/step10_household2_run.log`, `proof/step10_household2_state.json`, `STEP10_HOUSEHOLD2.md`, `step10_household2.ts` |
 | 16 | **Third household agent DID live, own teen-allowance policy:** org-owned **Kavach Guard — Rohan** (`did:t3n:ec13a5f0…2e99`) created with `createAgent`, funded 3,500, granted `check-payment` v0.1.1 only, policy `policy_teen.json` (auto ≤ £5, hold ≤ £15, £40/month, 3 txns/day, `vape-shop` blocked), **9 live receipts** (ALLOW ×3, HOLD ×2 incl. `approval_requires_owner`, BLOCK `merchant_blocked` / `amount_above_hold_limit` / `category_not_allowed` / `daily_limit_reached`), chain verified head `8bd94d45…` — `HOUSEHOLD3: ALL OK` | **LIVE** | `proof/step12_household3_run.log`, `proof/step12_household3_state.json`, `STEP12_HOUSEHOLD3.md`, `step12_household3.ts`, `contract/examples/policy_teen.json` |
@@ -126,6 +126,7 @@ Machine-readable: `proof/manifest.json` (27 entries: **19 live on testnet · 7 v
 | 25 | **Twelfth household — Anya's share-house pot, the FIRST AUD policy, the FIRST policy with NO merchant allowlist (open payee list), and the FIRST live boundary proofs at every amount line:** org-owned **Kavach Guard — Anya** (`did:t3n:6238c6c6…28e6`) created with `createAgent`, funded 5,000 (seq 40396), granted `check-payment` v0.1.1 only, policy `policy_sharehouse_aud.json` (AUD: auto ≤ A$20, hold ≤ A$200, A$500/month, 10/day, categories rent / groceries / transport / utilities / food, `casino` / `crypto-exchange` / `gift-cards` blocked, **no `allowed_merchants` key**, 60 s TTL), **22 live receipts** (ALLOW ×8, HOLD ×7, BLOCK ×7) incl. boundary pairs (`== auto` A$20.00 → ALLOW vs +1 cent → HOLD; `== hold line` A$200.00 → HOLD vs +1 cent → BLOCK `amount_above_hold_limit`; spent 48,000 + 2,000 == the A$500.00 monthly cap → ALLOW vs +1 cent → BLOCK `monthly_limit_exceeded`), a never-listed merchant (`opal-card`) accepted while `casino` is still blocked, the **FIRST live proof that an owner `guardian_approved` request for an unknown payment creates a HOLD instead of executing** (seq 15, approved at seq 16), a live `currency_mismatch` on a GBP request against the AUD pot, an owner approval refused after the hold TTL (`hold_expired`, hold renewed), a minted hold id `hold-1`, `hold_mismatch`, `duplicate_payment`, `category_not_allowed` and `approval_requires_owner`; chain verified head `067ca36b…` — `HOUSEHOLD12: ALL OK`; onboarded by retiring household 5's Grandad grant at the 10-delegatee cap | **LIVE** | `proof/step21_household12_run.log`, `proof/step21_household12_state.json`, `STEP21_HOUSEHOLD12.md`, `step21_household12.ts`, `contract/examples/policy_sharehouse_aud.json` |
 | 26 | **Thirteenth household — Kiran's workshop pot, the FIRST CAD policy, the FIRST live default hold TTL (86,400 s), the FIRST hold-limit tightening that invalidates a pending hold, and the FIRST daily-cap boundary pair:** org-owned **Kavach Guard — Kiran** (`did:t3n:d8e09ab9…e007b`) created with `createAgent`, funded 5,000 (seq 41794), granted `check-payment` v0.1.1 only, policy `policy_workshop_cad.json` (CAD: auto ≤ C$30, hold ≤ C$150, C$400/month, 5/day, categories timber / hardware / tools / delivery / paint, allowed merchants canadian-tire / home-depot / rona / home-hardware / post-canada, `casino` / `crypto-exchange` / `gift-cards` blocked, **no `hold_ttl_secs` key → contract default 86,400 s**), **22 live receipts** (ALLOW ×5, HOLD ×5, BLOCK ×12) incl. the first live default hold TTL (`hold.expires_at − receipt.at = 86,400 s`), the **FIRST live mid-run `set-policy` hold-limit tightening that invalidates an ALREADY-PENDING hold** (C$150 → C$100, no `forget`: owner approval refused `amount_above_hold_limit`, hold NOT consumed; restore → the SAME hold approves), the **FIRST explicit daily-cap boundary pair** (5th charge ALLOW at seq 19, next check BLOCK `daily_limit_reached` at seq 21) incl. the daily cap refusing an owner approval of a pending hold (seq 20), and the **FIRST proof the guardian's own payment obeys the same policy** (owner auto-band ALLOW; owner C$150.01 BLOCK `amount_above_hold_limit`); boundary pairs at the auto line (`== C$30` ALLOW vs +1 cent HOLD) and hold line (`== C$150` HOLD vs +1 cent BLOCK), a live `currency_mismatch` on a GBP request against the CAD pot, a minted `hold-1`-free set (all payment ids explicit), `hold_mismatch`, `merchant_blocked`, `merchant_not_allowed`, `category_not_allowed` and `approval_requires_owner`; chain verified head `3f31b271…` — `HOUSEHOLD13: ALL OK`; onboarded by retiring ALL grant rows of household 6's Mum agent (the cap counts unique delegatees — a partial-row retirement of agent 1 was refused) | **LIVE** | `proof/step22_household13_run.log`, `proof/step22_household13_state.json`, `STEP22_HOUSEHOLD13.md`, `step22_household13.ts`, `contract/examples/policy_workshop_cad.json`, `contract/examples/policy_workshop_cad_tight.json` |
 | 27 | **Fourteenth household — Yuki's Tokyo allowance, the FIRST JPY policy, the FIRST live policy with NO `daily_limit` key, the FIRST live invalid-policy rejections at `set-policy`, and the FIRST 60 s MINIMUM hold TTL boundary:** org-owned **Kavach Guard — Yuki** (`did:t3n:a1928a7c…4180`) created with `createAgent`, funded 7,000 (seq 42190), granted `check-payment` v0.1.1 only, policy `policy_tokyo_jpy.json` (JPY: whole yen, auto ≤ ¥1,000, hold ≤ ¥10,000, ¥30,000/month, categories groceries / transport / books / electronics / food, five-merchant allowlist, `casino` / `crypto-exchange` / `gift-cards` / `pachinko` blocked, `hold_ttl_secs` 60 = the minimum, **no `daily_limit` key**), **27 live receipts** (19 Yuki + 8 owner; ALLOW ×10, HOLD ×7, BLOCK ×10) incl. the **FIRST live proof a policy without `daily_limit` has no daily cap** (8 same-day charges ALLOW — 4th–8th at seq 15–19; `status.policy` has no `daily_limit` key), the **FIRST live rejection of invalid policies at `set-policy`** (six malformed policies refused with field-naming contract errors — auto > hold, `hold_ttl_secs` 30, unknown `daily_limits` key, `daily_limit` 0, duplicate category, upper-case merchant slug — and an agent check then returns BLOCK `no_policy` with `receipt:null`, so nothing was stored), the **FIRST live 60 s MIN hold TTL boundary** (`hold.expires_at − receipt.at = 60 s` at seq 2; the owner's post-TTL approval refused `hold_expired`, renewed hold also 60 s, then approved), and the exact **¥30,000 monthly-cap boundary pair** (remaining 5,499 + 1 yen BLOCK; `== 5,499` HOLD → owner-approved → spent exactly ¥30,000 → 1 yen BLOCK `monthly_limit_exceeded`), plus a minted `hold-1`, a live `currency_mismatch` on a GBP request against the JPY pot, boundary pairs at the auto line (`== ¥1,000` ALLOW vs +1 yen HOLD) and hold line (`== ¥10,000` HOLD vs +1 yen BLOCK), `hold_mismatch`, `duplicate_payment`, `merchant_blocked`, `merchant_not_allowed`, `category_not_allowed`, `approval_requires_owner` and the owner's own above-ceiling BLOCK; chain verified head `04dcfab1…` — `HOUSEHOLD14: ALL OK`; onboarded by retiring ALL grant rows of household 7's co-agent Carer at the 10-unique-delegatee cap | **LIVE** | `proof/step23_household14_run.log`, `proof/step23_household14_state.json`, `STEP23_HOUSEHOLD14.md`, `step23_household14.ts`, `contract/examples/policy_tokyo_jpy.json` |
+| 28 | **Fifteenth household — Wei's Singapore allowance, the FIRST SGD policy, the FIRST live APPROVAL-ONLY policy (`auto_approve_cents: 0` — the auto band is empty), and the FIRST live proof the guardian's own payment is held too:** org-owned **Kavach Guard — Wei** (`did:t3n:7421e456…2a97`) created with `createAgent`, funded 6,000 (seq 49514) + 6,000 top-up (seq 49603), granted `check-payment` v0.1.1 only, acting under `contract/examples/policy_singapore_sgd.json` (SGD: `auto_approve_cents` 0 — **no automatic approvals**, hold ≤ S$200, S$300/month, 8 payments/day, 60 s TTL, categories groceries / food / transport / utilities / school, allowed merchants fairprice / sheng-siong / grab / kopitiam / simplygo, `casino` / `crypto-exchange` / `gift-cards` / `bet365` blocked), ran **23 live receipts** (15 Wei + 8 owner; ALLOW ×6, HOLD ×8, BLOCK ×9) — **zero agent ALLOWs**: S$1.00 opens a HOLD at seq 1 (auto band empty), the smallest valid payment S$0.01 is held at seq 5, `status.policy` keeps `auto_approve_cents: 0`; the **FIRST live proof the guardian's own payment is held** when the auto band is empty (owner `o-1` S$10 without `guardian_approved` → HOLD, second owner call → ALLOW); the **exact S$300.00 monthly-cap boundary pair** (`spent == S$300.00` ALLOW, +S$0.01 BLOCK `monthly_limit_exceeded`); the S$200 hold-line boundary (== S$200 HOLD, +S$0.01 BLOCK), a minted `hold-1`, `hold_mismatch`, `currency_mismatch` (GBP vs SGD), `duplicate_payment`, `merchant_blocked`, `merchant_not_allowed`, `category_not_allowed`, `amount_above_hold_limit`, `approval_requires_owner`; chain head `73b6808e…01dd` — `HOUSEHOLD15: ALL OK`. Onboarded by retiring ALL grant rows of household 8's agent (Kavach Guard — Builder) at the 10-unique-delegatee cap; a first attempt was aborted by a script-side assertion off by S$10 (25,101 vs 26,101 — the contract was right) and re-run clean after a +6,000 top-up. | **live** | `proof/step24_household15_run.log`, `proof/step24_household15_state.json`, `STEP24_HOUSEHOLD15.md`, `step24_household15.ts`, `contract/examples/policy_singapore_sgd.json` | `npx tsx step24_household15.ts` (reuses agent 17; spends credits) |
 
 **Refusals shown live:** agent self-approval (`approval_requires_owner`), replay
 (`duplicate_payment`), blocked merchant (`merchant_blocked`), over hold-limit
@@ -274,10 +275,15 @@ the **US$1,800** pool. No special prizes or extra tracks are listed.
   (8 same-day charges ALLOW — no daily cap), the **first live rejection of six malformed policies at
   `set-policy`** (field-naming contract errors; the vault stays empty → BLOCK `no_policy`), the
   **first live 60 s MINIMUM hold TTL boundary** (expiry + renewal at exactly 60 s) and the exact
-  ¥30,000 monthly-cap boundary pair — and ran **27 more live receipts** (5,700 credits); and the
-  live app smoke added **6 receipts** (2,760.86 credits) — **61,212.87 credits across the fourteen
-  contract runs + the live app smoke, 17 active DIDs** (`/traction` counts the fourteen contract
-  runs: 232 checks, 58,452.01 credits). Dashboard proof: the guardian dashboard,
+  ¥30,000 monthly-cap boundary pair — and ran **27 more live receipts** (5,700 credits); a
+  fifteenth household is **Wei's Singapore allowance** — one agent (**Kavach Guard — Wei**) under
+  the **first SGD policy** and the **first live APPROVAL-ONLY policy** (`auto_approve_cents: 0` —
+  the auto band is empty; the agent's 15 receipts contain **zero ALLOWs**, every ALLOW is an owner
+  approval), the **first live proof the guardian's own payment is held** (owner `o-1` → HOLD →
+  second owner call) and the exact S$300.00 monthly-cap boundary pair — and ran **23 more live
+  receipts** (4,500 credits); and the live app smoke added **6 receipts** (2,760.86 credits) —
+  **65,712.87 credits across the fifteen contract runs + the live app smoke, 18 active DIDs**
+  (`/traction` counts the fifteen contract runs: 255 checks, 62,952.01 credits). Dashboard proof: the guardian dashboard,
   **`/traction`** (unique DIDs × checks × credits, recomputed from the run log) and `/judge` are
   rendered from the same app code and real artifacts, and `./verify.sh` re-checks every pinned
   hash. **Onboarding for user DIDs — live attempt refused:** `onboard_user.ts --live --source tenant`
@@ -508,6 +514,36 @@ The full suite is offline: no network, no credits, no secrets.
   of household 6's agent (Kavach Guard — Mum)** freed the slot (11 rows / 10 unique delegatees — cap
   full again; Mum's 8 receipts stay pinned). `/traction` regenerated: **16 active DIDs, 205 checks
   (166 agent + 39 owner), 62/53/90 verdicts, 52,752.01 credits**.
+- **2026-12-22 — fifteenth household — Wei's Singapore allowance, the FIRST SGD policy, the FIRST
+  live APPROVAL-ONLY policy (`auto_approve_cents: 0` — the auto band is empty), and the FIRST live
+  proof the guardian's own payment is held too:** org-owned **Kavach Guard — Wei**
+  (`did:t3n:7421e456dfd96604080a063f01ba0aa1d2932a97`) created with `createAgent`, funded 6,000
+  (seq 49514) + 6,000 top-up (seq 49603), granted `check-payment` v0.1.1 only, acting under
+  `contract/examples/policy_singapore_sgd.json` (SGD: `auto_approve_cents` 0, hold ≤ S$200,
+  S$300/month, 8 payments/day, 60 s TTL, categories groceries / food / transport / utilities /
+  school, allowed merchants fairprice / sheng-siong / grab / kopitiam / simplygo, `casino` /
+  `crypto-exchange` / `gift-cards` / `bet365` blocked), ran **23 live receipts** (15 Wei + 8 owner;
+  ALLOW ×6, HOLD ×8, BLOCK ×9) incl. the **FIRST live approval-only proof** (S$1.00 opens a HOLD
+  at seq 1 instead of auto-approving, the smallest valid payment S$0.01 is held at seq 5, and the
+  agent's 15 receipts contain **ZERO ALLOWs** — every ALLOW is an owner approval;
+  `status.policy` preserves `auto_approve_cents: 0`), the **FIRST live proof the guardian's own
+  payment is held when the auto band is empty** (owner `o-1` S$10 without `guardian_approved` →
+  HOLD at seq 18, second owner call → ALLOW at seq 19), the **exact S$300.00 monthly-cap boundary
+  pair** (remaining 3,899 + 1 cent → BLOCK `monthly_limit_exceeded`; `== 3,899` → HOLD →
+  owner-approved → spent exactly S$300.00; then 1 cent → BLOCK `monthly_limit_exceeded`), the S$200
+  hold-line boundary (`== S$200` HOLD, +1 cent BLOCK), a minted `hold-1`, `hold_mismatch`,
+  `currency_mismatch` (GBP request against the SGD pot), `duplicate_payment`, `merchant_blocked`,
+  `merchant_not_allowed`, `category_not_allowed`, `amount_above_hold_limit`,
+  `approval_requires_owner`, head
+  `73b6808e9a2c88df4397e17a26f1359f905c349008308f0d5ccf8700170d01dd` — `HOUSEHOLD15: ALL OK`
+  (`STEP24_HOUSEHOLD15.md`, `proof/step24_household15_run.log`). Platform finding: the 10-unique-
+  delegatee cap was full again, so the script **retired ALL grant rows of household 8's agent
+  (Kavach Guard — Builder)** to free the slot (10 rows / 10 unique delegatees — cap full again;
+  Builder's 17 receipts stay pinned); the tenant's onboarding-era `voicepay` row was already absent
+  from the delegation document when step 24 read it. A first attempt was aborted by a script-side
+  assertion off by S$10 (expected spent 25,101, actual 26,101 — the contract was right) and re-run
+  clean after a +6,000 top-up. `/traction` regenerated: **18 active DIDs, 255 checks (200 agent +
+  55 owner), 78/68/109 verdicts, 62,952.01 credits**.
 - **2026-12-21 — fourteenth household — Yuki's Tokyo allowance, the FIRST JPY policy, the FIRST live
   policy with NO `daily_limit` key, the FIRST live invalid-policy rejections at `set-policy`, and
   the FIRST 60 s MINIMUM hold TTL boundary:** org-owned **Kavach Guard — Yuki**
@@ -635,19 +671,20 @@ The full suite is offline: no network, no credits, no secrets.
   household 4's agent (Kavach Guard — Priya) at step 20 to onboard the 13th (Sam), and household 5's
   agent (Kavach Guard — Grandad) at step 21 to onboard the 14th (Anya), and **all grant rows of
   household 6's agent (Kavach Guard — Mum)** at step 22 to onboard the 15th (Kiran), and **all grant
-  rows of household 7's co-agent (Kavach Guard — Carer)** at step 23 to onboard the 16th (Yuki) —
-  the cap counts unique delegatees, so retiring only agent 1's `pausevault` row while its `voicepay`
-  row stayed was refused (`delegatees exceeds maximum of 10 entries`) — the cap is full again;
-  Amma's 5, Rohan's 9, Priya's 11, Grandad's 12, Mum's 8 and Carer's 7 receipts stay counted
-  historically.
-- **Traction numbers cover the fourteen recorded live contract runs** (17 active DIDs, 232 checks,
-  58,452.01 credits): 55,500 = 185 delegated calls × 300 (13 household 1 + 5 household 2 + 9
+  rows of household 7's co-agent (Kavach Guard — Carer)** at step 23 to onboard the 16th (Yuki),
+  and **all grant rows of household 8's agent (Kavach Guard — Builder)** at step 24 to onboard the
+  17th (Wei) — the cap counts unique delegatees, so retiring only agent 1's `pausevault` row while
+  its `voicepay` row stayed was refused (`delegatees exceeds maximum of 10 entries`) — the cap is
+  full again; Amma's 5, Rohan's 9, Priya's 11, Grandad's 12, Mum's 8, Carer's 7 and Builder's 17
+  receipts stay counted historically.
+- **Traction numbers cover the fifteen recorded live contract runs** (18 active DIDs, 255 checks,
+  62,952.01 credits): 60,000 = 200 delegated calls × 300 (13 household 1 + 5 household 2 + 9
   household 3 + 11 household 4 + 12 household 5 + 14 household 6 [8 Mum + 6 Dad] + 16 household 7
   [9 Nani + 7 Carer] + 13 household 8 [Builder] + 14 household 9 [Papa] + 15 household 10 [Léa] +
   16 household 11 [Sam] + 14 household 12 [Anya] + 14 household 13 [Kiran] + 19 household 14
-  [Yuki]; rate measured exact 2026-12-17: 3,300 → 0 over 11 calls); 2,952.01 = observed tenant
+  [Yuki] + 15 household 15 [Wei]; rate measured exact 2026-12-17: 3,300 → 0 over 11 calls); 2,952.01 = observed tenant
   balance delta (9,992,699.49 → 9,989,747.48) across 13 owner self-calls. The owner self-calls of
-  households 2–14 are not added to that 2,952.01 figure
+  households 2–15 are not added to that 2,952.01 figure
   (household 6: 2,184.39 credits observed; household 7: 2,996.94 credits observed incl. 2
   createAgent + 2 delegation updates and the 6,000 funding transfer; household 8: 5,045.94 credits
   observed across two attempts incl. the 7,000 funding 3,000 + 4,000 top-up and a 30.54 read-only
@@ -656,7 +693,9 @@ The full suite is offline: no network, no credits, no secrets.
   funding; household 12: 4,274.51 credits observed incl. the 5,000 funding;
   household 13: 4,376.37 credits observed across two attempts incl. the 5,000
   funding; household 14: 4,264.68 credits observed incl. the 7,000 funding and six
-  refused set-policy attempts); their receipts are
+  refused set-policy attempts; household 15: 20,608.15 credits observed across two attempts incl.
+  the 6,000 funding + 6,000 top-up and the aborted first run's 4,500-credit agent spend); their
+  receipts are
   counted. The live app smoke (6 receipts, 2,760.86 credits = 1,500
   delegated + 1,260.86 owner) is separate evidence and not counted in `/traction`. Offline-mock
   receipts are excluded from `/traction`.
@@ -723,9 +762,13 @@ The full suite is offline: no network, no credits, no secrets.
       Tokyo allowance, the first JPY policy, one agent, **Yuki** (27 receipts incl. the first live
       policy with NO daily_limit — 8 same-day charges ALLOW —, the first live rejection of six
       invalid policies at set-policy, the first 60 s MIN hold TTL boundary and the exact ¥30,000
-      monthly-cap boundary pair, `HOUSEHOLD14: ALL OK`);
+      monthly-cap boundary pair, `HOUSEHOLD14: ALL OK`), fifteenth household — Wei's Singapore
+      allowance, the first SGD policy and the first live approval-only policy (`auto_approve_cents:
+      0` — the agent's 15 receipts contain zero ALLOWs), the first live proof the guardian's own
+      payment is held, the exact S$300.00 monthly-cap boundary pair, one agent, **Wei** (23
+      receipts, `HOUSEHOLD15: ALL OK`);
       `npm run traction` regenerated
-      `proof/traction.json` (17 active DIDs, 232 checks, 58,452.01 credits); manifest pins + JUDGE.md
+      `proof/traction.json` (18 active DIDs, 255 checks, 62,952.01 credits); manifest pins + JUDGE.md
       + this file updated; `./verify.sh` re-run → ALL OK.
 - [ ] **User-DID onboarding live** (attempted 2026-12-18 — refused: wallet-only DID is not a registered user); a fresh wallet key authenticated (`did:t3n:4910afd3…d889`, balance 0) but `addOrganisationMember` returned `user_did … does not exist — can't attribute a non-user` (wallet-only DIDs have no verified-email user profile). A human member needs an email-OTP/OIDC (or claim-page) T3N account first; the org balance is 0 with no self-service org top-up (the tenant is funded so `--source tenant` can fund a member once one exists). Journal 1 failed / 0 funded; 0 credits moved.
 - [ ] **Visibility posts** (X thread + T3 developer group, tag @terminal3io) — needs Raj's

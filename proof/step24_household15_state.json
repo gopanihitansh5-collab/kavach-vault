@@ -1,0 +1,413 @@
+{
+  "at": "2026-12-22T17:52:56.373Z",
+  "agent17Did": "did:t3n:7421e456dfd96604080a063f01ba0aa1d2932a97",
+  "agent17Name": "Kavach Guard — Wei",
+  "org": "did:t3n:ae0f49e27d2c05bbf02c7685d160db02087eadc5",
+  "contract": "z:6ec29eeb5cb122d05e006391d2c954b2390032ed:pausevault",
+  "version": "0.1.1",
+  "policy": {
+    "currency": "SGD",
+    "auto_approve_cents": 0,
+    "hold_limit_cents": 20000,
+    "monthly_limit_cents": 30000,
+    "allowed_categories": [
+      "groceries",
+      "food",
+      "transport",
+      "utilities",
+      "school"
+    ],
+    "allowed_merchants": [
+      "fairprice",
+      "sheng-siong",
+      "grab",
+      "kopitiam",
+      "simplygo"
+    ],
+    "blocked_merchants": [
+      "casino",
+      "crypto-exchange",
+      "gift-cards",
+      "bet365"
+    ],
+    "daily_limit": 8,
+    "hold_ttl_secs": 60
+  },
+  "funding": {
+    "wei": {
+      "credits": 6000,
+      "seq": 49514,
+      "topup_credits": 6000,
+      "topup_seq": 49603
+    }
+  },
+  "balances": {
+    "beforeFunding": "9870795.535343",
+    "afterFunding": "9870795.535343",
+    "end": "9861011.993799"
+  },
+  "midStatus": {
+    "chain": {
+      "head": "526f4af419db7a23d8c4afe87c46751f40e84fd19fef123450658c90190327b1",
+      "seq": 19
+    },
+    "txn_count": 5,
+    "day": "2026-12-22",
+    "day_txn_count": 5,
+    "has_policy": true,
+    "month": "2026-12",
+    "monthly_remaining_cents": 3899,
+    "policy": {
+      "allowed_categories": [
+        "groceries",
+        "food",
+        "transport",
+        "utilities",
+        "school"
+      ],
+      "allowed_merchants": [
+        "fairprice",
+        "sheng-siong",
+        "grab",
+        "kopitiam",
+        "simplygo"
+      ],
+      "auto_approve_cents": 0,
+      "blocked_merchants": [
+        "casino",
+        "crypto-exchange",
+        "gift-cards",
+        "bet365"
+      ],
+      "currency": "SGD",
+      "daily_limit": 8,
+      "hold_limit_cents": 20000,
+      "hold_ttl_secs": 60,
+      "monthly_limit_cents": 30000
+    },
+    "spent_cents": 26101
+  },
+  "receipts": [
+    {
+      "amount_cents": 100,
+      "at": 1797961874,
+      "category": "groceries",
+      "currency": "SGD",
+      "head": "08847dae13a6cc2a45348f967019f226888c5eed874f682de30f37ebcbaed857",
+      "merchant": "fairprice",
+      "payment_id": "w-1",
+      "prev_head": "0000000000000000000000000000000000000000000000000000000000000000",
+      "seq": 1,
+      "verdict": "HOLD"
+    },
+    {
+      "amount_cents": 100,
+      "at": 1797961879,
+      "category": "groceries",
+      "currency": "SGD",
+      "head": "008bb03459d66a12f8067fc87cec75c31be327056acc28e00964e7d57faf1702",
+      "merchant": "fairprice",
+      "payment_id": "w-1",
+      "prev_head": "08847dae13a6cc2a45348f967019f226888c5eed874f682de30f37ebcbaed857",
+      "seq": 2,
+      "verdict": "HOLD"
+    },
+    {
+      "amount_cents": 100,
+      "at": 1797961883,
+      "category": "groceries",
+      "currency": "SGD",
+      "head": "c3626e6acdeefd61acb18d7188bce8bf2266f463c4676c7ad64c83d085583b25",
+      "merchant": "fairprice",
+      "payment_id": "w-1",
+      "prev_head": "008bb03459d66a12f8067fc87cec75c31be327056acc28e00964e7d57faf1702",
+      "seq": 3,
+      "verdict": "ALLOW"
+    },
+    {
+      "amount_cents": 100,
+      "at": 1797961887,
+      "category": "groceries",
+      "currency": "SGD",
+      "head": "13f87eb4cb10d2881c877b4934122963defdc16b8117992d25e45eb62c7db0bd",
+      "merchant": "fairprice",
+      "payment_id": "w-1",
+      "prev_head": "c3626e6acdeefd61acb18d7188bce8bf2266f463c4676c7ad64c83d085583b25",
+      "seq": 4,
+      "verdict": "BLOCK"
+    },
+    {
+      "amount_cents": 1,
+      "at": 1797961891,
+      "category": "food",
+      "currency": "SGD",
+      "head": "79f2a9296e547c16516703e28f280708e81100990388c4087e32742aa12e4de1",
+      "merchant": "kopitiam",
+      "payment_id": "w-2",
+      "prev_head": "13f87eb4cb10d2881c877b4934122963defdc16b8117992d25e45eb62c7db0bd",
+      "seq": 5,
+      "verdict": "HOLD"
+    },
+    {
+      "amount_cents": 1,
+      "at": 1797961896,
+      "category": "food",
+      "currency": "SGD",
+      "head": "f898ec178e144f280b303fe9a6273536dfce640b351c5c175527a172eecba3e9",
+      "merchant": "kopitiam",
+      "payment_id": "w-2",
+      "prev_head": "79f2a9296e547c16516703e28f280708e81100990388c4087e32742aa12e4de1",
+      "seq": 6,
+      "verdict": "ALLOW"
+    },
+    {
+      "amount_cents": 20000,
+      "at": 1797961900,
+      "category": "transport",
+      "currency": "SGD",
+      "head": "827157468c22ec4b6e0329a806d0615a96b4fe04e005b4f3382faa8d0dbe58b9",
+      "merchant": "grab",
+      "payment_id": "w-3",
+      "prev_head": "f898ec178e144f280b303fe9a6273536dfce640b351c5c175527a172eecba3e9",
+      "seq": 7,
+      "verdict": "HOLD"
+    },
+    {
+      "amount_cents": 19999,
+      "at": 1797961905,
+      "category": "transport",
+      "currency": "SGD",
+      "head": "0f1b330004e76d7cc86c0f4bc384db2612c40ed0a384e69ae8f18008879c9932",
+      "merchant": "grab",
+      "payment_id": "w-3",
+      "prev_head": "827157468c22ec4b6e0329a806d0615a96b4fe04e005b4f3382faa8d0dbe58b9",
+      "seq": 8,
+      "verdict": "BLOCK"
+    },
+    {
+      "amount_cents": 20000,
+      "at": 1797961909,
+      "category": "transport",
+      "currency": "SGD",
+      "head": "f2559599b30377d95a7059fe30a26c69edd9e4e5a13b014c0f318dad11ae3659",
+      "merchant": "grab",
+      "payment_id": "w-3",
+      "prev_head": "0f1b330004e76d7cc86c0f4bc384db2612c40ed0a384e69ae8f18008879c9932",
+      "seq": 9,
+      "verdict": "ALLOW"
+    },
+    {
+      "amount_cents": 500,
+      "at": 1797961913,
+      "category": "groceries",
+      "currency": "SGD",
+      "head": "daeafa91be5cc2ea2a28c644b4694e63e243e2ef099d3836d85c1645890f4cde",
+      "merchant": "casino",
+      "payment_id": "w-4",
+      "prev_head": "f2559599b30377d95a7059fe30a26c69edd9e4e5a13b014c0f318dad11ae3659",
+      "seq": 10,
+      "verdict": "BLOCK"
+    },
+    {
+      "amount_cents": 500,
+      "at": 1797961917,
+      "category": "crypto",
+      "currency": "SGD",
+      "head": "88af546dca6536b22084b0f55327c3a92f7c453c2a35c9c2a861c486ca3cf55b",
+      "merchant": "fairprice",
+      "payment_id": "w-5",
+      "prev_head": "daeafa91be5cc2ea2a28c644b4694e63e243e2ef099d3836d85c1645890f4cde",
+      "seq": 11,
+      "verdict": "BLOCK"
+    },
+    {
+      "amount_cents": 500,
+      "at": 1797961921,
+      "category": "transport",
+      "currency": "GBP",
+      "head": "c9412cd81ae96c578c4194a6f59fd87ab94ec9180e6f81edb01a2880fb967bf8",
+      "merchant": "grab",
+      "payment_id": "w-6",
+      "prev_head": "88af546dca6536b22084b0f55327c3a92f7c453c2a35c9c2a861c486ca3cf55b",
+      "seq": 12,
+      "verdict": "BLOCK"
+    },
+    {
+      "amount_cents": 500,
+      "at": 1797961925,
+      "category": "groceries",
+      "currency": "SGD",
+      "head": "28de630fd7cb1814ace0591513deecbc9a3d3a57af93384c1ea0ee55012c928a",
+      "merchant": "giant",
+      "payment_id": "w-7",
+      "prev_head": "c9412cd81ae96c578c4194a6f59fd87ab94ec9180e6f81edb01a2880fb967bf8",
+      "seq": 13,
+      "verdict": "BLOCK"
+    },
+    {
+      "amount_cents": 20001,
+      "at": 1797961929,
+      "category": "groceries",
+      "currency": "SGD",
+      "head": "d912415009d8d95d278f66cc391fea513bf5e9ce19be8b29f73f54b537c1800c",
+      "merchant": "fairprice",
+      "payment_id": "w-8",
+      "prev_head": "28de630fd7cb1814ace0591513deecbc9a3d3a57af93384c1ea0ee55012c928a",
+      "seq": 14,
+      "verdict": "BLOCK"
+    },
+    {
+      "amount_cents": 5000,
+      "at": 1797961934,
+      "category": "groceries",
+      "currency": "SGD",
+      "head": "3ab606f95011953c83ec46197df65fc6ced265f6624ac30a220ed0a794a56d04",
+      "merchant": "sheng-siong",
+      "payment_id": "hold-1",
+      "prev_head": "d912415009d8d95d278f66cc391fea513bf5e9ce19be8b29f73f54b537c1800c",
+      "seq": 15,
+      "verdict": "HOLD"
+    },
+    {
+      "amount_cents": 5000,
+      "at": 1797961938,
+      "category": "groceries",
+      "currency": "SGD",
+      "head": "01fede8ee0d15460eb7604ea02958c9bb1351e420533a5b6d69e0e730816e505",
+      "merchant": "sheng-siong",
+      "payment_id": "hold-1",
+      "prev_head": "3ab606f95011953c83ec46197df65fc6ced265f6624ac30a220ed0a794a56d04",
+      "seq": 16,
+      "verdict": "HOLD"
+    },
+    {
+      "amount_cents": 5000,
+      "at": 1797961942,
+      "category": "groceries",
+      "currency": "SGD",
+      "head": "d049805ac2b653c5b276de8b7a91cd64fe3e3a82c5817b5285f509c00f98953b",
+      "merchant": "sheng-siong",
+      "payment_id": "hold-1",
+      "prev_head": "01fede8ee0d15460eb7604ea02958c9bb1351e420533a5b6d69e0e730816e505",
+      "seq": 17,
+      "verdict": "ALLOW"
+    },
+    {
+      "amount_cents": 1000,
+      "at": 1797961946,
+      "category": "groceries",
+      "currency": "SGD",
+      "head": "403bea29bf7aa35676320d5b1d45523b982bf23acf1473d03c0ee34e5dddb974",
+      "merchant": "fairprice",
+      "payment_id": "o-1",
+      "prev_head": "d049805ac2b653c5b276de8b7a91cd64fe3e3a82c5817b5285f509c00f98953b",
+      "seq": 18,
+      "verdict": "HOLD"
+    },
+    {
+      "amount_cents": 1000,
+      "at": 1797961951,
+      "category": "groceries",
+      "currency": "SGD",
+      "head": "526f4af419db7a23d8c4afe87c46751f40e84fd19fef123450658c90190327b1",
+      "merchant": "fairprice",
+      "payment_id": "o-1",
+      "prev_head": "403bea29bf7aa35676320d5b1d45523b982bf23acf1473d03c0ee34e5dddb974",
+      "seq": 19,
+      "verdict": "ALLOW"
+    },
+    {
+      "amount_cents": 3900,
+      "at": 1797961959,
+      "category": "groceries",
+      "currency": "SGD",
+      "head": "c3b7fd2045134da291abcb1de52144e0566f075ae8a84dd5c8364b6d32ff03f6",
+      "merchant": "fairprice",
+      "payment_id": "w-9",
+      "prev_head": "526f4af419db7a23d8c4afe87c46751f40e84fd19fef123450658c90190327b1",
+      "seq": 20,
+      "verdict": "BLOCK"
+    },
+    {
+      "amount_cents": 3899,
+      "at": 1797961963,
+      "category": "transport",
+      "currency": "SGD",
+      "head": "8f7ef9b32d3c5b85ba8b98371a89ac093b8c28602d274cbd49cbf4476043bdcc",
+      "merchant": "grab",
+      "payment_id": "w-10",
+      "prev_head": "c3b7fd2045134da291abcb1de52144e0566f075ae8a84dd5c8364b6d32ff03f6",
+      "seq": 21,
+      "verdict": "HOLD"
+    },
+    {
+      "amount_cents": 3899,
+      "at": 1797961967,
+      "category": "transport",
+      "currency": "SGD",
+      "head": "9bc5e3c1c337a04e02d463fc9af0d95b07af14a46122ab60c65f6dcfa39d0621",
+      "merchant": "grab",
+      "payment_id": "w-10",
+      "prev_head": "8f7ef9b32d3c5b85ba8b98371a89ac093b8c28602d274cbd49cbf4476043bdcc",
+      "seq": 22,
+      "verdict": "ALLOW"
+    },
+    {
+      "amount_cents": 1,
+      "at": 1797961971,
+      "category": "groceries",
+      "currency": "SGD",
+      "head": "73b6808e9a2c88df4397e17a26f1359f905c349008308f0d5ccf8700170d01dd",
+      "merchant": "fairprice",
+      "payment_id": "w-11",
+      "prev_head": "9bc5e3c1c337a04e02d463fc9af0d95b07af14a46122ab60c65f6dcfa39d0621",
+      "seq": 23,
+      "verdict": "BLOCK"
+    }
+  ],
+  "status": {
+    "chain": {
+      "head": "73b6808e9a2c88df4397e17a26f1359f905c349008308f0d5ccf8700170d01dd",
+      "seq": 23
+    },
+    "txn_count": 6,
+    "day": "2026-12-22",
+    "day_txn_count": 6,
+    "has_policy": true,
+    "month": "2026-12",
+    "monthly_remaining_cents": 0,
+    "policy": {
+      "allowed_categories": [
+        "groceries",
+        "food",
+        "transport",
+        "utilities",
+        "school"
+      ],
+      "allowed_merchants": [
+        "fairprice",
+        "sheng-siong",
+        "grab",
+        "kopitiam",
+        "simplygo"
+      ],
+      "auto_approve_cents": 0,
+      "blocked_merchants": [
+        "casino",
+        "crypto-exchange",
+        "gift-cards",
+        "bet365"
+      ],
+      "currency": "SGD",
+      "daily_limit": 8,
+      "hold_limit_cents": 20000,
+      "hold_ttl_secs": 60,
+      "monthly_limit_cents": 30000
+    },
+    "spent_cents": 30000
+  },
+  "verify": {
+    "ok": true,
+    "detail": "23 receipt(s) verified; head 73b6808e9a2c88df…"
+  }
+}

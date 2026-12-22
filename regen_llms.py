@@ -27,6 +27,7 @@ files = [
     'STEP21_HOUSEHOLD12.md',
     'STEP22_HOUSEHOLD13.md',
     'STEP23_HOUSEHOLD14.md',
+    'STEP24_HOUSEHOLD15.md',
     'contract/README.md',
     'app/README.md',
     'demo/README.md',

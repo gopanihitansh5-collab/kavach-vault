@@ -29,6 +29,7 @@ const files = [
   ["STEP21_HOUSEHOLD12.md", "Twelfth household — Anya's share-house pot, ONE agent, first AUD policy, first policy with NO merchant allowlist, first live boundary proofs at every amount line (22 receipts)"],
   ["STEP22_HOUSEHOLD13.md", "Thirteenth household — Kiran's workshop pot, ONE agent, first CAD policy, first live default 86,400 s hold TTL, first hold-limit tightening that invalidates a pending hold, first daily-cap boundary pair (22 receipts)"],
   ["STEP23_HOUSEHOLD14.md", "Fourteenth household — Yuki's Tokyo allowance, ONE agent, first JPY policy, first live policy with NO daily_limit, first live invalid-policy rejections at set-policy, first 60 s MIN hold TTL boundary (27 receipts)"],
+  ["STEP24_HOUSEHOLD15.md", "Fifteenth household — Wei's Singapore allowance, ONE agent, first SGD policy, first live APPROVAL-ONLY policy (auto_approve_cents 0 — empty auto band), first live proof the guardian's own payment is held, exact S$300.00 monthly-cap boundary pair (23 receipts)"],
   ["contract/README.md", "Contract crate README"],
   ["app/README.md", "App layer README"],
   ["demo/README.md", "Demo video scene → source table"],

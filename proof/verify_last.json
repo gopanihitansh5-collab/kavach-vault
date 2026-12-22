@@ -1,7 +1,7 @@
 {
-  "started_at": "2026-12-22T11:07:25.408Z",
-  "finished_at": "2026-12-22T11:08:30.444Z",
-  "duration_s": 65.04,
+  "started_at": "2026-12-22T19:37:40.426Z",
+  "finished_at": "2026-12-22T19:38:38.427Z",
+  "duration_s": 58,
   "ok": true,
   "environment": {
     "node": "v26.12.1",
@@ -16,8 +16,8 @@
       "name": "TypeScript test suite (app, mock, server, invokers, parity, judge pack)",
       "cmd": "npm test",
       "status": "pass",
-      "seconds": 48.2,
-      "summary": "60 passed, 0 failed",
+      "seconds": 44.3,
+      "summary": "61 passed, 0 failed",
       "exit_code": 0
     },
     {
@@ -25,7 +25,7 @@
       "name": "TypeScript typecheck (tsc -p tsconfig.json)",
       "cmd": "npm run typecheck",
       "status": "pass",
-      "seconds": 3,
+      "seconds": 2.4,
       "summary": "clean",
       "exit_code": 0
     },
@@ -34,7 +34,7 @@
       "name": "Rust contract tests (cargo test, native)",
       "cmd": "cargo test --quiet (contract)",
       "status": "pass",
-      "seconds": 5,
+      "seconds": 3.7,
       "summary": "25 passed, 0 failed",
       "exit_code": 0
     },
@@ -43,7 +43,7 @@
       "name": "Receipt-chain verifier self-test (receipts_check.ts)",
       "cmd": "node --import tsx receipts_check.ts",
       "status": "pass",
-      "seconds": 0.4,
+      "seconds": 0.3,
       "summary": "all assertions passed (canonical body, tamper, gap, genesis)",
       "exit_code": 0
     },
@@ -52,7 +52,7 @@
       "name": "17-receipt offline household story (app/src/demo.ts)",
       "cmd": "node --import tsx app/src/demo.ts",
       "status": "pass",
-      "seconds": 7.7,
+      "seconds": 6.5,
       "summary": "17 receipts, chain verified, forget deleted 9, DEMO: ALL OK",
       "exit_code": 0
     },
@@ -61,7 +61,7 @@
       "name": "Rust ↔ TS parity (cargo run --example simulate vs committed fixture)",
       "cmd": "cargo run --quiet --example simulate (contract) → byte-compare fixture",
       "status": "pass",
-      "seconds": 0.3,
+      "seconds": 0.7,
       "summary": "40/40 steps byte-identical · fixture sha256 4842b8509560…",
       "exit_code": 0
     },
@@ -79,8 +79,8 @@
       "name": "Pinned proof artifacts (proof/manifest.json sha256)",
       "cmd": "sha256 check of proof/manifest.json pins",
       "status": "pass",
-      "seconds": 0.3,
-      "summary": "39 pinned artifacts match sha256",
+      "seconds": 0,
+      "summary": "41 pinned artifacts match sha256",
       "exit_code": null
     }
   ]

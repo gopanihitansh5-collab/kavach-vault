@@ -1,0 +1,11 @@
+{
+  "currency": "SGD",
+  "auto_approve_cents": 0,
+  "hold_limit_cents": 20000,
+  "monthly_limit_cents": 30000,
+  "allowed_categories": ["groceries", "food", "transport", "utilities", "school"],
+  "allowed_merchants": ["fairprice", "sheng-siong", "grab", "kopitiam", "simplygo"],
+  "blocked_merchants": ["casino", "crypto-exchange", "gift-cards", "bet365"],
+  "daily_limit": 8,
+  "hold_ttl_secs": 60
+}
