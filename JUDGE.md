@@ -1,7 +1,7 @@
 # Judge guide — Pause (Kavach Family Vault)
 
 **Submission:** Terminal 3 Build+Scale Agent Micro Grant · deadline 2026-12-24 21:29 IST
-**Repo:** `gopanihitansh5-collab/kavach-vault` (private until submission, then public)
+**Repo:** `gopanihitansh5-collab/kavach-vault` (public, MIT)
 **One-line pitch:** a family payment policy sealed inside a T3N enclave — the AI/voice agent can only
 ask `check-payment` and gets `ALLOW | HOLD | BLOCK` + reason codes + a hash-chained receipt; the
 rules, trusted payees, limits and safe word never leave the vault.

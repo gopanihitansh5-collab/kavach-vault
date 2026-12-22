@@ -58,8 +58,10 @@ test("judge model: artifact hashes are recomputed and match the manifest pins", 
   const pinnedArtifacts = model.artifacts.filter((a) => a.pinned !== null);
   assert.ok(pinnedArtifacts.length >= 7);
   for (const a of pinnedArtifacts) {
-    assert.match(a.sha256 ?? "", /^[0-9a-f]{64}$/);
+    // The WASM is a local build artifact (gitignored): absent on clean checkouts and CI.
+    // Its pinned digest is still asserted below via model.wasm.pinned.
     if (a.path === WASM_ARTIFACT && !a.exists) continue;
+    assert.match(a.sha256 ?? "", /^[0-9a-f]{64}$/);
     assert.equal(a.exists, true, `${a.path} should exist`);
     assert.equal(a.pinned_match, true, `${a.path} sha256 should match the manifest pin`);
   }
