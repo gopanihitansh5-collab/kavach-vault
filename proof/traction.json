@@ -16,6 +16,7 @@
     "household13": "proof/step22_household13_run.log",
     "household14": "proof/step23_household14_run.log",
     "household15": "proof/step24_household15_run.log",
+    "household16": "proof/step25_household16_run.log",
     "onboarding_attempt": "proof/step11_onboarding_run.log",
     "journal": "proof/onboarding_journal.json",
     "costs": "STEP7_CONTRACT.md § Credit costs observed"
@@ -115,27 +116,32 @@
       "did": "did:t3n:7421e456dfd96604080a063f01ba0aa1d2932a97",
       "label": "Kavach Guard — Wei (household 15, SGD approval-only Singapore allowance)",
       "role": "Seventeenth household agent DID (org-owned) — the first SGD household (eighth currency) and the FIRST live APPROVAL-ONLY policy (auto_approve_cents 0: the auto-approval band is empty, so even S$0.01 opens a HOLD and no agent check can auto-approve), Wei's S$300/month Singapore allowance with the exact S$300.00 monthly-cap boundary pair and the first live proof the guardian's own payment is held too (owner o-1 → HOLD, second owner call → ALLOW); delegated check-payment only; onboarded by retiring all grant rows of household 8's agent (Kavach Guard — Builder) at the 10-unique-delegatee platform cap"
+    },
+    "agent18": {
+      "did": "did:t3n:a0736fc6c844028f04875fe49a025b3e4733fdc2",
+      "label": "Kavach Guard — Marco (household 16, CHF Zurich apprenticeship pot)",
+      "role": "Eighteenth household agent DID (org-owned) — the first CHF household (ninth currency) and the FIRST live policy with an EMPTY HOLD BAND (auto_approve_cents == hold_limit_cents == CHF 50.00: the boundary amount ALLOWs, one rappen over it is a straight BLOCK amount_above_hold_limit, ZERO HOLD receipts in the run), Marco's CHF 100/month Zurich apprenticeship pot with the exact CHF 100.00 monthly-cap boundary pair, the first live deny-wins-over-allow proof (manor on BOTH lists → merchant_blocked) and the first live 7-day MAX hold_ttl_secs boundary at set-policy (604,801 refused, 604,800 accepted); delegated check-payment only; onboarded by retiring all grant rows of household 10's agent (Kavach Guard — Léa) at the 10-unique-delegatee platform cap"
     }
   },
   "receipts": {
-    "total": 255,
-    "agent": 200,
-    "owner": 55,
-    "allow": 78,
+    "total": 270,
+    "agent": 214,
+    "owner": 56,
+    "allow": 82,
     "hold": 68,
-    "block": 109
+    "block": 120
   },
   "credits": {
-    "total_consumed": 62952.01,
-    "agent_delegated": 60000,
+    "total_consumed": 67152.01,
+    "agent_delegated": 64200,
     "owner_self_calls": 2952.01,
     "per_delegated_check": 300,
     "owner_call_measured": 90.13,
-    "derivation": "60000 delegated (200 × 300: 13 household 1 + 5 household 2 + 9 household 3 + 11 household 4 + 12 household 5 + 14 household 6 (two agents, one shared vault: 8 Mum + 6 Dad) + 16 household 7 (two agents, one care pot: 9 Nani + 7 Carer) + 13 household 8 (one agent, renovation pot: 13 Builder) + 14 household 9 (one agent, INR pension pot: 14 Papa) + 15 household 10 (one agent, EUR travel pot: 15 Léa) + 16 household 11 (one agent, USD campus pot: 16 Sam) + 14 household 12 (one agent, AUD share-house pot: 14 Anya) + 14 household 13 (one agent, CAD workshop pot: 14 Kiran) + 19 household 14 (one agent, JPY Tokyo allowance: 19 Yuki) + 15 household 15 (one agent, SGD approval-only Singapore allowance: 15 Wei)) + 2952.01 owner self-calls observed (tenant balance path 9,992,699.49 → 9,989,747.48 in the 2026-12-18 run) = 62952.01 credits consumed in the recorded 0.1.1 live scenarios"
+    "derivation": "64200 delegated (214 × 300: 13 household 1 + 5 household 2 + 9 household 3 + 11 household 4 + 12 household 5 + 14 household 6 (two agents, one shared vault: 8 Mum + 6 Dad) + 16 household 7 (two agents, one care pot: 9 Nani + 7 Carer) + 13 household 8 (one agent, renovation pot: 13 Builder) + 14 household 9 (one agent, INR pension pot: 14 Papa) + 15 household 10 (one agent, EUR travel pot: 15 Léa) + 16 household 11 (one agent, USD campus pot: 16 Sam) + 14 household 12 (one agent, AUD share-house pot: 14 Anya) + 14 household 13 (one agent, CAD workshop pot: 14 Kiran) + 19 household 14 (one agent, JPY Tokyo allowance: 19 Yuki) + 15 household 15 (one agent, SGD approval-only Singapore allowance: 15 Wei) + 14 household 16 (one agent, CHF Zurich apprenticeship pot, empty hold band: 14 Marco)) + 2952.01 owner self-calls observed (tenant balance path 9,992,699.49 → 9,989,747.48 in the 2026-12-18 run) = 67152.01 credits consumed in the recorded 0.1.1 live scenarios"
   },
   "unique_dids": {
-    "provisioned": 19,
-    "active": 18,
+    "provisioned": 20,
+    "active": 19,
     "user_onboarded": 0,
     "user_funded_credits": 0
   },
@@ -146,14 +152,14 @@
       "kind": "owner",
       "label": "Kavach household — tenant / guardian owner",
       "role": "Household owner (self-calls: set-policy, approvals, status, forget)",
-      "checks": 55,
+      "checks": 56,
       "allow": 39,
       "hold": 8,
-      "block": 8,
+      "block": 9,
       "credits": 2952.01,
       "credits_note": "owner self-calls in the recorded 2026-12-18 run (set-policy ×3, approvals ×4, status ×4, forget ×2); tenant balance 9,992,699.49 → 9,989,747.48",
       "status": "live",
-      "note": "receipts seq 7, 11, 13, 16 (household 1) + seq 5 (household 6 shared-vault approval) + seq 4, 14 (household 7 care-pot approvals) + seq 9, 10, 13, 15 (household 8 renovation-pot approvals incl. one refused after hold TTL) + seq 10, 11, 14, 16 (household 9 pension-pot approvals incl. one refused after hold TTL) + seq 10, 11, 14, 16, 18 (household 10 travel-pot approvals incl. one refused after hold TTL) + seq 10, 11, 14 (household 11 campus-pot approvals incl. one refused after hold TTL) + seq 4, 11, 12, 13, 15, 16, 18, 20 (household 12 share-house-pot approvals incl. one refused after hold TTL and the first owner pre-approve of an unknown payment: HOLD created, not executed) + seq 4, 6, 8, 16, 17, 19, 20, 22 (household 13 workshop-pot approvals incl. one blocked by a tightened hold limit and one blocked by the full daily cap, plus the owner's own auto-band ALLOW and above-ceiling BLOCK) + seq 4, 5, 13, 14, 19, 22, 25, 27 (household 14 Tokyo-allowance approvals incl. the 60 s expired-hold renewal, a hold_mismatch, the guardian's own o-1 auto-band ALLOW as the 8th same-day charge, and the owner's above-ceiling o-2 BLOCK) + seq 3, 6, 8, 9, 17, 18, 19, 22 (household 15 approval-only approvals — every ALLOW in the run is an owner approval — incl. the S$200 hold-line approval, the minted hold-1 approval, the owner's own o-1 payment that is HELD because the auto band is empty and settled by a second owner call, and the S$38.99 approval that spends the pot to exactly S$300.00) — owner approvals (39 ALLOW, 8 HOLD, 8 BLOCK)"
+      "note": "receipts seq 7, 11, 13, 16 (household 1) + seq 5 (household 6 shared-vault approval) + seq 4, 14 (household 7 care-pot approvals) + seq 9, 10, 13, 15 (household 8 renovation-pot approvals incl. one refused after hold TTL) + seq 10, 11, 14, 16 (household 9 pension-pot approvals incl. one refused after hold TTL) + seq 10, 11, 14, 16, 18 (household 10 travel-pot approvals incl. one refused after hold TTL) + seq 10, 11, 14 (household 11 campus-pot approvals incl. one refused after hold TTL) + seq 4, 11, 12, 13, 15, 16, 18, 20 (household 12 share-house-pot approvals incl. one refused after hold TTL and the first owner pre-approve of an unknown payment: HOLD created, not executed) + seq 4, 6, 8, 16, 17, 19, 20, 22 (household 13 workshop-pot approvals incl. one blocked by a tightened hold limit and one blocked by the full daily cap, plus the owner's own auto-band ALLOW and above-ceiling BLOCK) + seq 4, 5, 13, 14, 19, 22, 25, 27 (household 14 Tokyo-allowance approvals incl. the 60 s expired-hold renewal, a hold_mismatch, the guardian's own o-1 auto-band ALLOW as the 8th same-day charge, and the owner's above-ceiling o-2 BLOCK) + seq 3, 6, 8, 9, 17, 18, 19, 22 (household 15 approval-only approvals — every ALLOW in the run is an owner approval — incl. the S$200 hold-line approval, the minted hold-1 approval, the owner's own o-1 payment that is HELD because the auto band is empty and settled by a second owner call, and the S$38.99 approval that spends the pot to exactly S$300.00) + seq 15 (household 16: the guardian's own o-1 payment refused by the exhausted CHF 100.00 pot) — owner approvals (39 ALLOW, 8 HOLD, 9 BLOCK)"
     },
     {
       "did": "did:t3n:77b06d5c9042d79671334a8d16bd1876b443b566",
@@ -409,6 +415,21 @@
       "credits_note": "15 delegated check-payment calls × 300 credits; household 15 agent created + funded 6,000 (seq 49514) + 6,000 top-up (seq 49603) for the clean re-run after a script-side mid-run assertion fix (first SGD household and FIRST live APPROVAL-ONLY policy: auto_approve_cents 0 — the auto band is empty; onboarded by retiring all grant rows of household 8's Builder agent at the 10-unique-delegatee cap)",
       "status": "live",
       "note": "receipts seq 1, 2, 4, 5, 7, 10, 11, 12, 13, 14, 15, 16, 20, 21, 23 — SGD approval-only Singapore allowance: first SGD policy (eighth currency) and FIRST live policy with auto_approve_cents 0 (empty auto band: even S$0.01 HOLDs; 0 agent ALLOW receipts — every ALLOW is an owner approval), first live proof the guardian's own payment is held (owner o-1 HOLD → second owner call ALLOW), exact S$300.00 monthly-cap boundary pair (== S$38.99 remaining HOLD → owner-approved → spent S$300.00; +S$0.01 BLOCK monthly_limit_exceeded), S$200 hold line (== S$200 HOLD, +S$0.01 BLOCK), minted hold-1, delegated self-approve refused, hold_mismatch, currency_mismatch (GBP vs SGD), duplicate_payment, merchant_blocked, merchant_not_allowed, category_not_allowed, amount_above_hold_limit"
+    },
+    {
+      "did": "did:t3n:a0736fc6c844028f04875fe49a025b3e4733fdc2",
+      "short": "did:t3n:a0736fc6…fdc2",
+      "kind": "agent18",
+      "label": "Kavach Guard — Marco (household 16, CHF Zurich apprenticeship pot)",
+      "role": "Eighteenth household agent DID (org-owned) — the first CHF household (ninth currency) and the FIRST live policy with an EMPTY HOLD BAND (auto_approve_cents == hold_limit_cents == CHF 50.00: the boundary amount ALLOWs, one rappen over it is a straight BLOCK amount_above_hold_limit, ZERO HOLD receipts in the run), Marco's CHF 100/month Zurich apprenticeship pot with the exact CHF 100.00 monthly-cap boundary pair, the first live deny-wins-over-allow proof (manor on BOTH lists → merchant_blocked) and the first live 7-day MAX hold_ttl_secs boundary at set-policy (604,801 refused, 604,800 accepted); delegated check-payment only; onboarded by retiring all grant rows of household 10's agent (Kavach Guard — Léa) at the 10-unique-delegatee platform cap",
+      "checks": 14,
+      "allow": 4,
+      "hold": 0,
+      "block": 10,
+      "credits": 4200,
+      "credits_note": "14 delegated check-payment calls × 300 credits; household 16 agent created + funded 5,000 (seq 50316) (first CHF household and FIRST live policy with an EMPTY HOLD BAND: auto_approve_cents == hold_limit_cents == 5000; first live deny-wins-over-allow proof; first live 7-day MAX hold_ttl_secs boundary; onboarded by retiring all grant rows of household 10's Léa agent at the 10-unique-delegatee cap)",
+      "status": "live",
+      "note": "receipts seq 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14 — CHF Zurich apprenticeship pot: first CHF policy (ninth currency) and FIRST live policy with an EMPTY HOLD BAND (auto_approve_cents == hold_limit_cents == CHF 50.00: the boundary amount ALLOWs, 1 rappen over it is a straight BLOCK amount_above_hold_limit — not a HOLD; ZERO HOLD receipts; CHF 0.01 auto-approves — mirror of household 15 where S$0.01 was held), guardian_approved ignored in the auto band and unable to bypass the ceiling, FIRST live deny-wins-over-allow proof (manor on BOTH lists → merchant_blocked), first live 7-day MAX hold_ttl_secs boundary at set-policy (604,801 refused, 604,800 accepted), exact CHF 100.00 monthly-cap boundary pair (== CHF 35.00 remaining ALLOW → spent CHF 100.00; +1 rappen BLOCK monthly_limit_exceeded), merchant_blocked, category_not_allowed, currency_mismatch (GBP vs CHF), merchant_not_allowed, duplicate_payment"
     },
     {
       "did": "did:t3n:ae0f49e27d2c05bbf02c7685d160db02087eadc5",

@@ -1,0 +1,364 @@
+{
+  "at": "2026-12-22T23:12:42.683Z",
+  "agent18Did": "did:t3n:a0736fc6c844028f04875fe49a025b3e4733fdc2",
+  "agent18Name": "Kavach Guard — Marco",
+  "org": "did:t3n:ae0f49e27d2c05bbf02c7685d160db02087eadc5",
+  "contract": "z:6ec29eeb5cb122d05e006391d2c954b2390032ed:pausevault",
+  "version": "0.1.1",
+  "policy": {
+    "currency": "CHF",
+    "auto_approve_cents": 5000,
+    "hold_limit_cents": 5000,
+    "monthly_limit_cents": 10000,
+    "allowed_categories": [
+      "groceries",
+      "food",
+      "transport",
+      "books",
+      "clothing"
+    ],
+    "allowed_merchants": [
+      "migros",
+      "coop",
+      "sbb",
+      "zurich-transit",
+      "manor"
+    ],
+    "blocked_merchants": [
+      "casino",
+      "crypto-exchange",
+      "gift-cards",
+      "manor"
+    ],
+    "daily_limit": 6,
+    "hold_ttl_secs": 604800
+  },
+  "funding": {
+    "marco": {
+      "credits": 5000,
+      "seq": 50316
+    }
+  },
+  "balances": {
+    "beforeFunding": "9860981.486202",
+    "afterFunding": "9855981.486202",
+    "end": "9854288.795161"
+  },
+  "invalidPolicies": [
+    {
+      "name": "hold_ttl_secs 604801 above the 604800 s (7-day) maximum",
+      "policy": {
+        "currency": "CHF",
+        "auto_approve_cents": 5000,
+        "hold_limit_cents": 5000,
+        "monthly_limit_cents": 10000,
+        "allowed_categories": [
+          "groceries",
+          "food",
+          "transport",
+          "books",
+          "clothing"
+        ],
+        "allowed_merchants": [
+          "migros",
+          "coop",
+          "sbb",
+          "zurich-transit",
+          "manor"
+        ],
+        "blocked_merchants": [
+          "casino",
+          "crypto-exchange",
+          "gift-cards",
+          "manor"
+        ],
+        "daily_limit": 6,
+        "hold_ttl_secs": 604801
+      },
+      "status": "no-status",
+      "message": "RPC Error: contract error: invalid policy: hold_ttl_secs must be between 60 and 604800 [ba7dbba2-5047-4cc9-93fd-0c4d8ed2a6e5]"
+    }
+  ],
+  "invalidPayments": [
+    {
+      "name": "amount_cents 0",
+      "input": {
+        "amount_cents": 0,
+        "currency": "CHF",
+        "merchant": "migros",
+        "category": "groceries",
+        "payment_id": "bad-1"
+      },
+      "status": "400",
+      "message": "invoke request failed: server returned HTTP 400"
+    }
+  ],
+  "midStatus": {
+    "chain": {
+      "head": "b81b1b4c722b97bf0123d9ae1de2920d573f0eab28c946b041d418b49e3207a3",
+      "seq": 11
+    },
+    "txn_count": 3,
+    "day": "2026-12-22",
+    "day_txn_count": 3,
+    "has_policy": true,
+    "month": "2026-12",
+    "monthly_remaining_cents": 3500,
+    "policy": {
+      "allowed_categories": [
+        "groceries",
+        "food",
+        "transport",
+        "books",
+        "clothing"
+      ],
+      "allowed_merchants": [
+        "migros",
+        "coop",
+        "sbb",
+        "zurich-transit",
+        "manor"
+      ],
+      "auto_approve_cents": 5000,
+      "blocked_merchants": [
+        "casino",
+        "crypto-exchange",
+        "gift-cards",
+        "manor"
+      ],
+      "currency": "CHF",
+      "daily_limit": 6,
+      "hold_limit_cents": 5000,
+      "hold_ttl_secs": 604800,
+      "monthly_limit_cents": 10000
+    },
+    "spent_cents": 6500
+  },
+  "receipts": [
+    {
+      "amount_cents": 5000,
+      "at": 1797981092,
+      "category": "groceries",
+      "currency": "CHF",
+      "head": "401d889622043fd076db129d5cdccf9a5b5317fae9c085bbd67bc8e171aea608",
+      "merchant": "migros",
+      "payment_id": "m-1",
+      "prev_head": "0000000000000000000000000000000000000000000000000000000000000000",
+      "seq": 1,
+      "verdict": "ALLOW"
+    },
+    {
+      "amount_cents": 5000,
+      "at": 1797981097,
+      "category": "groceries",
+      "currency": "CHF",
+      "head": "14b789543f7c5c7f082e99817df82fb56c62395bdf2eae193ab94c619d704863",
+      "merchant": "migros",
+      "payment_id": "m-1",
+      "prev_head": "401d889622043fd076db129d5cdccf9a5b5317fae9c085bbd67bc8e171aea608",
+      "seq": 2,
+      "verdict": "BLOCK"
+    },
+    {
+      "amount_cents": 5001,
+      "at": 1797981101,
+      "category": "food",
+      "currency": "CHF",
+      "head": "e2efffe5b975db04ff1258c843b84c41006f6cf95489af1f8bc55e9c02c82a42",
+      "merchant": "coop",
+      "payment_id": "m-2",
+      "prev_head": "14b789543f7c5c7f082e99817df82fb56c62395bdf2eae193ab94c619d704863",
+      "seq": 3,
+      "verdict": "BLOCK"
+    },
+    {
+      "amount_cents": 5001,
+      "at": 1797981105,
+      "category": "food",
+      "currency": "CHF",
+      "head": "19177927492574e7560cb5cba72ae9d43c8eaa059b687df6eeaa4e37ea52fc2e",
+      "merchant": "coop",
+      "payment_id": "m-3",
+      "prev_head": "e2efffe5b975db04ff1258c843b84c41006f6cf95489af1f8bc55e9c02c82a42",
+      "seq": 4,
+      "verdict": "BLOCK"
+    },
+    {
+      "amount_cents": 1,
+      "at": 1797981110,
+      "category": "food",
+      "currency": "CHF",
+      "head": "a5eea76deee7132be4f8338f5caf88989b3b3994ef69fe27c32d0671e4cfe9b3",
+      "merchant": "coop",
+      "payment_id": "m-4",
+      "prev_head": "19177927492574e7560cb5cba72ae9d43c8eaa059b687df6eeaa4e37ea52fc2e",
+      "seq": 5,
+      "verdict": "ALLOW"
+    },
+    {
+      "amount_cents": 1499,
+      "at": 1797981114,
+      "category": "transport",
+      "currency": "CHF",
+      "head": "e43e9cfed14ac3361524f37269a3e2e2dbdd61aaabdef1b0047a8b052aff23b4",
+      "merchant": "sbb",
+      "payment_id": "m-5",
+      "prev_head": "a5eea76deee7132be4f8338f5caf88989b3b3994ef69fe27c32d0671e4cfe9b3",
+      "seq": 6,
+      "verdict": "ALLOW"
+    },
+    {
+      "amount_cents": 1000,
+      "at": 1797981118,
+      "category": "clothing",
+      "currency": "CHF",
+      "head": "1eb124e386214d4918881e979b26743635d6a4fd2258743daeffd0f03075ca23",
+      "merchant": "manor",
+      "payment_id": "m-6",
+      "prev_head": "e43e9cfed14ac3361524f37269a3e2e2dbdd61aaabdef1b0047a8b052aff23b4",
+      "seq": 7,
+      "verdict": "BLOCK"
+    },
+    {
+      "amount_cents": 500,
+      "at": 1797981123,
+      "category": "food",
+      "currency": "CHF",
+      "head": "fdd483fed7b611774c731a1f029789ab5701c66703e2c43888439e9ef3324b0a",
+      "merchant": "casino",
+      "payment_id": "m-7",
+      "prev_head": "1eb124e386214d4918881e979b26743635d6a4fd2258743daeffd0f03075ca23",
+      "seq": 8,
+      "verdict": "BLOCK"
+    },
+    {
+      "amount_cents": 500,
+      "at": 1797981127,
+      "category": "crypto",
+      "currency": "CHF",
+      "head": "c38c45fdd4e3edf1aaef829d719b3210fa10e67803cf24c9ae614030172c869a",
+      "merchant": "migros",
+      "payment_id": "m-8",
+      "prev_head": "fdd483fed7b611774c731a1f029789ab5701c66703e2c43888439e9ef3324b0a",
+      "seq": 9,
+      "verdict": "BLOCK"
+    },
+    {
+      "amount_cents": 500,
+      "at": 1797981132,
+      "category": "groceries",
+      "currency": "GBP",
+      "head": "e4124753451cf5d79e516090996d4fb3f194fb74fa24f58468d29969bc1adbf3",
+      "merchant": "migros",
+      "payment_id": "m-9",
+      "prev_head": "c38c45fdd4e3edf1aaef829d719b3210fa10e67803cf24c9ae614030172c869a",
+      "seq": 10,
+      "verdict": "BLOCK"
+    },
+    {
+      "amount_cents": 500,
+      "at": 1797981136,
+      "category": "groceries",
+      "currency": "CHF",
+      "head": "b81b1b4c722b97bf0123d9ae1de2920d573f0eab28c946b041d418b49e3207a3",
+      "merchant": "lidl",
+      "payment_id": "m-10",
+      "prev_head": "e4124753451cf5d79e516090996d4fb3f194fb74fa24f58468d29969bc1adbf3",
+      "seq": 11,
+      "verdict": "BLOCK"
+    },
+    {
+      "amount_cents": 3501,
+      "at": 1797981144,
+      "category": "groceries",
+      "currency": "CHF",
+      "head": "e225c7caa9ed92b3e354f4d044d92292b5f6f476e11151a26b908b6c05e8ea33",
+      "merchant": "migros",
+      "payment_id": "m-11",
+      "prev_head": "b81b1b4c722b97bf0123d9ae1de2920d573f0eab28c946b041d418b49e3207a3",
+      "seq": 12,
+      "verdict": "BLOCK"
+    },
+    {
+      "amount_cents": 3500,
+      "at": 1797981149,
+      "category": "transport",
+      "currency": "CHF",
+      "head": "99e49fa163fcef02629e045d9a3e75d66a6ec6ea9400c0f47751fc68c74f9839",
+      "merchant": "sbb",
+      "payment_id": "m-12",
+      "prev_head": "e225c7caa9ed92b3e354f4d044d92292b5f6f476e11151a26b908b6c05e8ea33",
+      "seq": 13,
+      "verdict": "ALLOW"
+    },
+    {
+      "amount_cents": 1,
+      "at": 1797981153,
+      "category": "groceries",
+      "currency": "CHF",
+      "head": "58e6a3102faf3e4c8b3f91a1d1fff9a1817dc18d27e1aad835d61220da729219",
+      "merchant": "migros",
+      "payment_id": "m-13",
+      "prev_head": "99e49fa163fcef02629e045d9a3e75d66a6ec6ea9400c0f47751fc68c74f9839",
+      "seq": 14,
+      "verdict": "BLOCK"
+    },
+    {
+      "amount_cents": 500,
+      "at": 1797981158,
+      "category": "food",
+      "currency": "CHF",
+      "head": "3d5cefc102144934067cfffe1f9cfddbff30bcd855f975261295a8e025ed44ef",
+      "merchant": "coop",
+      "payment_id": "o-1",
+      "prev_head": "58e6a3102faf3e4c8b3f91a1d1fff9a1817dc18d27e1aad835d61220da729219",
+      "seq": 15,
+      "verdict": "BLOCK"
+    }
+  ],
+  "status": {
+    "chain": {
+      "head": "3d5cefc102144934067cfffe1f9cfddbff30bcd855f975261295a8e025ed44ef",
+      "seq": 15
+    },
+    "txn_count": 4,
+    "day": "2026-12-22",
+    "day_txn_count": 4,
+    "has_policy": true,
+    "month": "2026-12",
+    "monthly_remaining_cents": 0,
+    "policy": {
+      "allowed_categories": [
+        "groceries",
+        "food",
+        "transport",
+        "books",
+        "clothing"
+      ],
+      "allowed_merchants": [
+        "migros",
+        "coop",
+        "sbb",
+        "zurich-transit",
+        "manor"
+      ],
+      "auto_approve_cents": 5000,
+      "blocked_merchants": [
+        "casino",
+        "crypto-exchange",
+        "gift-cards",
+        "manor"
+      ],
+      "currency": "CHF",
+      "daily_limit": 6,
+      "hold_limit_cents": 5000,
+      "hold_ttl_secs": 604800,
+      "monthly_limit_cents": 10000
+    },
+    "spent_cents": 10000
+  },
+  "verify": {
+    "ok": true,
+    "detail": "15 receipt(s) verified; head 3d5cefc102144934…"
+  }
+}

@@ -18,7 +18,7 @@
     "app/tests/fixtures/parity_expected.json": "4842b850956006301ea20d25dde9cf6366c25c025a987ab5c96c045f65600163",
     "contract/target/wasm32-wasip2/release/kavach_vault.wasm": "bc45907ed9002244e5cdbc52e1816c949544eb95c2b794d395908c8c2c1bb711",
     "demo/pause-kavach-vault-demo.mp4": "32b8f230e8f4841fbe282f56327e7423ab23b72b7c4cbaff6f257d9f7beaeba8",
-    "proof/traction.json": "a2681f012301e8c57c05a4cfa143b6c1bb4ac473dc9e80efb1192eb51687afbd",
+    "proof/traction.json": "8dc572c01d593bf7ee37274e99a31889f5451dae7874676655fbc6656942cb1a",
     "proof/step11_onboarding_run.log": "d7dd1309ef12ee10fd8e30dcd15eeb36e0ff4b630269abab45e16864d055689c",
     "proof/onboarding_journal.json": "91fba72dc22ca3f6985f96beb803e3edca52b6e42f639e44ca35e9c74eb816b5",
     "proof/step12_household3_run.log": "98cdc3a61cdfd5777643ed1baf8c3b15702586ecd6461f4a6bb9edc5d3793241",
@@ -46,7 +46,9 @@
     "proof/step23_household14_run.log": "bbfbb02e8a989ea411ce28a5fd7276615787b295573da40127e64babeff61137",
     "proof/step23_household14_state.json": "73211d50e829e6acbec04cf331a2b6951db122d156d8205b013ddf128efea2cc",
     "proof/step24_household15_run.log": "478c8f06695af16108e49be7c5c3b026bdf60331ef7f0228f342eb44458f61b6",
-    "proof/step24_household15_state.json": "b863a93bf9cdd468a1f351bd82d70db9eb4cf7e573e8a99a1d945373057916d3"
+    "proof/step24_household15_state.json": "b863a93bf9cdd468a1f351bd82d70db9eb4cf7e573e8a99a1d945373057916d3",
+    "proof/step25_household16_run.log": "6bf65828485977c014794310c8fb6b653ecfc0c33d2c82b4de492cfcb6906630",
+    "proof/step25_household16_state.json": "e6c4ce08676a8ec367a4bdc96b401b4062f77f8cc9052d14265c1fd9d1a7cd4d"
   },
   "entries": [
     {
@@ -407,6 +409,21 @@
         "contract/examples/policy_singapore_sgd.json"
       ],
       "reproduce": "npx tsx step24_household15.ts (reuses agent 17; spends credits)"
+    },
+    {
+      "id": "household16-chf-empty-hold-band-zurich-apprenticeship-pot",
+      "area": "Traction",
+      "claim": "Sixteenth household — MARCO'S ZURICH APPRENTICESHIP POT, the FIRST CHF policy (ninth currency: GBP, INR, EUR, USD, AUD, CAD, JPY, SGD, CHF), and the FIRST live policy with an EMPTY HOLD BAND: auto_approve_cents == hold_limit_cents == CHF 50.00, so no amount can ever be held — ≤ CHF 50.00 auto-approves, > CHF 50.00 is a straight BLOCK amount_above_hold_limit. Org-owned agent Kavach Guard — Marco (did:t3n:a0736fc6…fdc2) was created under Kavach Labs, funded 5,000 credits (seq 50316), granted check-payment v0.1.1 only, and acted under a CHF 100/month policy (CHF 50.00 auto == hold line, 6 payments/day, categories groceries/food/transport/books/clothing, allowed merchants migros/coop/sbb/zurich-transit/manor, blocked casino/crypto-exchange/gift-cards/manor — manor on BOTH lists deliberately — hold_ttl_secs 604800 = the 7-day MAX); 15 live receipts on contract 1315 — chain verified head 3d5cefc1… (ALLOW×4, HOLD×0, BLOCK×11 — the first live run with ZERO HOLD receipts); onboarded by retiring ALL grant rows of household 10's agent (Kavach Guard — Léa) at the 10-unique-delegatee platform cap.",
+      "detail": "step25_household16.ts: createAgent(orgDid, 'Kavach Guard — Marco') → fundAgent 5,000 (seq 50316) → delegation: household 10's agent Léa (T3N_AGENT12_DID) — 1 row — retired to free a slot for the 18th agent (10 rows / 10 unique delegatees remain, all pausevault::check-payment v0.1.1) → owner forget deleted 9 → invalid set-policy with hold_ttl_secs 604801 refused ('invalid policy: hold_ttl_secs must be between 60 and 604800', nothing stored) → set-policy CHF (auto_approve_cents 5000 == hold_limit_cents 5000, monthly_limit_cents 10000, daily_limit 6, hold_ttl_secs 604800, manor on both lists) → invalid payment amount_cents 0 refused HTTP 400 → 15 receipts: m-1 CHF 50.00 (== the collapsed auto/hold line) ALLOW auto_approve, m-1 replay duplicate_payment, m-2 5001 (1 rappen over the line) BLOCK amount_above_hold_limit (not a HOLD — the hold band is empty), m-3 5001 guardian_approved=true BLOCK amount_above_hold_limit (a claimed approval cannot bypass the ceiling), m-4 CHF 0.01 ALLOW auto_approve (mirror of household 15 where S$0.01 was held), m-5 1499 guardian_approved=true ALLOW auto_approve (the flag is ignored in the auto band), m-6 manor 1000 BLOCK merchant_blocked (the deny list wins over the allow list), m-7 casino merchant_blocked, m-8 crypto category_not_allowed, m-9 GBP currency_mismatch, m-10 lidl merchant_not_allowed; owner status mid-run spent 6500 / txn 3 / day 3 / remaining 3500 / chain seq 11; m-11 3501 BLOCK monthly_limit_exceeded, m-12 3500 ALLOW auto_approve → spent == 10000 exactly, m-13 1 cent BLOCK monthly_limit_exceeded; owner o-1 500 BLOCK monthly_limit_exceeded (the guardian's own payment obeys the exhausted pot); status chain seq 15 head 3d5cefc102144934067cfffe1f9cfddbff30bcd855f975261295a8e025ed44ef, spent 10000, txn 4, day 4, monthly 0, policy auto_approve_cents 5000 == hold_limit_cents 5000, hold_ttl_secs 604800. Agent 14 delegated checks × 300 = 4,200 credits; tenant balance 9,860,981.49 → 9,854,288.80 incl. the 5,000 funding.",
+      "status": "live",
+      "evidence": [
+        "proof/step25_household16_run.log",
+        "proof/step25_household16_state.json",
+        "STEP25_HOUSEHOLD16.md",
+        "step25_household16.ts",
+        "contract/examples/policy_zurich_chf.json"
+      ],
+      "reproduce": "npx tsx step25_household16.ts (reuses agent 18; spends credits)"
     },
     {
       "id": "demo-video",

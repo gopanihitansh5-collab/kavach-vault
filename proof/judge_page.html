@@ -89,7 +89,7 @@
     <h1>Everything is real — claim by claim</h1>
     <p>A family payment policy sealed inside a T3N enclave: the AI/voice agent can only ask check-payment and gets ALLOW | HOLD | BLOCK + reason codes + a hash-chained receipt. Policies, trusted payees, limits and the safe word never leave the vault.</p>
     <div class="chips">
-      <span class="pbadge p-live">20 live on T3N testnet</span>
+      <span class="pbadge p-live">21 live on T3N testnet</span>
       <span class="pbadge p-verified">7 verified offline</span>
       <span class="pbadge p-pending">1 pending credits</span>
       <span class="chip">Terminal 3 Build+Scale Agent Micro Grant · deadline 2026-12-24 21:29 IST</span>
@@ -100,43 +100,43 @@
 
   <section class="card" id="verify">
     <h2>One-command verification</h2>
-    <div class="verdict-line v-ok"><span class="vbig">VERIFY: ALL OK</span><span class="dim">ran 2026-12-22T11:07:25.408Z · 8 checks · 65.04s · record <code>proof/verify_last.json</code></span></div>
+    <div class="verdict-line v-ok"><span class="vbig">VERIFY: ALL OK</span><span class="dim">ran 2026-12-22T23:44:22.199Z · 8 checks · 89.53s · record <code>proof/verify_last.json</code></span></div>
     <table class="table"><thead><tr><th>Result</th><th>Check</th><th>Summary</th><th class="num">Time</th></tr></thead><tbody>
         <tr>
           <td><span class="ck ck-pass">✓ pass</span></td>
           <td><strong>TypeScript test suite (app, mock, server, invokers, parity, judge pack)</strong><div class="dim small"><code>npm test</code></div></td>
-          <td>60 passed, 0 failed</td>
-          <td class="num">48.2s</td>
+          <td>62 passed, 0 failed</td>
+          <td class="num">71.9s</td>
         </tr>
         <tr>
           <td><span class="ck ck-pass">✓ pass</span></td>
           <td><strong>TypeScript typecheck (tsc -p tsconfig.json)</strong><div class="dim small"><code>npm run typecheck</code></div></td>
           <td>clean</td>
-          <td class="num">3s</td>
+          <td class="num">2.5s</td>
         </tr>
         <tr>
           <td><span class="ck ck-pass">✓ pass</span></td>
           <td><strong>Rust contract tests (cargo test, native)</strong><div class="dim small"><code>cargo test --quiet (contract)</code></div></td>
           <td>25 passed, 0 failed</td>
-          <td class="num">5s</td>
+          <td class="num">6s</td>
         </tr>
         <tr>
           <td><span class="ck ck-pass">✓ pass</span></td>
           <td><strong>Receipt-chain verifier self-test (receipts_check.ts)</strong><div class="dim small"><code>node --import tsx receipts_check.ts</code></div></td>
           <td>all assertions passed (canonical body, tamper, gap, genesis)</td>
-          <td class="num">0.4s</td>
+          <td class="num">0.5s</td>
         </tr>
         <tr>
           <td><span class="ck ck-pass">✓ pass</span></td>
           <td><strong>17-receipt offline household story (app/src/demo.ts)</strong><div class="dim small"><code>node --import tsx app/src/demo.ts</code></div></td>
           <td>17 receipts, chain verified, forget deleted 9, DEMO: ALL OK</td>
-          <td class="num">7.7s</td>
+          <td class="num">7.4s</td>
         </tr>
         <tr>
           <td><span class="ck ck-pass">✓ pass</span></td>
           <td><strong>Rust ↔ TS parity (cargo run --example simulate vs committed fixture)</strong><div class="dim small"><code>cargo run --quiet --example simulate (contract) → byte-compare fixture</code></div></td>
           <td>40/40 steps byte-identical · fixture sha256 4842b8509560…</td>
-          <td class="num">0.3s</td>
+          <td class="num">0.5s</td>
         </tr>
         <tr>
           <td><span class="ck ck-pass">✓ pass</span></td>
@@ -147,7 +147,7 @@
         <tr>
           <td><span class="ck ck-pass">✓ pass</span></td>
           <td><strong>Pinned proof artifacts (proof/manifest.json sha256)</strong><div class="dim small"><code>sha256 check of proof/manifest.json pins</code></div></td>
-          <td>39 pinned artifacts match sha256</td>
+          <td>43 pinned artifacts match sha256</td>
           <td class="num">0.3s</td>
         </tr></tbody></table><p class="note">Environment: node <code>v26.12.1</code> · npm <code>11.20.0</code> · cargo <code>cargo 1.100.1 (3acc79c0c 2026-11-05)</code> · rustc <code>rustc 1.100.1 (20ddd0171 2026-11-25)</code> · platform <code>linux x64</code></p>
   </section>
@@ -164,7 +164,7 @@
   </section>
 
   <section class="card" id="claims">
-    <h2>Proof table <span class="dim small">(28 claims)</span></h2>
+    <h2>Proof table <span class="dim small">(29 claims)</span></h2>
     <table class="table">
       <thead><tr><th>Status</th><th>Claim</th><th>Evidence</th><th>How to reproduce</th></tr></thead>
       <tbody>
@@ -318,6 +318,12 @@
         <td><a href="/proof/step24_household15_run.log"><code>proof/step24_household15_run.log</code></a><br><a href="/proof/step24_household15_state.json"><code>proof/step24_household15_state.json</code></a><br><code>STEP24_HOUSEHOLD15.md</code><br><code>step24_household15.ts</code><br><code>contract/examples/policy_singapore_sgd.json</code></td>
         <td><code>npx tsx step24_household15.ts (reuses agent 17; spends credits)</code></td>
       </tr>
+      <tr data-entry="household16-chf-empty-hold-band-zurich-apprenticeship-pot">
+        <td><span class="pbadge p-live">live on testnet</span><div class="dim small" style="margin-top:4px">Traction</div></td>
+        <td><strong>Sixteenth household — MARCO&#39;S ZURICH APPRENTICESHIP POT, the FIRST CHF policy (ninth currency: GBP, INR, EUR, USD, AUD, CAD, JPY, SGD, CHF), and the FIRST live policy with an EMPTY HOLD BAND: auto_approve_cents == hold_limit_cents == CHF 50.00, so no amount can ever be held — ≤ CHF 50.00 auto-approves, &gt; CHF 50.00 is a straight BLOCK amount_above_hold_limit. Org-owned agent Kavach Guard — Marco (did:t3n:a0736fc6…fdc2) was created under Kavach Labs, funded 5,000 credits (seq 50316), granted check-payment v0.1.1 only, and acted under a CHF 100/month policy (CHF 50.00 auto == hold line, 6 payments/day, categories groceries/food/transport/books/clothing, allowed merchants migros/coop/sbb/zurich-transit/manor, blocked casino/crypto-exchange/gift-cards/manor — manor on BOTH lists deliberately — hold_ttl_secs 604800 = the 7-day MAX); 15 live receipts on contract 1315 — chain verified head 3d5cefc1… (ALLOW×4, HOLD×0, BLOCK×11 — the first live run with ZERO HOLD receipts); onboarded by retiring ALL grant rows of household 10&#39;s agent (Kavach Guard — Léa) at the 10-unique-delegatee platform cap.</strong><div class="dim small" style="margin-top:4px">step25_household16.ts: createAgent(orgDid, &#39;Kavach Guard — Marco&#39;) → fundAgent 5,000 (seq 50316) → delegation: household 10&#39;s agent Léa (T3N_AGENT12_DID) — 1 row — retired to free a slot for the 18th agent (10 rows / 10 unique delegatees remain, all pausevault::check-payment v0.1.1) → owner forget deleted 9 → invalid set-policy with hold_ttl_secs 604801 refused (&#39;invalid policy: hold_ttl_secs must be between 60 and 604800&#39;, nothing stored) → set-policy CHF (auto_approve_cents 5000 == hold_limit_cents 5000, monthly_limit_cents 10000, daily_limit 6, hold_ttl_secs 604800, manor on both lists) → invalid payment amount_cents 0 refused HTTP 400 → 15 receipts: m-1 CHF 50.00 (== the collapsed auto/hold line) ALLOW auto_approve, m-1 replay duplicate_payment, m-2 5001 (1 rappen over the line) BLOCK amount_above_hold_limit (not a HOLD — the hold band is empty), m-3 5001 guardian_approved=true BLOCK amount_above_hold_limit (a claimed approval cannot bypass the ceiling), m-4 CHF 0.01 ALLOW auto_approve (mirror of household 15 where S$0.01 was held), m-5 1499 guardian_approved=true ALLOW auto_approve (the flag is ignored in the auto band), m-6 manor 1000 BLOCK merchant_blocked (the deny list wins over the allow list), m-7 casino merchant_blocked, m-8 crypto category_not_allowed, m-9 GBP currency_mismatch, m-10 lidl merchant_not_allowed; owner status mid-run spent 6500 / txn 3 / day 3 / remaining 3500 / chain seq 11; m-11 3501 BLOCK monthly_limit_exceeded, m-12 3500 ALLOW auto_approve → spent == 10000 exactly, m-13 1 cent BLOCK monthly_limit_exceeded; owner o-1 500 BLOCK monthly_limit_exceeded (the guardian&#39;s own payment obeys the exhausted pot); status chain seq 15 head 3d5cefc102144934067cfffe1f9cfddbff30bcd855f975261295a8e025ed44ef, spent 10000, txn 4, day 4, monthly 0, policy auto_approve_cents 5000 == hold_limit_cents 5000, hold_ttl_secs 604800. Agent 14 delegated checks × 300 = 4,200 credits; tenant balance 9,860,981.49 → 9,854,288.80 incl. the 5,000 funding.</div></td>
+        <td><a href="/proof/step25_household16_run.log"><code>proof/step25_household16_run.log</code></a><br><a href="/proof/step25_household16_state.json"><code>proof/step25_household16_state.json</code></a><br><code>STEP25_HOUSEHOLD16.md</code><br><code>step25_household16.ts</code><br><code>contract/examples/policy_zurich_chf.json</code></td>
+        <td><code>npx tsx step25_household16.ts (reuses agent 18; spends credits)</code></td>
+      </tr>
       <tr data-entry="demo-video">
         <td><span class="pbadge p-verified">verified offline</span><div class="dim small" style="margin-top:4px">Demo</div></td>
         <td><strong>The ≤3 min demo video (2:48, 16 scenes, 1280×720 H.264) was generated from real runs: the offline 17-receipt dashboard workflow, the ./verify.sh summary, the app/src/demo.ts transcript and the /judge proof pack.</strong><div class="dim small" style="margin-top:4px">demo/record.mjs ran bash verify.sh and node --import tsx app/src/demo.ts, drove the offline demo server (hold → guardian approve → two blocks) in headless Chromium, screenshotted /judge, and rendered the terminal scenes from the captured stdout. sha256 32b8f230… is pinned in manifest.pinned; demo/recording.json lists every scene, duration and the ffprobe record. The dashboard is the offline TypeScript mock of the Rust logic and says so on screen.</div></td>
@@ -346,8 +352,8 @@
       <tbody>
         <tr>
           <td><code>BLOCKERS.md</code></td>
-          <td class="num">50,352</td>
-          <td><code title="6e9fad448516d8241b515af8e1d55ac7d355d09901354bf1a30bcf4b80992acd">6e9fad448516…80992acd</code></td>
+          <td class="num">53,540</td>
+          <td><code title="d1a40d1b93eab1154f1140b1679bc0f96da92c75cec44566493aff1d2d26119b">d1a40d1b93ea…2d26119b</code></td>
           <td><span class="dim">—</span></td>
         </tr>
         <tr>
@@ -447,6 +453,12 @@
           <td><span class="dim">—</span></td>
         </tr>
         <tr>
+          <td><code>STEP25_HOUSEHOLD16.md</code></td>
+          <td class="num">14,828</td>
+          <td><code title="9a3f8b8619a70aa925e8312f76aab310208440e28371d5a0f18b47ac3d9c4716">9a3f8b8619a7…3d9c4716</code></td>
+          <td><span class="dim">—</span></td>
+        </tr>
+        <tr>
           <td><code>STEP7_CONTRACT.md</code></td>
           <td class="num">13,740</td>
           <td><code title="45da9d59f417f7ceb59b694faa1858c5bbfac70a0e6de99180ce8a94573fad1f">45da9d59f417…573fad1f</code></td>
@@ -502,8 +514,8 @@
         </tr>
         <tr>
           <td><code>app/src/traction.ts</code></td>
-          <td class="num">94,292</td>
-          <td><code title="e169a2a61fecd64a192815ef1af26b22d1e326ea8dbf6e1b01297d30aaaf063c">e169a2a61fec…aaaf063c</code></td>
+          <td class="num">101,698</td>
+          <td><code title="6124e69da2f48587e34b2ad98bafedda505896fb93b6d66940e91b3d71eff808">6124e69da2f4…71eff808</code></td>
           <td><span class="dim">—</span></td>
         </tr>
         <tr>
@@ -550,8 +562,8 @@
         </tr>
         <tr>
           <td><code>app/tests/traction.test.ts</code></td>
-          <td class="num">68,965</td>
-          <td><code title="8d7b41a136aa3ccbd19fcf43c71e9ddc1318d2b5f5a1c6221b58a7dc8f7bc30b">8d7b41a136aa…8f7bc30b</code></td>
+          <td class="num">74,895</td>
+          <td><code title="313f952b55f94dc7d1f11f21f7335d426ef552612cb0d6a94e180c3ed237f3c2">313f952b55f9…d237f3c2</code></td>
           <td><span class="dim">—</span></td>
         </tr>
         <tr>
@@ -663,6 +675,12 @@
           <td><span class="dim">—</span></td>
         </tr>
         <tr>
+          <td><code>contract/examples/policy_zurich_chf.json</code></td>
+          <td class="num">396</td>
+          <td><code title="807c06de5227745bc532dfdb742fe38a9a61d239e17cfb910ee50c64992e0269">807c06de5227…992e0269</code></td>
+          <td><span class="dim">—</span></td>
+        </tr>
+        <tr>
           <td><code>contract/examples/simulate.rs</code></td>
           <td class="num">9,874</td>
           <td><code title="218be5172a9355980db2639d0e63195c8f770e712f80cbb33a3423cec66ec3a2">218be5172a93…c66ec3a2</code></td>
@@ -730,14 +748,14 @@
         </tr>
         <tr>
           <td><a href="/proof/judge_page.html"><code>proof/judge_page.html</code></a></td>
-          <td class="num">113,887</td>
-          <td><code title="f7b57797eb820f03edfffc2ad8cfc5fa557ee1beeefef96b5d53d992b9bb9b0d">f7b57797eb82…b9bb9b0d</code></td>
+          <td class="num">124,771</td>
+          <td><code title="d26c552ac594b0dc6a32eb76fdfff10901194ebebc2b5a1fff4c6e366fa8ed5c">d26c552ac594…6fa8ed5c</code></td>
           <td><span class="dim">—</span></td>
         </tr>
         <tr>
           <td><a href="/proof/manifest.json"><code>proof/manifest.json</code></a></td>
-          <td class="num">66,085</td>
-          <td><code title="81a3c6d9f15ac436526def93619854964e1627d54c1788567e4a73024e6a79c3">81a3c6d9f15a…4e6a79c3</code></td>
+          <td class="num">69,940</td>
+          <td><code title="d089302cc4079291380abd527a360d0ea42286d6e588bab51cd57a1d7aeca10b">d089302cc407…7aeca10b</code></td>
           <td><span class="dim">—</span></td>
         </tr>
         <tr>
@@ -927,6 +945,18 @@
           <td><span class="chip chip-ok">pinned ✓ match</span></td>
         </tr>
         <tr>
+          <td><a href="/proof/step25_household16_run.log"><code>proof/step25_household16_run.log</code></a></td>
+          <td class="num">7,098</td>
+          <td><code title="6bf65828485977c014794310c8fb6b653ecfc0c33d2c82b4de492cfcb6906630">6bf658284859…b6906630</code></td>
+          <td><span class="chip chip-ok">pinned ✓ match</span></td>
+        </tr>
+        <tr>
+          <td><a href="/proof/step25_household16_state.json"><code>proof/step25_household16_state.json</code></a></td>
+          <td class="num">9,981</td>
+          <td><code title="e6c4ce08676a8ec367a4bdc96b401b4062f77f8cc9052d14265c1fd9d1a7cd4d">e6c4ce08676a…d1a7cd4d</code></td>
+          <td><span class="chip chip-ok">pinned ✓ match</span></td>
+        </tr>
+        <tr>
           <td><a href="/proof/step7_contract_run.log"><code>proof/step7_contract_run.log</code></a></td>
           <td class="num">7,159</td>
           <td><code title="a4e6f7f03c4d517f4daa422f1f4e52f6026956b8590abeb297048b421ca76152">a4e6f7f03c4d…1ca76152</code></td>
@@ -970,20 +1000,20 @@
         </tr>
         <tr>
           <td><a href="/proof/traction.json"><code>proof/traction.json</code></a></td>
-          <td class="num">37,486</td>
-          <td><code title="a2681f012301e8c57c05a4cfa143b6c1bb4ac473dc9e80efb1192eb51687afbd">a2681f012301…1687afbd</code></td>
+          <td class="num">41,178</td>
+          <td><code title="8dc572c01d593bf7ee37274e99a31889f5451dae7874676655fbc6656942cb1a">8dc572c01d59…6942cb1a</code></td>
           <td><span class="chip chip-ok">pinned ✓ match</span></td>
         </tr>
         <tr>
           <td><a href="/proof/verify_last.json"><code>proof/verify_last.json</code></a></td>
-          <td class="num">2,695</td>
-          <td><code title="cfe92f17c7996700b2e3acca971018bc7af2ba12104b73d0e2e1fd9685ae98d1">cfe92f17c799…85ae98d1</code></td>
+          <td class="num">2,697</td>
+          <td><code title="147dca13dc894e0db2741fad18f423baba0397cc414bb637620de676b8e13394">147dca13dc89…b8e13394</code></td>
           <td><span class="dim">—</span></td>
         </tr>
         <tr>
           <td><a href="/proof/verify_last.log"><code>proof/verify_last.log</code></a></td>
-          <td class="num">15,455</td>
-          <td><code title="c21ac6ec6535472d7207ee558a0b5b1055de2793766bf6b9b8e56ee0ecddbd44">c21ac6ec6535…ecddbd44</code></td>
+          <td class="num">15,963</td>
+          <td><code title="fc96755a710de2458883d0b45a11b9af7cd3d93f7e77ce3658da42bbad52b77b">fc96755a710d…ad52b77b</code></td>
           <td><span class="dim">—</span></td>
         </tr>
         <tr>
@@ -1075,6 +1105,12 @@
           <td class="num">30,713</td>
           <td><code title="0d1da51418515bb592715d4997dd95b55f40af2a8a45c129586fd883c23e3733">0d1da5141851…c23e3733</code></td>
           <td><span class="dim">—</span></td>
+        </tr>
+        <tr>
+          <td><code>step25_household16.ts</code></td>
+          <td class="num">30,259</td>
+          <td><code title="9acd6757dfb88c20fd11804be439921f4f954bc6484ad03aafad24b275d7dfa6">9acd6757dfb8…75d7dfa6</code></td>
+          <td><span class="dim">—</span></td>
         </tr></tbody>
     </table>
   </section>
@@ -1095,7 +1131,7 @@
   </section>
 </main>
 <footer>
-  Pause — Kavach Family Vault · proof pack generated 2026-12-22 19:37 UTC · contract <code>pausevault</code> 0.1.1 (id 1315) · no secrets in this repo.
+  Pause — Kavach Family Vault · proof pack generated 2026-12-22 23:46 UTC · contract <code>pausevault</code> 0.1.1 (id 1315) · no secrets in this repo.
 </footer>
 </body>
 </html>

@@ -1,0 +1,66 @@
+== Step 25 — household 16: Marco's Zurich apprenticeship pot, one agent (Kavach Guard — Marco), first CHF policy, FIRST live policy with an EMPTY HOLD BAND (auto_approve_cents == hold_limit_cents — no amount can ever be held), first deny-wins-over-allow proof, 7-day MAX hold TTL boundary == 
+time: 2026-12-22T23:11:15.310Z  contract: z:6ec29eeb5cb122d05e006391d2c954b2390032ed:pausevault v0.1.1
+created agent: did:t3n:a0736fc6c844028f04875fe49a025b3e4733fdc2 (Kavach Guard — Marco), keyId 4f42b551e9c81c7d
+tenant balance before: 9860981.486202
+funded 5000 credits to marco did:t3n:a0736fc6c844028f04875fe49a025b3e4733fdc2 (seq 50316)
+tenant balance after funding: 9855981.486202
+retired all 1 grant row(s) of household 10's agent (Léa, …b56f4893) to free a delegatee slot (cap: 10 unique delegatees)
+granted: Marco → check-payment v0.1.1 on pausevault
+delegation grants (10): 163f1ccd → pausevault :: check-payment (v0.1.1) | dcb39d0b → pausevault :: check-payment (v0.1.1) | 1173c73b → pausevault :: check-payment (v0.1.1) | 4a6228e6 → pausevault :: check-payment (v0.1.1) | d2932a97 → pausevault :: check-payment (v0.1.1) | b443b566 → pausevault :: check-payment (v0.1.1) | 95ac126b → pausevault :: check-payment (v0.1.1) | 4733fdc2 → pausevault :: check-payment (v0.1.1) | 15db4180 → pausevault :: check-payment (v0.1.1) | 808e007b → pausevault :: check-payment (v0.1.1)
+
+== reset vault (owner forget) ==
+policy: {"currency":"CHF","auto_approve_cents":5000,"hold_limit_cents":5000,"monthly_limit_cents":10000,"allowed_categories":["groceries","food","transport","books","clothing"],"allowed_merchants":["migros","coop","sbb","zurich-transit","manor"],"blocked_merchants":["casino","crypto-exchange","gift-cards","manor"],"daily_limit":6,"hold_ttl_secs":604800}
+forget: {"complete":true,"deleted":9}
+
+== invalid policy at set-policy: hold_ttl_secs 604801 = the 7-day MAX + 1 s (expect HTTP 400; nothing stored) ==
+invalid policy [hold_ttl_secs 604801 above the 604800 s (7-day) maximum] refused: status=no-status message=RPC Error: contract error: invalid policy: hold_ttl_secs must be between 60 and 604800 [ba7dbba2-5047-4cc9-93fd-0c4d8ed2a6e5]
+
+== install the CHF policy (auto == hold == CHF 50.00 — EMPTY HOLD BAND; hold_ttl_secs 604800 = the 7-day MAX; manor on both lists) ==
+set-policy: {"policy_set":true}
+
+== invalid payment input: amount_cents 0 (expect HTTP 400 refusal; no receipt, no ledger movement) ==
+invalid payment [amount_cents 0] refused: status=400 message=invoke request failed: server returned HTTP 400
+
+== checks as household 16 (Marco, CHF 100 Zurich apprenticeship pot, CHF, auto == hold == CHF 50.00 — EMPTY HOLD BAND, 6/day, 7-day MAX hold TTL) ==
+marco m-1 migros groceries 5000 (== CHF 50.00 auto == hold line: ALLOW): verdict=ALLOW reasons=["auto_approve"] payment_id=m-1
+   receipt seq=1 prev=000000000000… head=401d88962204…
+marco m-1 replay after approval (duplicate): verdict=BLOCK reasons=["duplicate_payment"] payment_id=m-1
+   receipt seq=2 prev=401d88962204… head=14b789543f7c…
+marco m-2 coop food 5001 (1 rappen over the line: BLOCK — hold band empty): verdict=BLOCK reasons=["amount_above_hold_limit"] payment_id=m-2
+   receipt seq=3 prev=14b789543f7c… head=e2efffe5b975…
+marco m-3 coop food 5001 guardian_approved=true (claimed approval: BLOCK): verdict=BLOCK reasons=["amount_above_hold_limit"] payment_id=m-3
+   receipt seq=4 prev=e2efffe5b975… head=191779274925…
+marco m-4 coop food 1 (CHF 0.01 smallest valid payment: ALLOW): verdict=ALLOW reasons=["auto_approve"] payment_id=m-4
+   receipt seq=5 prev=191779274925… head=a5eea76deee7…
+marco m-5 sbb transport 1499 guardian_approved=true (flag ignored: ALLOW auto_approve): verdict=ALLOW reasons=["auto_approve"] payment_id=m-5
+   receipt seq=6 prev=a5eea76deee7… head=e43e9cfed14a…
+marco m-6 manor clothing 1000 (deny-wins overlap: BLOCK merchant_blocked): verdict=BLOCK reasons=["merchant_blocked"] payment_id=m-6
+   receipt seq=7 prev=e43e9cfed14a… head=1eb124e38621…
+marco m-7 casino food 500 (blocked merchant): verdict=BLOCK reasons=["merchant_blocked"] payment_id=m-7
+   receipt seq=8 prev=1eb124e38621… head=fdd483fed7b6…
+marco m-8 migros crypto 500 (category not allowed): verdict=BLOCK reasons=["category_not_allowed"] payment_id=m-8
+   receipt seq=9 prev=fdd483fed7b6… head=c38c45fdd4e3…
+marco m-9 migros groceries 500 GBP (currency mismatch): verdict=BLOCK reasons=["currency_mismatch"] payment_id=m-9
+   receipt seq=10 prev=c38c45fdd4e3… head=e4124753451c…
+marco m-10 lidl groceries 500 (not on the allowlist): verdict=BLOCK reasons=["merchant_not_allowed"] payment_id=m-10
+   receipt seq=11 prev=e4124753451c… head=b81b1b4c722b…
+status mid-run: spent=6500 txn_count=3 day_txn_count=3 monthly_remaining=3500 chain.seq=11
+marco m-11 migros groceries 3501 (monthly remaining + 1 rappen: BLOCK): verdict=BLOCK reasons=["monthly_limit_exceeded"] payment_id=m-11
+   receipt seq=12 prev=b81b1b4c722b… head=e225c7caa9ed…
+marco m-12 sbb transport 3500 (== monthly remaining: ALLOW, spent == CHF 100.00): verdict=ALLOW reasons=["auto_approve"] payment_id=m-12
+   receipt seq=13 prev=e225c7caa9ed… head=99e49fa163fc…
+marco m-13 migros groceries 1 (cap + CHF 0.01: BLOCK): verdict=BLOCK reasons=["monthly_limit_exceeded"] payment_id=m-13
+   receipt seq=14 prev=99e49fa163fc… head=58e6a3102faf…
+owner o-1 coop food 500 (guardian's own payment: BLOCK monthly_limit_exceeded): verdict=BLOCK reasons=["monthly_limit_exceeded"] payment_id=o-1
+   receipt seq=15 prev=58e6a3102faf… head=3d5cefc10214…
+
+== status (owner) + chain verification ==
+status: {"chain":{"head":"3d5cefc102144934067cfffe1f9cfddbff30bcd855f975261295a8e025ed44ef","seq":15},"txn_count":4,"day":"2026-12-22","day_txn_count":4,"has_policy":true,"month":"2026-12","monthly_remaining_cents":0,"policy":{"allowed_categories":["groceries","food","transport","books","clothing"],"allowed_merchants":["migros","coop","sbb","zurich-transit","manor"],"auto_approve_cents":5000,"blocked_merchants":["casino","crypto-exchange","gift-cards","manor"],"currency":"CHF","daily_limit":6,"hold_limit_cents":5000,"hold_ttl_secs":604800,"monthly_limit_cents":10000},"spent_cents":10000}
+status.policy (JSON — auto_approve_cents == hold_limit_cents == 5000: EMPTY HOLD BAND; hold_ttl_secs 604800 = the 7-day MAX): {"allowed_categories":["groceries","food","transport","books","clothing"],"allowed_merchants":["migros","coop","sbb","zurich-transit","manor"],"auto_approve_cents":5000,"blocked_merchants":["casino","crypto-exchange","gift-cards","manor"],"currency":"CHF","daily_limit":6,"hold_limit_cents":5000,"hold_ttl_secs":604800,"monthly_limit_cents":10000}
+receipt chain (15 receipts): VERIFIED — 15 receipt(s) verified; head 3d5cefc102144934…
+verdict tally: ALLOW 4 / HOLD 0 / BLOCK 11
+HOLD receipts: 0 (empty hold band policy: expected 0 — auto == hold, no amount can be held)
+expected day: 2026-12-22
+local head: 3d5cefc102144934067cfffe1f9cfddbff30bcd855f975261295a8e025ed44ef
+tenant balance available: 9854288.795161
+HOUSEHOLD16: ALL OK

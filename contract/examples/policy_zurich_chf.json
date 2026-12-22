@@ -1,0 +1,11 @@
+{
+  "currency": "CHF",
+  "auto_approve_cents": 5000,
+  "hold_limit_cents": 5000,
+  "monthly_limit_cents": 10000,
+  "allowed_categories": ["groceries", "food", "transport", "books", "clothing"],
+  "allowed_merchants": ["migros", "coop", "sbb", "zurich-transit", "manor"],
+  "blocked_merchants": ["casino", "crypto-exchange", "gift-cards", "manor"],
+  "daily_limit": 6,
+  "hold_ttl_secs": 604800
+}
