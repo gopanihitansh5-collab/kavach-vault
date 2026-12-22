@@ -4,7 +4,7 @@
   "description": "Kavach Family Vault (Pause) — T3N TEE payment guard: contract, proof scripts, and app integration",
   "main": "index.js",
   "scripts": {
-    "test": "node --import tsx --test app/tests/*.test.ts",
+    "test": "node --import tsx --test --test-reporter=spec app/tests/*.test.ts",
     "typecheck": "tsc -p tsconfig.json",
     "demo": "tsx app/src/demo.ts",
     "dashboard": "tsx app/src/demoServer.ts",

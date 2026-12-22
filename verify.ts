@@ -147,8 +147,11 @@ step({
   args: ["test"],
   classify: (r) => {
     const out = `${r.stdout}\n${r.stderr}`;
-    const pass = Number(out.match(/ℹ pass (\d+)/)?.[1] ?? -1);
-    const fail = Number(out.match(/ℹ fail (\d+)/)?.[1] ?? -1);
+    // Node's test runner prints "ℹ pass N" with the spec reporter (Node ≥ 26 /
+    // TTY) and "# pass N" with the TAP reporter (older Node on CI, non-TTY).
+    // Accept both so CI on Node 22 and the local Node 26 are parsed the same.
+    const pass = Number(out.match(/(?:ℹ|#)\s*pass\s+(\d+)/)?.[1] ?? -1);
+    const fail = Number(out.match(/(?:ℹ|#)\s*fail\s+(\d+)/)?.[1] ?? -1);
     const ok = r.status === 0 && fail === 0 && pass >= 27;
     return {
       status: ok ? "pass" : "fail",
