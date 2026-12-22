@@ -291,7 +291,10 @@ the **US$1,800** pool. No special prizes or extra tracks are listed.
 - **Visibility (20%) — X/TG, tag @terminal3io.**
   In the repo today: the 2:48 demo video cut from real runs, `JUDGE.md`, the `/judge` console,
   `llms-full.txt` and this writeup. At submission: an X thread and a post in the T3 developer group
-  tagging @terminal3io with the video and repo link. `[SUBMIT: visibility posts need Raj's per-message OK — pending his approval; paste URLs once sent.]`:
+  tagging @terminal3io with the video and repo link. Ready-to-send drafts — a 6-post X thread, a
+  short single-post alternative and the T3 developer-group message, every X post ≤ 280 chars — are
+  in `VISIBILITY_POSTS.md`.
+  `[SUBMIT: visibility posts need Raj's per-message OK — pending his approval; paste URLs once sent.]`
 
 ## Verify it yourself
 
@@ -726,7 +729,8 @@ The full suite is offline: no network, no credits, no secrets.
       + this file updated; `./verify.sh` re-run → ALL OK.
 - [ ] **User-DID onboarding live** (attempted 2026-12-18 — refused: wallet-only DID is not a registered user); a fresh wallet key authenticated (`did:t3n:4910afd3…d889`, balance 0) but `addOrganisationMember` returned `user_did … does not exist — can't attribute a non-user` (wallet-only DIDs have no verified-email user profile). A human member needs an email-OTP/OIDC (or claim-page) T3N account first; the org balance is 0 with no self-service org top-up (the tenant is funded so `--source tenant` can fund a member once one exists). Journal 1 failed / 0 funded; 0 credits moved.
 - [ ] **Visibility posts** (X thread + T3 developer group, tag @terminal3io) — needs Raj's
-      per-message OK; paste URLs here once sent.
+      per-message OK; ready-to-send drafts in `VISIBILITY_POSTS.md` (6-post X thread + single-post
+      alternative + T3 developer-group message; all X posts ≤ 280 chars); paste URLs here once sent.
 - [ ] **Hosted demo:** not deployed — a public deployment is a publish step the autonomous loop
       does not take without Raj's ok. The BUIDL copy says "try offline with `npm run dashboard`"
       and never claims a hosted URL.

@@ -1,11 +1,11 @@
 # Pause — Kavach Family Vault · llms-full.txt
-One-file context for AI-assisted judges. Generated 2026-12-21 by scripts/build_llms.mjs
+One-file context for AI-assisted judges. Generated 2026-12-22 by scripts/build_llms.mjs
 from the repository files listed below; do not edit by hand.
 Product: a family payment policy sealed inside a T3N enclave — the payment agent can only ask
 check-payment and gets ALLOW | HOLD | BLOCK + reason codes + a hash-chained receipt.
 Start with JUDGE.md for the proof table; run ./verify.sh to recompute every pinned hash.
 Sections: README.md · SUBMISSION.md · JUDGE.md · ONBOARDING.md · STEP7_CONTRACT.md · STEP8_APP.md · STEP9_ONBOARDING.md · STEP10_HOUSEHOLD2.md · STEP11_ONBOARDING_ATTEMPT.md · STEP12_HOUSEHOLD3.md · STEP13_HOUSEHOLD4.md · STEP14_HOUSEHOLD5.md · STEP15_HOUSEHOLD6.md · STEP16_HOUSEHOLD7.md · STEP17_HOUSEHOLD8.md · STEP18_HOUSEHOLD9.md · STEP19_HOUSEHOLD10.md · STEP20_HOUSEHOLD11.md · STEP21_HOUSEHOLD12.md · STEP22_HOUSEHOLD13.md · STEP23_HOUSEHOLD14.md · contract/README.md · app/README.md · demo/README.md · proof/manifest.json · proof/verify_last.json
-Last verify run: 2026-12-21T19:06:09.033Z
+Last verify run: 2026-12-22T04:37:12.526Z
 
 
 ================================================================================
@@ -353,6 +353,7 @@ The family's rules, trusted payees, limits and panic phrase never leave the vaul
 | `contract/examples/simulate.rs` | Rust simulator reusing `logic.rs` to generate the parity fixture |
 | `JUDGE.md` | **Judge guide + "everything is real" proof table** (live / verified / pending) |
 | `SUBMISSION.md` | **DoraHacks BUIDL writeup** — form quick-copy + BUIDL page + submission-day checklist (repo public + rubric wording filled 2026-12-22; `[SUBMIT: …]` block = visibility posts pending Raj's per-message OK) |
+| `VISIBILITY_POSTS.md` | Ready-to-send visibility drafts (6-post X thread, single-post alternative, T3 developer-group message tagging @terminal3io; all X posts ≤ 280 chars) — nothing sent; needs Raj's per-message OK |
 | `llms-full.txt`, `scripts/build_llms.mjs` | One-file context for AI-assisted judges; rebuild with `npm run llms` |
 | `proof/manifest.json` | Machine-readable proof table + pinned sha256 of proof artifacts |
 | `verify.sh`, `verify.ts` | One-command verification (`./verify.sh`) → `proof/verify_last.{json,log}` |
@@ -691,7 +692,10 @@ the **US$1,800** pool. No special prizes or extra tracks are listed.
 - **Visibility (20%) — X/TG, tag @terminal3io.**
   In the repo today: the 2:48 demo video cut from real runs, `JUDGE.md`, the `/judge` console,
   `llms-full.txt` and this writeup. At submission: an X thread and a post in the T3 developer group
-  tagging @terminal3io with the video and repo link. `[SUBMIT: visibility posts need Raj's per-message OK — pending his approval; paste URLs once sent.]`:
+  tagging @terminal3io with the video and repo link. Ready-to-send drafts — a 6-post X thread, a
+  short single-post alternative and the T3 developer-group message, every X post ≤ 280 chars — are
+  in `VISIBILITY_POSTS.md`.
+  `[SUBMIT: visibility posts need Raj's per-message OK — pending his approval; paste URLs once sent.]`
 
 ## Verify it yourself
 
@@ -1126,7 +1130,8 @@ The full suite is offline: no network, no credits, no secrets.
       + this file updated; `./verify.sh` re-run → ALL OK.
 - [ ] **User-DID onboarding live** (attempted 2026-12-18 — refused: wallet-only DID is not a registered user); a fresh wallet key authenticated (`did:t3n:4910afd3…d889`, balance 0) but `addOrganisationMember` returned `user_did … does not exist — can't attribute a non-user` (wallet-only DIDs have no verified-email user profile). A human member needs an email-OTP/OIDC (or claim-page) T3N account first; the org balance is 0 with no self-service org top-up (the tenant is funded so `--source tenant` can fund a member once one exists). Journal 1 failed / 0 funded; 0 credits moved.
 - [ ] **Visibility posts** (X thread + T3 developer group, tag @terminal3io) — needs Raj's
-      per-message OK; paste URLs here once sent.
+      per-message OK; ready-to-send drafts in `VISIBILITY_POSTS.md` (6-post X thread + single-post
+      alternative + T3 developer-group message; all X posts ≤ 280 chars); paste URLs here once sent.
 - [ ] **Hosted demo:** not deployed — a public deployment is a publish step the autonomous loop
       does not take without Raj's ok. The BUIDL copy says "try offline with `npm run dashboard`"
       and never claims a hosted URL.
@@ -4997,9 +5002,9 @@ committed video too.
 ================================================================================
 
 {
-  "started_at": "2026-12-21T19:05:04.452Z",
-  "finished_at": "2026-12-21T19:06:09.033Z",
-  "duration_s": 64.28,
+  "started_at": "2026-12-22T04:36:05.094Z",
+  "finished_at": "2026-12-22T04:37:12.526Z",
+  "duration_s": 67.18,
   "ok": true,
   "environment": {
     "node": "v26.12.1",
@@ -5014,7 +5019,7 @@ committed video too.
       "name": "TypeScript test suite (app, mock, server, invokers, parity, judge pack)",
       "cmd": "npm test",
       "status": "pass",
-      "seconds": 48.7,
+      "seconds": 50.4,
       "summary": "60 passed, 0 failed",
       "exit_code": 0
     },
@@ -5023,7 +5028,7 @@ committed video too.
       "name": "TypeScript typecheck (tsc -p tsconfig.json)",
       "cmd": "npm run typecheck",
       "status": "pass",
-      "seconds": 2.7,
+      "seconds": 3.1,
       "summary": "clean",
       "exit_code": 0
     },
@@ -5032,7 +5037,7 @@ committed video too.
       "name": "Rust contract tests (cargo test, native)",
       "cmd": "cargo test --quiet (contract)",
       "status": "pass",
-      "seconds": 5.1,
+      "seconds": 5.2,
       "summary": "25 passed, 0 failed",
       "exit_code": 0
     },
@@ -5041,7 +5046,7 @@ committed video too.
       "name": "Receipt-chain verifier self-test (receipts_check.ts)",
       "cmd": "node --import tsx receipts_check.ts",
       "status": "pass",
-      "seconds": 0.4,
+      "seconds": 0.7,
       "summary": "all assertions passed (canonical body, tamper, gap, genesis)",
       "exit_code": 0
     },
@@ -5050,7 +5055,7 @@ committed video too.
       "name": "17-receipt offline household story (app/src/demo.ts)",
       "cmd": "node --import tsx app/src/demo.ts",
       "status": "pass",
-      "seconds": 6.8,
+      "seconds": 7.1,
       "summary": "17 receipts, chain verified, forget deleted 9, DEMO: ALL OK",
       "exit_code": 0
     },

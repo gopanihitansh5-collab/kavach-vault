@@ -339,6 +339,7 @@ The family's rules, trusted payees, limits and panic phrase never leave the vaul
 | `contract/examples/simulate.rs` | Rust simulator reusing `logic.rs` to generate the parity fixture |
 | `JUDGE.md` | **Judge guide + "everything is real" proof table** (live / verified / pending) |
 | `SUBMISSION.md` | **DoraHacks BUIDL writeup** — form quick-copy + BUIDL page + submission-day checklist (repo public + rubric wording filled 2026-12-22; `[SUBMIT: …]` block = visibility posts pending Raj's per-message OK) |
+| `VISIBILITY_POSTS.md` | Ready-to-send visibility drafts (6-post X thread, single-post alternative, T3 developer-group message tagging @terminal3io; all X posts ≤ 280 chars) — nothing sent; needs Raj's per-message OK |
 | `llms-full.txt`, `scripts/build_llms.mjs` | One-file context for AI-assisted judges; rebuild with `npm run llms` |
 | `proof/manifest.json` | Machine-readable proof table + pinned sha256 of proof artifacts |
 | `verify.sh`, `verify.ts` | One-command verification (`./verify.sh`) → `proof/verify_last.{json,log}` |
