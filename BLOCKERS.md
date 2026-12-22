@@ -484,3 +484,13 @@ record: proof/verify_last.json · transcript: proof/verify_last.log → VERIFY: 
   BUIDL submit (form login); (2) send the visibility posts (per-message OK — drafts ready); (3) live
   user-DID onboarding (verified-email T3N user DID); (4) optional unlisted YouTube upload (no
   YouTube OAuth creds on host); (5) hosted demo not deployed (publish step).
+- 2026-12-22 11:08 UTC — **CI fixed green (commits `0b677db` + `a9816e4`; run log, not a blocker).**
+  All GitHub Actions runs since 2026-12-21 were red even though local verify passed. Root cause: the
+  ts-tests check in `verify.ts` parsed only the Node 26 spec reporter (`ℹ pass N`), but CI runs Node
+  22 where a non-TTY `node --test` emits TAP (`# pass N`) — the classifier returned `exit 0: > …`
+  and failed an exit-0 suite. Fix: classifier accepts both `ℹ` and `#` summaries, and `package.json`
+  pins `--test-reporter=spec`. README now carries the CI badge; `llms-full.txt` regenerated (26
+  sections, 464,581 chars). Local `./verify.sh` → VERIFY: ALL OK (8 checks, 65.04 s, 60 TS + 25 Rust
+  tests, 39 pinned artifacts). GitHub Actions runs **51041237076 (`0b677db`)** and **51042064806
+  (`a9816e4`)** = **success** — first green CI runs. Remaining submission-day items still need Raj
+  (DoraHacks submit login, visibility posts, verified-email user DID, optional YouTube, hosted demo).
