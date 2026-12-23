@@ -32,6 +32,7 @@ const files = [
   ["STEP24_HOUSEHOLD15.md", "Fifteenth household — Wei's Singapore allowance, ONE agent, first SGD policy, first live APPROVAL-ONLY policy (auto_approve_cents 0 — empty auto band), first live proof the guardian's own payment is held, exact S$300.00 monthly-cap boundary pair (23 receipts)"],
   ["STEP25_HOUSEHOLD16.md", "Sixteenth household — Marco's Zurich apprenticeship pot, ONE agent, first CHF policy, first live policy with an EMPTY HOLD BAND (auto_approve_cents == hold_limit_cents == CHF 50.00 — zero HOLD receipts), first deny-wins-over-allow proof, first 7-day MAX hold TTL boundary, exact CHF 100.00 monthly-cap boundary pair (15 receipts)"],
   ["STEP26_HOUSEHOLD17.md", "Seventeenth household — Aisha's Dubai study pot, ONE agent, first AED policy (10th currency), first live TIGHTEST LEGAL POT (hold_limit_cents == monthly_limit_cents == AED 500.00), first live auto-band ALLOW that clears a pending hold, exact remaining-room boundary pair (16 receipts)"],
+  ["STEP27_HOUSEHOLD18.md", "Eighteenth household — Tama's Auckland flat pot, ONE agent, first NZD policy (11th currency), first live ONE-PAYMENT POT (auto == hold == monthly == NZ$20.00), first daily_limit 1, monthly-wins-over-daily rule order, first mid-month monthly-limit raise (2,000 → 4,000, no forget) + daily loosening (1 → 2) (14 receipts)"],
   ["contract/README.md", "Contract crate README"],
   ["app/README.md", "App layer README"],
   ["demo/README.md", "Demo video scene → source table"],

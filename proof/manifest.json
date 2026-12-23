@@ -1,504 +1,523 @@
 {
- "product": "Pause — Kavach Family Vault",
- "tagline": "A family payment policy sealed inside a T3N enclave: the AI/voice agent can only ask check-payment and gets ALLOW | HOLD | BLOCK + reason codes + a hash-chained receipt. Policies, trusted payees, limits and the safe word never leave the vault.",
- "submission": "Terminal 3 Build+Scale Agent Micro Grant · deadline 2026-12-24 21:29 IST",
- "updated": "2026-12-23",
- "network": "T3N testnet",
- "pinned": {
-  "proof/step7_contract_run.log": "a4e6f7f03c4d517f4daa422f1f4e52f6026956b8590abeb297048b421ca76152",
-  "proof/step10_household2_run.log": "cfead05503cf84685e9fa79c21b3c40f9681e00345520f4cab4af45f3ce21970",
-  "proof/step10_household2_state.json": "f62feab943166e27e01cb5d86be8cdb0ac82cd6a44d0447ceeb857e5a253de7d",
-  "proof/step8_live_smoke.log": "445c3fcb6c3ddad911c645d4199dae0ed4bc29b292bb1d58959bc85bd8b251a1",
-  "proof/step8_live_smoke_state.json": "391e6f3093885c1a706e4ff36fb2c61cab8b41fa5a079cf79f8cb7d123b6c4f4",
-  "proof/step8_app_demo.log": "358f67fea737ffe92329a1acc58eb9f0882d3107166101dc445dd5d1c1d25ddd",
-  "proof/step8_app_state.json": "3d9335a6059597edb28f7f641f075afa29f60060f8b1ec83e7ca44c679bc792b",
-  "proof/step8_dashboard.html": "3432faae2822c8cf6616e3eaff8a1947702fc94e097d5c2f9fc8e18856f5abd8",
-  "proof/step8_dashboard_hold_state.json": "d3b144d97c8b2eed5277c31414a18c18ae7a54deab5bc871ab57befd59d520d8",
-  "app/tests/fixtures/parity_scenario.json": "0f15c7861e46598640371748d5f26686a9b9500f16b0af59c1d4d470a7e0e3fd",
-  "app/tests/fixtures/parity_expected.json": "4842b850956006301ea20d25dde9cf6366c25c025a987ab5c96c045f65600163",
-  "contract/target/wasm32-wasip2/release/kavach_vault.wasm": "bc45907ed9002244e5cdbc52e1816c949544eb95c2b794d395908c8c2c1bb711",
-  "demo/pause-kavach-vault-demo.mp4": "32b8f230e8f4841fbe282f56327e7423ab23b72b7c4cbaff6f257d9f7beaeba8",
-  "proof/traction.json": "11ca227c68ffeab8d69e33f44b7b906f3cca2e79d8bf492f50ca422341a88a94",
-  "proof/step11_onboarding_run.log": "d7dd1309ef12ee10fd8e30dcd15eeb36e0ff4b630269abab45e16864d055689c",
-  "proof/onboarding_journal.json": "91fba72dc22ca3f6985f96beb803e3edca52b6e42f639e44ca35e9c74eb816b5",
-  "proof/step12_household3_run.log": "98cdc3a61cdfd5777643ed1baf8c3b15702586ecd6461f4a6bb9edc5d3793241",
-  "proof/step12_household3_state.json": "cb7c46cd495fb305b2f746023ea9593bb173e023c67e1d1aeb1da22290b33e96",
-  "proof/step13_household4_run.log": "5027932a1e90895a7a90df7bf38a1bcd43c4efe41ede7cd52527a2a5a44b6714",
-  "proof/step13_household4_state.json": "101a9548f2d9fc9ed7889b54b75337e4db032626ebe821dc16e2fe50c43fa3da",
-  "proof/step14_household5_run.log": "7a1bc781d8371cd8b068674373ca327f7c25369cfefce63300678216696f0005",
-  "proof/step14_household5_state.json": "b8dcee33cfd5067eb45b31559292a4771ee130249193392332b6ca0f00bfd494",
-  "proof/step15_household6_run.log": "f31fd288e1ddc607b1d69d212aaeec3360726444615056a4ca22ce5a0890eb35",
-  "proof/step15_household6_state.json": "7660c13d08fd14eef154c72e49b60cc2a726548aa5c9015826b591978d20f58e",
-  "proof/step16_household7_run.log": "0df6962b42ad65a7d3601ed201bc4496ae54a7a1fcd549e21c34c7639f277e82",
-  "proof/step16_household7_state.json": "30d1dfde7eea7a8e2f2d092b780003487ea7141d159cdc284d7049aee0deaee2",
-  "proof/step17_household8_run.log": "b2923542f3ce3c16cbf97b837cb8e31f495b41ccff8470ced3fec98fe790f611",
-  "proof/step17_household8_state.json": "1bcf586bc997374c5b8e17358a295c75696080cbaafefa0b14468c0e98dc5ed2",
-  "proof/step18_household9_run.log": "09574b058c0ea7d8cb2beec7430bf533311385a9496d07f61a82cee34c5c10e0",
-  "proof/step18_household9_state.json": "0956813fe4f7c7594afc1b640bb2c756ccf1f1d972ddaf5cc89426067386889e",
-  "proof/step19_household10_run.log": "eab70a2ce8d593a410c5c08c97da8a5b94ebb16424caca200ac498d0a68b72fd",
-  "proof/step19_household10_state.json": "c4f98b559e70bbed57081f4bedba5d881d1896ac65f556fb21d8af061353f613",
-  "proof/step20_household11_run.log": "be078739b0fe01e1dd5fa154482009e5fed267745cc13c342e491d819a62affc",
-  "proof/step20_household11_state.json": "7d1bf3cc4751757b7484a6780d6c3cd2ffd382c690d64117ffa43d7d4be1d5c6",
-  "proof/step21_household12_run.log": "63fb1380021f117a13dd825a78605b0e78c8f5271fab9446a7b22fdab68f6b4e",
-  "proof/step21_household12_state.json": "edb4b6b96b29ed8c6a7646fe3eba6e73c2fb1a255a19ae68451aeecf9064fb55",
-  "proof/step22_household13_run.log": "37359b0641cdc92e146b37c386e3aa35f1625f08789aa1b5bdc52b2f660a95d6",
-  "proof/step22_household13_state.json": "8ed290a00fb1c56a3da50c99a5e0b880210eb56205fc3299139a2e375b8ecdf8",
-  "proof/step23_household14_run.log": "bbfbb02e8a989ea411ce28a5fd7276615787b295573da40127e64babeff61137",
-  "proof/step23_household14_state.json": "73211d50e829e6acbec04cf331a2b6951db122d156d8205b013ddf128efea2cc",
-  "proof/step24_household15_run.log": "478c8f06695af16108e49be7c5c3b026bdf60331ef7f0228f342eb44458f61b6",
-  "proof/step24_household15_state.json": "b863a93bf9cdd468a1f351bd82d70db9eb4cf7e573e8a99a1d945373057916d3",
-  "proof/step25_household16_run.log": "6bf65828485977c014794310c8fb6b653ecfc0c33d2c82b4de492cfcb6906630",
-  "proof/step25_household16_state.json": "e6c4ce08676a8ec367a4bdc96b401b4062f77f8cc9052d14265c1fd9d1a7cd4d",
-  "proof/step26_household17_run.log": "ff420d81a0351e26e6f11ab4c1128a3e73a8358743a7357760ab38738f50ee1d",
-  "proof/step26_household17_state.json": "f0e27375a411e46d2549a60d45775f29691f1ce6c28d90ce8dcef5500bb157ea"
- },
- "entries": [
-  {
-   "id": "t3n-live-identities",
-   "area": "T3N testnet",
-   "claim": "Tenant, organisation and org-owned agent are live on T3N testnet, and the agent acted for the tenant under a delegation.",
-   "detail": "Tenant did:t3n:6ec29eeb…32ed · org Kavach Labs did:t3n:ae0f49e2… · agent Kavach Guard did:t3n:77b06d5c…b566. Delegated invoke() on voicepay.authorize-payment returned authorized:true, markers_sent:2, markers_unresolved:0, provider_status:200; the activity log shows the agent acting for the tenant, billed to the agent.",
-   "status": "live",
-   "evidence": [
-    "ONBOARDING.md"
-   ],
-   "reproduce": "npx tsx quickstart.ts · npx tsx state2.ts  (read-only; needs T3N_API_KEY)"
+  "product": "Pause — Kavach Family Vault",
+  "tagline": "A family payment policy sealed inside a T3N enclave: the AI/voice agent can only ask check-payment and gets ALLOW | HOLD | BLOCK + reason codes + a hash-chained receipt. Policies, trusted payees, limits and the safe word never leave the vault.",
+  "submission": "Terminal 3 Build+Scale Agent Micro Grant · deadline 2026-12-24 21:29 IST",
+  "updated": "2026-12-23",
+  "network": "T3N testnet",
+  "pinned": {
+    "proof/step7_contract_run.log": "a4e6f7f03c4d517f4daa422f1f4e52f6026956b8590abeb297048b421ca76152",
+    "proof/step10_household2_run.log": "cfead05503cf84685e9fa79c21b3c40f9681e00345520f4cab4af45f3ce21970",
+    "proof/step10_household2_state.json": "f62feab943166e27e01cb5d86be8cdb0ac82cd6a44d0447ceeb857e5a253de7d",
+    "proof/step8_live_smoke.log": "445c3fcb6c3ddad911c645d4199dae0ed4bc29b292bb1d58959bc85bd8b251a1",
+    "proof/step8_live_smoke_state.json": "391e6f3093885c1a706e4ff36fb2c61cab8b41fa5a079cf79f8cb7d123b6c4f4",
+    "proof/step8_app_demo.log": "358f67fea737ffe92329a1acc58eb9f0882d3107166101dc445dd5d1c1d25ddd",
+    "proof/step8_app_state.json": "3d9335a6059597edb28f7f641f075afa29f60060f8b1ec83e7ca44c679bc792b",
+    "proof/step8_dashboard.html": "3432faae2822c8cf6616e3eaff8a1947702fc94e097d5c2f9fc8e18856f5abd8",
+    "proof/step8_dashboard_hold_state.json": "d3b144d97c8b2eed5277c31414a18c18ae7a54deab5bc871ab57befd59d520d8",
+    "app/tests/fixtures/parity_scenario.json": "0f15c7861e46598640371748d5f26686a9b9500f16b0af59c1d4d470a7e0e3fd",
+    "app/tests/fixtures/parity_expected.json": "4842b850956006301ea20d25dde9cf6366c25c025a987ab5c96c045f65600163",
+    "contract/target/wasm32-wasip2/release/kavach_vault.wasm": "bc45907ed9002244e5cdbc52e1816c949544eb95c2b794d395908c8c2c1bb711",
+    "demo/pause-kavach-vault-demo.mp4": "32b8f230e8f4841fbe282f56327e7423ab23b72b7c4cbaff6f257d9f7beaeba8",
+    "proof/traction.json": "a9541c5d0dcbb7a826e9a2986a0b9053203239440ec690a1c7c59897351492be",
+    "proof/step11_onboarding_run.log": "d7dd1309ef12ee10fd8e30dcd15eeb36e0ff4b630269abab45e16864d055689c",
+    "proof/onboarding_journal.json": "91fba72dc22ca3f6985f96beb803e3edca52b6e42f639e44ca35e9c74eb816b5",
+    "proof/step12_household3_run.log": "98cdc3a61cdfd5777643ed1baf8c3b15702586ecd6461f4a6bb9edc5d3793241",
+    "proof/step12_household3_state.json": "cb7c46cd495fb305b2f746023ea9593bb173e023c67e1d1aeb1da22290b33e96",
+    "proof/step13_household4_run.log": "5027932a1e90895a7a90df7bf38a1bcd43c4efe41ede7cd52527a2a5a44b6714",
+    "proof/step13_household4_state.json": "101a9548f2d9fc9ed7889b54b75337e4db032626ebe821dc16e2fe50c43fa3da",
+    "proof/step14_household5_run.log": "7a1bc781d8371cd8b068674373ca327f7c25369cfefce63300678216696f0005",
+    "proof/step14_household5_state.json": "b8dcee33cfd5067eb45b31559292a4771ee130249193392332b6ca0f00bfd494",
+    "proof/step15_household6_run.log": "f31fd288e1ddc607b1d69d212aaeec3360726444615056a4ca22ce5a0890eb35",
+    "proof/step15_household6_state.json": "7660c13d08fd14eef154c72e49b60cc2a726548aa5c9015826b591978d20f58e",
+    "proof/step16_household7_run.log": "0df6962b42ad65a7d3601ed201bc4496ae54a7a1fcd549e21c34c7639f277e82",
+    "proof/step16_household7_state.json": "30d1dfde7eea7a8e2f2d092b780003487ea7141d159cdc284d7049aee0deaee2",
+    "proof/step17_household8_run.log": "b2923542f3ce3c16cbf97b837cb8e31f495b41ccff8470ced3fec98fe790f611",
+    "proof/step17_household8_state.json": "1bcf586bc997374c5b8e17358a295c75696080cbaafefa0b14468c0e98dc5ed2",
+    "proof/step18_household9_run.log": "09574b058c0ea7d8cb2beec7430bf533311385a9496d07f61a82cee34c5c10e0",
+    "proof/step18_household9_state.json": "0956813fe4f7c7594afc1b640bb2c756ccf1f1d972ddaf5cc89426067386889e",
+    "proof/step19_household10_run.log": "eab70a2ce8d593a410c5c08c97da8a5b94ebb16424caca200ac498d0a68b72fd",
+    "proof/step19_household10_state.json": "c4f98b559e70bbed57081f4bedba5d881d1896ac65f556fb21d8af061353f613",
+    "proof/step20_household11_run.log": "be078739b0fe01e1dd5fa154482009e5fed267745cc13c342e491d819a62affc",
+    "proof/step20_household11_state.json": "7d1bf3cc4751757b7484a6780d6c3cd2ffd382c690d64117ffa43d7d4be1d5c6",
+    "proof/step21_household12_run.log": "63fb1380021f117a13dd825a78605b0e78c8f5271fab9446a7b22fdab68f6b4e",
+    "proof/step21_household12_state.json": "edb4b6b96b29ed8c6a7646fe3eba6e73c2fb1a255a19ae68451aeecf9064fb55",
+    "proof/step22_household13_run.log": "37359b0641cdc92e146b37c386e3aa35f1625f08789aa1b5bdc52b2f660a95d6",
+    "proof/step22_household13_state.json": "8ed290a00fb1c56a3da50c99a5e0b880210eb56205fc3299139a2e375b8ecdf8",
+    "proof/step23_household14_run.log": "bbfbb02e8a989ea411ce28a5fd7276615787b295573da40127e64babeff61137",
+    "proof/step23_household14_state.json": "73211d50e829e6acbec04cf331a2b6951db122d156d8205b013ddf128efea2cc",
+    "proof/step24_household15_run.log": "478c8f06695af16108e49be7c5c3b026bdf60331ef7f0228f342eb44458f61b6",
+    "proof/step24_household15_state.json": "b863a93bf9cdd468a1f351bd82d70db9eb4cf7e573e8a99a1d945373057916d3",
+    "proof/step25_household16_run.log": "6bf65828485977c014794310c8fb6b653ecfc0c33d2c82b4de492cfcb6906630",
+    "proof/step25_household16_state.json": "e6c4ce08676a8ec367a4bdc96b401b4062f77f8cc9052d14265c1fd9d1a7cd4d",
+    "proof/step26_household17_run.log": "ff420d81a0351e26e6f11ab4c1128a3e73a8358743a7357760ab38738f50ee1d",
+    "proof/step26_household17_state.json": "f0e27375a411e46d2549a60d45775f29691f1ce6c28d90ce8dcef5500bb157ea",
+    "proof/step27_household18_run.log": "cf2559ff5db9b06feec43878ed6bc367a5f3cf00d6789829fe79581618feb6dd",
+    "proof/step27_household18_state.json": "9fd3f74204a46333af9d30ae63a8458a012adcdf5bd5c3a146ec78809fa871be"
   },
-  {
-   "id": "contract-registered",
-   "area": "KavachVault 0.1.1",
-   "claim": "KavachVault 0.1.1 is registered on testnet as pausevault, contract_id 1315, with the private vault map ACL moved to it and the agent grant narrowed to check-payment only.",
-   "detail": "register() → contract_id 1315 at z:…32ed:pausevault. Map vault readers/writers {only:[1315]} (was 1314). Delegation rewritten: agent → pausevault check-payment v0.1.1 only, old 0.1.0 check row removed; voicepay 0.2.0 grants kept.",
-   "status": "live",
-   "evidence": [
-    "STEP7_CONTRACT.md",
-    "proof/step7_contract_run.log"
-   ],
-   "reproduce": "npx tsx state2.ts  (contracts + delegation); step7_deploy.ts re-registers (spends credits)"
-  },
-  {
-   "id": "contract-wasm",
-   "area": "KavachVault 0.1.1",
-   "claim": "The contract is a self-contained Rust→WASM component (233,156 B, sha256 bc45907e…); the host-reported wasm_sha256 matched the built artifact at registration.",
-   "detail": "WIT package z:kavach-vault@0.1.1, world kavach-vault. Imports only host:tenant/tenant-context@2.0.0, host:interfaces/logging@2.4.0, host:interfaces/kv-store@2.4.0 — no HTTP capability. SHA-256 is implemented in-crate (no crypto dependency). Remaining imports are tenant-base and private kv-store.",
-   "status": "verified",
-   "evidence": [
-    "STEP7_CONTRACT.md",
-    "contract/README.md",
-    "contract/src/lib.rs",
-    "contract/wit/world.wit"
-   ],
-   "reproduce": "cd contract && cargo build --target wasm32-wasip2 --release && sha256sum target/wasm32-wasip2/release/kavach_vault.wasm"
-  },
-  {
-   "id": "contract-logic-tests",
-   "area": "KavachVault 0.1.1",
-   "claim": "Every decision rule, reason code, limit, hold lifecycle, UTC rollover, caller rule and chain/tamper case is covered by 25 native Rust tests.",
-   "detail": "cargo test: 25 passed — policy/payment validation, all 15 reason codes, band boundaries, hold create/pending/expire/owner-approve/mismatch, daily + monthly caps, UTC day/month boundaries, SHA-256 FIPS vectors, receipt chain linkage + tamper, caller rules, key scoping.",
-   "status": "verified",
-   "evidence": [
-    "contract/tests/logic.rs",
-    "contract/src/logic.rs"
-   ],
-   "reproduce": "./verify.sh  (runs cd contract && cargo test)"
-  },
-  {
-   "id": "live-verdicts-chain",
-   "area": "T3N testnet",
-   "claim": "17 live receipts on contract 1315: ALLOW / HOLD / BLOCK with the expected reason codes, agent self-approval refused, owner approval turned a hold into ALLOW, replay blocked, daily cap and monthly cap enforced — chain verified from genesis.",
-   "detail": "2026-12-18 run, seq 1–17, head bc0a854f0b0d132e… matches status.chain.head. Agent p-2 with guardian_approved:true → HOLD approval_requires_owner; owner self-call → ALLOW guardian_approved; p-2 replay → BLOCK duplicate_payment; 6th charge in a day → BLOCK daily_limit_reached; owner approves p-11 → ALLOW; p-12 → BLOCK monthly_limit_exceeded; spend 20,100 / 6 txns / day count 6 / monthly remaining 4,900.",
-   "status": "live",
-   "evidence": [
-    "proof/step7_contract_run.log",
-    "STEP7_CONTRACT.md",
-    "receipts.ts"
-   ],
-   "reproduce": "npx tsx receipts_check.ts  (verifier self-test); full replay: npx tsx step7_invoke.ts (spends credits)"
-  },
-  {
-   "id": "live-forget",
-   "area": "T3N testnet",
-   "claim": "forget erased the vault from the enclave: 9 rows deleted, complete:true, status returned an empty vault (has_policy:false, chain.seq:0); an agent check then returned BLOCK no_policy and the owner re-provisioned the policy.",
-   "detail": "Rows deleted: policy + chain meta + monthly ledger + 6 executed markers. Run flow: reset forget deleted 0 (already empty) → full scenario → forget deleted 9 → status empty → agent p-99 BLOCK no_policy (no receipt) → owner set-policy policy_set:true → final status has_policy:true, chain.seq:0.",
-   "status": "live",
-   "evidence": [
-    "proof/step7_contract_run.log",
-    "STEP7_CONTRACT.md"
-   ],
-   "reproduce": "grep -n -A2 'forget' proof/step7_contract_run.log"
-  },
-  {
-   "id": "rust-ts-parity",
-   "area": "Contract ↔ app",
-   "claim": "The TypeScript mock reproduces the Rust contract byte-for-byte on a 40-step parity scenario (15 reason codes, 3 verdicts, errors, forget).",
-   "detail": "The expected fixture is generated by contract/examples/simulate.rs, which links the same logic.rs compiled into the WASM. Steps cover hold refresh/expiry, UTC month rollover (20,650→24,850), invalid_policy / invalid_payment / function_not_delegated, forget deleted 9, re-seal.",
-   "status": "verified",
-   "evidence": [
-    "app/tests/fixtures/parity_scenario.json",
-    "app/tests/fixtures/parity_expected.json",
-    "contract/examples/simulate.rs",
-    "app/tests/rust_parity.test.ts"
-   ],
-   "reproduce": "./verify.sh  (regenerates the fixture from Rust and byte-compares; also runs the TS parity tests)"
-  },
-  {
-   "id": "app-workflow-demo",
-   "area": "Kavach Voice app",
-   "claim": "KavachVaultApp runs the full guardian workflow offline: check → HOLD alert → owner approve → ALLOW, receipt book with SHA-256 chain verification, 17-receipt demo ending in a monthly-limit BLOCK.",
-   "detail": "17 receipts (6 ALLOW / 5 HOLD / 6 BLOCK), 4 alerts resolved, chain verified, head d48eecd1772ec327…; forget deleted 9 and cleared local books; agent check after forget → BLOCK no_policy (no receipt). TypeScript suite + tsc clean.",
-   "status": "verified",
-   "evidence": [
-    "proof/step8_app_demo.log",
-    "proof/step8_app_state.json",
-    "proof/step8_dashboard.html",
-    "STEP8_APP.md",
-    "app/src/vaultClient.ts"
-   ],
-   "reproduce": "node --import tsx app/src/demo.ts  (or npm run demo)"
-  },
-  {
-   "id": "dashboard-and-judge",
-   "area": "Kavach Voice app",
-   "claim": "The offline demo server renders the guardian dashboard and this judge proof pack from the same app code and the real proof artifacts on disk.",
-   "detail": "Routes: / (dashboard), /api/check, /api/approve, /api/dismiss, /api/reset, /api/set-policy, /api/state, /judge, /api/judge, /proof/<name> (read-only whitelist). Approve posts the owner self-call; HOLD alerts render amount, merchant and expiry; /judge recomputes sha256 of every artifact at request time.",
-   "status": "verified",
-   "evidence": [
-    "app/src/demoServer.ts",
-    "app/src/dashboard.ts",
-    "app/src/judge.ts",
-    "app/tests/dashboard_server.test.ts",
-    "app/tests/judge.test.ts"
-   ],
-   "reproduce": "npm run dashboard → http://127.0.0.1:8787/judge"
-  },
-  {
-   "id": "live-contract-proofs",
-   "area": "T3N testnet",
-   "claim": "The four remaining contract proofs ran live on 2026-12-18: monthly_limit_exceeded BLOCK, invalid-input refusal (HTTP 400), funded-agent grant-boundary refusal (HTTP 403 for set-policy and forget), after-forget BLOCK no_policy + re-provision.",
-   "detail": "p-12 → BLOCK monthly_limit_exceeded after 20,100 spent; amount_cents:0 → HTTP 400 (native tests assert `invalid payment: amount_cents must be between 1 and 1000000000000`); agent set-policy / forget → HTTP 403 with a funded agent; after forget status empty, agent p-99 → BLOCK no_policy (no receipt); owner set-policy → policy_set:true, chain.seq:0. Runner ended EXPECTATIONS: ALL OK.",
-   "status": "live",
-   "evidence": [
-    "proof/step7_contract_run.log",
-    "STEP7_CONTRACT.md",
-    "contract/tests/logic.rs"
-   ],
-   "reproduce": "npx tsx step7_invoke.ts  (spends credits; 17 receipts expected)"
-  },
-  {
-   "id": "live-app-smoke",
-   "area": "Kavach Voice app",
-   "claim": "The live app path works end-to-end on testnet: KavachVaultApp → createLiveInvokers → contract 1315, 6 live receipts, guardian HOLD alert, owner approveHold → ALLOW, replay BLOCK, chain verified, forget deleted 5, re-provisioned.",
-   "detail": "app/src/live_smoke.ts (2026-12-18): set-policy → agent ALLOW smoke-1 (1250) → agent HOLD smoke-2 (4200, alert notified 1x) → agent self-approve → HOLD approval_requires_owner (alert self_approve=1) → agent BLOCK smoke-3 (12000, amount_above_hold_limit) → owner approveHold smoke-2 → ALLOW guardian_approved → agent replay → BLOCK duplicate_payment. 6 receipts, chain verified head 55ec8546a002fbfd…, spend 5,450 / 2 txns, forget complete deleted 5, status empty, set-policy re-provisioned. Result: LIVE SMOKE: ALL OK.",
-   "status": "live",
-   "evidence": [
-    "proof/step8_live_smoke.log",
-    "proof/step8_live_smoke_state.json",
-    "STEP8_APP.md",
-    "app/src/live_smoke.ts",
-    "app/src/invokers.ts"
-   ],
-   "reproduce": "set -a; . ~/.hermes/secrets/master.env; set +a; npx tsx app/src/live_smoke.ts  (spends credits)"
-  },
-  {
-   "id": "household2-agent",
-   "area": "Traction",
-   "claim": "A second household agent DID (org-owned Kavach Guard — Amma, did:t3n:7782ef2d…fc07) was created under Kavach Labs, funded 3,000 (+2,000) from the tenant balance, granted pausevault::check-payment v0.1.1 only, and ran 5 live receipts on contract 1315 — chain verified head f28e00b6… (ALLOW, HOLD, BLOCK merchant_blocked, BLOCK amount_above_hold_limit, self-approve refused).",
-   "detail": "step10_household2.ts: createAgent(orgDid, 'Kavach Guard — Amma') → fundAgent(3000, seq 34868) + top-up 2,000 (seq 34878) → delegation grant check-payment v0.1.1 → owner forget deleted 6 + set-policy → 5 delegated checks h2-1..h2-5. Receipts seq 1–5, head f28e00b6f95b7cf2… = status.chain.head; spent 1,250 / txn_count 1; pending hold h2-2. Result: HOUSEHOLD2: ALL OK.",
-   "status": "live",
-   "evidence": [
-    "proof/step10_household2_run.log",
-    "proof/step10_household2_state.json",
-    "STEP10_HOUSEHOLD2.md",
-    "step10_household2.ts"
-   ],
-   "reproduce": "set -a; . ~/.hermes/secrets/master.env; set +a; npx tsx step10_household2.ts  (reuses agent 2; spends credits)"
-  },
-  {
-   "id": "household3-agent",
-   "area": "Traction",
-   "claim": "A third household agent DID (org-owned Kavach Guard — Rohan, did:t3n:ec13a5f0…2e99) was created under Kavach Labs, funded 3,500 from the tenant balance, given its own teen-allowance policy (auto ≤ £5, hold ≤ £15, £40/month, 3 txns/day, vape-shop blocked) and ran 9 live receipts on contract 1315 — chain verified head 8bd94d45… (ALLOW×3, HOLD×2 incl. approval_requires_owner, BLOCK merchant_blocked / amount_above_hold_limit / category_not_allowed / daily_limit_reached).",
-   "detail": "step12_household3.ts: createAgent(orgDid, 'Kavach Guard — Rohan') → fundAgent(3500, seq 35654) → delegation grant check-payment v0.1.1 only → owner forget deleted 5 + set-policy(policy_teen.json) → 9 delegated checks h3-1..h3-9. Receipts seq 1–9, head 8bd94d45a44c613b… = status.chain.head; spent 1,150 / txn_count 3 / day_txn_count 3 / monthly_remaining 2,850. Spend 2,700 credits (9 × 300). Result: HOUSEHOLD3: ALL OK.",
-   "status": "live",
-   "evidence": [
-    "proof/step12_household3_run.log",
-    "proof/step12_household3_state.json",
-    "STEP12_HOUSEHOLD3.md",
-    "step12_household3.ts",
-    "contract/examples/policy_teen.json"
-   ],
-   "reproduce": "set -a; . ~/.hermes/secrets/master.env; set +a; npx tsx step12_household3.ts  (reuses agent 3; spends credits)"
-  },
-  {
-   "id": "household4-agent",
-   "area": "Traction",
-   "claim": "A fourth household agent DID (org-owned Kavach Guard — Priya, did:t3n:71182db3…1228) was created under Kavach Labs, funded 3,500 from the tenant balance, given its own student-budget policy (auto ≤ £10, hold ≤ £40, £120/month, 3 txns/day, merchant allowlist, 60 s hold TTL) and ran 11 live receipts on contract 1315 — chain verified head 1d6fba96… — including the first live proofs of hold_mismatch, merchant_not_allowed, currency_mismatch and hold_expired.",
-   "detail": "step13_household4.ts: createAgent(orgDid, 'Kavach Guard — Priya') → fundAgent(3500, seq 36063) → delegation grant check-payment v0.1.1 only → owner forget deleted 7 + set-policy(policy_student.json) → 11 delegated checks h4-1..h4-8 (ALLOW×3, HOLD×3 incl. approval_requires_owner and the hold_expired renewal after the 60 s TTL, BLOCK×5: hold_mismatch, merchant_not_allowed, currency_mismatch, merchant_blocked, daily_limit_reached). Receipts seq 1–11, head 1d6fba9600d70088… = status.chain.head; spent 2,150 / txn_count 3 / day_txn_count 3 / monthly_remaining 9,850. Spend 3,300 credits (11 × 300). Result: HOUSEHOLD4: ALL OK.",
-   "status": "live",
-   "evidence": [
-    "proof/step13_household4_run.log",
-    "proof/step13_household4_state.json",
-    "STEP13_HOUSEHOLD4.md",
-    "step13_household4.ts",
-    "contract/examples/policy_student.json"
-   ],
-   "reproduce": "set -a; . ~/.hermes/secrets/master.env; set +a; npx tsx step13_household4.ts  (reuses agent 4; spends credits; holds a 60 s TTL pause)"
-  },
-  {
-   "id": "household5-agent",
-   "area": "Traction",
-   "claim": "A fifth household agent DID (org-owned Kavach Guard — Grandad, did:t3n:8e80c680…a533) was created under Kavach Labs, funded 3,500 from the tenant balance, given its own elder scam-shield policy (auto ≤ £8, hold ≤ £50, £200/month, 4 txns/day, six-merchant allowlist, gift-cards / tech-support / prize-draw / crypto-exchange blocked) and ran 12 live receipts on contract 1315 — chain verified head aac247a0… (ALLOW×4, HOLD×2 incl. approval_requires_owner, BLOCK×6: two merchant_blocked scam rails, merchant_not_allowed, category_not_allowed, amount_above_hold_limit, daily_limit_reached).",
-   "detail": "step14_household5.ts: createAgent(orgDid, 'Kavach Guard — Grandad') → fundAgent(3500, seq 36544) → delegation grant check-payment v0.1.1 only → owner forget deleted 7 + set-policy(policy_senior.json) → 12 delegated checks h5-1..h5-11 (h5-2 replayed with guardian_approved). Receipts seq 1–12, head aac247a08b81ba7b… = status.chain.head; spent 2,550 / txn_count 4 / day_txn_count 4 / monthly_remaining 17,450. Spend 3,600 credits (12 × 300). Result: HOUSEHOLD5: ALL OK.",
-   "status": "live",
-   "evidence": [
-    "proof/step14_household5_run.log",
-    "proof/step14_household5_state.json",
-    "STEP14_HOUSEHOLD5.md",
-    "step14_household5.ts",
-    "contract/examples/policy_senior.json"
-   ],
-   "reproduce": "set -a; . ~/.hermes/secrets/master.env; set +a; npx tsx step14_household5.ts  (reuses agent 5; spends credits)"
-  },
-  {
-   "id": "household6-shared-vault",
-   "area": "Traction",
-   "claim": "Sixth household — a SHARED FAMILY VAULT: two org-owned agents (Kavach Guard — Mum did:t3n:ee73dce0…b5265 and Kavach Guard — Dad did:t3n:3f204786…73c73b) were created under Kavach Labs, each funded 3,000 from the tenant balance, each granted check-payment v0.1.1 only, and both acted under ONE family policy + ONE ledger; 15 live receipts on contract 1315 — chain verified head 8022bf13… (ALLOW×8, HOLD×2, BLOCK×5 incl. approval_requires_owner across sibling agents, duplicate_payment, merchant_blocked, amount_above_hold_limit, daily_limit_reached and monthly_limit_exceeded enforced across both agents).",
-   "detail": "step15_household6.ts: createAgent(orgDid, 'Kavach Guard — Mum') + createAgent(orgDid, 'Kavach Guard — Dad') → fundAgent 3,000 each (seq 36992, 36993) → delegation grant check-payment v0.1.1 only for both → owner forget deleted 8 + set-policy(policy_family.json: auto ≤ £12, hold ≤ £50, £120/month, 8/day, six-merchant allowlist, bet365 / casino / crypto-exchange blocked) → 15 evaluated checks alternating Mum (8 receipts: seq 1, 3, 6, 8, 9, 11, 13, 15) and Dad (6 receipts: seq 2, 4, 7, 10, 12, 14) plus 1 owner approval (seq 5). Receipts seq 1–15, head 8022bf13c363133ab073018ff3c65a55adb61cba5fd80372c1c0919fa1b7b9af = status.chain.head; spent 10,200 / txn_count 8 / day_txn_count 8 / monthly_remaining 1,800. Spend 4,200 credits (14 delegated × 300). Result: HOUSEHOLD6: ALL OK.",
-   "status": "live",
-   "evidence": [
-    "proof/step15_household6_run.log",
-    "proof/step15_household6_state.json",
-    "STEP15_HOUSEHOLD6.md",
-    "step15_household6.ts",
-    "contract/examples/policy_family.json"
-   ],
-   "reproduce": "set -a; . ~/.hermes/secrets/master.env; set +a; npx tsx step15_household6.ts  (reuses agents 6 + 7; spends credits)"
-  },
-  {
-   "id": "household7-care-pot",
-   "area": "Traction",
-   "claim": "Seventh household — NANI'S CARE POT: two org-owned agents (Kavach Guard — Nani did:t3n:2501f4c6…b39d0b and Kavach Guard — Carer did:t3n:c273dd4c…efe403) were created under Kavach Labs, each funded 3,000 from the tenant balance, each granted check-payment v0.1.1 only, and both acted under ONE care policy + ONE ledger with a 60 s hold TTL; 18 live receipts on contract 1315 — chain verified head bc54b978… (ALLOW×6, HOLD×4, BLOCK×8), including the FIRST LIVE PROOF of an auto-minted hold id (hold-1, requested with no payment_id, self-approve refused, owner-approved), hold_expired renewal + owner approval after the real 60 s TTL, hold_mismatch, merchant_not_allowed, category_not_allowed, amount_above_hold_limit, daily_limit_reached and monthly_limit_exceeded enforced across both agents.",
-   "detail": "step16_household7.ts: createAgent(orgDid, 'Kavach Guard — Nani') + createAgent(orgDid, 'Kavach Guard — Carer') → fundAgent 3,000 each (seq 37965, 37966) → delegation grant check-payment v0.1.1 only for both (the platform caps member delegation at 10 delegatees; the 11th was refused live — the two onboarding-era org profile-read grants were retired to free a slot, 11 rows / 10 delegatees remain) → owner forget deleted 11 + set-policy(policy_care.json: auto ≤ £10, hold ≤ £45, £90/month, 6/day, six-merchant allowlist, gift-cards / crypto-exchange / bet365 blocked, 60 s hold TTL) → 18 evaluated checks alternating Nani (9 receipts: seq 1, 3, 5, 7, 10, 12, 13, 16, 18) and Carer (7 receipts: seq 2, 6, 8, 9, 11, 15, 17) plus 2 owner approvals (seq 4, 14). Receipts seq 1–18, head bc54b978b4e2da714ae49b520549706b73e8e052156667f8e93fe98b5986d312 = status.chain.head; spent 7,900 / txn_count 6 / day_txn_count 6 / monthly_remaining 1,100. Spend 4,800 credits (16 delegated × 300). Result: HOUSEHOLD7: ALL OK.",
-   "status": "live",
-   "evidence": [
-    "proof/step16_household7_run.log",
-    "proof/step16_household7_state.json",
-    "STEP16_HOUSEHOLD7.md",
-    "step16_household7.ts",
-    "contract/examples/policy_care.json"
-   ],
-   "reproduce": "set -a; . ~/.hermes/secrets/master.env; set +a; npx tsx step16_household7.ts  (reuses agents 8 + 9; spends credits; 60 s TTL pause)"
-  },
-  {
-   "id": "household8-renovation-pot",
-   "area": "Traction",
-   "claim": "Eighth household — THE RENOVATION POT: org-owned agent Kavach Guard — Builder (did:t3n:8ab52074…0952) was created under Kavach Labs, funded 3,000 (+4,000 top-up) from the tenant balance, granted check-payment v0.1.1 only, and acted under a £1,000 renovation policy with a 60 s hold TTL; 17 live receipts on contract 1315 — chain verified head 0c8a58c7… (ALLOW×4, HOLD×5, BLOCK×8), including the FIRST LIVE PROOF that an expired hold cannot be approved even by the owner (the owner's post-TTL approval is refused with hold_expired and the hold is renewed), a minted hold id (hold-1, requested with no payment_id), hold_mismatch, blocked/allowlisted merchants, category and hold-limit blocks, duplicate_payment, daily_limit_reached and monthly_limit_exceeded. Onboarded by retiring the tenant's onboarding-era voicepay self-grant row to free a delegatee slot at the 10-delegatee platform cap.",
-   "detail": "step17_household8.ts: createAgent(orgDid, 'Kavach Guard — Builder') → fundAgent 3,000 (seq 38389) + 4,000 top-up (seq 38411; a first attempt hit an insufficient-credit 403 at the 12th delegated call on 3,000) → delegation: the tenant's own voicepay self-grant row was retired to free a slot for the 11th agent at the 10-delegatee cap (11 rows / 10 delegatees remain; agent 1 keeps voicepay so the onboarding demo stays reproducible) → owner forget deleted 7 + set-policy(policy_renovation.json: auto ≤ £50, hold ≤ £500, £1,000/month, 4/day, six-merchant allowlist, crypto-exchange / gift-cards blocked, 60 s hold TTL) → 17 evaluated checks: Builder 13 receipts (seq 1–8, 11, 12, 14, 16, 17) + 4 owner self-calls (seq 9 HOLD hold_expired, seq 10, 13, 15 ALLOW). Receipts seq 1–17, head 0c8a58c77220dbcb83d3717ba49569ce3f2257addf278dd81f18d9db9f67878c = status.chain.head; spent 91,800 / txn_count 4 / day_txn_count 4 / monthly_remaining 8,200. Spend 3,900 credits (13 delegated × 300). Result: HOUSEHOLD8: ALL OK.",
-   "status": "live",
-   "evidence": [
-    "proof/step17_household8_run.log",
-    "proof/step17_household8_state.json",
-    "STEP17_HOUSEHOLD8.md",
-    "step17_household8.ts",
-    "contract/examples/policy_renovation.json"
-   ],
-   "reproduce": "set -a; . ~/.hermes/secrets/master.env; set +a; npx tsx step17_household8.ts  (reuses agent 10; spends credits; 60 s TTL pause)"
-  },
-  {
-   "id": "household9-inr-pension-pot",
-   "area": "Traction",
-   "claim": "Ninth household — PAPA'S PENSION POT, the FIRST INR household: org-owned agent Kavach Guard — Papa (did:t3n:1ee5f349…1ccd) was created under Kavach Labs, funded 4,500 credits from the tenant balance, granted check-payment v0.1.1 only, and acted under a ₹15,000/month INR pension-pot policy (auto ≤ ₹500, hold ≤ ₹5,000, 4/day, six-merchant allowlist, zerodha / dream11 / crypto-exchange / gift-cards blocked, 60 s hold TTL); 18 live receipts on contract 1315 — chain verified head aa874db0… (ALLOW×4, HOLD×5, BLOCK×9), including the FIRST LIVE currency_mismatch of a GBP request against an INR policy, a minted hold id (hold-1, requested with no payment_id), delegated self-approval refused (approval_requires_owner), hold_mismatch, blocked merchants / category / hold-limit, duplicate_payment, daily_limit_reached, monthly_limit_exceeded and an owner approval refused after the hold TTL (hold_expired, hold renewed). Onboarded by retiring household 2's agent (Kavach Guard — Amma) to free a delegatee slot at the 10-delegatee platform cap.",
-   "detail": "step18_household9.ts: createAgent(orgDid, 'Kavach Guard — Papa') → fundAgent 4,500 (seq 39014) → delegation: household 2's Amma row retired to free a slot for the 11th agent at the 10-delegatee cap (11 rows / 10 delegatees remain; Amma's 5 receipts stay pinned and every code it proved is re-proved later) → owner forget deleted 7 + set-policy(policy_inr_pot.json: currency INR, auto ≤ 50,000 paise = ₹500, hold ≤ 500,000 = ₹5,000, 1,500,000 = ₹15,000/month, 4/day, allowed merchants bigbasket/jio/lic/school-fees/irctc/swiggy, blocked zerodha/dream11/crypto-exchange/gift-cards, 60 s hold TTL) → 18 evaluated checks: Papa 14 receipts (seq 1–9, 12, 13, 15, 17, 18) + 4 owner self-calls (seq 10 HOLD hold_expired, seq 11, 14, 16 ALLOW). Receipts seq 1–18, head aa874db00694622bdf7ddc7435502b71b99fad318944b9d45ef33c70586739d7 = status.chain.head; spent 1,160,000 paise / txn_count 4 / day_txn_count 4 / day 2026-12-20 / monthly_remaining 340,000. Spend 4,200 credits (14 delegated × 300); owner/admin calls 2,833.56 credits observed (incl. the 4,500 funding), not added to the owner figure. Result: HOUSEHOLD9: ALL OK.",
-   "status": "live",
-   "evidence": [
-    "proof/step18_household9_run.log",
-    "proof/step18_household9_state.json",
-    "STEP18_HOUSEHOLD9.md",
-    "step18_household9.ts",
-    "contract/examples/policy_inr_pot.json"
-   ],
-   "reproduce": "set -a; . ~/.hermes/secrets/master.env; set +a; npx tsx step18_household9.ts  (reuses agent 11; spends credits; 60 s TTL pause)"
-  },
-  {
-   "id": "household10-eur-travel-pot",
-   "area": "Traction",
-   "claim": "Tenth household — LÉA'S TRAVEL POT, the FIRST EUR household, and the FIRST live mid-run set-policy tightening: org-owned agent Kavach Guard — Léa (did:t3n:d9313dd6…4893) was created under Kavach Labs, funded 5,500 credits from the tenant balance, granted check-payment v0.1.1 only, and acted under a €1,200/month EUR travel-pot policy (auto ≤ €30, hold ≤ €300, 5/day, six-merchant allowlist, casino / crypto-exchange / gift-cards / atm-cash blocked, 60 s hold TTL); 20 live receipts on contract 1315 — chain verified head 054eba66… (ALLOW×5, HOLD×6, BLOCK×9), including the first live currency_mismatch of a GBP request against a EUR policy, the FIRST live set-policy tightening (after 14 receipts the owner lowers auto ≤ €30 → ≤ €10 with NO forget: the same €18 cafe charge that auto-approved at seq 1 opens a HOLD at seq 15 while the ledger and chain continue untouched), a minted hold id (hold-1, requested with no payment_id), delegated self-approval refused (approval_requires_owner), hold_mismatch, blocked merchants / category / hold-limit, duplicate_payment, daily_limit_reached, monthly_limit_exceeded and an owner approval refused after the hold TTL (hold_expired, hold renewed). Onboarded by retiring household 3's agent (Kavach Guard — Rohan) to free a delegatee slot at the 10-delegatee platform cap.",
-   "detail": "step19_household10.ts: createAgent(orgDid, 'Kavach Guard — Léa') → fundAgent 5,500 (seq 39473) → delegation: household 3's Rohan row retired to free a slot for the 12th agent at the 10-delegatee cap (11 rows / 10 delegatees remain; Rohan's 9 receipts stay pinned and every code it proved is re-proved later) → owner forget deleted 7 + set-policy(policy_travel_eur.json: currency EUR, auto ≤ 3,000 cents = €30, hold ≤ 30,000 = €300, 120,000 = €1,200/month, 5/day, allowed merchants sncf/ryanair/booking/airbnb/cafe/carrefour, blocked casino/crypto-exchange/gift-cards/atm-cash, 60 s hold TTL) → 20 evaluated checks: Léa 15 receipts (seq 1–9, 12, 13, 15, 17, 19, 20) + 5 owner self-calls (seq 10 HOLD hold_expired, seq 11, 14, 16, 18 ALLOW), with the owner's second set-policy(policy_travel_eur_tight.json: auto_approve_cents 1,000) between seq 14 and seq 15 and NO forget (ledger spent 60,800 preserved; chain continues 14 → 15). Receipts seq 1–20, head 054eba6631d4457f5b58ba3947f49c094694a16bd27aa5187dcf628acb7dccc9 = status.chain.head; spent 91,600 euro cents / txn_count 5 / day_txn_count 5 / day 2026-12-20 / monthly_remaining 28,400 / policy.auto_approve_cents 1,000 (tightened). Spend 4,500 credits (15 delegated × 300); owner/admin calls 3,333.90 credits observed (incl. the 5,500 funding), not added to the owner figure. Result: HOUSEHOLD10: ALL OK.",
-   "status": "live",
-   "evidence": [
-    "proof/step19_household10_run.log",
-    "proof/step19_household10_state.json",
-    "STEP19_HOUSEHOLD10.md",
-    "step19_household10.ts",
-    "contract/examples/policy_travel_eur.json",
-    "contract/examples/policy_travel_eur_tight.json"
-   ],
-   "reproduce": "set -a; . ~/.hermes/secrets/master.env; set +a; npx tsx step19_household10.ts  (reuses agent 12; spends credits; 60 s TTL pause)"
-  },
-  {
-   "id": "household11-usd-campus-pot",
-   "area": "Traction",
-   "claim": "Eleventh household — SAM'S CAMPUS POT, the FIRST USD household, and the FIRST live mid-run set-policy loosening: org-owned agent Kavach Guard — Sam (did:t3n:839b6023…126b) was created under Kavach Labs, funded 5,500 credits from the tenant balance, granted check-payment v0.1.1 only, and acted under a $600/month USD campus-pot policy (auto ≤ $25, hold ≤ $250, 5/day, six-merchant allowlist, casino / crypto-exchange / gift-cards / betting blocked, 60 s hold TTL); 19 live receipts on contract 1315 — chain verified head f5822e5b… (ALLOW×3, HOLD×4, BLOCK×9), including the first live currency_mismatch of a GBP request against a USD policy, the FIRST live set-policy loosening (auto ≤ $10 → ≤ $40 with NO forget, right after a tightening $25 → $10: a $18 canteen charge HOLDs at seq 15 under the tight band and auto-approves at seq 16 under the loose band while the ledger and chain continue untouched), a minted hold id (hold-1, requested with no payment_id), delegated self-approval refused (approval_requires_owner), hold_mismatch, blocked merchants / category / hold-limit, duplicate_payment, daily_limit_reached, monthly_limit_exceeded and an owner approval refused after the hold TTL (hold_expired, hold renewed). Onboarded by retiring household 4's agent (Kavach Guard — Priya) to free a delegatee slot at the 10-delegatee platform cap.",
-   "detail": "step20_household11.ts: createAgent(orgDid, 'Kavach Guard — Sam') → fundAgent 5,500 (seq 39898) → delegation: household 4's Priya row retired to free a slot for the 13th agent at the 10-delegatee cap (11 rows / 10 delegatees remain; Priya's 11 receipts stay pinned and every code she proved is re-proved later) → owner forget deleted 8 + set-policy(policy_campus_usd.json: currency USD, auto ≤ 2,500 cents = $25, hold ≤ 25,000 = $250, 60,000 = $600/month, 5/day, allowed merchants university/bookstore/canteen/metro/hostel/pharmacy, blocked casino/crypto-exchange/gift-cards/betting, 60 s hold TTL) → 19 evaluated checks: Sam 16 receipts (seq 1–9, 12, 13, 15, 16, 17, 18, 19) + 3 owner self-calls (seq 10 HOLD hold_expired, seq 11, 14 ALLOW), with the owner's second set-policy(policy_campus_usd_tight.json: auto_approve_cents 1,000) between seq 14 and seq 15 and the owner's third set-policy(policy_campus_usd_loose.json: auto_approve_cents 4,000) between seq 15 and seq 16, NO forget anywhere (ledger spent 45,200 preserved across the tightening; chain continues 14 → 15 → 16). Receipts seq 1–19, head f5822e5b9835e5bedd5b902f1d2ee2ad7f564641197a172a0db3c3e0bf19bfff = status.chain.head; spent 48,500 US cents / txn_count 5 / day_txn_count 5 / day 2026-12-20 / monthly_remaining 11,500 / policy.auto_approve_cents 4,000 (loosened). Spend 4,800 credits (16 delegated × 300); owner/admin calls 2,633.42 credits observed (incl. the 5,500 funding), not added to the owner figure. Result: HOUSEHOLD11: ALL OK.",
-   "status": "live",
-   "evidence": [
-    "proof/step20_household11_run.log",
-    "proof/step20_household11_state.json",
-    "STEP20_HOUSEHOLD11.md",
-    "step20_household11.ts",
-    "contract/examples/policy_campus_usd.json",
-    "contract/examples/policy_campus_usd_tight.json",
-    "contract/examples/policy_campus_usd_loose.json"
-   ],
-   "reproduce": "set -a; . ~/.hermes/secrets/master.env; set +a; npx tsx step20_household11.ts  (reuses agent 13; spends credits; 60 s TTL pause)"
-  },
-  {
-   "id": "household12-aud-share-house-pot",
-   "area": "Traction",
-   "claim": "Twelfth household — ANYA'S SHARE-HOUSE POT, the FIRST AUD household, the FIRST policy with NO merchant allowlist (open payee list: only the blocked list applies) and the FIRST live boundary proofs at every amount line: org-owned agent Kavach Guard — Anya (did:t3n:6238c6c6…28e6) was created under Kavach Labs, funded 5,000 credits from the tenant balance, granted check-payment v0.1.1 only, and acted under an A$500/month AUD share-house policy (auto ≤ A$20, hold ≤ A$200, 10/day, categories rent/groceries/transport/utilities/food, blocked casino / crypto-exchange / gift-cards, NO allowed_merchants, 60 s hold TTL); 22 live receipts on contract 1315 — chain verified head 067ca36b… (ALLOW×8, HOLD×7, BLOCK×7), including boundary pairs (amount == auto A$20.00 ALLOW vs +1 cent HOLD; amount == hold line A$200.00 HOLD vs +1 cent BLOCK amount_above_hold_limit; spent + amount == A$500.00 monthly cap exactly ALLOW vs +1 cent BLOCK monthly_limit_exceeded), a never-listed merchant (opal-card) accepted while casino is still blocked, the FIRST live proof that an owner guardian_approved request for an unknown payment creates a HOLD instead of executing, a GBP-vs-AUD currency_mismatch, a minted hold id (hold-1), delegated self-approval refused (approval_requires_owner), hold_mismatch, duplicate_payment, category_not_allowed and an owner approval refused after the hold TTL (hold_expired, hold renewed). Onboarded by retiring household 5's agent (Kavach Guard — Grandad) to free a delegatee slot at the 10-delegatee platform cap.",
-   "detail": "step21_household12.ts: createAgent(orgDid, 'Kavach Guard — Anya') → fundAgent 5,000 (seq 40396) → delegation: household 5's Grandad row retired to free a slot for the 14th agent at the 10-delegatee cap (11 rows / 10 delegatees remain; Grandad's 12 receipts stay pinned and every code he proved is re-proved later) → owner forget deleted 9 + set-policy(policy_sharehouse_aud.json: currency AUD, auto ≤ 2,000 cents = A$20, hold ≤ 20,000 = A$200, 50,000 = A$500/month, 10/day, allowed categories rent/groceries/transport/utilities/food, blocked casino/crypto-exchange/gift-cards, NO allowed_merchants key, 60 s hold TTL) → 22 evaluated checks: Anya 14 receipts (seq 1, 2, 3, 5, 6, 7, 8, 9, 10, 14, 17, 19, 21, 22) + 8 owner self-calls (seq 4, 11, 12, 13, 15, 16, 18, 20). Boundary pairs: seq 1 amount 2,000 == auto → ALLOW; seq 2 amount 2,001 → HOLD; seq 8 amount 20,000 == hold line → HOLD; seq 9 amount 20,001 → BLOCK amount_above_hold_limit; seq 21 spent 48,000 + 2,000 == 50,000 monthly cap → ALLOW; seq 22 amount 100 → BLOCK monthly_limit_exceeded. Open payee list: seq 5 opal-card (never listed) ALLOW; seq 6 casino BLOCK merchant_blocked. First owner pre-approve without a hold: seq 15 owner a-9 guardian_approved:true → HOLD guardian_approval_required (hold created, not executed); seq 16 same → ALLOW. Receipts seq 1–22, head 067ca36b7329207c6ca7dcb7e7e1c7643e925622664d1c741e5b5a3475b2356d = status.chain.head; spent 50,000 AUD cents / txn_count 8 / day_txn_count 8 / day 2026-12-20 / monthly_remaining 0 / policy.auto_approve_cents 2,000 / policy has no allowed_merchants key. Spend 4,200 credits (14 delegated × 300); owner/admin calls 4,274.51 credits observed (incl. the 5,000 funding), not added to the owner figure. Result: HOUSEHOLD12: ALL OK.",
-   "status": "live",
-   "evidence": [
-    "proof/step21_household12_run.log",
-    "proof/step21_household12_state.json",
-    "STEP21_HOUSEHOLD12.md",
-    "step21_household12.ts",
-    "contract/examples/policy_sharehouse_aud.json"
-   ],
-   "reproduce": "set -a; . ~/.hermes/secrets/master.env; set +a; npx tsx step21_household12.ts  (reuses agent 14; spends credits; 60 s TTL pause)"
-  },
-  {
-   "id": "household13-cad-workshop-pot",
-   "area": "Traction",
-   "claim": "Thirteenth household — KIRAN'S WORKSHOP POT, the FIRST CAD household, the FIRST live exercise of the contract's DEFAULT hold TTL (policy omits hold_ttl_secs → 86,400 s), the FIRST live mid-run set-policy hold-limit tightening that invalidates an ALREADY-PENDING hold (owner approval refused amount_above_hold_limit, hold survives, restored limit approves the same hold), the FIRST live explicit daily-cap boundary pair (5th charge ALLOW, next check BLOCK daily_limit_reached), the FIRST live proof that the daily cap also refuses an owner approval of a pending hold (hold not consumed), and the FIRST live proof that the guardian's own payment obeys the same policy (owner auto-band ALLOW, owner above the ceiling BLOCK): org-owned agent Kavach Guard — Kiran (did:t3n:d8e09ab9…e007b) was created under Kavach Labs, funded 5,000 credits from the tenant balance (seq 41794), granted check-payment v0.1.1 only, and acted under a C$400/month CAD workshop policy (auto ≤ C$30, hold ≤ C$150, 5/day, categories timber/hardware/tools/delivery/paint, allowed merchants canadian-tire/home-depot/rona/home-hardware/post-canada, blocked casino/crypto-exchange/gift-cards, NO hold_ttl_secs key); 22 live receipts on contract 1315 — chain verified head 3f31b271… (ALLOW×5, HOLD×5, BLOCK×12). Onboarded by retiring ALL grant rows of household 6's agent (Kavach Guard — Mum) at the 10-unique-delegatee platform cap: the cap counts unique grantees, so the first attempt — deleting only agent 1's pausevault row while its voicepay row remained — was refused (delegatees exceeds maximum of 10 entries).",
-   "detail": "step22_household13.ts: createAgent(orgDid, 'Kavach Guard — Kiran') → fundAgent 5,000 (seq 41794) → delegation: household 6's Mum (T3N_AGENT6_DID) ALL grant rows retired to free a slot for the 15th agent at the 10-unique-delegatee cap (11 rows / 10 delegatees remain; agent 1's voicepay row kept; Mum's 8 receipts stay pinned and every code she proved is re-proved later; the first attempt that retired only agent 1's pausevault row was refused with `delegatees exceeds maximum of 10 entries` — the cap counts unique grantees) → owner forget deleted 11 + set-policy(policy_workshop_cad.json: currency CAD, auto ≤ 3,000 cents = C$30, hold ≤ 15,000 = C$150, 40,000 = C$400/month, 5/day, allowed categories timber/hardware/tools/delivery/paint, allowed merchants canadian-tire/home-depot/rona/home-hardware/post-canada, blocked casino/crypto-exchange/gift-cards, NO hold_ttl_secs key → contract DEFAULT_HOLD_TTL_SECS 86,400) → 22 evaluated checks: Kiran 14 receipts (seq 1, 2, 3, 5, 7, 9, 10, 11, 12, 13, 14, 15, 18, 21) + 8 owner self-calls (seq 4, 6, 8, 16, 17, 19, 20, 22). First live default TTL: seq 2 hold.expires_at − receipt.at = 86,400 s. Pending-hold invalidation: seq 5 k-3 12,000 HOLD → owner set-policy TIGHT (policy_workshop_cad_tight.json: hold_limit_cents 10,000, no forget) → seq 6 owner approval of k-3 BLOCK amount_above_hold_limit (hold not consumed) → seq 7 k-4 10,001 BLOCK → owner set-policy RESTORE (hold_limit_cents 15,000, no forget) → seq 8 owner approval of the SAME k-3 hold ALLOW guardian_approved → seq 9 replay BLOCK duplicate_payment. Daily-cap boundary: seq 18 k-13 4,000 HOLD (holds do not consume a daily slot; mid-run status spent 33,001 / day_txn_count 4) → seq 19 owner o-1 1,500 ALLOW auto_approve (the guardian's own auto-band payment, 5th charge of the day) → seq 20 owner approval of k-13 BLOCK daily_limit_reached (hold not consumed) → seq 21 k-12 2,500 BLOCK daily_limit_reached → seq 22 owner o-2 15,001 BLOCK amount_above_hold_limit (ceiling checked before daily cap, binds the guardian). Other boundaries: seq 1 amount 3,000 == auto → ALLOW; seq 2 amount 3,001 → HOLD; seq 15 amount 15,000 == hold line → HOLD; seq 14 amount 15,001 → BLOCK; seq 16 owner 14,999 → BLOCK hold_mismatch; seq 17 owner 15,000 → ALLOW. Receipts seq 1–22, head 3f31b271aebf72624d86dc25e26098904d7a3cfa172d0a2cc3ffe993518f8a38 = status.chain.head; spent 34,501 CAD cents / txn_count 5 / day_txn_count 5 / day 2026-12-20 / monthly_remaining 5,499 / policy.hold_ttl_secs absent (default). Spend 4,200 credits (14 delegated × 300); owner/admin calls 4,376.37 credits observed across two attempts (incl. the 5,000 funding), not added to the owner figure. Result: HOUSEHOLD13: ALL OK.",
-   "status": "live",
-   "evidence": [
-    "proof/step22_household13_run.log",
-    "proof/step22_household13_state.json",
-    "STEP22_HOUSEHOLD13.md",
-    "step22_household13.ts",
-    "contract/examples/policy_workshop_cad.json",
-    "contract/examples/policy_workshop_cad_tight.json"
-   ],
-   "reproduce": "set -a; . ~/.hermes/secrets/master.env; set +a; npx tsx step22_household13.ts  (reuses agent 15; spends credits)"
-  },
-  {
-   "id": "household14-jpy-tokyo-allowance",
-   "area": "Traction",
-   "claim": "Fourteenth household — YUKI'S TOKYO ALLOWANCE, the FIRST JPY policy, the FIRST live policy with NO daily_limit key, the FIRST live invalid-policy rejections at set-policy, and the FIRST 60 s MINIMUM hold TTL boundary: org-owned agent Kavach Guard — Yuki (did:t3n:a1928a7c…4180) was created under Kavach Labs, funded 7,000 credits from the tenant balance (seq 42190), granted check-payment v0.1.1 only, and acted under a ¥30,000/month JPY policy in whole yen (auto ≤ ¥1,000, hold ≤ ¥10,000, categories groceries/transport/books/electronics/food, allowed merchants seven-eleven/lawson/family-mart/jr-east/kinokuniya, blocked casino/crypto-exchange/gift-cards/pachinko, hold_ttl_secs 60 = the minimum, NO daily_limit key); 27 live receipts on contract 1315 — chain verified head 04dcfab1… (ALLOW×10, HOLD×7, BLOCK×10). Onboarded by retiring ALL grant rows of household 7's co-agent (Kavach Guard — Carer) at the 10-unique-delegatee platform cap.",
-   "detail": "step23_household14.ts: createAgent(orgDid, 'Kavach Guard — Yuki') → fundAgent 7,000 (seq 42190) → delegation: household 7's co-agent Carer (T3N_AGENT9_DID) ALL grant rows retired to free a slot for the 16th agent at the 10-unique-delegatee cap (11 rows / 10 delegatees remain; Nani keeps household 7's care-pot receipts; Carer's 7 receipts stay pinned) → owner forget deleted 9 → six INVALID policies refused by the contract with field-naming errors (auto_approve_cents 20,000 > hold_limit_cents 10,000 → 'auto_approve_cents must not exceed hold_limit_cents'; hold_ttl_secs 30 → 'hold_ttl_secs must be between 60 and 604800'; unknown key daily_limits → 'not a policy document (line 1, column 362)'; daily_limit 0 → 'daily_limit must be between 1 and 1000'; duplicate category → 'allowed_categories must not repeat a category'; upper-case merchant → 'each merchant must be a lowercase slug such as tesco') → agent pre-1 check returns BLOCK no_policy with receipt:null (nothing stored) → set-policy(policy_tokyo_jpy.json: currency JPY, auto ≤ 1,000 whole yen, hold ≤ 10,000, monthly 30,000, hold_ttl_secs 60, NO daily_limit) → two HTTP 400 invalid payments refused (amount_cents 0; upper-case merchant Seven-Eleven; no receipts, no ledger movement) → 27 evaluated checks: Yuki 19 receipts (seq 1, 2, 3, 6, 7, 8, 9, 10, 11, 12, 15, 16, 17, 18, 20, 21, 23, 24, 26) + 8 owner self-calls (seq 4, 5, 13, 14, 19, 22, 25, 27). First live 60 s MIN hold TTL: seq 2 hold.expires_at − receipt.at = 60 s; after a 63 s wait the owner's approval at seq 4 is refused HOLD hold_expired and the renewed hold is also 60 s, approved at seq 5. No daily_limit: seq 15–19 are the 4th–8th same-day charges and all ALLOW (auto_approve) — where every earlier policy capped the day at 3–10; status.policy JSON has no daily_limit key. Minted hold: seq 20 (no payment_id) → hold-1; seq 21 agent self-approve refused approval_requires_owner; seq 22 owner approves. Monthly-cap boundary: mid-run status spent 24,501 / remaining 5,499 → seq 23 y-14 5,500 BLOCK monthly_limit_exceeded → seq 24 y-15 5,499 HOLD → seq 25 owner approves → spent == 30,000 exactly → seq 26 y-16 1 yen BLOCK monthly_limit_exceeded → seq 27 owner o-2 10,001 BLOCK amount_above_hold_limit. Receipts seq 1–27, head 04dcfab138d198470fd1a4352fd4d3048ccb41dfc438b4cc359385b256fa6ee5 = status.chain.head; spent 30,000 yen / txn_count 10 / day_txn_count 10 / day 2026-12-21 / monthly_remaining 0. Spend 5,700 credits (19 delegated × 300); owner/admin calls 4,264.68 credits observed (incl. the 7,000 funding and six refused set-policy attempts), not added to the owner figure. Result: HOUSEHOLD14: ALL OK.",
-   "status": "live",
-   "evidence": [
-    "proof/step23_household14_run.log",
-    "proof/step23_household14_state.json",
-    "STEP23_HOUSEHOLD14.md",
-    "step23_household14.ts",
-    "contract/examples/policy_tokyo_jpy.json"
-   ],
-   "reproduce": "set -a; . ~/.hermes/secrets/master.env; set +a; npx tsx step23_household14.ts  (reuses agent 16; spends credits; 63 s TTL pause)"
-  },
-  {
-   "id": "household15-sgd-approval-only-singapore-allowance",
-   "area": "Traction",
-   "claim": "Fifteenth household — WEI'S SINGAPORE ALLOWANCE, the FIRST SGD policy, the FIRST live APPROVAL-ONLY policy (auto_approve_cents: 0 — the auto band is empty), and the FIRST live proof the guardian's own payment is held too: org-owned agent Kavach Guard — Wei (did:t3n:7421e456…2a97) was created under Kavach Labs, funded 6,000 credits (seq 49514) + 6,000 top-up (seq 49603), granted check-payment v0.1.1 only, and acted under an S$300/month SGD policy (auto_approve_cents 0, hold ≤ S$200, 8 payments/day, 60 s hold TTL, categories groceries/food/transport/utilities/school, allowed merchants fairprice/sheng-siong/grab/kopitiam/simplygo, blocked casino/crypto-exchange/gift-cards/bet365); 23 live receipts on contract 1315 — chain verified head 73b6808e… (ALLOW×6, HOLD×8, BLOCK×9) with ZERO agent ALLOW receipts (every ALLOW is an owner approval); onboarded by retiring ALL grant rows of household 8's agent (Kavach Guard — Builder) at the 10-unique-delegatee platform cap.",
-   "detail": "step24_household15.ts: createAgent(orgDid, 'Kavach Guard — Wei') → fundAgent 6,000 (seq 49514) → delegation: household 8's agent Builder (T3N_AGENT10_DID) — 1 row — retired to free a slot for the 17th agent (10 rows / 10 unique delegatees remain, all pausevault::check-payment v0.1.1) → owner forget deleted 9 → set-policy SGD approval-only (auto_approve_cents 0, hold_limit_cents 20000, monthly_limit_cents 30000, daily_limit 8, hold_ttl_secs 60) → 23 receipts: w-1 S$1.00 HOLD (auto band empty), w-1 self-approve refused approval_requires_owner, owner approves → ALLOW, w-1 replay duplicate_payment, w-2 S$0.01 HOLD → owner approves, w-3 S$200.00 (== hold line) HOLD → hold_mismatch at 19,999 → owner approves, w-4 merchant_blocked (casino), w-5 category_not_allowed (crypto), w-6 currency_mismatch (GBP vs SGD), w-7 merchant_not_allowed (giant), w-8 S$200.01 amount_above_hold_limit, invoice (no payment_id) S$50 → minted hold-1, hold-1 self-approve refused, owner approves hold-1, owner o-1 S$10.00 without guardian_approved → HOLD (first live proof the guardian's own payment is held when the auto band is empty), owner o-1 guardian_approved → ALLOW; owner status mid-run spent 26101 / txn 5 / day 5 / remaining 3899; w-9 3900 BLOCK monthly_limit_exceeded, w-10 3899 HOLD → owner approves → spent == 30000 exactly, w-11 1 cent BLOCK monthly_limit_exceeded; status chain seq 23 head 73b6808e9a2c88df4397e17a26f1359f905c349008308f0d5ccf8700170d01dd, spent 30000, txn 6, day 6, monthly 0, policy auto_approve_cents 0. A first attempt was aborted by a script-side expectation off by S$10 (expected spent 25,101, actual 26,101; the contract was right); +6,000 top-up then the clean re-run (agent 15 delegated checks × 300 = 4,500 credits per run; tenant balance 9,881,620.14 → 9,861,011.99 across both attempts incl. 12,000 funding).",
-   "status": "live",
-   "evidence": [
-    "proof/step24_household15_run.log",
-    "proof/step24_household15_state.json",
-    "STEP24_HOUSEHOLD15.md",
-    "step24_household15.ts",
-    "contract/examples/policy_singapore_sgd.json"
-   ],
-   "reproduce": "npx tsx step24_household15.ts (reuses agent 17; spends credits)"
-  },
-  {
-   "id": "household16-chf-empty-hold-band-zurich-apprenticeship-pot",
-   "area": "Traction",
-   "claim": "Sixteenth household — MARCO'S ZURICH APPRENTICESHIP POT, the FIRST CHF policy (ninth currency: GBP, INR, EUR, USD, AUD, CAD, JPY, SGD, CHF), and the FIRST live policy with an EMPTY HOLD BAND: auto_approve_cents == hold_limit_cents == CHF 50.00, so no amount can ever be held — ≤ CHF 50.00 auto-approves, > CHF 50.00 is a straight BLOCK amount_above_hold_limit. Org-owned agent Kavach Guard — Marco (did:t3n:a0736fc6…fdc2) was created under Kavach Labs, funded 5,000 credits (seq 50316), granted check-payment v0.1.1 only, and acted under a CHF 100/month policy (CHF 50.00 auto == hold line, 6 payments/day, categories groceries/food/transport/books/clothing, allowed merchants migros/coop/sbb/zurich-transit/manor, blocked casino/crypto-exchange/gift-cards/manor — manor on BOTH lists deliberately — hold_ttl_secs 604800 = the 7-day MAX); 15 live receipts on contract 1315 — chain verified head 3d5cefc1… (ALLOW×4, HOLD×0, BLOCK×11 — the first live run with ZERO HOLD receipts); onboarded by retiring ALL grant rows of household 10's agent (Kavach Guard — Léa) at the 10-unique-delegatee platform cap.",
-   "detail": "step25_household16.ts: createAgent(orgDid, 'Kavach Guard — Marco') → fundAgent 5,000 (seq 50316) → delegation: household 10's agent Léa (T3N_AGENT12_DID) — 1 row — retired to free a slot for the 18th agent (10 rows / 10 unique delegatees remain, all pausevault::check-payment v0.1.1) → owner forget deleted 9 → invalid set-policy with hold_ttl_secs 604801 refused ('invalid policy: hold_ttl_secs must be between 60 and 604800', nothing stored) → set-policy CHF (auto_approve_cents 5000 == hold_limit_cents 5000, monthly_limit_cents 10000, daily_limit 6, hold_ttl_secs 604800, manor on both lists) → invalid payment amount_cents 0 refused HTTP 400 → 15 receipts: m-1 CHF 50.00 (== the collapsed auto/hold line) ALLOW auto_approve, m-1 replay duplicate_payment, m-2 5001 (1 rappen over the line) BLOCK amount_above_hold_limit (not a HOLD — the hold band is empty), m-3 5001 guardian_approved=true BLOCK amount_above_hold_limit (a claimed approval cannot bypass the ceiling), m-4 CHF 0.01 ALLOW auto_approve (mirror of household 15 where S$0.01 was held), m-5 1499 guardian_approved=true ALLOW auto_approve (the flag is ignored in the auto band), m-6 manor 1000 BLOCK merchant_blocked (the deny list wins over the allow list), m-7 casino merchant_blocked, m-8 crypto category_not_allowed, m-9 GBP currency_mismatch, m-10 lidl merchant_not_allowed; owner status mid-run spent 6500 / txn 3 / day 3 / remaining 3500 / chain seq 11; m-11 3501 BLOCK monthly_limit_exceeded, m-12 3500 ALLOW auto_approve → spent == 10000 exactly, m-13 1 cent BLOCK monthly_limit_exceeded; owner o-1 500 BLOCK monthly_limit_exceeded (the guardian's own payment obeys the exhausted pot); status chain seq 15 head 3d5cefc102144934067cfffe1f9cfddbff30bcd855f975261295a8e025ed44ef, spent 10000, txn 4, day 4, monthly 0, policy auto_approve_cents 5000 == hold_limit_cents 5000, hold_ttl_secs 604800. Agent 14 delegated checks × 300 = 4,200 credits; tenant balance 9,860,981.49 → 9,854,288.80 incl. the 5,000 funding.",
-   "status": "live",
-   "evidence": [
-    "proof/step25_household16_run.log",
-    "proof/step25_household16_state.json",
-    "STEP25_HOUSEHOLD16.md",
-    "step25_household16.ts",
-    "contract/examples/policy_zurich_chf.json"
-   ],
-   "reproduce": "npx tsx step25_household16.ts (reuses agent 18; spends credits)"
-  },
-  {
-   "id": "household17-aed-tightest-pot-dubai-study-pot",
-   "area": "Traction",
-   "claim": "Seventeenth household — AISHA'S DUBAI STUDY POT, the FIRST AED policy (tenth currency: GBP, INR, EUR, USD, AUD, CAD, JPY, SGD, CHF, AED) and the FIRST live policy with the TIGHTEST LEGAL POT SHAPE: hold_limit_cents == monthly_limit_cents == AED 500.00 (the validator only requires monthly_limit_cents >= hold_limit_cents, so equality is the floor — one hold-band payment can consume the whole pot). Org-owned agent Kavach Guard — Aisha (did:t3n:7e857ff2…fd01) was created under Kavach Labs, funded 5,000 credits (seq 50875), granted check-payment v0.1.1 only, and acted under an AED 500/month policy (auto ≤ AED 100.00, hold ≤ AED 500.00, hold_limit == monthly_limit == AED 500.00, 5 payments/day, categories groceries/food/transport/books/school, allowed merchants carrefour/spinneys/careem/dubai-metro/kinokuniya, blocked casino/crypto-exchange/gift-cards/vape-shop, hold_ttl_secs 300); 16 live receipts on contract 1315 — chain verified head a18c006b… (ALLOW×3, HOLD×3, BLOCK×10); includes the FIRST live auto-band ALLOW that clears a pending hold (owner loosens auto 10,000 → 15,000 with no forget, the same a-2 payment then ALLOWs auto_approve); onboarded by retiring ALL grant rows of household 6's second agent (Kavach Guard — Dad) at the 10-unique-delegatee platform cap.",
-   "detail": "step26_household17.ts: createAgent(orgDid, 'Kavach Guard — Aisha') → fundAgent 5,000 (seq 50875) → delegation: household 6's second agent Dad (T3N_AGENT7_DID) — 1 row — retired to free a slot for the 19th agent (10 rows / 10 unique delegatees remain, all pausevault::check-payment v0.1.1) → owner forget deleted 7 → invalid set-policy with monthly_limit_cents 49999 (hold_limit_cents - 1) refused ('invalid policy: monthly_limit_cents must be at least hold_limit_cents and at most 1000000000000', nothing stored) → set-policy AED (auto_approve_cents 10000, hold_limit_cents 50000, monthly_limit_cents 50000, daily_limit 5, hold_ttl_secs 300) → 16 receipts: a-1 10000 (== auto) ALLOW auto_approve, a-1 replay duplicate_payment, a-2 10001 (1 fils over auto) HOLD guardian_approval_required (hold expires_at − receipt.at = 300 s), a-2 replay guardian_approved=true HOLD approval_requires_owner (a delegated caller cannot self-approve); owner set-policy loosening auto 10000 → 15000 with no forget → a-2 again (same id, same details, now ≤ auto) ALLOW auto_approve (the delete_hold branch clears the stored hold), a-2 replay duplicate_payment; owner status mid-run spent 20001 / txn 2 / day 2 / remaining 29999 / chain seq 6 / auto 15000; a-3 30000 (hold-band amount 1 fils over the remaining 29999) BLOCK monthly_limit_exceeded (not a HOLD), a-3 29999 (== remaining) HOLD, owner approves a-3 ALLOW guardian_approved → spent == 50000 == hold_limit == monthly_limit; a-4 99999 BLOCK amount_above_hold_limit (ceiling before the empty pot), a-5 1 BLOCK monthly_limit_exceeded, a-6 GBP currency_mismatch, a-7 talabat merchant_not_allowed, a-8 casino merchant_blocked, a-9 fuel category_not_allowed; owner o-1 100 BLOCK monthly_limit_exceeded (the guardian's own payment obeys the exhausted pot); status chain seq 16 head a18c006bb78845b3052be9788851f2a8e7e0a768d5a8512a01217e8bc4dbf735, spent 50000, txn 3, day 3, monthly 0, policy auto_approve_cents 15000, hold_limit_cents == monthly_limit_cents == 50000, hold_ttl_secs 300. Agent 14 delegated checks × 300 = 4,200 credits; tenant balance 9,854,258.29 → 9,847,125.26 incl. the 5,000 funding.",
-   "status": "live",
-   "evidence": [
-    "proof/step26_household17_run.log",
-    "proof/step26_household17_state.json",
-    "STEP26_HOUSEHOLD17.md",
-    "step26_household17.ts",
-    "contract/examples/policy_dubai_aed.json",
-    "contract/examples/policy_dubai_aed_loose.json"
-   ],
-   "reproduce": "npx tsx step26_household17.ts (reuses agent 19; spends credits)"
-  },
-  {
-   "id": "demo-video",
-   "area": "Demo",
-   "claim": "The ≤3 min demo video (2:48, 16 scenes, 1280×720 H.264) was generated from real runs: the offline 17-receipt dashboard workflow, the ./verify.sh summary, the app/src/demo.ts transcript and the /judge proof pack.",
-   "detail": "demo/record.mjs ran bash verify.sh and node --import tsx app/src/demo.ts, drove the offline demo server (hold → guardian approve → two blocks) in headless Chromium, screenshotted /judge, and rendered the terminal scenes from the captured stdout. sha256 32b8f230… is pinned in manifest.pinned; demo/recording.json lists every scene, duration and the ffprobe record. The dashboard is the offline TypeScript mock of the Rust logic and says so on screen.",
-   "status": "verified",
-   "evidence": [
-    "demo/README.md",
-    "demo/record.mjs",
-    "demo/recording.json",
-    "demo/pause-kavach-vault-demo.mp4",
-    "DEMO_SCRIPT.md"
-   ],
-   "reproduce": "node demo/record.mjs  (Node 26 + Chromium + ffmpeg + playwright-core; ~10–12 min on 2 vCPU)"
-  },
-  {
-   "id": "onboarding-traction",
-   "area": "Traction",
-   "claim": "Household onboarding for user DIDs (addOrganisationMember → fundAgent) and the traction dashboard (unique DIDs × checks × credits) are implemented and tested; every number on the dashboard is derived from recorded artifacts, not typed in. One live onboarding attempt is recorded in the journal and was refused at the directory gate (0 funded user DIDs). The dashboard currently derives 20 active DIDs, 286 checks (228 agent + 58 owner), 85/71/130 verdicts and 71,352.01 credits from the seventeen recorded live logs.",
-   "detail": "app/src/onboarding.ts plans/executes the two org-admin calls with an idempotent journal (funded DIDs skipped, failed DIDs resume at the failed step) and an injectable transport; 9 tests cover order, base units, tenant fallback, already-member, failures and journal round-trip. app/src/traction.ts parses proof/step7_contract_run.log (17 receipts: 13 delegated agent + 4 owner approvals), proof/step10_household2_run.log (5 delegated receipts), proof/step12_household3_run.log (9 delegated receipts, teen allowance), proof/step13_household4_run.log (11 delegated receipts, student budget with a 60 s hold TTL), proof/step14_household5_run.log (12 delegated receipts, elder scam-shield), proof/step15_household6_run.log (15 receipts from TWO agents sharing one policy + one ledger: 8 Mum + 6 Dad + 1 owner approval), proof/step16_household7_run.log (18 receipts from TWO agents sharing one care pot with a 60 s hold TTL: 9 Nani + 7 Carer + 2 owner approvals) proof/step17_household8_run.log (17 receipts on the renovation pot: 13 Builder + 4 owner approvals, incl. a post-TTL owner approval refused with hold_expired) and proof/step18_household9_run.log (18 receipts on the first INR policy — Papa's ₹15,000/month pension pot: 14 Papa + 4 owner approvals, incl. a live currency_mismatch on a GBP request and a post-TTL owner approval refused with hold_expired) proof/step19_household10_run.log (20 receipts on the first EUR policy — Léa's €1,200/month travel pot: 15 Léa + 5 owner approvals, incl. the FIRST live mid-run set-policy tightening (auto ≤ €30 → ≤ €10 with no forget) and a live currency_mismatch on a GBP request) and proof/step20_household11_run.log (19 receipts on the first USD policy — Sam's $600/month campus pot: 16 Sam + 3 owner approvals, incl. the FIRST live mid-run set-policy loosening (auto ≤ $10 → ≤ $40 with no forget, after a tightening $25 → $10) and a live currency_mismatch on a GBP request) and proof/step21_household12_run.log (22 receipts on the first AUD policy — Anya's A$500/month share-house pot with NO merchant allowlist: 14 Anya + 8 owner approvals, incl. the FIRST live boundary proofs at every amount line and the first owner pre-approve without a pending hold) and proof/step22_household13_run.log (22 receipts on the first CAD policy — Kiran's C$400/month workshop pot with the DEFAULT 86,400 s hold TTL: 14 Kiran + 8 owner approvals, incl. the first live default hold TTL, the first hold-limit tightening that invalidates an already-pending hold, the first daily-cap boundary pair and the first owner-payment policy proofs) and proof/step23_household14_run.log (27 receipts on the first JPY policy — Yuki's ¥30,000/month Tokyo allowance in whole yen with NO daily_limit: 19 Yuki + 8 owner approvals, incl. 8 same-day ALLOW charges, six refused invalid policies + BLOCK no_policy, the 60 s MIN hold TTL boundary and the exact ¥30,000 monthly-cap boundary), derives 17 active DIDs, 232 checks (185 agent + 47 owner), 72/60/100 verdicts and 58,452.01 credits consumed (55,500 delegated = 185 × 300 at the measured rate + 2,952.01 owner self-calls from the tenant balance path 9,992,699.49 → 9,989,747.48), and renders /traction; proof/onboarding_journal.json holds the one live attempt (did:t3n:4910afd3…d889, failed at addOrganisationMember) and the page shows it as a queued, not-onboarded row; the deterministic snapshot is proof/traction.json (pinned). No offline-mock receipts are counted.",
-   "status": "verified",
-   "evidence": [
-    "app/src/onboarding.ts",
-    "app/src/traction.ts",
-    "app/tests/onboarding.test.ts",
-    "app/tests/traction.test.ts",
-    "proof/traction.json",
-    "proof/onboarding_journal.json",
-    "STEP9_ONBOARDING.md"
-   ],
-   "reproduce": "node --import tsx --test app/tests/onboarding.test.ts app/tests/traction.test.ts · npm run traction · npm run dashboard → http://127.0.0.1:8787/traction"
-  },
-  {
-   "id": "live-user-dids-pending",
-   "area": "Traction",
-   "claim": "Org-funded user DIDs are not onboarded on testnet yet — the live attempt was refused at the directory gate: a wallet-authenticated DID (did:t3n:4910afd3…d889, balance 0) is not a registered user, so addOrganisationMember returned `user_did … does not exist — can't attribute a non-user`; the org balance is still 0.",
-   "detail": "On 2026-12-18 a fresh wallet key authenticated on testnet and received did:t3n:4910afd3fbe09427b36a6fc50f131f5fc983d889 (key stored only in ~/.hermes/secrets/t3n_runtime.env). `onboard_user.ts --did … --label Amma --credits 3000 --source tenant --live` then called addOrganisationMember(orgDid, userDid), which refused with `user_did … does not exist — can't attribute a non-user` (RPC error): a wallet-only sign-in has no verified-email user profile. The journal records the failed entry (member_added:false, funded:false) and no credits moved; the run log is proof/step11_onboarding_run.log. A human member needs a verified-email T3N account (email-OTP/OIDC login or the claim page) before the org admin can attach and fund it; fundAgent(fromOrg) also remains untested live (org balance 0).",
-   "status": "pending",
-   "evidence": [
-    "proof/step11_onboarding_run.log",
-    "proof/onboarding_journal.json",
-    "BLOCKERS.md",
-    "STEP9_ONBOARDING.md",
-    "onboard_user.ts"
-   ],
-   "reproduce": "npx tsx onboard_user.ts --did <registered user did> --label Amma --credits 3000 --source tenant --live  (needs a verified-email T3N user DID)"
-  }
- ],
- "limits": [
-  "The tenant balance was reset/top-upped to ~10M testnet credits on 2026-12-18, so the contract proofs and live app smoke ran; the org balance is still 0 and no household user DID has been onboarded live — the one live attempt (wallet-authenticated did:t3n:4910…d889) was refused at addOrganisationMember because a wallet-only DID is not a registered user (proof/step11_onboarding_run.log).",
-  "Decline is local-only: contract 0.1.1 has no on-chain decline, so a declined hold stays HOLD for the agent until it expires (the app hides the alert).",
-  "The offline dashboard and this /judge page run on the TypeScript mock; only the live invoker path reaches the enclave. The mock is cross-checked against the Rust logic by the 40-step parity fixture — it is a test double, not a security boundary.",
-  "forget resets the receipt chain inside the enclave, so the app clears its local receipt book after an erasure (export a snapshot first if the history is needed).",
-  "The WASM sha256 bc45907e… is the digest of the recorded build on this host and matched the host-reported wasm_sha256 at registration; a rebuild on another host embeds different dependency paths and hashes differently.",
-  "Traction numbers (232 checks, 17 active DIDs, 58,452.01 credits) cover the fourteen recorded live contract runs (proof/step7_contract_run.log + proof/step10_household2_run.log + proof/step12_household3_run.log + proof/step13_household4_run.log + proof/step14_household5_run.log + proof/step15_household6_run.log + proof/step16_household7_run.log + proof/step17_household8_run.log + proof/step18_household9_run.log + proof/step19_household10_run.log + proof/step20_household11_run.log + proof/step21_household12_run.log + proof/step22_household13_run.log + proof/step23_household14_run.log) and are recomputed from them + STEP7_CONTRACT.md; the onboarding journal holds 1 failed live attempt and 0 funded user DIDs; the live app smoke (6 receipts; 1,260.86 owner self-calls + 5 × 300 delegated = 2,760.86 credits) is recorded separately in proof/step8_live_smoke.log and not counted in /traction; offline-mock receipts are excluded.",
-  "Households 2–14 (did:t3n:7782ef2d…fc07, did:t3n:ec13a5f0…2e99, did:t3n:71182db3…1228, did:t3n:8e80c680…a533, did:t3n:ee73dce0…b5265, did:t3n:3f204786…73c73b, did:t3n:2501f4c6…b39d0b, did:t3n:c273dd4c…efe403, did:t3n:8ab52074…0952, did:t3n:1ee5f349…1ccd, did:t3n:d9313dd6…4893, did:t3n:839b6023…126b, did:t3n:6238c6c6…28e6, did:t3n:d8e09ab9…e007b and did:t3n:a1928a7c…4180) are org-owned agent DIDs minted with createAgent — additional DIDs consuming credits with their own policies (households 6 and 7 are TWO agents each sharing one policy + one ledger), not human user DIDs onboarded via addOrganisationMember (a human member requires a verified-email T3N account; the wallet-only attempt was refused, see proof/step11_onboarding_run.log; a second-tenant self-admit probe on 2026-12-19 returned email_not_verified and the testnet OTP email provider was unavailable). The member-delegation document accepts at most 10 delegatees (refused live on the 11th, step 16); the two onboarding-era org profile-read grants were retired at step 16, the tenant's own voicepay self-grant row was retired at step 17 to onboard the 10th agent, household 2's agent (Kavach Guard — Amma, step 10) was retired at step 18 to onboard the 11th (Papa), and household 3's agent (Kavach Guard — Rohan, step 12) was retired at step 19 to onboard the 12th (Léa), and household 4's agent (Kavach Guard — Priya, step 13) was retired at step 20 to onboard the 13th (Sam), and household 5's agent (Kavach Guard — Grandad, step 14) was retired at step 21 to onboard the 14th (Anya), and household 6's agent (Kavach Guard — Mum, step 15) ALL grant rows were retired at step 22 to onboard the 15th (Kiran), and household 7's co-agent (Kavach Guard — Carer, step 16) ALL grant rows were retired at step 23 to onboard the 16th (Yuki) — the cap counts unique delegatees, so the first attempt that retired only agent 1's pausevault row while its voicepay row remained did not free a slot (delegatees exceeds maximum of 10 entries) — the cap is full again, so a further household needs a second owner identity or another existing agent's pausevault grant rows retired. Amma's 5, Rohan's 9, Priya's 11, Grandad's 12, Mum's 8 and Carer's 7 receipts stay counted historically. The owner self-calls of households 2–14 are not added to the 2,952.01 owner figure in /traction (household 6: 2,184.39 credits observed; household 7: 2,996.94 incl. 2 createAgent + 2 delegation updates and the 6,000 funding transfer; household 8: 5,045.94 across two attempts incl. 7,000 agent funding; household 9: 2,833.56 incl. the 4,500 funding; household 10: 3,333.90 incl. the 5,500 funding; household 11: 2,633.42 incl. the 5,500 funding; household 12: 4,274.51 incl. the 5,000 funding; household 13: 4,376.37 across two attempts incl. the 5,000 funding; household 14: 4,264.68 incl. the 7,000 funding and six refused set-policy attempts); their receipts are counted.",
-  "Notification delivery is pluggable (Console/Memory today) — Telegram/push is not wired; multi-household routing UI is not built yet (the onboarding module + journal support multiple user DIDs)."
- ]
+  "entries": [
+    {
+      "id": "t3n-live-identities",
+      "area": "T3N testnet",
+      "claim": "Tenant, organisation and org-owned agent are live on T3N testnet, and the agent acted for the tenant under a delegation.",
+      "detail": "Tenant did:t3n:6ec29eeb…32ed · org Kavach Labs did:t3n:ae0f49e2… · agent Kavach Guard did:t3n:77b06d5c…b566. Delegated invoke() on voicepay.authorize-payment returned authorized:true, markers_sent:2, markers_unresolved:0, provider_status:200; the activity log shows the agent acting for the tenant, billed to the agent.",
+      "status": "live",
+      "evidence": [
+        "ONBOARDING.md"
+      ],
+      "reproduce": "npx tsx quickstart.ts · npx tsx state2.ts  (read-only; needs T3N_API_KEY)"
+    },
+    {
+      "id": "contract-registered",
+      "area": "KavachVault 0.1.1",
+      "claim": "KavachVault 0.1.1 is registered on testnet as pausevault, contract_id 1315, with the private vault map ACL moved to it and the agent grant narrowed to check-payment only.",
+      "detail": "register() → contract_id 1315 at z:…32ed:pausevault. Map vault readers/writers {only:[1315]} (was 1314). Delegation rewritten: agent → pausevault check-payment v0.1.1 only, old 0.1.0 check row removed; voicepay 0.2.0 grants kept.",
+      "status": "live",
+      "evidence": [
+        "STEP7_CONTRACT.md",
+        "proof/step7_contract_run.log"
+      ],
+      "reproduce": "npx tsx state2.ts  (contracts + delegation); step7_deploy.ts re-registers (spends credits)"
+    },
+    {
+      "id": "contract-wasm",
+      "area": "KavachVault 0.1.1",
+      "claim": "The contract is a self-contained Rust→WASM component (233,156 B, sha256 bc45907e…); the host-reported wasm_sha256 matched the built artifact at registration.",
+      "detail": "WIT package z:kavach-vault@0.1.1, world kavach-vault. Imports only host:tenant/tenant-context@2.0.0, host:interfaces/logging@2.4.0, host:interfaces/kv-store@2.4.0 — no HTTP capability. SHA-256 is implemented in-crate (no crypto dependency). Remaining imports are tenant-base and private kv-store.",
+      "status": "verified",
+      "evidence": [
+        "STEP7_CONTRACT.md",
+        "contract/README.md",
+        "contract/src/lib.rs",
+        "contract/wit/world.wit"
+      ],
+      "reproduce": "cd contract && cargo build --target wasm32-wasip2 --release && sha256sum target/wasm32-wasip2/release/kavach_vault.wasm"
+    },
+    {
+      "id": "contract-logic-tests",
+      "area": "KavachVault 0.1.1",
+      "claim": "Every decision rule, reason code, limit, hold lifecycle, UTC rollover, caller rule and chain/tamper case is covered by 25 native Rust tests.",
+      "detail": "cargo test: 25 passed — policy/payment validation, all 15 reason codes, band boundaries, hold create/pending/expire/owner-approve/mismatch, daily + monthly caps, UTC day/month boundaries, SHA-256 FIPS vectors, receipt chain linkage + tamper, caller rules, key scoping.",
+      "status": "verified",
+      "evidence": [
+        "contract/tests/logic.rs",
+        "contract/src/logic.rs"
+      ],
+      "reproduce": "./verify.sh  (runs cd contract && cargo test)"
+    },
+    {
+      "id": "live-verdicts-chain",
+      "area": "T3N testnet",
+      "claim": "17 live receipts on contract 1315: ALLOW / HOLD / BLOCK with the expected reason codes, agent self-approval refused, owner approval turned a hold into ALLOW, replay blocked, daily cap and monthly cap enforced — chain verified from genesis.",
+      "detail": "2026-12-18 run, seq 1–17, head bc0a854f0b0d132e… matches status.chain.head. Agent p-2 with guardian_approved:true → HOLD approval_requires_owner; owner self-call → ALLOW guardian_approved; p-2 replay → BLOCK duplicate_payment; 6th charge in a day → BLOCK daily_limit_reached; owner approves p-11 → ALLOW; p-12 → BLOCK monthly_limit_exceeded; spend 20,100 / 6 txns / day count 6 / monthly remaining 4,900.",
+      "status": "live",
+      "evidence": [
+        "proof/step7_contract_run.log",
+        "STEP7_CONTRACT.md",
+        "receipts.ts"
+      ],
+      "reproduce": "npx tsx receipts_check.ts  (verifier self-test); full replay: npx tsx step7_invoke.ts (spends credits)"
+    },
+    {
+      "id": "live-forget",
+      "area": "T3N testnet",
+      "claim": "forget erased the vault from the enclave: 9 rows deleted, complete:true, status returned an empty vault (has_policy:false, chain.seq:0); an agent check then returned BLOCK no_policy and the owner re-provisioned the policy.",
+      "detail": "Rows deleted: policy + chain meta + monthly ledger + 6 executed markers. Run flow: reset forget deleted 0 (already empty) → full scenario → forget deleted 9 → status empty → agent p-99 BLOCK no_policy (no receipt) → owner set-policy policy_set:true → final status has_policy:true, chain.seq:0.",
+      "status": "live",
+      "evidence": [
+        "proof/step7_contract_run.log",
+        "STEP7_CONTRACT.md"
+      ],
+      "reproduce": "grep -n -A2 'forget' proof/step7_contract_run.log"
+    },
+    {
+      "id": "rust-ts-parity",
+      "area": "Contract ↔ app",
+      "claim": "The TypeScript mock reproduces the Rust contract byte-for-byte on a 40-step parity scenario (15 reason codes, 3 verdicts, errors, forget).",
+      "detail": "The expected fixture is generated by contract/examples/simulate.rs, which links the same logic.rs compiled into the WASM. Steps cover hold refresh/expiry, UTC month rollover (20,650→24,850), invalid_policy / invalid_payment / function_not_delegated, forget deleted 9, re-seal.",
+      "status": "verified",
+      "evidence": [
+        "app/tests/fixtures/parity_scenario.json",
+        "app/tests/fixtures/parity_expected.json",
+        "contract/examples/simulate.rs",
+        "app/tests/rust_parity.test.ts"
+      ],
+      "reproduce": "./verify.sh  (regenerates the fixture from Rust and byte-compares; also runs the TS parity tests)"
+    },
+    {
+      "id": "app-workflow-demo",
+      "area": "Kavach Voice app",
+      "claim": "KavachVaultApp runs the full guardian workflow offline: check → HOLD alert → owner approve → ALLOW, receipt book with SHA-256 chain verification, 17-receipt demo ending in a monthly-limit BLOCK.",
+      "detail": "17 receipts (6 ALLOW / 5 HOLD / 6 BLOCK), 4 alerts resolved, chain verified, head d48eecd1772ec327…; forget deleted 9 and cleared local books; agent check after forget → BLOCK no_policy (no receipt). TypeScript suite + tsc clean.",
+      "status": "verified",
+      "evidence": [
+        "proof/step8_app_demo.log",
+        "proof/step8_app_state.json",
+        "proof/step8_dashboard.html",
+        "STEP8_APP.md",
+        "app/src/vaultClient.ts"
+      ],
+      "reproduce": "node --import tsx app/src/demo.ts  (or npm run demo)"
+    },
+    {
+      "id": "dashboard-and-judge",
+      "area": "Kavach Voice app",
+      "claim": "The offline demo server renders the guardian dashboard and this judge proof pack from the same app code and the real proof artifacts on disk.",
+      "detail": "Routes: / (dashboard), /api/check, /api/approve, /api/dismiss, /api/reset, /api/set-policy, /api/state, /judge, /api/judge, /proof/<name> (read-only whitelist). Approve posts the owner self-call; HOLD alerts render amount, merchant and expiry; /judge recomputes sha256 of every artifact at request time.",
+      "status": "verified",
+      "evidence": [
+        "app/src/demoServer.ts",
+        "app/src/dashboard.ts",
+        "app/src/judge.ts",
+        "app/tests/dashboard_server.test.ts",
+        "app/tests/judge.test.ts"
+      ],
+      "reproduce": "npm run dashboard → http://127.0.0.1:8787/judge"
+    },
+    {
+      "id": "live-contract-proofs",
+      "area": "T3N testnet",
+      "claim": "The four remaining contract proofs ran live on 2026-12-18: monthly_limit_exceeded BLOCK, invalid-input refusal (HTTP 400), funded-agent grant-boundary refusal (HTTP 403 for set-policy and forget), after-forget BLOCK no_policy + re-provision.",
+      "detail": "p-12 → BLOCK monthly_limit_exceeded after 20,100 spent; amount_cents:0 → HTTP 400 (native tests assert `invalid payment: amount_cents must be between 1 and 1000000000000`); agent set-policy / forget → HTTP 403 with a funded agent; after forget status empty, agent p-99 → BLOCK no_policy (no receipt); owner set-policy → policy_set:true, chain.seq:0. Runner ended EXPECTATIONS: ALL OK.",
+      "status": "live",
+      "evidence": [
+        "proof/step7_contract_run.log",
+        "STEP7_CONTRACT.md",
+        "contract/tests/logic.rs"
+      ],
+      "reproduce": "npx tsx step7_invoke.ts  (spends credits; 17 receipts expected)"
+    },
+    {
+      "id": "live-app-smoke",
+      "area": "Kavach Voice app",
+      "claim": "The live app path works end-to-end on testnet: KavachVaultApp → createLiveInvokers → contract 1315, 6 live receipts, guardian HOLD alert, owner approveHold → ALLOW, replay BLOCK, chain verified, forget deleted 5, re-provisioned.",
+      "detail": "app/src/live_smoke.ts (2026-12-18): set-policy → agent ALLOW smoke-1 (1250) → agent HOLD smoke-2 (4200, alert notified 1x) → agent self-approve → HOLD approval_requires_owner (alert self_approve=1) → agent BLOCK smoke-3 (12000, amount_above_hold_limit) → owner approveHold smoke-2 → ALLOW guardian_approved → agent replay → BLOCK duplicate_payment. 6 receipts, chain verified head 55ec8546a002fbfd…, spend 5,450 / 2 txns, forget complete deleted 5, status empty, set-policy re-provisioned. Result: LIVE SMOKE: ALL OK.",
+      "status": "live",
+      "evidence": [
+        "proof/step8_live_smoke.log",
+        "proof/step8_live_smoke_state.json",
+        "STEP8_APP.md",
+        "app/src/live_smoke.ts",
+        "app/src/invokers.ts"
+      ],
+      "reproduce": "set -a; . ~/.hermes/secrets/master.env; set +a; npx tsx app/src/live_smoke.ts  (spends credits)"
+    },
+    {
+      "id": "household2-agent",
+      "area": "Traction",
+      "claim": "A second household agent DID (org-owned Kavach Guard — Amma, did:t3n:7782ef2d…fc07) was created under Kavach Labs, funded 3,000 (+2,000) from the tenant balance, granted pausevault::check-payment v0.1.1 only, and ran 5 live receipts on contract 1315 — chain verified head f28e00b6… (ALLOW, HOLD, BLOCK merchant_blocked, BLOCK amount_above_hold_limit, self-approve refused).",
+      "detail": "step10_household2.ts: createAgent(orgDid, 'Kavach Guard — Amma') → fundAgent(3000, seq 34868) + top-up 2,000 (seq 34878) → delegation grant check-payment v0.1.1 → owner forget deleted 6 + set-policy → 5 delegated checks h2-1..h2-5. Receipts seq 1–5, head f28e00b6f95b7cf2… = status.chain.head; spent 1,250 / txn_count 1; pending hold h2-2. Result: HOUSEHOLD2: ALL OK.",
+      "status": "live",
+      "evidence": [
+        "proof/step10_household2_run.log",
+        "proof/step10_household2_state.json",
+        "STEP10_HOUSEHOLD2.md",
+        "step10_household2.ts"
+      ],
+      "reproduce": "set -a; . ~/.hermes/secrets/master.env; set +a; npx tsx step10_household2.ts  (reuses agent 2; spends credits)"
+    },
+    {
+      "id": "household3-agent",
+      "area": "Traction",
+      "claim": "A third household agent DID (org-owned Kavach Guard — Rohan, did:t3n:ec13a5f0…2e99) was created under Kavach Labs, funded 3,500 from the tenant balance, given its own teen-allowance policy (auto ≤ £5, hold ≤ £15, £40/month, 3 txns/day, vape-shop blocked) and ran 9 live receipts on contract 1315 — chain verified head 8bd94d45… (ALLOW×3, HOLD×2 incl. approval_requires_owner, BLOCK merchant_blocked / amount_above_hold_limit / category_not_allowed / daily_limit_reached).",
+      "detail": "step12_household3.ts: createAgent(orgDid, 'Kavach Guard — Rohan') → fundAgent(3500, seq 35654) → delegation grant check-payment v0.1.1 only → owner forget deleted 5 + set-policy(policy_teen.json) → 9 delegated checks h3-1..h3-9. Receipts seq 1–9, head 8bd94d45a44c613b… = status.chain.head; spent 1,150 / txn_count 3 / day_txn_count 3 / monthly_remaining 2,850. Spend 2,700 credits (9 × 300). Result: HOUSEHOLD3: ALL OK.",
+      "status": "live",
+      "evidence": [
+        "proof/step12_household3_run.log",
+        "proof/step12_household3_state.json",
+        "STEP12_HOUSEHOLD3.md",
+        "step12_household3.ts",
+        "contract/examples/policy_teen.json"
+      ],
+      "reproduce": "set -a; . ~/.hermes/secrets/master.env; set +a; npx tsx step12_household3.ts  (reuses agent 3; spends credits)"
+    },
+    {
+      "id": "household4-agent",
+      "area": "Traction",
+      "claim": "A fourth household agent DID (org-owned Kavach Guard — Priya, did:t3n:71182db3…1228) was created under Kavach Labs, funded 3,500 from the tenant balance, given its own student-budget policy (auto ≤ £10, hold ≤ £40, £120/month, 3 txns/day, merchant allowlist, 60 s hold TTL) and ran 11 live receipts on contract 1315 — chain verified head 1d6fba96… — including the first live proofs of hold_mismatch, merchant_not_allowed, currency_mismatch and hold_expired.",
+      "detail": "step13_household4.ts: createAgent(orgDid, 'Kavach Guard — Priya') → fundAgent(3500, seq 36063) → delegation grant check-payment v0.1.1 only → owner forget deleted 7 + set-policy(policy_student.json) → 11 delegated checks h4-1..h4-8 (ALLOW×3, HOLD×3 incl. approval_requires_owner and the hold_expired renewal after the 60 s TTL, BLOCK×5: hold_mismatch, merchant_not_allowed, currency_mismatch, merchant_blocked, daily_limit_reached). Receipts seq 1–11, head 1d6fba9600d70088… = status.chain.head; spent 2,150 / txn_count 3 / day_txn_count 3 / monthly_remaining 9,850. Spend 3,300 credits (11 × 300). Result: HOUSEHOLD4: ALL OK.",
+      "status": "live",
+      "evidence": [
+        "proof/step13_household4_run.log",
+        "proof/step13_household4_state.json",
+        "STEP13_HOUSEHOLD4.md",
+        "step13_household4.ts",
+        "contract/examples/policy_student.json"
+      ],
+      "reproduce": "set -a; . ~/.hermes/secrets/master.env; set +a; npx tsx step13_household4.ts  (reuses agent 4; spends credits; holds a 60 s TTL pause)"
+    },
+    {
+      "id": "household5-agent",
+      "area": "Traction",
+      "claim": "A fifth household agent DID (org-owned Kavach Guard — Grandad, did:t3n:8e80c680…a533) was created under Kavach Labs, funded 3,500 from the tenant balance, given its own elder scam-shield policy (auto ≤ £8, hold ≤ £50, £200/month, 4 txns/day, six-merchant allowlist, gift-cards / tech-support / prize-draw / crypto-exchange blocked) and ran 12 live receipts on contract 1315 — chain verified head aac247a0… (ALLOW×4, HOLD×2 incl. approval_requires_owner, BLOCK×6: two merchant_blocked scam rails, merchant_not_allowed, category_not_allowed, amount_above_hold_limit, daily_limit_reached).",
+      "detail": "step14_household5.ts: createAgent(orgDid, 'Kavach Guard — Grandad') → fundAgent(3500, seq 36544) → delegation grant check-payment v0.1.1 only → owner forget deleted 7 + set-policy(policy_senior.json) → 12 delegated checks h5-1..h5-11 (h5-2 replayed with guardian_approved). Receipts seq 1–12, head aac247a08b81ba7b… = status.chain.head; spent 2,550 / txn_count 4 / day_txn_count 4 / monthly_remaining 17,450. Spend 3,600 credits (12 × 300). Result: HOUSEHOLD5: ALL OK.",
+      "status": "live",
+      "evidence": [
+        "proof/step14_household5_run.log",
+        "proof/step14_household5_state.json",
+        "STEP14_HOUSEHOLD5.md",
+        "step14_household5.ts",
+        "contract/examples/policy_senior.json"
+      ],
+      "reproduce": "set -a; . ~/.hermes/secrets/master.env; set +a; npx tsx step14_household5.ts  (reuses agent 5; spends credits)"
+    },
+    {
+      "id": "household6-shared-vault",
+      "area": "Traction",
+      "claim": "Sixth household — a SHARED FAMILY VAULT: two org-owned agents (Kavach Guard — Mum did:t3n:ee73dce0…b5265 and Kavach Guard — Dad did:t3n:3f204786…73c73b) were created under Kavach Labs, each funded 3,000 from the tenant balance, each granted check-payment v0.1.1 only, and both acted under ONE family policy + ONE ledger; 15 live receipts on contract 1315 — chain verified head 8022bf13… (ALLOW×8, HOLD×2, BLOCK×5 incl. approval_requires_owner across sibling agents, duplicate_payment, merchant_blocked, amount_above_hold_limit, daily_limit_reached and monthly_limit_exceeded enforced across both agents).",
+      "detail": "step15_household6.ts: createAgent(orgDid, 'Kavach Guard — Mum') + createAgent(orgDid, 'Kavach Guard — Dad') → fundAgent 3,000 each (seq 36992, 36993) → delegation grant check-payment v0.1.1 only for both → owner forget deleted 8 + set-policy(policy_family.json: auto ≤ £12, hold ≤ £50, £120/month, 8/day, six-merchant allowlist, bet365 / casino / crypto-exchange blocked) → 15 evaluated checks alternating Mum (8 receipts: seq 1, 3, 6, 8, 9, 11, 13, 15) and Dad (6 receipts: seq 2, 4, 7, 10, 12, 14) plus 1 owner approval (seq 5). Receipts seq 1–15, head 8022bf13c363133ab073018ff3c65a55adb61cba5fd80372c1c0919fa1b7b9af = status.chain.head; spent 10,200 / txn_count 8 / day_txn_count 8 / monthly_remaining 1,800. Spend 4,200 credits (14 delegated × 300). Result: HOUSEHOLD6: ALL OK.",
+      "status": "live",
+      "evidence": [
+        "proof/step15_household6_run.log",
+        "proof/step15_household6_state.json",
+        "STEP15_HOUSEHOLD6.md",
+        "step15_household6.ts",
+        "contract/examples/policy_family.json"
+      ],
+      "reproduce": "set -a; . ~/.hermes/secrets/master.env; set +a; npx tsx step15_household6.ts  (reuses agents 6 + 7; spends credits)"
+    },
+    {
+      "id": "household7-care-pot",
+      "area": "Traction",
+      "claim": "Seventh household — NANI'S CARE POT: two org-owned agents (Kavach Guard — Nani did:t3n:2501f4c6…b39d0b and Kavach Guard — Carer did:t3n:c273dd4c…efe403) were created under Kavach Labs, each funded 3,000 from the tenant balance, each granted check-payment v0.1.1 only, and both acted under ONE care policy + ONE ledger with a 60 s hold TTL; 18 live receipts on contract 1315 — chain verified head bc54b978… (ALLOW×6, HOLD×4, BLOCK×8), including the FIRST LIVE PROOF of an auto-minted hold id (hold-1, requested with no payment_id, self-approve refused, owner-approved), hold_expired renewal + owner approval after the real 60 s TTL, hold_mismatch, merchant_not_allowed, category_not_allowed, amount_above_hold_limit, daily_limit_reached and monthly_limit_exceeded enforced across both agents.",
+      "detail": "step16_household7.ts: createAgent(orgDid, 'Kavach Guard — Nani') + createAgent(orgDid, 'Kavach Guard — Carer') → fundAgent 3,000 each (seq 37965, 37966) → delegation grant check-payment v0.1.1 only for both (the platform caps member delegation at 10 delegatees; the 11th was refused live — the two onboarding-era org profile-read grants were retired to free a slot, 11 rows / 10 delegatees remain) → owner forget deleted 11 + set-policy(policy_care.json: auto ≤ £10, hold ≤ £45, £90/month, 6/day, six-merchant allowlist, gift-cards / crypto-exchange / bet365 blocked, 60 s hold TTL) → 18 evaluated checks alternating Nani (9 receipts: seq 1, 3, 5, 7, 10, 12, 13, 16, 18) and Carer (7 receipts: seq 2, 6, 8, 9, 11, 15, 17) plus 2 owner approvals (seq 4, 14). Receipts seq 1–18, head bc54b978b4e2da714ae49b520549706b73e8e052156667f8e93fe98b5986d312 = status.chain.head; spent 7,900 / txn_count 6 / day_txn_count 6 / monthly_remaining 1,100. Spend 4,800 credits (16 delegated × 300). Result: HOUSEHOLD7: ALL OK.",
+      "status": "live",
+      "evidence": [
+        "proof/step16_household7_run.log",
+        "proof/step16_household7_state.json",
+        "STEP16_HOUSEHOLD7.md",
+        "step16_household7.ts",
+        "contract/examples/policy_care.json"
+      ],
+      "reproduce": "set -a; . ~/.hermes/secrets/master.env; set +a; npx tsx step16_household7.ts  (reuses agents 8 + 9; spends credits; 60 s TTL pause)"
+    },
+    {
+      "id": "household8-renovation-pot",
+      "area": "Traction",
+      "claim": "Eighth household — THE RENOVATION POT: org-owned agent Kavach Guard — Builder (did:t3n:8ab52074…0952) was created under Kavach Labs, funded 3,000 (+4,000 top-up) from the tenant balance, granted check-payment v0.1.1 only, and acted under a £1,000 renovation policy with a 60 s hold TTL; 17 live receipts on contract 1315 — chain verified head 0c8a58c7… (ALLOW×4, HOLD×5, BLOCK×8), including the FIRST LIVE PROOF that an expired hold cannot be approved even by the owner (the owner's post-TTL approval is refused with hold_expired and the hold is renewed), a minted hold id (hold-1, requested with no payment_id), hold_mismatch, blocked/allowlisted merchants, category and hold-limit blocks, duplicate_payment, daily_limit_reached and monthly_limit_exceeded. Onboarded by retiring the tenant's onboarding-era voicepay self-grant row to free a delegatee slot at the 10-delegatee platform cap.",
+      "detail": "step17_household8.ts: createAgent(orgDid, 'Kavach Guard — Builder') → fundAgent 3,000 (seq 38389) + 4,000 top-up (seq 38411; a first attempt hit an insufficient-credit 403 at the 12th delegated call on 3,000) → delegation: the tenant's own voicepay self-grant row was retired to free a slot for the 11th agent at the 10-delegatee cap (11 rows / 10 delegatees remain; agent 1 keeps voicepay so the onboarding demo stays reproducible) → owner forget deleted 7 + set-policy(policy_renovation.json: auto ≤ £50, hold ≤ £500, £1,000/month, 4/day, six-merchant allowlist, crypto-exchange / gift-cards blocked, 60 s hold TTL) → 17 evaluated checks: Builder 13 receipts (seq 1–8, 11, 12, 14, 16, 17) + 4 owner self-calls (seq 9 HOLD hold_expired, seq 10, 13, 15 ALLOW). Receipts seq 1–17, head 0c8a58c77220dbcb83d3717ba49569ce3f2257addf278dd81f18d9db9f67878c = status.chain.head; spent 91,800 / txn_count 4 / day_txn_count 4 / monthly_remaining 8,200. Spend 3,900 credits (13 delegated × 300). Result: HOUSEHOLD8: ALL OK.",
+      "status": "live",
+      "evidence": [
+        "proof/step17_household8_run.log",
+        "proof/step17_household8_state.json",
+        "STEP17_HOUSEHOLD8.md",
+        "step17_household8.ts",
+        "contract/examples/policy_renovation.json"
+      ],
+      "reproduce": "set -a; . ~/.hermes/secrets/master.env; set +a; npx tsx step17_household8.ts  (reuses agent 10; spends credits; 60 s TTL pause)"
+    },
+    {
+      "id": "household9-inr-pension-pot",
+      "area": "Traction",
+      "claim": "Ninth household — PAPA'S PENSION POT, the FIRST INR household: org-owned agent Kavach Guard — Papa (did:t3n:1ee5f349…1ccd) was created under Kavach Labs, funded 4,500 credits from the tenant balance, granted check-payment v0.1.1 only, and acted under a ₹15,000/month INR pension-pot policy (auto ≤ ₹500, hold ≤ ₹5,000, 4/day, six-merchant allowlist, zerodha / dream11 / crypto-exchange / gift-cards blocked, 60 s hold TTL); 18 live receipts on contract 1315 — chain verified head aa874db0… (ALLOW×4, HOLD×5, BLOCK×9), including the FIRST LIVE currency_mismatch of a GBP request against an INR policy, a minted hold id (hold-1, requested with no payment_id), delegated self-approval refused (approval_requires_owner), hold_mismatch, blocked merchants / category / hold-limit, duplicate_payment, daily_limit_reached, monthly_limit_exceeded and an owner approval refused after the hold TTL (hold_expired, hold renewed). Onboarded by retiring household 2's agent (Kavach Guard — Amma) to free a delegatee slot at the 10-delegatee platform cap.",
+      "detail": "step18_household9.ts: createAgent(orgDid, 'Kavach Guard — Papa') → fundAgent 4,500 (seq 39014) → delegation: household 2's Amma row retired to free a slot for the 11th agent at the 10-delegatee cap (11 rows / 10 delegatees remain; Amma's 5 receipts stay pinned and every code it proved is re-proved later) → owner forget deleted 7 + set-policy(policy_inr_pot.json: currency INR, auto ≤ 50,000 paise = ₹500, hold ≤ 500,000 = ₹5,000, 1,500,000 = ₹15,000/month, 4/day, allowed merchants bigbasket/jio/lic/school-fees/irctc/swiggy, blocked zerodha/dream11/crypto-exchange/gift-cards, 60 s hold TTL) → 18 evaluated checks: Papa 14 receipts (seq 1–9, 12, 13, 15, 17, 18) + 4 owner self-calls (seq 10 HOLD hold_expired, seq 11, 14, 16 ALLOW). Receipts seq 1–18, head aa874db00694622bdf7ddc7435502b71b99fad318944b9d45ef33c70586739d7 = status.chain.head; spent 1,160,000 paise / txn_count 4 / day_txn_count 4 / day 2026-12-20 / monthly_remaining 340,000. Spend 4,200 credits (14 delegated × 300); owner/admin calls 2,833.56 credits observed (incl. the 4,500 funding), not added to the owner figure. Result: HOUSEHOLD9: ALL OK.",
+      "status": "live",
+      "evidence": [
+        "proof/step18_household9_run.log",
+        "proof/step18_household9_state.json",
+        "STEP18_HOUSEHOLD9.md",
+        "step18_household9.ts",
+        "contract/examples/policy_inr_pot.json"
+      ],
+      "reproduce": "set -a; . ~/.hermes/secrets/master.env; set +a; npx tsx step18_household9.ts  (reuses agent 11; spends credits; 60 s TTL pause)"
+    },
+    {
+      "id": "household10-eur-travel-pot",
+      "area": "Traction",
+      "claim": "Tenth household — LÉA'S TRAVEL POT, the FIRST EUR household, and the FIRST live mid-run set-policy tightening: org-owned agent Kavach Guard — Léa (did:t3n:d9313dd6…4893) was created under Kavach Labs, funded 5,500 credits from the tenant balance, granted check-payment v0.1.1 only, and acted under a €1,200/month EUR travel-pot policy (auto ≤ €30, hold ≤ €300, 5/day, six-merchant allowlist, casino / crypto-exchange / gift-cards / atm-cash blocked, 60 s hold TTL); 20 live receipts on contract 1315 — chain verified head 054eba66… (ALLOW×5, HOLD×6, BLOCK×9), including the first live currency_mismatch of a GBP request against a EUR policy, the FIRST live set-policy tightening (after 14 receipts the owner lowers auto ≤ €30 → ≤ €10 with NO forget: the same €18 cafe charge that auto-approved at seq 1 opens a HOLD at seq 15 while the ledger and chain continue untouched), a minted hold id (hold-1, requested with no payment_id), delegated self-approval refused (approval_requires_owner), hold_mismatch, blocked merchants / category / hold-limit, duplicate_payment, daily_limit_reached, monthly_limit_exceeded and an owner approval refused after the hold TTL (hold_expired, hold renewed). Onboarded by retiring household 3's agent (Kavach Guard — Rohan) to free a delegatee slot at the 10-delegatee platform cap.",
+      "detail": "step19_household10.ts: createAgent(orgDid, 'Kavach Guard — Léa') → fundAgent 5,500 (seq 39473) → delegation: household 3's Rohan row retired to free a slot for the 12th agent at the 10-delegatee cap (11 rows / 10 delegatees remain; Rohan's 9 receipts stay pinned and every code it proved is re-proved later) → owner forget deleted 7 + set-policy(policy_travel_eur.json: currency EUR, auto ≤ 3,000 cents = €30, hold ≤ 30,000 = €300, 120,000 = €1,200/month, 5/day, allowed merchants sncf/ryanair/booking/airbnb/cafe/carrefour, blocked casino/crypto-exchange/gift-cards/atm-cash, 60 s hold TTL) → 20 evaluated checks: Léa 15 receipts (seq 1–9, 12, 13, 15, 17, 19, 20) + 5 owner self-calls (seq 10 HOLD hold_expired, seq 11, 14, 16, 18 ALLOW), with the owner's second set-policy(policy_travel_eur_tight.json: auto_approve_cents 1,000) between seq 14 and seq 15 and NO forget (ledger spent 60,800 preserved; chain continues 14 → 15). Receipts seq 1–20, head 054eba6631d4457f5b58ba3947f49c094694a16bd27aa5187dcf628acb7dccc9 = status.chain.head; spent 91,600 euro cents / txn_count 5 / day_txn_count 5 / day 2026-12-20 / monthly_remaining 28,400 / policy.auto_approve_cents 1,000 (tightened). Spend 4,500 credits (15 delegated × 300); owner/admin calls 3,333.90 credits observed (incl. the 5,500 funding), not added to the owner figure. Result: HOUSEHOLD10: ALL OK.",
+      "status": "live",
+      "evidence": [
+        "proof/step19_household10_run.log",
+        "proof/step19_household10_state.json",
+        "STEP19_HOUSEHOLD10.md",
+        "step19_household10.ts",
+        "contract/examples/policy_travel_eur.json",
+        "contract/examples/policy_travel_eur_tight.json"
+      ],
+      "reproduce": "set -a; . ~/.hermes/secrets/master.env; set +a; npx tsx step19_household10.ts  (reuses agent 12; spends credits; 60 s TTL pause)"
+    },
+    {
+      "id": "household11-usd-campus-pot",
+      "area": "Traction",
+      "claim": "Eleventh household — SAM'S CAMPUS POT, the FIRST USD household, and the FIRST live mid-run set-policy loosening: org-owned agent Kavach Guard — Sam (did:t3n:839b6023…126b) was created under Kavach Labs, funded 5,500 credits from the tenant balance, granted check-payment v0.1.1 only, and acted under a $600/month USD campus-pot policy (auto ≤ $25, hold ≤ $250, 5/day, six-merchant allowlist, casino / crypto-exchange / gift-cards / betting blocked, 60 s hold TTL); 19 live receipts on contract 1315 — chain verified head f5822e5b… (ALLOW×3, HOLD×4, BLOCK×9), including the first live currency_mismatch of a GBP request against a USD policy, the FIRST live set-policy loosening (auto ≤ $10 → ≤ $40 with NO forget, right after a tightening $25 → $10: a $18 canteen charge HOLDs at seq 15 under the tight band and auto-approves at seq 16 under the loose band while the ledger and chain continue untouched), a minted hold id (hold-1, requested with no payment_id), delegated self-approval refused (approval_requires_owner), hold_mismatch, blocked merchants / category / hold-limit, duplicate_payment, daily_limit_reached, monthly_limit_exceeded and an owner approval refused after the hold TTL (hold_expired, hold renewed). Onboarded by retiring household 4's agent (Kavach Guard — Priya) to free a delegatee slot at the 10-delegatee platform cap.",
+      "detail": "step20_household11.ts: createAgent(orgDid, 'Kavach Guard — Sam') → fundAgent 5,500 (seq 39898) → delegation: household 4's Priya row retired to free a slot for the 13th agent at the 10-delegatee cap (11 rows / 10 delegatees remain; Priya's 11 receipts stay pinned and every code she proved is re-proved later) → owner forget deleted 8 + set-policy(policy_campus_usd.json: currency USD, auto ≤ 2,500 cents = $25, hold ≤ 25,000 = $250, 60,000 = $600/month, 5/day, allowed merchants university/bookstore/canteen/metro/hostel/pharmacy, blocked casino/crypto-exchange/gift-cards/betting, 60 s hold TTL) → 19 evaluated checks: Sam 16 receipts (seq 1–9, 12, 13, 15, 16, 17, 18, 19) + 3 owner self-calls (seq 10 HOLD hold_expired, seq 11, 14 ALLOW), with the owner's second set-policy(policy_campus_usd_tight.json: auto_approve_cents 1,000) between seq 14 and seq 15 and the owner's third set-policy(policy_campus_usd_loose.json: auto_approve_cents 4,000) between seq 15 and seq 16, NO forget anywhere (ledger spent 45,200 preserved across the tightening; chain continues 14 → 15 → 16). Receipts seq 1–19, head f5822e5b9835e5bedd5b902f1d2ee2ad7f564641197a172a0db3c3e0bf19bfff = status.chain.head; spent 48,500 US cents / txn_count 5 / day_txn_count 5 / day 2026-12-20 / monthly_remaining 11,500 / policy.auto_approve_cents 4,000 (loosened). Spend 4,800 credits (16 delegated × 300); owner/admin calls 2,633.42 credits observed (incl. the 5,500 funding), not added to the owner figure. Result: HOUSEHOLD11: ALL OK.",
+      "status": "live",
+      "evidence": [
+        "proof/step20_household11_run.log",
+        "proof/step20_household11_state.json",
+        "STEP20_HOUSEHOLD11.md",
+        "step20_household11.ts",
+        "contract/examples/policy_campus_usd.json",
+        "contract/examples/policy_campus_usd_tight.json",
+        "contract/examples/policy_campus_usd_loose.json"
+      ],
+      "reproduce": "set -a; . ~/.hermes/secrets/master.env; set +a; npx tsx step20_household11.ts  (reuses agent 13; spends credits; 60 s TTL pause)"
+    },
+    {
+      "id": "household12-aud-share-house-pot",
+      "area": "Traction",
+      "claim": "Twelfth household — ANYA'S SHARE-HOUSE POT, the FIRST AUD household, the FIRST policy with NO merchant allowlist (open payee list: only the blocked list applies) and the FIRST live boundary proofs at every amount line: org-owned agent Kavach Guard — Anya (did:t3n:6238c6c6…28e6) was created under Kavach Labs, funded 5,000 credits from the tenant balance, granted check-payment v0.1.1 only, and acted under an A$500/month AUD share-house policy (auto ≤ A$20, hold ≤ A$200, 10/day, categories rent/groceries/transport/utilities/food, blocked casino / crypto-exchange / gift-cards, NO allowed_merchants, 60 s hold TTL); 22 live receipts on contract 1315 — chain verified head 067ca36b… (ALLOW×8, HOLD×7, BLOCK×7), including boundary pairs (amount == auto A$20.00 ALLOW vs +1 cent HOLD; amount == hold line A$200.00 HOLD vs +1 cent BLOCK amount_above_hold_limit; spent + amount == A$500.00 monthly cap exactly ALLOW vs +1 cent BLOCK monthly_limit_exceeded), a never-listed merchant (opal-card) accepted while casino is still blocked, the FIRST live proof that an owner guardian_approved request for an unknown payment creates a HOLD instead of executing, a GBP-vs-AUD currency_mismatch, a minted hold id (hold-1), delegated self-approval refused (approval_requires_owner), hold_mismatch, duplicate_payment, category_not_allowed and an owner approval refused after the hold TTL (hold_expired, hold renewed). Onboarded by retiring household 5's agent (Kavach Guard — Grandad) to free a delegatee slot at the 10-delegatee platform cap.",
+      "detail": "step21_household12.ts: createAgent(orgDid, 'Kavach Guard — Anya') → fundAgent 5,000 (seq 40396) → delegation: household 5's Grandad row retired to free a slot for the 14th agent at the 10-delegatee cap (11 rows / 10 delegatees remain; Grandad's 12 receipts stay pinned and every code he proved is re-proved later) → owner forget deleted 9 + set-policy(policy_sharehouse_aud.json: currency AUD, auto ≤ 2,000 cents = A$20, hold ≤ 20,000 = A$200, 50,000 = A$500/month, 10/day, allowed categories rent/groceries/transport/utilities/food, blocked casino/crypto-exchange/gift-cards, NO allowed_merchants key, 60 s hold TTL) → 22 evaluated checks: Anya 14 receipts (seq 1, 2, 3, 5, 6, 7, 8, 9, 10, 14, 17, 19, 21, 22) + 8 owner self-calls (seq 4, 11, 12, 13, 15, 16, 18, 20). Boundary pairs: seq 1 amount 2,000 == auto → ALLOW; seq 2 amount 2,001 → HOLD; seq 8 amount 20,000 == hold line → HOLD; seq 9 amount 20,001 → BLOCK amount_above_hold_limit; seq 21 spent 48,000 + 2,000 == 50,000 monthly cap → ALLOW; seq 22 amount 100 → BLOCK monthly_limit_exceeded. Open payee list: seq 5 opal-card (never listed) ALLOW; seq 6 casino BLOCK merchant_blocked. First owner pre-approve without a hold: seq 15 owner a-9 guardian_approved:true → HOLD guardian_approval_required (hold created, not executed); seq 16 same → ALLOW. Receipts seq 1–22, head 067ca36b7329207c6ca7dcb7e7e1c7643e925622664d1c741e5b5a3475b2356d = status.chain.head; spent 50,000 AUD cents / txn_count 8 / day_txn_count 8 / day 2026-12-20 / monthly_remaining 0 / policy.auto_approve_cents 2,000 / policy has no allowed_merchants key. Spend 4,200 credits (14 delegated × 300); owner/admin calls 4,274.51 credits observed (incl. the 5,000 funding), not added to the owner figure. Result: HOUSEHOLD12: ALL OK.",
+      "status": "live",
+      "evidence": [
+        "proof/step21_household12_run.log",
+        "proof/step21_household12_state.json",
+        "STEP21_HOUSEHOLD12.md",
+        "step21_household12.ts",
+        "contract/examples/policy_sharehouse_aud.json"
+      ],
+      "reproduce": "set -a; . ~/.hermes/secrets/master.env; set +a; npx tsx step21_household12.ts  (reuses agent 14; spends credits; 60 s TTL pause)"
+    },
+    {
+      "id": "household13-cad-workshop-pot",
+      "area": "Traction",
+      "claim": "Thirteenth household — KIRAN'S WORKSHOP POT, the FIRST CAD household, the FIRST live exercise of the contract's DEFAULT hold TTL (policy omits hold_ttl_secs → 86,400 s), the FIRST live mid-run set-policy hold-limit tightening that invalidates an ALREADY-PENDING hold (owner approval refused amount_above_hold_limit, hold survives, restored limit approves the same hold), the FIRST live explicit daily-cap boundary pair (5th charge ALLOW, next check BLOCK daily_limit_reached), the FIRST live proof that the daily cap also refuses an owner approval of a pending hold (hold not consumed), and the FIRST live proof that the guardian's own payment obeys the same policy (owner auto-band ALLOW, owner above the ceiling BLOCK): org-owned agent Kavach Guard — Kiran (did:t3n:d8e09ab9…e007b) was created under Kavach Labs, funded 5,000 credits from the tenant balance (seq 41794), granted check-payment v0.1.1 only, and acted under a C$400/month CAD workshop policy (auto ≤ C$30, hold ≤ C$150, 5/day, categories timber/hardware/tools/delivery/paint, allowed merchants canadian-tire/home-depot/rona/home-hardware/post-canada, blocked casino/crypto-exchange/gift-cards, NO hold_ttl_secs key); 22 live receipts on contract 1315 — chain verified head 3f31b271… (ALLOW×5, HOLD×5, BLOCK×12). Onboarded by retiring ALL grant rows of household 6's agent (Kavach Guard — Mum) at the 10-unique-delegatee platform cap: the cap counts unique grantees, so the first attempt — deleting only agent 1's pausevault row while its voicepay row remained — was refused (delegatees exceeds maximum of 10 entries).",
+      "detail": "step22_household13.ts: createAgent(orgDid, 'Kavach Guard — Kiran') → fundAgent 5,000 (seq 41794) → delegation: household 6's Mum (T3N_AGENT6_DID) ALL grant rows retired to free a slot for the 15th agent at the 10-unique-delegatee cap (11 rows / 10 delegatees remain; agent 1's voicepay row kept; Mum's 8 receipts stay pinned and every code she proved is re-proved later; the first attempt that retired only agent 1's pausevault row was refused with `delegatees exceeds maximum of 10 entries` — the cap counts unique grantees) → owner forget deleted 11 + set-policy(policy_workshop_cad.json: currency CAD, auto ≤ 3,000 cents = C$30, hold ≤ 15,000 = C$150, 40,000 = C$400/month, 5/day, allowed categories timber/hardware/tools/delivery/paint, allowed merchants canadian-tire/home-depot/rona/home-hardware/post-canada, blocked casino/crypto-exchange/gift-cards, NO hold_ttl_secs key → contract DEFAULT_HOLD_TTL_SECS 86,400) → 22 evaluated checks: Kiran 14 receipts (seq 1, 2, 3, 5, 7, 9, 10, 11, 12, 13, 14, 15, 18, 21) + 8 owner self-calls (seq 4, 6, 8, 16, 17, 19, 20, 22). First live default TTL: seq 2 hold.expires_at − receipt.at = 86,400 s. Pending-hold invalidation: seq 5 k-3 12,000 HOLD → owner set-policy TIGHT (policy_workshop_cad_tight.json: hold_limit_cents 10,000, no forget) → seq 6 owner approval of k-3 BLOCK amount_above_hold_limit (hold not consumed) → seq 7 k-4 10,001 BLOCK → owner set-policy RESTORE (hold_limit_cents 15,000, no forget) → seq 8 owner approval of the SAME k-3 hold ALLOW guardian_approved → seq 9 replay BLOCK duplicate_payment. Daily-cap boundary: seq 18 k-13 4,000 HOLD (holds do not consume a daily slot; mid-run status spent 33,001 / day_txn_count 4) → seq 19 owner o-1 1,500 ALLOW auto_approve (the guardian's own auto-band payment, 5th charge of the day) → seq 20 owner approval of k-13 BLOCK daily_limit_reached (hold not consumed) → seq 21 k-12 2,500 BLOCK daily_limit_reached → seq 22 owner o-2 15,001 BLOCK amount_above_hold_limit (ceiling checked before daily cap, binds the guardian). Other boundaries: seq 1 amount 3,000 == auto → ALLOW; seq 2 amount 3,001 → HOLD; seq 15 amount 15,000 == hold line → HOLD; seq 14 amount 15,001 → BLOCK; seq 16 owner 14,999 → BLOCK hold_mismatch; seq 17 owner 15,000 → ALLOW. Receipts seq 1–22, head 3f31b271aebf72624d86dc25e26098904d7a3cfa172d0a2cc3ffe993518f8a38 = status.chain.head; spent 34,501 CAD cents / txn_count 5 / day_txn_count 5 / day 2026-12-20 / monthly_remaining 5,499 / policy.hold_ttl_secs absent (default). Spend 4,200 credits (14 delegated × 300); owner/admin calls 4,376.37 credits observed across two attempts (incl. the 5,000 funding), not added to the owner figure. Result: HOUSEHOLD13: ALL OK.",
+      "status": "live",
+      "evidence": [
+        "proof/step22_household13_run.log",
+        "proof/step22_household13_state.json",
+        "STEP22_HOUSEHOLD13.md",
+        "step22_household13.ts",
+        "contract/examples/policy_workshop_cad.json",
+        "contract/examples/policy_workshop_cad_tight.json"
+      ],
+      "reproduce": "set -a; . ~/.hermes/secrets/master.env; set +a; npx tsx step22_household13.ts  (reuses agent 15; spends credits)"
+    },
+    {
+      "id": "household14-jpy-tokyo-allowance",
+      "area": "Traction",
+      "claim": "Fourteenth household — YUKI'S TOKYO ALLOWANCE, the FIRST JPY policy, the FIRST live policy with NO daily_limit key, the FIRST live invalid-policy rejections at set-policy, and the FIRST 60 s MINIMUM hold TTL boundary: org-owned agent Kavach Guard — Yuki (did:t3n:a1928a7c…4180) was created under Kavach Labs, funded 7,000 credits from the tenant balance (seq 42190), granted check-payment v0.1.1 only, and acted under a ¥30,000/month JPY policy in whole yen (auto ≤ ¥1,000, hold ≤ ¥10,000, categories groceries/transport/books/electronics/food, allowed merchants seven-eleven/lawson/family-mart/jr-east/kinokuniya, blocked casino/crypto-exchange/gift-cards/pachinko, hold_ttl_secs 60 = the minimum, NO daily_limit key); 27 live receipts on contract 1315 — chain verified head 04dcfab1… (ALLOW×10, HOLD×7, BLOCK×10). Onboarded by retiring ALL grant rows of household 7's co-agent (Kavach Guard — Carer) at the 10-unique-delegatee platform cap.",
+      "detail": "step23_household14.ts: createAgent(orgDid, 'Kavach Guard — Yuki') → fundAgent 7,000 (seq 42190) → delegation: household 7's co-agent Carer (T3N_AGENT9_DID) ALL grant rows retired to free a slot for the 16th agent at the 10-unique-delegatee cap (11 rows / 10 delegatees remain; Nani keeps household 7's care-pot receipts; Carer's 7 receipts stay pinned) → owner forget deleted 9 → six INVALID policies refused by the contract with field-naming errors (auto_approve_cents 20,000 > hold_limit_cents 10,000 → 'auto_approve_cents must not exceed hold_limit_cents'; hold_ttl_secs 30 → 'hold_ttl_secs must be between 60 and 604800'; unknown key daily_limits → 'not a policy document (line 1, column 362)'; daily_limit 0 → 'daily_limit must be between 1 and 1000'; duplicate category → 'allowed_categories must not repeat a category'; upper-case merchant → 'each merchant must be a lowercase slug such as tesco') → agent pre-1 check returns BLOCK no_policy with receipt:null (nothing stored) → set-policy(policy_tokyo_jpy.json: currency JPY, auto ≤ 1,000 whole yen, hold ≤ 10,000, monthly 30,000, hold_ttl_secs 60, NO daily_limit) → two HTTP 400 invalid payments refused (amount_cents 0; upper-case merchant Seven-Eleven; no receipts, no ledger movement) → 27 evaluated checks: Yuki 19 receipts (seq 1, 2, 3, 6, 7, 8, 9, 10, 11, 12, 15, 16, 17, 18, 20, 21, 23, 24, 26) + 8 owner self-calls (seq 4, 5, 13, 14, 19, 22, 25, 27). First live 60 s MIN hold TTL: seq 2 hold.expires_at − receipt.at = 60 s; after a 63 s wait the owner's approval at seq 4 is refused HOLD hold_expired and the renewed hold is also 60 s, approved at seq 5. No daily_limit: seq 15–19 are the 4th–8th same-day charges and all ALLOW (auto_approve) — where every earlier policy capped the day at 3–10; status.policy JSON has no daily_limit key. Minted hold: seq 20 (no payment_id) → hold-1; seq 21 agent self-approve refused approval_requires_owner; seq 22 owner approves. Monthly-cap boundary: mid-run status spent 24,501 / remaining 5,499 → seq 23 y-14 5,500 BLOCK monthly_limit_exceeded → seq 24 y-15 5,499 HOLD → seq 25 owner approves → spent == 30,000 exactly → seq 26 y-16 1 yen BLOCK monthly_limit_exceeded → seq 27 owner o-2 10,001 BLOCK amount_above_hold_limit. Receipts seq 1–27, head 04dcfab138d198470fd1a4352fd4d3048ccb41dfc438b4cc359385b256fa6ee5 = status.chain.head; spent 30,000 yen / txn_count 10 / day_txn_count 10 / day 2026-12-21 / monthly_remaining 0. Spend 5,700 credits (19 delegated × 300); owner/admin calls 4,264.68 credits observed (incl. the 7,000 funding and six refused set-policy attempts), not added to the owner figure. Result: HOUSEHOLD14: ALL OK.",
+      "status": "live",
+      "evidence": [
+        "proof/step23_household14_run.log",
+        "proof/step23_household14_state.json",
+        "STEP23_HOUSEHOLD14.md",
+        "step23_household14.ts",
+        "contract/examples/policy_tokyo_jpy.json"
+      ],
+      "reproduce": "set -a; . ~/.hermes/secrets/master.env; set +a; npx tsx step23_household14.ts  (reuses agent 16; spends credits; 63 s TTL pause)"
+    },
+    {
+      "id": "household15-sgd-approval-only-singapore-allowance",
+      "area": "Traction",
+      "claim": "Fifteenth household — WEI'S SINGAPORE ALLOWANCE, the FIRST SGD policy, the FIRST live APPROVAL-ONLY policy (auto_approve_cents: 0 — the auto band is empty), and the FIRST live proof the guardian's own payment is held too: org-owned agent Kavach Guard — Wei (did:t3n:7421e456…2a97) was created under Kavach Labs, funded 6,000 credits (seq 49514) + 6,000 top-up (seq 49603), granted check-payment v0.1.1 only, and acted under an S$300/month SGD policy (auto_approve_cents 0, hold ≤ S$200, 8 payments/day, 60 s hold TTL, categories groceries/food/transport/utilities/school, allowed merchants fairprice/sheng-siong/grab/kopitiam/simplygo, blocked casino/crypto-exchange/gift-cards/bet365); 23 live receipts on contract 1315 — chain verified head 73b6808e… (ALLOW×6, HOLD×8, BLOCK×9) with ZERO agent ALLOW receipts (every ALLOW is an owner approval); onboarded by retiring ALL grant rows of household 8's agent (Kavach Guard — Builder) at the 10-unique-delegatee platform cap.",
+      "detail": "step24_household15.ts: createAgent(orgDid, 'Kavach Guard — Wei') → fundAgent 6,000 (seq 49514) → delegation: household 8's agent Builder (T3N_AGENT10_DID) — 1 row — retired to free a slot for the 17th agent (10 rows / 10 unique delegatees remain, all pausevault::check-payment v0.1.1) → owner forget deleted 9 → set-policy SGD approval-only (auto_approve_cents 0, hold_limit_cents 20000, monthly_limit_cents 30000, daily_limit 8, hold_ttl_secs 60) → 23 receipts: w-1 S$1.00 HOLD (auto band empty), w-1 self-approve refused approval_requires_owner, owner approves → ALLOW, w-1 replay duplicate_payment, w-2 S$0.01 HOLD → owner approves, w-3 S$200.00 (== hold line) HOLD → hold_mismatch at 19,999 → owner approves, w-4 merchant_blocked (casino), w-5 category_not_allowed (crypto), w-6 currency_mismatch (GBP vs SGD), w-7 merchant_not_allowed (giant), w-8 S$200.01 amount_above_hold_limit, invoice (no payment_id) S$50 → minted hold-1, hold-1 self-approve refused, owner approves hold-1, owner o-1 S$10.00 without guardian_approved → HOLD (first live proof the guardian's own payment is held when the auto band is empty), owner o-1 guardian_approved → ALLOW; owner status mid-run spent 26101 / txn 5 / day 5 / remaining 3899; w-9 3900 BLOCK monthly_limit_exceeded, w-10 3899 HOLD → owner approves → spent == 30000 exactly, w-11 1 cent BLOCK monthly_limit_exceeded; status chain seq 23 head 73b6808e9a2c88df4397e17a26f1359f905c349008308f0d5ccf8700170d01dd, spent 30000, txn 6, day 6, monthly 0, policy auto_approve_cents 0. A first attempt was aborted by a script-side expectation off by S$10 (expected spent 25,101, actual 26,101; the contract was right); +6,000 top-up then the clean re-run (agent 15 delegated checks × 300 = 4,500 credits per run; tenant balance 9,881,620.14 → 9,861,011.99 across both attempts incl. 12,000 funding).",
+      "status": "live",
+      "evidence": [
+        "proof/step24_household15_run.log",
+        "proof/step24_household15_state.json",
+        "STEP24_HOUSEHOLD15.md",
+        "step24_household15.ts",
+        "contract/examples/policy_singapore_sgd.json"
+      ],
+      "reproduce": "npx tsx step24_household15.ts (reuses agent 17; spends credits)"
+    },
+    {
+      "id": "household16-chf-empty-hold-band-zurich-apprenticeship-pot",
+      "area": "Traction",
+      "claim": "Sixteenth household — MARCO'S ZURICH APPRENTICESHIP POT, the FIRST CHF policy (ninth currency: GBP, INR, EUR, USD, AUD, CAD, JPY, SGD, CHF), and the FIRST live policy with an EMPTY HOLD BAND: auto_approve_cents == hold_limit_cents == CHF 50.00, so no amount can ever be held — ≤ CHF 50.00 auto-approves, > CHF 50.00 is a straight BLOCK amount_above_hold_limit. Org-owned agent Kavach Guard — Marco (did:t3n:a0736fc6…fdc2) was created under Kavach Labs, funded 5,000 credits (seq 50316), granted check-payment v0.1.1 only, and acted under a CHF 100/month policy (CHF 50.00 auto == hold line, 6 payments/day, categories groceries/food/transport/books/clothing, allowed merchants migros/coop/sbb/zurich-transit/manor, blocked casino/crypto-exchange/gift-cards/manor — manor on BOTH lists deliberately — hold_ttl_secs 604800 = the 7-day MAX); 15 live receipts on contract 1315 — chain verified head 3d5cefc1… (ALLOW×4, HOLD×0, BLOCK×11 — the first live run with ZERO HOLD receipts); onboarded by retiring ALL grant rows of household 10's agent (Kavach Guard — Léa) at the 10-unique-delegatee platform cap.",
+      "detail": "step25_household16.ts: createAgent(orgDid, 'Kavach Guard — Marco') → fundAgent 5,000 (seq 50316) → delegation: household 10's agent Léa (T3N_AGENT12_DID) — 1 row — retired to free a slot for the 18th agent (10 rows / 10 unique delegatees remain, all pausevault::check-payment v0.1.1) → owner forget deleted 9 → invalid set-policy with hold_ttl_secs 604801 refused ('invalid policy: hold_ttl_secs must be between 60 and 604800', nothing stored) → set-policy CHF (auto_approve_cents 5000 == hold_limit_cents 5000, monthly_limit_cents 10000, daily_limit 6, hold_ttl_secs 604800, manor on both lists) → invalid payment amount_cents 0 refused HTTP 400 → 15 receipts: m-1 CHF 50.00 (== the collapsed auto/hold line) ALLOW auto_approve, m-1 replay duplicate_payment, m-2 5001 (1 rappen over the line) BLOCK amount_above_hold_limit (not a HOLD — the hold band is empty), m-3 5001 guardian_approved=true BLOCK amount_above_hold_limit (a claimed approval cannot bypass the ceiling), m-4 CHF 0.01 ALLOW auto_approve (mirror of household 15 where S$0.01 was held), m-5 1499 guardian_approved=true ALLOW auto_approve (the flag is ignored in the auto band), m-6 manor 1000 BLOCK merchant_blocked (the deny list wins over the allow list), m-7 casino merchant_blocked, m-8 crypto category_not_allowed, m-9 GBP currency_mismatch, m-10 lidl merchant_not_allowed; owner status mid-run spent 6500 / txn 3 / day 3 / remaining 3500 / chain seq 11; m-11 3501 BLOCK monthly_limit_exceeded, m-12 3500 ALLOW auto_approve → spent == 10000 exactly, m-13 1 cent BLOCK monthly_limit_exceeded; owner o-1 500 BLOCK monthly_limit_exceeded (the guardian's own payment obeys the exhausted pot); status chain seq 15 head 3d5cefc102144934067cfffe1f9cfddbff30bcd855f975261295a8e025ed44ef, spent 10000, txn 4, day 4, monthly 0, policy auto_approve_cents 5000 == hold_limit_cents 5000, hold_ttl_secs 604800. Agent 14 delegated checks × 300 = 4,200 credits; tenant balance 9,860,981.49 → 9,854,288.80 incl. the 5,000 funding.",
+      "status": "live",
+      "evidence": [
+        "proof/step25_household16_run.log",
+        "proof/step25_household16_state.json",
+        "STEP25_HOUSEHOLD16.md",
+        "step25_household16.ts",
+        "contract/examples/policy_zurich_chf.json"
+      ],
+      "reproduce": "npx tsx step25_household16.ts (reuses agent 18; spends credits)"
+    },
+    {
+      "id": "household17-aed-tightest-pot-dubai-study-pot",
+      "area": "Traction",
+      "claim": "Seventeenth household — AISHA'S DUBAI STUDY POT, the FIRST AED policy (tenth currency: GBP, INR, EUR, USD, AUD, CAD, JPY, SGD, CHF, AED) and the FIRST live policy with the TIGHTEST LEGAL POT SHAPE: hold_limit_cents == monthly_limit_cents == AED 500.00 (the validator only requires monthly_limit_cents >= hold_limit_cents, so equality is the floor — one hold-band payment can consume the whole pot). Org-owned agent Kavach Guard — Aisha (did:t3n:7e857ff2…fd01) was created under Kavach Labs, funded 5,000 credits (seq 50875), granted check-payment v0.1.1 only, and acted under an AED 500/month policy (auto ≤ AED 100.00, hold ≤ AED 500.00, hold_limit == monthly_limit == AED 500.00, 5 payments/day, categories groceries/food/transport/books/school, allowed merchants carrefour/spinneys/careem/dubai-metro/kinokuniya, blocked casino/crypto-exchange/gift-cards/vape-shop, hold_ttl_secs 300); 16 live receipts on contract 1315 — chain verified head a18c006b… (ALLOW×3, HOLD×3, BLOCK×10); includes the FIRST live auto-band ALLOW that clears a pending hold (owner loosens auto 10,000 → 15,000 with no forget, the same a-2 payment then ALLOWs auto_approve); onboarded by retiring ALL grant rows of household 6's second agent (Kavach Guard — Dad) at the 10-unique-delegatee platform cap.",
+      "detail": "step26_household17.ts: createAgent(orgDid, 'Kavach Guard — Aisha') → fundAgent 5,000 (seq 50875) → delegation: household 6's second agent Dad (T3N_AGENT7_DID) — 1 row — retired to free a slot for the 19th agent (10 rows / 10 unique delegatees remain, all pausevault::check-payment v0.1.1) → owner forget deleted 7 → invalid set-policy with monthly_limit_cents 49999 (hold_limit_cents - 1) refused ('invalid policy: monthly_limit_cents must be at least hold_limit_cents and at most 1000000000000', nothing stored) → set-policy AED (auto_approve_cents 10000, hold_limit_cents 50000, monthly_limit_cents 50000, daily_limit 5, hold_ttl_secs 300) → 16 receipts: a-1 10000 (== auto) ALLOW auto_approve, a-1 replay duplicate_payment, a-2 10001 (1 fils over auto) HOLD guardian_approval_required (hold expires_at − receipt.at = 300 s), a-2 replay guardian_approved=true HOLD approval_requires_owner (a delegated caller cannot self-approve); owner set-policy loosening auto 10000 → 15000 with no forget → a-2 again (same id, same details, now ≤ auto) ALLOW auto_approve (the delete_hold branch clears the stored hold), a-2 replay duplicate_payment; owner status mid-run spent 20001 / txn 2 / day 2 / remaining 29999 / chain seq 6 / auto 15000; a-3 30000 (hold-band amount 1 fils over the remaining 29999) BLOCK monthly_limit_exceeded (not a HOLD), a-3 29999 (== remaining) HOLD, owner approves a-3 ALLOW guardian_approved → spent == 50000 == hold_limit == monthly_limit; a-4 99999 BLOCK amount_above_hold_limit (ceiling before the empty pot), a-5 1 BLOCK monthly_limit_exceeded, a-6 GBP currency_mismatch, a-7 talabat merchant_not_allowed, a-8 casino merchant_blocked, a-9 fuel category_not_allowed; owner o-1 100 BLOCK monthly_limit_exceeded (the guardian's own payment obeys the exhausted pot); status chain seq 16 head a18c006bb78845b3052be9788851f2a8e7e0a768d5a8512a01217e8bc4dbf735, spent 50000, txn 3, day 3, monthly 0, policy auto_approve_cents 15000, hold_limit_cents == monthly_limit_cents == 50000, hold_ttl_secs 300. Agent 14 delegated checks × 300 = 4,200 credits; tenant balance 9,854,258.29 → 9,847,125.26 incl. the 5,000 funding.",
+      "status": "live",
+      "evidence": [
+        "proof/step26_household17_run.log",
+        "proof/step26_household17_state.json",
+        "STEP26_HOUSEHOLD17.md",
+        "step26_household17.ts",
+        "contract/examples/policy_dubai_aed.json",
+        "contract/examples/policy_dubai_aed_loose.json"
+      ],
+      "reproduce": "npx tsx step26_household17.ts (reuses agent 19; spends credits)"
+    },
+    {
+      "id": "household18-nzd-one-payment-pot-auckland-flat-pot",
+      "area": "Traction",
+      "claim": "Eighteenth household — TAMA'S AUCKLAND FLAT POT, the FIRST NZD policy (eleventh currency: GBP, INR, EUR, USD, AUD, CAD, JPY, SGD, CHF, AED, NZD) and the FIRST live ONE-PAYMENT POT: auto_approve_cents == hold_limit_cents == monthly_limit_cents == NZ$20.00 (the validator only requires auto <= hold <= monthly, so all three equal is legal and the hold band is empty — a single auto-band ALLOW consumes the whole monthly pot). Org-owned agent Kavach Guard — Tama (did:t3n:2bae423e…84b2) was created under Kavach Labs, funded 5,000 credits (seq 51310), granted check-payment v0.1.1 only, and acted under an NZD policy (auto == hold == monthly == 2,000 cents, daily_limit 1 — the minimum, categories groceries/food/transport/utilities/laundry, allowed merchants countdown/paknsave/new-world/at-hop/laundromat, blocked casino/crypto-exchange/gift-cards/liquorland, no hold_ttl_secs key); 14 live receipts on contract 1315 — chain verified head 16ad6b1b… (ALLOW×2, HOLD×0, BLOCK×12); includes the FIRST live mid-month monthly-limit raise (2,000 → 4,000, no forget), the FIRST live daily_limit loosening (1 → 2), the FIRST live proof that monthly_limit_exceeded is evaluated before daily_limit_reached when both caps are exhausted, duplicate_payment checked before the caps, and the daily_limit 1001 refusal at set-policy; onboarded by retiring ALL grant rows of household 11's agent (Kavach Guard — Sam) at the 10-unique-delegatee platform cap.",
+      "detail": "step27_household18.ts: createAgent(orgDid, 'Kavach Guard — Tama') → fundAgent 5,000 (seq 51310) → delegation: household 11's agent Sam (T3N_AGENT13_DID) — 1 row — retired to free a slot for the 20th agent (10 rows / 10 unique delegatees remain, all pausevault::check-payment v0.1.1) → owner forget deleted 6 → invalid set-policy with daily_limit 1001 refused ('invalid policy: daily_limit must be between 1 and 1000', nothing stored) → set-policy NZD (auto_approve_cents 2000, hold_limit_cents 2000, monthly_limit_cents 2000, daily_limit 1) → 14 receipts: t-1 2000 (== auto == hold == monthly) ALLOW auto_approve — the ONE-PAYMENT POT is spent (spent 2000, txn 1, day 1), t-1 replay BLOCK duplicate_payment (duplicate checked before the caps), t-2 2000 BLOCK monthly_limit_exceeded (monthly before daily when both exhausted), t-3 1 BLOCK monthly_limit_exceeded, t-4 2001 BLOCK amount_above_hold_limit (ceiling before pot), t-5 GBP currency_mismatch, t-6 kfc merchant_not_allowed, t-7 casino merchant_blocked, t-8 fuel category_not_allowed; owner o-1 100 BLOCK monthly_limit_exceeded; owner set-policy raise monthly_limit_cents 2000 → 4000 with no forget (spent stays 2000, monthly_remaining 0 → 2000, chain seq 10) → t-9 1 BLOCK daily_limit_reached (first live daily_limit 1; room 2000 remains, day 1/1) → owner set-policy daily_limit 1 → 2 with no forget → t-10 2000 ALLOW auto_approve (spent 4000 == monthly 4000, day 2/2), t-11 1 BLOCK monthly_limit_exceeded, owner o-2 100 BLOCK monthly_limit_exceeded; status chain seq 14 head 16ad6b1bd9b7641ea299d2cdfcb72f05557dca2258932a0344b1160ee3597c2f, spent 4000, txn 2, day 2, monthly 0, policy NZD auto 2000 / hold 2000 / monthly 4000 / daily_limit 2. Agent 12 delegated checks × 300 = 3,600 credits; tenant balance 9,847,125.26 → 9,840,002.08 incl. the 5,000 funding and ~2,123 owner-call spend.",
+      "status": "live",
+      "evidence": [
+        "proof/step27_household18_run.log",
+        "proof/step27_household18_state.json",
+        "STEP27_HOUSEHOLD18.md",
+        "step27_household18.ts",
+        "contract/examples/policy_auckland_nzd.json",
+        "contract/examples/policy_auckland_nzd_raise.json",
+        "contract/examples/policy_auckland_nzd_daily2.json"
+      ],
+      "reproduce": "npx tsx step27_household18.ts (reuses agent 20; spends credits)"
+    },
+    {
+      "id": "demo-video",
+      "area": "Demo",
+      "claim": "The ≤3 min demo video (2:48, 16 scenes, 1280×720 H.264) was generated from real runs: the offline 17-receipt dashboard workflow, the ./verify.sh summary, the app/src/demo.ts transcript and the /judge proof pack.",
+      "detail": "demo/record.mjs ran bash verify.sh and node --import tsx app/src/demo.ts, drove the offline demo server (hold → guardian approve → two blocks) in headless Chromium, screenshotted /judge, and rendered the terminal scenes from the captured stdout. sha256 32b8f230… is pinned in manifest.pinned; demo/recording.json lists every scene, duration and the ffprobe record. The dashboard is the offline TypeScript mock of the Rust logic and says so on screen.",
+      "status": "verified",
+      "evidence": [
+        "demo/README.md",
+        "demo/record.mjs",
+        "demo/recording.json",
+        "demo/pause-kavach-vault-demo.mp4",
+        "DEMO_SCRIPT.md"
+      ],
+      "reproduce": "node demo/record.mjs  (Node 26 + Chromium + ffmpeg + playwright-core; ~10–12 min on 2 vCPU)"
+    },
+    {
+      "id": "onboarding-traction",
+      "area": "Traction",
+      "claim": "Household onboarding for user DIDs (addOrganisationMember → fundAgent) and the traction dashboard (unique DIDs × checks × credits) are implemented and tested; every number on the dashboard is derived from recorded artifacts, not typed in. One live onboarding attempt is recorded in the journal and was refused at the directory gate (0 funded user DIDs). The dashboard currently derives 20 active DIDs, 286 checks (228 agent + 58 owner), 85/71/130 verdicts and 71,352.01 credits from the seventeen recorded live logs.",
+      "detail": "app/src/onboarding.ts plans/executes the two org-admin calls with an idempotent journal (funded DIDs skipped, failed DIDs resume at the failed step) and an injectable transport; 9 tests cover order, base units, tenant fallback, already-member, failures and journal round-trip. app/src/traction.ts parses proof/step7_contract_run.log (17 receipts: 13 delegated agent + 4 owner approvals), proof/step10_household2_run.log (5 delegated receipts), proof/step12_household3_run.log (9 delegated receipts, teen allowance), proof/step13_household4_run.log (11 delegated receipts, student budget with a 60 s hold TTL), proof/step14_household5_run.log (12 delegated receipts, elder scam-shield), proof/step15_household6_run.log (15 receipts from TWO agents sharing one policy + one ledger: 8 Mum + 6 Dad + 1 owner approval), proof/step16_household7_run.log (18 receipts from TWO agents sharing one care pot with a 60 s hold TTL: 9 Nani + 7 Carer + 2 owner approvals) proof/step17_household8_run.log (17 receipts on the renovation pot: 13 Builder + 4 owner approvals, incl. a post-TTL owner approval refused with hold_expired) and proof/step18_household9_run.log (18 receipts on the first INR policy — Papa's ₹15,000/month pension pot: 14 Papa + 4 owner approvals, incl. a live currency_mismatch on a GBP request and a post-TTL owner approval refused with hold_expired) proof/step19_household10_run.log (20 receipts on the first EUR policy — Léa's €1,200/month travel pot: 15 Léa + 5 owner approvals, incl. the FIRST live mid-run set-policy tightening (auto ≤ €30 → ≤ €10 with no forget) and a live currency_mismatch on a GBP request) and proof/step20_household11_run.log (19 receipts on the first USD policy — Sam's $600/month campus pot: 16 Sam + 3 owner approvals, incl. the FIRST live mid-run set-policy loosening (auto ≤ $10 → ≤ $40 with no forget, after a tightening $25 → $10) and a live currency_mismatch on a GBP request) and proof/step21_household12_run.log (22 receipts on the first AUD policy — Anya's A$500/month share-house pot with NO merchant allowlist: 14 Anya + 8 owner approvals, incl. the FIRST live boundary proofs at every amount line and the first owner pre-approve without a pending hold) and proof/step22_household13_run.log (22 receipts on the first CAD policy — Kiran's C$400/month workshop pot with the DEFAULT 86,400 s hold TTL: 14 Kiran + 8 owner approvals, incl. the first live default hold TTL, the first hold-limit tightening that invalidates an already-pending hold, the first daily-cap boundary pair and the first owner-payment policy proofs) and proof/step23_household14_run.log (27 receipts on the first JPY policy — Yuki's ¥30,000/month Tokyo allowance in whole yen with NO daily_limit: 19 Yuki + 8 owner approvals, incl. 8 same-day ALLOW charges, six refused invalid policies + BLOCK no_policy, the 60 s MIN hold TTL boundary and the exact ¥30,000 monthly-cap boundary), derives 17 active DIDs, 232 checks (185 agent + 47 owner), 72/60/100 verdicts and 58,452.01 credits consumed (55,500 delegated = 185 × 300 at the measured rate + 2,952.01 owner self-calls from the tenant balance path 9,992,699.49 → 9,989,747.48), and renders /traction; proof/onboarding_journal.json holds the one live attempt (did:t3n:4910afd3…d889, failed at addOrganisationMember) and the page shows it as a queued, not-onboarded row; the deterministic snapshot is proof/traction.json (pinned). No offline-mock receipts are counted.",
+      "status": "verified",
+      "evidence": [
+        "app/src/onboarding.ts",
+        "app/src/traction.ts",
+        "app/tests/onboarding.test.ts",
+        "app/tests/traction.test.ts",
+        "proof/traction.json",
+        "proof/onboarding_journal.json",
+        "STEP9_ONBOARDING.md"
+      ],
+      "reproduce": "node --import tsx --test app/tests/onboarding.test.ts app/tests/traction.test.ts · npm run traction · npm run dashboard → http://127.0.0.1:8787/traction"
+    },
+    {
+      "id": "live-user-dids-pending",
+      "area": "Traction",
+      "claim": "Org-funded user DIDs are not onboarded on testnet yet — the live attempt was refused at the directory gate: a wallet-authenticated DID (did:t3n:4910afd3…d889, balance 0) is not a registered user, so addOrganisationMember returned `user_did … does not exist — can't attribute a non-user`; the org balance is still 0.",
+      "detail": "On 2026-12-18 a fresh wallet key authenticated on testnet and received did:t3n:4910afd3fbe09427b36a6fc50f131f5fc983d889 (key stored only in ~/.hermes/secrets/t3n_runtime.env). `onboard_user.ts --did … --label Amma --credits 3000 --source tenant --live` then called addOrganisationMember(orgDid, userDid), which refused with `user_did … does not exist — can't attribute a non-user` (RPC error): a wallet-only sign-in has no verified-email user profile. The journal records the failed entry (member_added:false, funded:false) and no credits moved; the run log is proof/step11_onboarding_run.log. A human member needs a verified-email T3N account (email-OTP/OIDC login or the claim page) before the org admin can attach and fund it; fundAgent(fromOrg) also remains untested live (org balance 0).",
+      "status": "pending",
+      "evidence": [
+        "proof/step11_onboarding_run.log",
+        "proof/onboarding_journal.json",
+        "BLOCKERS.md",
+        "STEP9_ONBOARDING.md",
+        "onboard_user.ts"
+      ],
+      "reproduce": "npx tsx onboard_user.ts --did <registered user did> --label Amma --credits 3000 --source tenant --live  (needs a verified-email T3N user DID)"
+    }
+  ],
+  "limits": [
+    "The tenant balance was reset/top-upped to ~10M testnet credits on 2026-12-18, so the contract proofs and live app smoke ran; the org balance is still 0 and no household user DID has been onboarded live — the one live attempt (wallet-authenticated did:t3n:4910…d889) was refused at addOrganisationMember because a wallet-only DID is not a registered user (proof/step11_onboarding_run.log).",
+    "Decline is local-only: contract 0.1.1 has no on-chain decline, so a declined hold stays HOLD for the agent until it expires (the app hides the alert).",
+    "The offline dashboard and this /judge page run on the TypeScript mock; only the live invoker path reaches the enclave. The mock is cross-checked against the Rust logic by the 40-step parity fixture — it is a test double, not a security boundary.",
+    "forget resets the receipt chain inside the enclave, so the app clears its local receipt book after an erasure (export a snapshot first if the history is needed).",
+    "The WASM sha256 bc45907e… is the digest of the recorded build on this host and matched the host-reported wasm_sha256 at registration; a rebuild on another host embeds different dependency paths and hashes differently.",
+    "Traction numbers (232 checks, 17 active DIDs, 58,452.01 credits) cover the fourteen recorded live contract runs (proof/step7_contract_run.log + proof/step10_household2_run.log + proof/step12_household3_run.log + proof/step13_household4_run.log + proof/step14_household5_run.log + proof/step15_household6_run.log + proof/step16_household7_run.log + proof/step17_household8_run.log + proof/step18_household9_run.log + proof/step19_household10_run.log + proof/step20_household11_run.log + proof/step21_household12_run.log + proof/step22_household13_run.log + proof/step23_household14_run.log) and are recomputed from them + STEP7_CONTRACT.md; the onboarding journal holds 1 failed live attempt and 0 funded user DIDs; the live app smoke (6 receipts; 1,260.86 owner self-calls + 5 × 300 delegated = 2,760.86 credits) is recorded separately in proof/step8_live_smoke.log and not counted in /traction; offline-mock receipts are excluded.",
+    "Households 2–14 (did:t3n:7782ef2d…fc07, did:t3n:ec13a5f0…2e99, did:t3n:71182db3…1228, did:t3n:8e80c680…a533, did:t3n:ee73dce0…b5265, did:t3n:3f204786…73c73b, did:t3n:2501f4c6…b39d0b, did:t3n:c273dd4c…efe403, did:t3n:8ab52074…0952, did:t3n:1ee5f349…1ccd, did:t3n:d9313dd6…4893, did:t3n:839b6023…126b, did:t3n:6238c6c6…28e6, did:t3n:d8e09ab9…e007b and did:t3n:a1928a7c…4180) are org-owned agent DIDs minted with createAgent — additional DIDs consuming credits with their own policies (households 6 and 7 are TWO agents each sharing one policy + one ledger), not human user DIDs onboarded via addOrganisationMember (a human member requires a verified-email T3N account; the wallet-only attempt was refused, see proof/step11_onboarding_run.log; a second-tenant self-admit probe on 2026-12-19 returned email_not_verified and the testnet OTP email provider was unavailable). The member-delegation document accepts at most 10 delegatees (refused live on the 11th, step 16); the two onboarding-era org profile-read grants were retired at step 16, the tenant's own voicepay self-grant row was retired at step 17 to onboard the 10th agent, household 2's agent (Kavach Guard — Amma, step 10) was retired at step 18 to onboard the 11th (Papa), and household 3's agent (Kavach Guard — Rohan, step 12) was retired at step 19 to onboard the 12th (Léa), and household 4's agent (Kavach Guard — Priya, step 13) was retired at step 20 to onboard the 13th (Sam), and household 5's agent (Kavach Guard — Grandad, step 14) was retired at step 21 to onboard the 14th (Anya), and household 6's agent (Kavach Guard — Mum, step 15) ALL grant rows were retired at step 22 to onboard the 15th (Kiran), and household 7's co-agent (Kavach Guard — Carer, step 16) ALL grant rows were retired at step 23 to onboard the 16th (Yuki) — the cap counts unique delegatees, so the first attempt that retired only agent 1's pausevault row while its voicepay row remained did not free a slot (delegatees exceeds maximum of 10 entries) — the cap is full again, so a further household needs a second owner identity or another existing agent's pausevault grant rows retired. Amma's 5, Rohan's 9, Priya's 11, Grandad's 12, Mum's 8 and Carer's 7 receipts stay counted historically. The owner self-calls of households 2–14 are not added to the 2,952.01 owner figure in /traction (household 6: 2,184.39 credits observed; household 7: 2,996.94 incl. 2 createAgent + 2 delegation updates and the 6,000 funding transfer; household 8: 5,045.94 across two attempts incl. 7,000 agent funding; household 9: 2,833.56 incl. the 4,500 funding; household 10: 3,333.90 incl. the 5,500 funding; household 11: 2,633.42 incl. the 5,500 funding; household 12: 4,274.51 incl. the 5,000 funding; household 13: 4,376.37 across two attempts incl. the 5,000 funding; household 14: 4,264.68 incl. the 7,000 funding and six refused set-policy attempts); their receipts are counted.",
+    "Notification delivery is pluggable (Console/Memory today) — Telegram/push is not wired; multi-household routing UI is not built yet (the onboarding module + journal support multiple user DIDs)."
+  ]
 }

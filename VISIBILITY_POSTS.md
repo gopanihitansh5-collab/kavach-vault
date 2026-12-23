@@ -8,7 +8,7 @@ Drafted 2026-12-22 for the **Visibility (20%)** criterion of the Terminal 3 Buil
 X / Telegram account, send it, then paste the live URLs into the table at the bottom and into
 `SUBMISSION.md` (the `[SUBMIT: …]` visibility line).
 
-Facts used below are all pinned in `JUDGE.md` + `proof/manifest.json` (30 claims: 22 live /
+Facts used below are all pinned in `JUDGE.md` + `proof/manifest.json` (31 claims: 23 live /
 7 verified / 1 pending) — do not add numbers that are not in the repo.
 
 Repo link: `https://github.com/gopanihitansh5-collab/kavach-vault`
@@ -47,8 +47,8 @@ easy; keep the repo link in the last post).
 
 > Live on testnet:
 >
-> • 17 household policies, 10 currencies (GBP, INR, EUR, USD, AUD, CAD, JPY, SGD, CHF, AED)
-> • 20 active DIDs · 286 checks · 71,352.01 credits
+> • 18 household policies, 11 currencies (GBP, INR, EUR, USD, AUD, CAD, JPY, SGD, CHF, AED, NZD)
+> • 21 active DIDs · 300 checks · 74,952.01 credits
 > • boundary pairs at every limit, expired holds refused even to the owner, replay blocked
 > • every verdict hash-chained
 
@@ -56,7 +56,7 @@ easy; keep the repo link in the last post).
 
 > 2:48 demo cut from the real runs + one-command verify:
 >
-> npm ci && ./verify.sh → 63 TS tests, 25 Rust tests, 40-step Rust↔TS parity, 46 pinned hashes.
+> npm ci && ./verify.sh → 63 TS tests, 25 Rust tests, 40-step Rust↔TS parity, 48 pinned hashes.
 >
 > MIT repo: https://github.com/gopanihitansh5-collab/kavach-vault
 >
@@ -77,7 +77,7 @@ easy; keep the repo link in the last post).
 >
 > The payment agent can only ask check-payment: it gets ALLOW | HOLD | BLOCK + a receipt, never the rules or limits.
 >
-> Live on testnet: 17 households, 10 currencies, 286 checks, 71,352.01 credits.
+> Live on testnet: 18 households, 11 currencies, 300 checks, 74,952.01 credits.
 >
 > https://github.com/gopanihitansh5-collab/kavach-vault
 
@@ -93,9 +93,9 @@ easy; keep the repo link in the last post).
 > receipt. A HOLD needs the guardian's own DID to approve; the policy, payees, limits and safe
 > word never leave the vault.
 >
-> What's live: **17 household policies across 10 currencies**; 20 active DIDs, 286 checks,
-> 71,352.01 credits consumed — ALLOW/HOLD/BLOCK, hold expiry, replay, daily and monthly caps,
-> boundary pairs, mid-run `set-policy` changes and an empty hold band.
+> What's live: **18 household policies across 11 currencies**; 21 active DIDs, 300 checks,
+> 74,952.01 credits consumed — ALLOW/HOLD/BLOCK, hold expiry, replay, daily and monthly caps,
+> boundary pairs, mid-run `set-policy` changes, an empty hold band and a one-payment pot.
 >
 > Repo (MIT, public): https://github.com/gopanihitansh5-collab/kavach-vault
 > Demo (2:48): https://github.com/gopanihitansh5-collab/kavach-vault/blob/main/demo/pause-kavach-vault-demo.mp4
@@ -133,8 +133,8 @@ Then:
   `~/hermes-work/dorahacks/KAVACHVAULT_SITE_NOTE.md`).
 - No hosted demo is claimed — the repo is the demo (`npm run dashboard` runs it offline).
 - No YouTube link is claimed — the repo mp4 is the demo-video URL.
-- Only numbers already pinned in `JUDGE.md` / `proof/manifest.json`: 17 households, 10 currencies,
-  20 active DIDs, 286 checks, 71,352.01 credits, contract 1315, 63 TS tests, 25 Rust tests,
-  40-step parity, 46 pinned hashes.
+- Only numbers already pinned in `JUDGE.md` / `proof/manifest.json`: 18 households, 11 currencies,
+  21 active DIDs, 300 checks, 74,952.01 credits, contract 1315, 63 TS tests, 25 Rust tests,
+  40-step parity, 48 pinned hashes.
 - X thread post lengths are checked ≤ 280 characters (links counted as 23 by X's t.co rule; see
   the check in this run's log).
