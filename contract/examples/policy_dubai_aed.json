@@ -1,0 +1,11 @@
+{
+  "currency": "AED",
+  "auto_approve_cents": 10000,
+  "hold_limit_cents": 50000,
+  "monthly_limit_cents": 50000,
+  "allowed_categories": ["groceries", "food", "transport", "books", "school"],
+  "allowed_merchants": ["carrefour", "spinneys", "careem", "dubai-metro", "kinokuniya"],
+  "blocked_merchants": ["casino", "crypto-exchange", "gift-cards", "vape-shop"],
+  "daily_limit": 5,
+  "hold_ttl_secs": 300
+}

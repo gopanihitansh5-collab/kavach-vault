@@ -1,0 +1,393 @@
+{
+  "at": "2026-12-23T03:16:02.291Z",
+  "agent19Did": "did:t3n:7e857ff27e8ec35a311a9a05481cab20d164fd01",
+  "agent19Name": "Kavach Guard — Aisha",
+  "org": "did:t3n:ae0f49e27d2c05bbf02c7685d160db02087eadc5",
+  "contract": "z:6ec29eeb5cb122d05e006391d2c954b2390032ed:pausevault",
+  "version": "0.1.1",
+  "policy": {
+    "currency": "AED",
+    "auto_approve_cents": 10000,
+    "hold_limit_cents": 50000,
+    "monthly_limit_cents": 50000,
+    "allowed_categories": [
+      "groceries",
+      "food",
+      "transport",
+      "books",
+      "school"
+    ],
+    "allowed_merchants": [
+      "carrefour",
+      "spinneys",
+      "careem",
+      "dubai-metro",
+      "kinokuniya"
+    ],
+    "blocked_merchants": [
+      "casino",
+      "crypto-exchange",
+      "gift-cards",
+      "vape-shop"
+    ],
+    "daily_limit": 5,
+    "hold_ttl_secs": 300
+  },
+  "policyLoose": {
+    "currency": "AED",
+    "auto_approve_cents": 15000,
+    "hold_limit_cents": 50000,
+    "monthly_limit_cents": 50000,
+    "allowed_categories": [
+      "groceries",
+      "food",
+      "transport",
+      "books",
+      "school"
+    ],
+    "allowed_merchants": [
+      "carrefour",
+      "spinneys",
+      "careem",
+      "dubai-metro",
+      "kinokuniya"
+    ],
+    "blocked_merchants": [
+      "casino",
+      "crypto-exchange",
+      "gift-cards",
+      "vape-shop"
+    ],
+    "daily_limit": 5,
+    "hold_ttl_secs": 300
+  },
+  "funding": {
+    "aisha": {
+      "credits": 5000,
+      "seq": 50875
+    }
+  },
+  "balances": {
+    "beforeFunding": "9854258.287575",
+    "afterFunding": "9849258.287575",
+    "end": "9847125.259579"
+  },
+  "invalidPolicies": [
+    {
+      "name": "monthly_limit_cents 49999 below hold_limit_cents 50000",
+      "policy": {
+        "currency": "AED",
+        "auto_approve_cents": 10000,
+        "hold_limit_cents": 50000,
+        "monthly_limit_cents": 49999,
+        "allowed_categories": [
+          "groceries",
+          "food",
+          "transport",
+          "books",
+          "school"
+        ],
+        "allowed_merchants": [
+          "carrefour",
+          "spinneys",
+          "careem",
+          "dubai-metro",
+          "kinokuniya"
+        ],
+        "blocked_merchants": [
+          "casino",
+          "crypto-exchange",
+          "gift-cards",
+          "vape-shop"
+        ],
+        "daily_limit": 5,
+        "hold_ttl_secs": 300
+      },
+      "status": "no-status",
+      "message": "RPC Error: contract error: invalid policy: monthly_limit_cents must be at least hold_limit_cents and at most 1000000000000 [b4a98c3e-7d28-4a88-b844-90df2a30efcd]"
+    }
+  ],
+  "looseResult": {
+    "policy_set": true
+  },
+  "midStatus": {
+    "chain": {
+      "head": "17ee460e39baea3acf6370c84a080aae5334624ee676ba08c6df21d5403845a0",
+      "seq": 6
+    },
+    "txn_count": 2,
+    "day": "2026-12-23",
+    "day_txn_count": 2,
+    "has_policy": true,
+    "month": "2026-12",
+    "monthly_remaining_cents": 29999,
+    "policy": {
+      "allowed_categories": [
+        "groceries",
+        "food",
+        "transport",
+        "books",
+        "school"
+      ],
+      "allowed_merchants": [
+        "carrefour",
+        "spinneys",
+        "careem",
+        "dubai-metro",
+        "kinokuniya"
+      ],
+      "auto_approve_cents": 15000,
+      "blocked_merchants": [
+        "casino",
+        "crypto-exchange",
+        "gift-cards",
+        "vape-shop"
+      ],
+      "currency": "AED",
+      "daily_limit": 5,
+      "hold_limit_cents": 50000,
+      "hold_ttl_secs": 300,
+      "monthly_limit_cents": 50000
+    },
+    "spent_cents": 20001
+  },
+  "receipts": [
+    {
+      "amount_cents": 10000,
+      "at": 1797995621,
+      "category": "groceries",
+      "currency": "AED",
+      "head": "611ff0de129560d96ed70eb23d706c83badf19997c242351088ef96fc210c220",
+      "merchant": "carrefour",
+      "payment_id": "a-1",
+      "prev_head": "0000000000000000000000000000000000000000000000000000000000000000",
+      "seq": 1,
+      "verdict": "ALLOW"
+    },
+    {
+      "amount_cents": 10000,
+      "at": 1797995626,
+      "category": "groceries",
+      "currency": "AED",
+      "head": "8fbc17fd1dd6f83bc7c409d250769af8155021e11c1d42db0dddf772325c4c5a",
+      "merchant": "carrefour",
+      "payment_id": "a-1",
+      "prev_head": "611ff0de129560d96ed70eb23d706c83badf19997c242351088ef96fc210c220",
+      "seq": 2,
+      "verdict": "BLOCK"
+    },
+    {
+      "amount_cents": 10001,
+      "at": 1797995630,
+      "category": "food",
+      "currency": "AED",
+      "head": "009ccbe4888f3b019f190b5b2f942db8da1628c5a9efc33343c56d102f93b84b",
+      "merchant": "spinneys",
+      "payment_id": "a-2",
+      "prev_head": "8fbc17fd1dd6f83bc7c409d250769af8155021e11c1d42db0dddf772325c4c5a",
+      "seq": 3,
+      "verdict": "HOLD"
+    },
+    {
+      "amount_cents": 10001,
+      "at": 1797995635,
+      "category": "food",
+      "currency": "AED",
+      "head": "6d9d1cda5c16fd607bb89ee7e720c62de4f25644626f1449305a5afddaee9a59",
+      "merchant": "spinneys",
+      "payment_id": "a-2",
+      "prev_head": "009ccbe4888f3b019f190b5b2f942db8da1628c5a9efc33343c56d102f93b84b",
+      "seq": 4,
+      "verdict": "HOLD"
+    },
+    {
+      "amount_cents": 10001,
+      "at": 1797995643,
+      "category": "food",
+      "currency": "AED",
+      "head": "ff38a686888f9cdbc3afa0f375ccc33879f5e00d4762a60086952fd925353524",
+      "merchant": "spinneys",
+      "payment_id": "a-2",
+      "prev_head": "6d9d1cda5c16fd607bb89ee7e720c62de4f25644626f1449305a5afddaee9a59",
+      "seq": 5,
+      "verdict": "ALLOW"
+    },
+    {
+      "amount_cents": 10001,
+      "at": 1797995647,
+      "category": "food",
+      "currency": "AED",
+      "head": "17ee460e39baea3acf6370c84a080aae5334624ee676ba08c6df21d5403845a0",
+      "merchant": "spinneys",
+      "payment_id": "a-2",
+      "prev_head": "ff38a686888f9cdbc3afa0f375ccc33879f5e00d4762a60086952fd925353524",
+      "seq": 6,
+      "verdict": "BLOCK"
+    },
+    {
+      "amount_cents": 30000,
+      "at": 1797995656,
+      "category": "transport",
+      "currency": "AED",
+      "head": "9957c803adfcf129d755839bada4dcf950bb60278693537c617e41d4a684410e",
+      "merchant": "careem",
+      "payment_id": "a-3",
+      "prev_head": "17ee460e39baea3acf6370c84a080aae5334624ee676ba08c6df21d5403845a0",
+      "seq": 7,
+      "verdict": "BLOCK"
+    },
+    {
+      "amount_cents": 29999,
+      "at": 1797995660,
+      "category": "transport",
+      "currency": "AED",
+      "head": "5ff82ae6b967d01fb781d843de779cf819d7f779bc18ed73852839d0fc043be6",
+      "merchant": "careem",
+      "payment_id": "a-3",
+      "prev_head": "9957c803adfcf129d755839bada4dcf950bb60278693537c617e41d4a684410e",
+      "seq": 8,
+      "verdict": "HOLD"
+    },
+    {
+      "amount_cents": 29999,
+      "at": 1797995727,
+      "category": "transport",
+      "currency": "AED",
+      "head": "ca50002813e6a3a73a88f04d931e3b91c812e7128c2dfda4db181b00786088e7",
+      "merchant": "careem",
+      "payment_id": "a-3",
+      "prev_head": "5ff82ae6b967d01fb781d843de779cf819d7f779bc18ed73852839d0fc043be6",
+      "seq": 9,
+      "verdict": "ALLOW"
+    },
+    {
+      "amount_cents": 99999,
+      "at": 1797995732,
+      "category": "food",
+      "currency": "AED",
+      "head": "81933da479bfd0991843500171096624534313f99e4f3ee02c8d6b15c4f815f9",
+      "merchant": "spinneys",
+      "payment_id": "a-4",
+      "prev_head": "ca50002813e6a3a73a88f04d931e3b91c812e7128c2dfda4db181b00786088e7",
+      "seq": 10,
+      "verdict": "BLOCK"
+    },
+    {
+      "amount_cents": 1,
+      "at": 1797995736,
+      "category": "transport",
+      "currency": "AED",
+      "head": "3f0501f0fca3769ad01340b06963410fc91adcd3f0d8b119478a229855effa77",
+      "merchant": "dubai-metro",
+      "payment_id": "a-5",
+      "prev_head": "81933da479bfd0991843500171096624534313f99e4f3ee02c8d6b15c4f815f9",
+      "seq": 11,
+      "verdict": "BLOCK"
+    },
+    {
+      "amount_cents": 10000,
+      "at": 1797995740,
+      "category": "groceries",
+      "currency": "GBP",
+      "head": "c2e88c848a4c25a7f2c6a06859b7d91a0e2353cbd6c97030b40873bbb350a297",
+      "merchant": "carrefour",
+      "payment_id": "a-6",
+      "prev_head": "3f0501f0fca3769ad01340b06963410fc91adcd3f0d8b119478a229855effa77",
+      "seq": 12,
+      "verdict": "BLOCK"
+    },
+    {
+      "amount_cents": 2000,
+      "at": 1797995745,
+      "category": "food",
+      "currency": "AED",
+      "head": "8ec327cee6c6baff1f7411ea70a1e799f68f1e8dda2c359b8f65bdb3a2028ba3",
+      "merchant": "talabat",
+      "payment_id": "a-7",
+      "prev_head": "c2e88c848a4c25a7f2c6a06859b7d91a0e2353cbd6c97030b40873bbb350a297",
+      "seq": 13,
+      "verdict": "BLOCK"
+    },
+    {
+      "amount_cents": 500,
+      "at": 1797995749,
+      "category": "food",
+      "currency": "AED",
+      "head": "8f67c29d85f7c7cd67c7593adb09685864b3ea01e05f951f8c7dcc9423f6a111",
+      "merchant": "casino",
+      "payment_id": "a-8",
+      "prev_head": "8ec327cee6c6baff1f7411ea70a1e799f68f1e8dda2c359b8f65bdb3a2028ba3",
+      "seq": 14,
+      "verdict": "BLOCK"
+    },
+    {
+      "amount_cents": 500,
+      "at": 1797995753,
+      "category": "fuel",
+      "currency": "AED",
+      "head": "575cd946f2e1d4f4d700036837b5ced5656514cce7d190c5f0bbabf42bb113ab",
+      "merchant": "carrefour",
+      "payment_id": "a-9",
+      "prev_head": "8f67c29d85f7c7cd67c7593adb09685864b3ea01e05f951f8c7dcc9423f6a111",
+      "seq": 15,
+      "verdict": "BLOCK"
+    },
+    {
+      "amount_cents": 100,
+      "at": 1797995757,
+      "category": "groceries",
+      "currency": "AED",
+      "head": "a18c006bb78845b3052be9788851f2a8e7e0a768d5a8512a01217e8bc4dbf735",
+      "merchant": "carrefour",
+      "payment_id": "o-1",
+      "prev_head": "575cd946f2e1d4f4d700036837b5ced5656514cce7d190c5f0bbabf42bb113ab",
+      "seq": 16,
+      "verdict": "BLOCK"
+    }
+  ],
+  "status": {
+    "chain": {
+      "head": "a18c006bb78845b3052be9788851f2a8e7e0a768d5a8512a01217e8bc4dbf735",
+      "seq": 16
+    },
+    "txn_count": 3,
+    "day": "2026-12-23",
+    "day_txn_count": 3,
+    "has_policy": true,
+    "month": "2026-12",
+    "monthly_remaining_cents": 0,
+    "policy": {
+      "allowed_categories": [
+        "groceries",
+        "food",
+        "transport",
+        "books",
+        "school"
+      ],
+      "allowed_merchants": [
+        "carrefour",
+        "spinneys",
+        "careem",
+        "dubai-metro",
+        "kinokuniya"
+      ],
+      "auto_approve_cents": 15000,
+      "blocked_merchants": [
+        "casino",
+        "crypto-exchange",
+        "gift-cards",
+        "vape-shop"
+      ],
+      "currency": "AED",
+      "daily_limit": 5,
+      "hold_limit_cents": 50000,
+      "hold_ttl_secs": 300,
+      "monthly_limit_cents": 50000
+    },
+    "spent_cents": 50000
+  },
+  "verify": {
+    "ok": true,
+    "detail": "16 receipt(s) verified; head a18c006bb78845b3…"
+  }
+}

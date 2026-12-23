@@ -1,7 +1,7 @@
 {
-  "started_at": "2026-12-22T23:44:22.199Z",
-  "finished_at": "2026-12-22T23:45:51.735Z",
-  "duration_s": 89.53,
+  "started_at": "2026-12-23T04:03:14.716Z",
+  "finished_at": "2026-12-23T04:04:23.330Z",
+  "duration_s": 68.61,
   "ok": true,
   "environment": {
     "node": "v26.12.1",
@@ -16,8 +16,8 @@
       "name": "TypeScript test suite (app, mock, server, invokers, parity, judge pack)",
       "cmd": "npm test",
       "status": "pass",
-      "seconds": 71.9,
-      "summary": "62 passed, 0 failed",
+      "seconds": 51,
+      "summary": "63 passed, 0 failed",
       "exit_code": 0
     },
     {
@@ -25,7 +25,7 @@
       "name": "TypeScript typecheck (tsc -p tsconfig.json)",
       "cmd": "npm run typecheck",
       "status": "pass",
-      "seconds": 2.5,
+      "seconds": 3.5,
       "summary": "clean",
       "exit_code": 0
     },
@@ -34,7 +34,7 @@
       "name": "Rust contract tests (cargo test, native)",
       "cmd": "cargo test --quiet (contract)",
       "status": "pass",
-      "seconds": 6,
+      "seconds": 5.4,
       "summary": "25 passed, 0 failed",
       "exit_code": 0
     },
@@ -43,7 +43,7 @@
       "name": "Receipt-chain verifier self-test (receipts_check.ts)",
       "cmd": "node --import tsx receipts_check.ts",
       "status": "pass",
-      "seconds": 0.5,
+      "seconds": 0.8,
       "summary": "all assertions passed (canonical body, tamper, gap, genesis)",
       "exit_code": 0
     },
@@ -52,7 +52,7 @@
       "name": "17-receipt offline household story (app/src/demo.ts)",
       "cmd": "node --import tsx app/src/demo.ts",
       "status": "pass",
-      "seconds": 7.4,
+      "seconds": 7,
       "summary": "17 receipts, chain verified, forget deleted 9, DEMO: ALL OK",
       "exit_code": 0
     },
@@ -79,8 +79,8 @@
       "name": "Pinned proof artifacts (proof/manifest.json sha256)",
       "cmd": "sha256 check of proof/manifest.json pins",
       "status": "pass",
-      "seconds": 0.3,
-      "summary": "43 pinned artifacts match sha256",
+      "seconds": 0.2,
+      "summary": "45 pinned artifacts match sha256",
       "exit_code": null
     }
   ]

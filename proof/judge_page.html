@@ -89,12 +89,12 @@
     <h1>Everything is real — claim by claim</h1>
     <p>A family payment policy sealed inside a T3N enclave: the AI/voice agent can only ask check-payment and gets ALLOW | HOLD | BLOCK + reason codes + a hash-chained receipt. Policies, trusted payees, limits and the safe word never leave the vault.</p>
     <div class="chips">
-      <span class="pbadge p-live">21 live on T3N testnet</span>
+      <span class="pbadge p-live">22 live on T3N testnet</span>
       <span class="pbadge p-verified">7 verified offline</span>
       <span class="pbadge p-pending">1 pending credits</span>
       <span class="chip">Terminal 3 Build+Scale Agent Micro Grant · deadline 2026-12-24 21:29 IST</span>
       <span class="chip">T3N testnet</span>
-      <span class="chip">manifest updated 2026-12-22</span>
+      <span class="chip">manifest updated 2026-12-23</span>
     </div>
   </section>
 
@@ -164,7 +164,7 @@
   </section>
 
   <section class="card" id="claims">
-    <h2>Proof table <span class="dim small">(29 claims)</span></h2>
+    <h2>Proof table <span class="dim small">(30 claims)</span></h2>
     <table class="table">
       <thead><tr><th>Status</th><th>Claim</th><th>Evidence</th><th>How to reproduce</th></tr></thead>
       <tbody>
@@ -324,6 +324,12 @@
         <td><a href="/proof/step25_household16_run.log"><code>proof/step25_household16_run.log</code></a><br><a href="/proof/step25_household16_state.json"><code>proof/step25_household16_state.json</code></a><br><code>STEP25_HOUSEHOLD16.md</code><br><code>step25_household16.ts</code><br><code>contract/examples/policy_zurich_chf.json</code></td>
         <td><code>npx tsx step25_household16.ts (reuses agent 18; spends credits)</code></td>
       </tr>
+      <tr data-entry="household17-aed-tightest-pot-dubai-study-pot">
+        <td><span class="pbadge p-live">live on testnet</span><div class="dim small" style="margin-top:4px">Traction</div></td>
+        <td><strong>Seventeenth household — AISHA&#39;S DUBAI STUDY POT, the FIRST AED policy (tenth currency: GBP, INR, EUR, USD, AUD, CAD, JPY, SGD, CHF, AED) and the FIRST live policy with the TIGHTEST LEGAL POT SHAPE: hold_limit_cents == monthly_limit_cents == AED 500.00 (the validator only requires monthly_limit_cents &gt;= hold_limit_cents, so equality is the floor — one hold-band payment can consume the whole pot). Org-owned agent Kavach Guard — Aisha (did:t3n:7e857ff2…fd01) was created under Kavach Labs, funded 5,000 credits (seq 50875), granted check-payment v0.1.1 only, and acted under an AED 500/month policy (auto ≤ AED 100.00, hold ≤ AED 500.00, hold_limit == monthly_limit == AED 500.00, 5 payments/day, categories groceries/food/transport/books/school, allowed merchants carrefour/spinneys/careem/dubai-metro/kinokuniya, blocked casino/crypto-exchange/gift-cards/vape-shop, hold_ttl_secs 300); 16 live receipts on contract 1315 — chain verified head a18c006b… (ALLOW×3, HOLD×3, BLOCK×10); includes the FIRST live auto-band ALLOW that clears a pending hold (owner loosens auto 10,000 → 15,000 with no forget, the same a-2 payment then ALLOWs auto_approve); onboarded by retiring ALL grant rows of household 6&#39;s second agent (Kavach Guard — Dad) at the 10-unique-delegatee platform cap.</strong><div class="dim small" style="margin-top:4px">step26_household17.ts: createAgent(orgDid, &#39;Kavach Guard — Aisha&#39;) → fundAgent 5,000 (seq 50875) → delegation: household 6&#39;s second agent Dad (T3N_AGENT7_DID) — 1 row — retired to free a slot for the 19th agent (10 rows / 10 unique delegatees remain, all pausevault::check-payment v0.1.1) → owner forget deleted 7 → invalid set-policy with monthly_limit_cents 49999 (hold_limit_cents - 1) refused (&#39;invalid policy: monthly_limit_cents must be at least hold_limit_cents and at most 1000000000000&#39;, nothing stored) → set-policy AED (auto_approve_cents 10000, hold_limit_cents 50000, monthly_limit_cents 50000, daily_limit 5, hold_ttl_secs 300) → 16 receipts: a-1 10000 (== auto) ALLOW auto_approve, a-1 replay duplicate_payment, a-2 10001 (1 fils over auto) HOLD guardian_approval_required (hold expires_at − receipt.at = 300 s), a-2 replay guardian_approved=true HOLD approval_requires_owner (a delegated caller cannot self-approve); owner set-policy loosening auto 10000 → 15000 with no forget → a-2 again (same id, same details, now ≤ auto) ALLOW auto_approve (the delete_hold branch clears the stored hold), a-2 replay duplicate_payment; owner status mid-run spent 20001 / txn 2 / day 2 / remaining 29999 / chain seq 6 / auto 15000; a-3 30000 (hold-band amount 1 fils over the remaining 29999) BLOCK monthly_limit_exceeded (not a HOLD), a-3 29999 (== remaining) HOLD, owner approves a-3 ALLOW guardian_approved → spent == 50000 == hold_limit == monthly_limit; a-4 99999 BLOCK amount_above_hold_limit (ceiling before the empty pot), a-5 1 BLOCK monthly_limit_exceeded, a-6 GBP currency_mismatch, a-7 talabat merchant_not_allowed, a-8 casino merchant_blocked, a-9 fuel category_not_allowed; owner o-1 100 BLOCK monthly_limit_exceeded (the guardian&#39;s own payment obeys the exhausted pot); status chain seq 16 head a18c006bb78845b3052be9788851f2a8e7e0a768d5a8512a01217e8bc4dbf735, spent 50000, txn 3, day 3, monthly 0, policy auto_approve_cents 15000, hold_limit_cents == monthly_limit_cents == 50000, hold_ttl_secs 300. Agent 14 delegated checks × 300 = 4,200 credits; tenant balance 9,854,258.29 → 9,847,125.26 incl. the 5,000 funding.</div></td>
+        <td><a href="/proof/step26_household17_run.log"><code>proof/step26_household17_run.log</code></a><br><a href="/proof/step26_household17_state.json"><code>proof/step26_household17_state.json</code></a><br><code>STEP26_HOUSEHOLD17.md</code><br><code>step26_household17.ts</code><br><code>contract/examples/policy_dubai_aed.json</code><br><code>contract/examples/policy_dubai_aed_loose.json</code></td>
+        <td><code>npx tsx step26_household17.ts (reuses agent 19; spends credits)</code></td>
+      </tr>
       <tr data-entry="demo-video">
         <td><span class="pbadge p-verified">verified offline</span><div class="dim small" style="margin-top:4px">Demo</div></td>
         <td><strong>The ≤3 min demo video (2:48, 16 scenes, 1280×720 H.264) was generated from real runs: the offline 17-receipt dashboard workflow, the ./verify.sh summary, the app/src/demo.ts transcript and the /judge proof pack.</strong><div class="dim small" style="margin-top:4px">demo/record.mjs ran bash verify.sh and node --import tsx app/src/demo.ts, drove the offline demo server (hold → guardian approve → two blocks) in headless Chromium, screenshotted /judge, and rendered the terminal scenes from the captured stdout. sha256 32b8f230… is pinned in manifest.pinned; demo/recording.json lists every scene, duration and the ffprobe record. The dashboard is the offline TypeScript mock of the Rust logic and says so on screen.</div></td>
@@ -332,7 +338,7 @@
       </tr>
       <tr data-entry="onboarding-traction">
         <td><span class="pbadge p-verified">verified offline</span><div class="dim small" style="margin-top:4px">Traction</div></td>
-        <td><strong>Household onboarding for user DIDs (addOrganisationMember → fundAgent) and the traction dashboard (unique DIDs × checks × credits) are implemented and tested; every number on the dashboard is derived from recorded artifacts, not typed in. One live onboarding attempt is recorded in the journal and was refused at the directory gate (0 funded user DIDs). The dashboard currently derives 17 active DIDs, 232 checks (185 agent + 47 owner), 72/60/100 verdicts and 58,452.01 credits from the fourteen recorded live logs.</strong><div class="dim small" style="margin-top:4px">app/src/onboarding.ts plans/executes the two org-admin calls with an idempotent journal (funded DIDs skipped, failed DIDs resume at the failed step) and an injectable transport; 9 tests cover order, base units, tenant fallback, already-member, failures and journal round-trip. app/src/traction.ts parses proof/step7_contract_run.log (17 receipts: 13 delegated agent + 4 owner approvals), proof/step10_household2_run.log (5 delegated receipts), proof/step12_household3_run.log (9 delegated receipts, teen allowance), proof/step13_household4_run.log (11 delegated receipts, student budget with a 60 s hold TTL), proof/step14_household5_run.log (12 delegated receipts, elder scam-shield), proof/step15_household6_run.log (15 receipts from TWO agents sharing one policy + one ledger: 8 Mum + 6 Dad + 1 owner approval), proof/step16_household7_run.log (18 receipts from TWO agents sharing one care pot with a 60 s hold TTL: 9 Nani + 7 Carer + 2 owner approvals) proof/step17_household8_run.log (17 receipts on the renovation pot: 13 Builder + 4 owner approvals, incl. a post-TTL owner approval refused with hold_expired) and proof/step18_household9_run.log (18 receipts on the first INR policy — Papa&#39;s ₹15,000/month pension pot: 14 Papa + 4 owner approvals, incl. a live currency_mismatch on a GBP request and a post-TTL owner approval refused with hold_expired) proof/step19_household10_run.log (20 receipts on the first EUR policy — Léa&#39;s €1,200/month travel pot: 15 Léa + 5 owner approvals, incl. the FIRST live mid-run set-policy tightening (auto ≤ €30 → ≤ €10 with no forget) and a live currency_mismatch on a GBP request) and proof/step20_household11_run.log (19 receipts on the first USD policy — Sam&#39;s $600/month campus pot: 16 Sam + 3 owner approvals, incl. the FIRST live mid-run set-policy loosening (auto ≤ $10 → ≤ $40 with no forget, after a tightening $25 → $10) and a live currency_mismatch on a GBP request) and proof/step21_household12_run.log (22 receipts on the first AUD policy — Anya&#39;s A$500/month share-house pot with NO merchant allowlist: 14 Anya + 8 owner approvals, incl. the FIRST live boundary proofs at every amount line and the first owner pre-approve without a pending hold) and proof/step22_household13_run.log (22 receipts on the first CAD policy — Kiran&#39;s C$400/month workshop pot with the DEFAULT 86,400 s hold TTL: 14 Kiran + 8 owner approvals, incl. the first live default hold TTL, the first hold-limit tightening that invalidates an already-pending hold, the first daily-cap boundary pair and the first owner-payment policy proofs) and proof/step23_household14_run.log (27 receipts on the first JPY policy — Yuki&#39;s ¥30,000/month Tokyo allowance in whole yen with NO daily_limit: 19 Yuki + 8 owner approvals, incl. 8 same-day ALLOW charges, six refused invalid policies + BLOCK no_policy, the 60 s MIN hold TTL boundary and the exact ¥30,000 monthly-cap boundary), derives 17 active DIDs, 232 checks (185 agent + 47 owner), 72/60/100 verdicts and 58,452.01 credits consumed (55,500 delegated = 185 × 300 at the measured rate + 2,952.01 owner self-calls from the tenant balance path 9,992,699.49 → 9,989,747.48), and renders /traction; proof/onboarding_journal.json holds the one live attempt (did:t3n:4910afd3…d889, failed at addOrganisationMember) and the page shows it as a queued, not-onboarded row; the deterministic snapshot is proof/traction.json (pinned). No offline-mock receipts are counted.</div></td>
+        <td><strong>Household onboarding for user DIDs (addOrganisationMember → fundAgent) and the traction dashboard (unique DIDs × checks × credits) are implemented and tested; every number on the dashboard is derived from recorded artifacts, not typed in. One live onboarding attempt is recorded in the journal and was refused at the directory gate (0 funded user DIDs). The dashboard currently derives 20 active DIDs, 286 checks (228 agent + 58 owner), 85/71/130 verdicts and 71,352.01 credits from the seventeen recorded live logs.</strong><div class="dim small" style="margin-top:4px">app/src/onboarding.ts plans/executes the two org-admin calls with an idempotent journal (funded DIDs skipped, failed DIDs resume at the failed step) and an injectable transport; 9 tests cover order, base units, tenant fallback, already-member, failures and journal round-trip. app/src/traction.ts parses proof/step7_contract_run.log (17 receipts: 13 delegated agent + 4 owner approvals), proof/step10_household2_run.log (5 delegated receipts), proof/step12_household3_run.log (9 delegated receipts, teen allowance), proof/step13_household4_run.log (11 delegated receipts, student budget with a 60 s hold TTL), proof/step14_household5_run.log (12 delegated receipts, elder scam-shield), proof/step15_household6_run.log (15 receipts from TWO agents sharing one policy + one ledger: 8 Mum + 6 Dad + 1 owner approval), proof/step16_household7_run.log (18 receipts from TWO agents sharing one care pot with a 60 s hold TTL: 9 Nani + 7 Carer + 2 owner approvals) proof/step17_household8_run.log (17 receipts on the renovation pot: 13 Builder + 4 owner approvals, incl. a post-TTL owner approval refused with hold_expired) and proof/step18_household9_run.log (18 receipts on the first INR policy — Papa&#39;s ₹15,000/month pension pot: 14 Papa + 4 owner approvals, incl. a live currency_mismatch on a GBP request and a post-TTL owner approval refused with hold_expired) proof/step19_household10_run.log (20 receipts on the first EUR policy — Léa&#39;s €1,200/month travel pot: 15 Léa + 5 owner approvals, incl. the FIRST live mid-run set-policy tightening (auto ≤ €30 → ≤ €10 with no forget) and a live currency_mismatch on a GBP request) and proof/step20_household11_run.log (19 receipts on the first USD policy — Sam&#39;s $600/month campus pot: 16 Sam + 3 owner approvals, incl. the FIRST live mid-run set-policy loosening (auto ≤ $10 → ≤ $40 with no forget, after a tightening $25 → $10) and a live currency_mismatch on a GBP request) and proof/step21_household12_run.log (22 receipts on the first AUD policy — Anya&#39;s A$500/month share-house pot with NO merchant allowlist: 14 Anya + 8 owner approvals, incl. the FIRST live boundary proofs at every amount line and the first owner pre-approve without a pending hold) and proof/step22_household13_run.log (22 receipts on the first CAD policy — Kiran&#39;s C$400/month workshop pot with the DEFAULT 86,400 s hold TTL: 14 Kiran + 8 owner approvals, incl. the first live default hold TTL, the first hold-limit tightening that invalidates an already-pending hold, the first daily-cap boundary pair and the first owner-payment policy proofs) and proof/step23_household14_run.log (27 receipts on the first JPY policy — Yuki&#39;s ¥30,000/month Tokyo allowance in whole yen with NO daily_limit: 19 Yuki + 8 owner approvals, incl. 8 same-day ALLOW charges, six refused invalid policies + BLOCK no_policy, the 60 s MIN hold TTL boundary and the exact ¥30,000 monthly-cap boundary), derives 17 active DIDs, 232 checks (185 agent + 47 owner), 72/60/100 verdicts and 58,452.01 credits consumed (55,500 delegated = 185 × 300 at the measured rate + 2,952.01 owner self-calls from the tenant balance path 9,992,699.49 → 9,989,747.48), and renders /traction; proof/onboarding_journal.json holds the one live attempt (did:t3n:4910afd3…d889, failed at addOrganisationMember) and the page shows it as a queued, not-onboarded row; the deterministic snapshot is proof/traction.json (pinned). No offline-mock receipts are counted.</div></td>
         <td><code>app/src/onboarding.ts</code><br><code>app/src/traction.ts</code><br><code>app/tests/onboarding.test.ts</code><br><code>app/tests/traction.test.ts</code><br><a href="/proof/traction.json"><code>proof/traction.json</code></a><br><a href="/proof/onboarding_journal.json"><code>proof/onboarding_journal.json</code></a><br><code>STEP9_ONBOARDING.md</code></td>
         <td><code>node --import tsx --test app/tests/onboarding.test.ts app/tests/traction.test.ts · npm run traction · npm run dashboard → http://127.0.0.1:8787/traction</code></td>
       </tr>
@@ -352,8 +358,8 @@
       <tbody>
         <tr>
           <td><code>BLOCKERS.md</code></td>
-          <td class="num">53,540</td>
-          <td><code title="d1a40d1b93eab1154f1140b1679bc0f96da92c75cec44566493aff1d2d26119b">d1a40d1b93ea…2d26119b</code></td>
+          <td class="num">56,323</td>
+          <td><code title="bb3a406ae708b748091e59345a5125247f1f9cd6d92b782556de7f04ef501024">bb3a406ae708…ef501024</code></td>
           <td><span class="dim">—</span></td>
         </tr>
         <tr>
@@ -459,6 +465,12 @@
           <td><span class="dim">—</span></td>
         </tr>
         <tr>
+          <td><code>STEP26_HOUSEHOLD17.md</code></td>
+          <td class="num">15,409</td>
+          <td><code title="63ab8a7910815d5dc894c3612ee6bbadc3ec8b1fd27cc644a76df5de2d1d2720">63ab8a791081…2d1d2720</code></td>
+          <td><span class="dim">—</span></td>
+        </tr>
+        <tr>
           <td><code>STEP7_CONTRACT.md</code></td>
           <td class="num">13,740</td>
           <td><code title="45da9d59f417f7ceb59b694faa1858c5bbfac70a0e6de99180ce8a94573fad1f">45da9d59f417…573fad1f</code></td>
@@ -514,8 +526,8 @@
         </tr>
         <tr>
           <td><code>app/src/traction.ts</code></td>
-          <td class="num">101,698</td>
-          <td><code title="6124e69da2f48587e34b2ad98bafedda505896fb93b6d66940e91b3d71eff808">6124e69da2f4…71eff808</code></td>
+          <td class="num">109,199</td>
+          <td><code title="12258fe80bf8f64aaef0dc9c78df46eddae23525d445cfccdb31eeb8d5c4f282">12258fe80bf8…d5c4f282</code></td>
           <td><span class="dim">—</span></td>
         </tr>
         <tr>
@@ -562,8 +574,8 @@
         </tr>
         <tr>
           <td><code>app/tests/traction.test.ts</code></td>
-          <td class="num">74,895</td>
-          <td><code title="313f952b55f94dc7d1f11f21f7335d426ef552612cb0d6a94e180c3ed237f3c2">313f952b55f9…d237f3c2</code></td>
+          <td class="num">81,166</td>
+          <td><code title="ee5e3f25d8d1922369932eed8b95547a4919bd317ab653661eaa41e9ed59d1fc">ee5e3f25d8d1…ed59d1fc</code></td>
           <td><span class="dim">—</span></td>
         </tr>
         <tr>
@@ -594,6 +606,18 @@
           <td><code>contract/examples/policy_care.json</code></td>
           <td class="num">408</td>
           <td><code title="6b903c767e07dc7af27c47876c12859a47b87fed6799f656aac94865760c6232">6b903c767e07…760c6232</code></td>
+          <td><span class="dim">—</span></td>
+        </tr>
+        <tr>
+          <td><code>contract/examples/policy_dubai_aed.json</code></td>
+          <td class="num">409</td>
+          <td><code title="c554acf821e18196caa4e4f3b266d2a72fa48ffcaa7393d9a9aab9130ea82c6e">c554acf821e1…0ea82c6e</code></td>
+          <td><span class="dim">—</span></td>
+        </tr>
+        <tr>
+          <td><code>contract/examples/policy_dubai_aed_loose.json</code></td>
+          <td class="num">409</td>
+          <td><code title="58e0c14d19b2cac30970dfeb1aefd288f635f5eca9158967cbf6a53d74d02fc0">58e0c14d19b2…74d02fc0</code></td>
           <td><span class="dim">—</span></td>
         </tr>
         <tr>
@@ -748,14 +772,14 @@
         </tr>
         <tr>
           <td><a href="/proof/judge_page.html"><code>proof/judge_page.html</code></a></td>
-          <td class="num">124,771</td>
-          <td><code title="d26c552ac594b0dc6a32eb76fdfff10901194ebebc2b5a1fff4c6e366fa8ed5c">d26c552ac594…6fa8ed5c</code></td>
+          <td class="num">124,774</td>
+          <td><code title="65463dd7164dd4aecd9f06be39a06cf22d36d1efc53b8e83cec72cc6ee904ca2">65463dd7164d…ee904ca2</code></td>
           <td><span class="dim">—</span></td>
         </tr>
         <tr>
           <td><a href="/proof/manifest.json"><code>proof/manifest.json</code></a></td>
-          <td class="num">69,940</td>
-          <td><code title="d089302cc4079291380abd527a360d0ea42286d6e588bab51cd57a1d7aeca10b">d089302cc407…7aeca10b</code></td>
+          <td class="num">72,661</td>
+          <td><code title="286ccda0fd82157a2b33a4cbe93e2551f45b9cb8e5ce9daf25157f5ced4d2c98">286ccda0fd82…ed4d2c98</code></td>
           <td><span class="dim">—</span></td>
         </tr>
         <tr>
@@ -957,6 +981,18 @@
           <td><span class="chip chip-ok">pinned ✓ match</span></td>
         </tr>
         <tr>
+          <td><a href="/proof/step26_household17_run.log"><code>proof/step26_household17_run.log</code></a></td>
+          <td class="num">8,408</td>
+          <td><code title="ff420d81a0351e26e6f11ab4c1128a3e73a8358743a7357760ab38738f50ee1d">ff420d81a035…8f50ee1d</code></td>
+          <td><span class="chip chip-ok">pinned ✓ match</span></td>
+        </tr>
+        <tr>
+          <td><a href="/proof/step26_household17_state.json"><code>proof/step26_household17_state.json</code></a></td>
+          <td class="num">10,763</td>
+          <td><code title="f0e27375a411e46d2549a60d45775f29691f1ce6c28d90ce8dcef5500bb157ea">f0e27375a411…0bb157ea</code></td>
+          <td><span class="chip chip-ok">pinned ✓ match</span></td>
+        </tr>
+        <tr>
           <td><a href="/proof/step7_contract_run.log"><code>proof/step7_contract_run.log</code></a></td>
           <td class="num">7,159</td>
           <td><code title="a4e6f7f03c4d517f4daa422f1f4e52f6026956b8590abeb297048b421ca76152">a4e6f7f03c4d…1ca76152</code></td>
@@ -1000,8 +1036,8 @@
         </tr>
         <tr>
           <td><a href="/proof/traction.json"><code>proof/traction.json</code></a></td>
-          <td class="num">41,178</td>
-          <td><code title="8dc572c01d593bf7ee37274e99a31889f5451dae7874676655fbc6656942cb1a">8dc572c01d59…6942cb1a</code></td>
+          <td class="num">45,417</td>
+          <td><code title="11ca227c68ffeab8d69e33f44b7b906f3cca2e79d8bf492f50ca422341a88a94">11ca227c68ff…41a88a94</code></td>
           <td><span class="chip chip-ok">pinned ✓ match</span></td>
         </tr>
         <tr>
@@ -1111,6 +1147,12 @@
           <td class="num">30,259</td>
           <td><code title="9acd6757dfb88c20fd11804be439921f4f954bc6484ad03aafad24b275d7dfa6">9acd6757dfb8…75d7dfa6</code></td>
           <td><span class="dim">—</span></td>
+        </tr>
+        <tr>
+          <td><code>step26_household17.ts</code></td>
+          <td class="num">32,231</td>
+          <td><code title="e6c8fdc240efacb551ff1803616537ddd1223170829a92d62fd39ba10047c046">e6c8fdc240ef…0047c046</code></td>
+          <td><span class="dim">—</span></td>
         </tr></tbody>
     </table>
   </section>
@@ -1131,7 +1173,7 @@
   </section>
 </main>
 <footer>
-  Pause — Kavach Family Vault · proof pack generated 2026-12-22 23:46 UTC · contract <code>pausevault</code> 0.1.1 (id 1315) · no secrets in this repo.
+  Pause — Kavach Family Vault · proof pack generated 2026-12-23 03:58 UTC · contract <code>pausevault</code> 0.1.1 (id 1315) · no secrets in this repo.
 </footer>
 </body>
 </html>

@@ -1,0 +1,75 @@
+== Step 26 — household 17: Aisha's Dubai study pot, one agent (Kavach Guard — Aisha), first AED policy, FIRST live TIGHTEST POT SHAPE (hold_limit_cents == monthly_limit_cents == AED 500.00), FIRST live auto-band ALLOW clearing a pending hold, 10th currency ==
+time: 2026-12-23T03:13:27.813Z  contract: z:6ec29eeb5cb122d05e006391d2c954b2390032ed:pausevault v0.1.1
+created agent: did:t3n:7e857ff27e8ec35a311a9a05481cab20d164fd01 (Kavach Guard — Aisha), keyId 988043f844544d6d
+tenant balance before: 9854258.287575
+funded 5000 credits to aisha did:t3n:7e857ff27e8ec35a311a9a05481cab20d164fd01 (seq 50875)
+tenant balance after funding: 9849258.287575
+retired all 1 grant row(s) of household 6's second agent (Dad, …1173c73b) to free a delegatee slot (cap: 10 unique delegatees)
+granted: Aisha → check-payment v0.1.1 on pausevault
+delegation grants (10): 163f1ccd → pausevault :: check-payment (v0.1.1) | dcb39d0b → pausevault :: check-payment (v0.1.1) | 4a6228e6 → pausevault :: check-payment (v0.1.1) | d2932a97 → pausevault :: check-payment (v0.1.1) | b443b566 → pausevault :: check-payment (v0.1.1) | d164fd01 → pausevault :: check-payment (v0.1.1) | 95ac126b → pausevault :: check-payment (v0.1.1) | 4733fdc2 → pausevault :: check-payment (v0.1.1) | 15db4180 → pausevault :: check-payment (v0.1.1) | 808e007b → pausevault :: check-payment (v0.1.1)
+
+== reset vault (owner forget) ==
+policy: {"currency":"AED","auto_approve_cents":10000,"hold_limit_cents":50000,"monthly_limit_cents":50000,"allowed_categories":["groceries","food","transport","books","school"],"allowed_merchants":["carrefour","spinneys","careem","dubai-metro","kinokuniya"],"blocked_merchants":["casino","crypto-exchange","gift-cards","vape-shop"],"daily_limit":5,"hold_ttl_secs":300}
+loose policy (auto 10000 → 15000, everything else identical): {"currency":"AED","auto_approve_cents":15000,"hold_limit_cents":50000,"monthly_limit_cents":50000,"allowed_categories":["groceries","food","transport","books","school"],"allowed_merchants":["carrefour","spinneys","careem","dubai-metro","kinokuniya"],"blocked_merchants":["casino","crypto-exchange","gift-cards","vape-shop"],"daily_limit":5,"hold_ttl_secs":300}
+forget: {"complete":true,"deleted":7}
+
+== invalid policy at set-policy: monthly_limit_cents 49999 = hold_limit_cents - 1 (expect refusal; the floor of the tightest pot shape) ==
+invalid policy [monthly_limit_cents 49999 below hold_limit_cents 50000] refused: status=no-status message=RPC Error: contract error: invalid policy: monthly_limit_cents must be at least hold_limit_cents and at most 1000000000000 [b4a98c3e-7d28-4a88-b844-90df2a30efcd]
+
+== install the AED policy (auto ≤ AED 100.00, hold ≤ AED 500.00, AED 500.00/month — hold_limit_cents == monthly_limit_cents: the TIGHTEST legal pot; hold_ttl_secs 300) ==
+set-policy: {"policy_set":true}
+
+== checks as household 17 (Aisha, AED 500 Dubai study pot: auto ≤ AED 100.00, hold ≤ AED 500.00, hold == monthly == AED 500.00, 5/day, 300 s hold TTL) ==
+aisha a-1 carrefour groceries 10000 (== AED 100.00 auto: ALLOW): verdict=ALLOW reasons=["auto_approve"] payment_id=a-1
+   receipt seq=1 prev=000000000000… head=611ff0de1295…
+aisha a-1 replay after approval (duplicate): verdict=BLOCK reasons=["duplicate_payment"] payment_id=a-1
+   receipt seq=2 prev=611ff0de1295… head=8fbc17fd1dd6…
+aisha a-2 spinneys food 10001 (1 fils over auto: HOLD): verdict=HOLD reasons=["guardian_approval_required"] payment_id=a-2
+   receipt seq=3 prev=8fbc17fd1dd6… head=009ccbe4888f…
+a-2 hold expires_at − receipt.at = 300 s (expected 300)
+aisha a-2 replay guardian_approved=true (approval_requires_owner): verdict=HOLD reasons=["guardian_approval_required","approval_requires_owner"] payment_id=a-2
+   receipt seq=4 prev=009ccbe4888f… head=6d9d1cda5c16…
+
+== mid-run set-policy loosening: auto 10000 → 15000 (AED 150.00), NO forget — the pending a-2 hold's payment now falls inside the auto band ==
+set-policy (loose): {"policy_set":true}
+
+== after the loosening: the SAME a-2 payment (AED 100.01) now ≤ auto 15000 → ALLOW auto_approve; the pending hold is deleted ==
+aisha a-2 after loosening (now ≤ auto: ALLOW auto_approve, pending hold cleared): verdict=ALLOW reasons=["auto_approve"] payment_id=a-2
+   receipt seq=5 prev=6d9d1cda5c16… head=ff38a686888f…
+aisha a-2 replay after the auto-band ALLOW (duplicate): verdict=BLOCK reasons=["duplicate_payment"] payment_id=a-2
+   receipt seq=6 prev=ff38a686888f… head=17ee460e39ba…
+status mid-run: spent=20001 txn_count=2 day_txn_count=2 monthly_remaining=29999 chain.seq=6 auto=15000
+
+== tightest pot shape: remaining room 29999 vs hold limit 50000 — a hold-band amount that does not fit the pot is a BLOCK, and the exact remaining amount HOLDs then fills the pot to zero ==
+aisha a-3 careem transport 30000 (hold-band amount 1 fils over the remaining room: BLOCK monthly_limit_exceeded): verdict=BLOCK reasons=["monthly_limit_exceeded"] payment_id=a-3
+   receipt seq=7 prev=17ee460e39ba… head=9957c803adfc…
+aisha a-3 careem transport 29999 (== remaining room: HOLD): verdict=HOLD reasons=["guardian_approval_required"] payment_id=a-3
+   receipt seq=8 prev=9957c803adfc… head=5ff82ae6b967…
+  [approve a-3 careem transport 29999 (ALLOW guardian_approved → spent == AED 500.00)] rate-limited; waiting 62s (attempt 1/3)
+owner approve a-3 careem transport 29999 (ALLOW guardian_approved → spent == AED 500.00): verdict=ALLOW reasons=["guardian_approved"] payment_id=a-3
+   receipt seq=9 prev=5ff82ae6b967… head=ca50002813e6…
+aisha a-4 spinneys food 99999 (ceiling before pot: BLOCK amount_above_hold_limit): verdict=BLOCK reasons=["amount_above_hold_limit"] payment_id=a-4
+   receipt seq=10 prev=ca50002813e6… head=81933da479bf…
+aisha a-5 dubai-metro transport 1 (pot empty: BLOCK monthly_limit_exceeded): verdict=BLOCK reasons=["monthly_limit_exceeded"] payment_id=a-5
+   receipt seq=11 prev=81933da479bf… head=3f0501f0fca3…
+aisha a-6 carrefour groceries 10000 GBP (currency mismatch): verdict=BLOCK reasons=["currency_mismatch"] payment_id=a-6
+   receipt seq=12 prev=3f0501f0fca3… head=c2e88c848a4c…
+aisha a-7 talabat food 2000 (not on the allowlist): verdict=BLOCK reasons=["merchant_not_allowed"] payment_id=a-7
+   receipt seq=13 prev=c2e88c848a4c… head=8ec327cee6c6…
+aisha a-8 casino food 500 (blocked merchant): verdict=BLOCK reasons=["merchant_blocked"] payment_id=a-8
+   receipt seq=14 prev=8ec327cee6c6… head=8f67c29d85f7…
+aisha a-9 carrefour fuel 500 (category not allowed): verdict=BLOCK reasons=["category_not_allowed"] payment_id=a-9
+   receipt seq=15 prev=8f67c29d85f7… head=575cd946f2e1…
+owner o-1 carrefour groceries 100 (guardian's own payment: BLOCK monthly_limit_exceeded): verdict=BLOCK reasons=["monthly_limit_exceeded"] payment_id=o-1
+   receipt seq=16 prev=575cd946f2e1… head=a18c006bb788…
+
+== status (owner) + chain verification ==
+status: {"chain":{"head":"a18c006bb78845b3052be9788851f2a8e7e0a768d5a8512a01217e8bc4dbf735","seq":16},"txn_count":3,"day":"2026-12-23","day_txn_count":3,"has_policy":true,"month":"2026-12","monthly_remaining_cents":0,"policy":{"allowed_categories":["groceries","food","transport","books","school"],"allowed_merchants":["carrefour","spinneys","careem","dubai-metro","kinokuniya"],"auto_approve_cents":15000,"blocked_merchants":["casino","crypto-exchange","gift-cards","vape-shop"],"currency":"AED","daily_limit":5,"hold_limit_cents":50000,"hold_ttl_secs":300,"monthly_limit_cents":50000},"spent_cents":50000}
+status.policy (JSON — hold_limit_cents == monthly_limit_cents == 50000: the TIGHTEST legal pot; auto_approve_cents 15000 after the mid-run loosening; hold_ttl_secs 300): {"allowed_categories":["groceries","food","transport","books","school"],"allowed_merchants":["carrefour","spinneys","careem","dubai-metro","kinokuniya"],"auto_approve_cents":15000,"blocked_merchants":["casino","crypto-exchange","gift-cards","vape-shop"],"currency":"AED","daily_limit":5,"hold_limit_cents":50000,"hold_ttl_secs":300,"monthly_limit_cents":50000}
+receipt chain (16 receipts): VERIFIED — 16 receipt(s) verified; head a18c006bb78845b3…
+verdict tally: ALLOW 3 / HOLD 3 / BLOCK 10
+first HOLD receipt seq=3 payment_id=a-2
+expected day: 2026-12-23
+local head: a18c006bb78845b3052be9788851f2a8e7e0a768d5a8512a01217e8bc4dbf735
+tenant balance available: 9847125.259579
+HOUSEHOLD17: ALL OK

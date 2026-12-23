@@ -4,7 +4,7 @@
 > drafted 2026-12-18 · deadline **2026-12-24 21:29 IST**.
 > Paste the sections below into the BUIDL form. Anything inside `[SUBMIT: …]` is a placeholder that
 > must be filled on submission day — nothing marked that way is claimed as done.
-> Proof source of truth: `JUDGE.md` + `proof/manifest.json` (29 claims: 21 live, 7 verified, 1 pending).
+> Proof source of truth: `JUDGE.md` + `proof/manifest.json` (30 claims: 22 live, 7 verified, 1 pending).
 
 ---
 
@@ -94,7 +94,7 @@ change, not a code change.
 
 ## Everything is real
 
-Machine-readable: `proof/manifest.json` (29 entries: **21 live on testnet · 7 verified offline ·
+Machine-readable: `proof/manifest.json` (30 entries: **22 live on testnet · 7 verified offline ·
 1 pending**). Run `./verify.sh` to recompute every pin.
 
 | # | Feature | Status | Proof |
@@ -288,10 +288,16 @@ the **US$1,800** pool. No special prizes or extra tracks are listed.
   be held: ZERO HOLD receipts; CHF 50.00 ALLOWs, one rappen over it BLOCKs `amount_above_hold_limit`;
   CHF 0.01 auto-approves), the **first live deny-wins-over-allow proof** (`manor` on both lists →
   `merchant_blocked`) and the **first live 7-day MAX `hold_ttl_secs` boundary** (604,801 refused,
-  604,800 accepted) — and ran **15 more live receipts** (4,200 credits); and the live app smoke
-  added **6 receipts** (2,760.86 credits) — **69,912.87 credits across the sixteen contract runs +
-  the live app smoke, 19 active DIDs** (`/traction` counts the sixteen contract runs: 270 checks,
-  67,152.01 credits). Dashboard proof: the guardian dashboard,
+  604,800 accepted) — and ran **15 more live receipts** (4,200 credits); a seventeenth household is **Aisha's Dubai
+  study pot** — one agent (**Kavach Guard — Aisha**) under the **first AED policy** (tenth currency)
+  and the **first live policy with the TIGHTEST LEGAL POT SHAPE** (`hold_limit_cents ==
+  monthly_limit_cents == AED 500.00` — one hold-band payment can consume the whole pot; monthly
+  49,999 refused at `set-policy`), the **first live auto-band ALLOW that clears a pending hold**
+  (auto 10,000 → 15,000 with no `forget`, the same `a-2` then ALLOWs `auto_approve`) and the exact
+  remaining-room boundary pair — and ran **16 more live receipts** (4,200 credits); and the live app
+  smoke added **6 receipts** (2,760.86 credits) — **74,112.87 credits across the seventeen contract
+  runs + the live app smoke, 20 active DIDs** (`/traction` counts the seventeen contract runs: 286
+  checks, 71,352.01 credits). Dashboard proof: the guardian dashboard,
   **`/traction`** (unique DIDs × checks × credits, recomputed from the run log) and `/judge` are
   rendered from the same app code and real artifacts, and `./verify.sh` re-checks every pinned
   hash. **Onboarding for user DIDs — live attempt refused:** `onboard_user.ts --live --source tenant`
@@ -522,6 +528,31 @@ The full suite is offline: no network, no credits, no secrets.
   of household 6's agent (Kavach Guard — Mum)** freed the slot (11 rows / 10 unique delegatees — cap
   full again; Mum's 8 receipts stay pinned). `/traction` regenerated: **16 active DIDs, 205 checks
   (166 agent + 39 owner), 62/53/90 verdicts, 52,752.01 credits**.
+- **2026-12-23 — seventeenth household — Aisha's Dubai study pot, the FIRST AED policy (tenth
+  currency) and the FIRST live policy with the TIGHTEST LEGAL POT SHAPE (`hold_limit_cents ==
+  monthly_limit_cents == AED 500.00`), plus the FIRST live auto-band ALLOW that clears a pending
+  hold:** org-owned **Kavach Guard — Aisha** (`did:t3n:7e857ff27e8ec35a311a9a05481cab20d164fd01`)
+  created with `createAgent`, funded 5,000 (seq 50875), granted `check-payment` v0.1.1 only,
+  acting under `contract/examples/policy_dubai_aed.json` (AED: auto ≤ AED 100.00, hold ≤ AED 500.00,
+  **hold == monthly == AED 500.00**; 5/day; categories groceries/food/transport/books/school;
+  allowed carrefour/spinneys/careem/dubai-metro/kinokuniya; `casino` / `crypto-exchange` /
+  `gift-cards` / `vape-shop` blocked; `hold_ttl_secs: 300`); ran **16 live receipts** (14 Aisha +
+  2 owner: **ALLOW ×3, HOLD ×3, BLOCK ×10**) incl. the validator floor (`monthly_limit_cents` 49,999
+  = hold − 1 **refused at `set-policy`** with the contract's field-naming error), the **exact
+  remaining-room boundary pair** (with AED 299.99 left, a hold-band AED 300.00 is BLOCK
+  `monthly_limit_exceeded` — not a HOLD; the exact 29,999 HOLDs and the owner's approval spends the
+  pot to exactly AED 500.00; then AED 0.01 BLOCKs), the ceiling evaluated before the empty pot
+  (99,999 → `amount_above_hold_limit`), the **FIRST live auto-band ALLOW that clears a pending
+  hold** (`a-2` AED 100.01 opens a HOLD at seq 3; the agent's claimed approval is refused
+  `approval_requires_owner`; the owner **loosens the auto line 10,000 → 15,000 with no `forget`**;
+  the same `a-2` then ALLOWs `auto_approve` at seq 5, replay `duplicate_payment`), a 300 s hold TTL
+  (`hold.expires_at − receipt.at == 300`), a GBP `currency_mismatch`, `merchant_not_allowed`,
+  `merchant_blocked`, `category_not_allowed`, and the guardian's own `o-1` payment refused by the
+  exhausted pot — chain head `a18c006b…`, `HOUSEHOLD17: ALL OK`. Platform finding: the
+  10-unique-delegatee cap was full again, so the script **retired ALL grant rows of household 6's
+  second agent (Kavach Guard — Dad)** to free the slot (10 rows / 10 unique delegatees — cap full
+  again; Dad's 6 receipts stay pinned). `/traction` regenerated: **20 active DIDs, 286 checks
+  (228 agent + 58 owner), 85/71/130 verdicts, 71,352.01 credits**.
 - **2026-12-22 — sixteenth household — Marco's Zurich apprenticeship pot, the FIRST CHF policy, the
   FIRST live policy with an EMPTY HOLD BAND (`auto_approve_cents == hold_limit_cents == CHF 50.00`),
   and the FIRST live deny-wins-over-allow proof:** org-owned **Kavach Guard — Marco**
@@ -712,12 +743,12 @@ The full suite is offline: no network, no credits, no secrets.
   its `voicepay` row stayed was refused (`delegatees exceeds maximum of 10 entries`) — the cap is
   full again; Amma's 5, Rohan's 9, Priya's 11, Grandad's 12, Mum's 8, Carer's 7, Builder's 17 and
   Léa's 15 receipts stay counted historically.
-- **Traction numbers cover the sixteen recorded live contract runs** (19 active DIDs, 270 checks,
-  67,152.01 credits): 64,200 = 214 delegated calls × 300 (13 household 1 + 5 household 2 + 9
+- **Traction numbers cover the seventeen recorded live contract runs** (20 active DIDs, 286 checks,
+  71,352.01 credits): 68,400 = 228 delegated calls × 300 (13 household 1 + 5 household 2 + 9
   household 3 + 11 household 4 + 12 household 5 + 14 household 6 [8 Mum + 6 Dad] + 16 household 7
   [9 Nani + 7 Carer] + 13 household 8 [Builder] + 14 household 9 [Papa] + 15 household 10 [Léa] +
   16 household 11 [Sam] + 14 household 12 [Anya] + 14 household 13 [Kiran] + 19 household 14
-  [Yuki] + 15 household 15 [Wei] + 14 household 16 [Marco]; rate measured exact 2026-12-17: 3,300 → 0 over 11 calls); 2,952.01 = observed tenant
+  [Yuki] + 15 household 15 [Wei] + 14 household 16 [Marco] + 14 household 17 [Aisha]; rate measured exact 2026-12-17: 3,300 → 0 over 11 calls); 2,952.01 = observed tenant
   balance delta (9,992,699.49 → 9,989,747.48) across 13 owner self-calls. The owner self-calls of
   households 2–16 are not added to that 2,952.01 figure
   (household 6: 2,184.39 credits observed; household 7: 2,996.94 credits observed incl. 2

@@ -122,6 +122,24 @@
  *     `currency_mismatch` (GBP request against the CHF pot), `merchant_not_allowed`
  *     (14 Marco receipts + 1 owner receipt); onboarded by retiring ALL grant rows of household
  *     10's agent (Kavach Guard — Léa) at the 10-unique-delegatee cap;
+ *   - `proof/step26_household17_run.log` — the 16-receipt live run of household 17, AISHA'S DUBAI
+ *     STUDY POT: one agent (`Kavach Guard — Aisha`) on an AED 500/month policy — the first AED
+ *     household (tenth currency: GBP/INR/EUR/USD/AUD/CAD/JPY/SGD/CHF/AED) and the FIRST live
+ *     policy with the TIGHTEST LEGAL POT SHAPE: `hold_limit_cents == monthly_limit_cents`
+ *     (AED 500.00 — the validator only requires `monthly_limit_cents >= hold_limit_cents`), so one
+ *     hold-band payment can consume the whole pot; the floor is proved too — a policy with
+ *     `monthly_limit_cents` 49999 (hold − 1) is refused at `set-policy`. Also the FIRST live proof
+ *     that an auto-band ALLOW clears a pending hold: after a HOLD for `a-2` (AED 100.01) the owner
+ *     loosens auto 10,000 → 15,000 with no `forget`, and the same `a-2` then ALLOWs with reason
+ *     `auto_approve` (the `delete_hold` branch). A hold-band amount (30,000) one fils over the
+ *     remaining monthly room (29,999) is a BLOCK `monthly_limit_exceeded`, not a HOLD; the exact
+ *     remaining 29,999 HOLDs and is owner-approved → spent == AED 500.00 == hold == monthly; pot
+ *     empty → BLOCK monthly_limit_exceeded on AED 0.01, ceiling checked first on 99,999
+ *     (`amount_above_hold_limit`), plus GBP `currency_mismatch`, `merchant_not_allowed`,
+ *     `merchant_blocked`, `category_not_allowed`, `duplicate_payment`, a 300 s hold TTL and the
+ *     guardian's own payment refused by the exhausted pot (14 Aisha receipts + 2 owner receipts);
+ *     onboarded by retiring ALL grant rows of household 6's second agent (Kavach Guard — Dad) at
+ *     the 10-unique-delegatee cap;
  *   - `proof/onboarding_journal.json` — the user DIDs onboarded under the Kavach Labs org
  *     (`app/src/onboarding.ts`; one live attempt recorded, refused at the directory gate);
  *   - `STEP7_CONTRACT.md` § Credit costs observed — the observed balance path used for credits.
@@ -248,6 +266,11 @@ export const RECORDED_IDENTITIES = {
     label: "Kavach Guard — Marco (household 16, CHF Zurich apprenticeship pot)",
     role: "Eighteenth household agent DID (org-owned) — the first CHF household (ninth currency) and the FIRST live policy with an EMPTY HOLD BAND (auto_approve_cents == hold_limit_cents == CHF 50.00: the boundary amount ALLOWs, one rappen over it is a straight BLOCK amount_above_hold_limit, ZERO HOLD receipts in the run), Marco's CHF 100/month Zurich apprenticeship pot with the exact CHF 100.00 monthly-cap boundary pair, the first live deny-wins-over-allow proof (manor on BOTH lists → merchant_blocked) and the first live 7-day MAX hold_ttl_secs boundary at set-policy (604,801 refused, 604,800 accepted); delegated check-payment only; onboarded by retiring all grant rows of household 10's agent (Kavach Guard — Léa) at the 10-unique-delegatee platform cap",
   },
+  agent19: {
+    did: "did:t3n:7e857ff27e8ec35a311a9a05481cab20d164fd01",
+    label: "Kavach Guard — Aisha (household 17, AED Dubai study pot)",
+    role: "Nineteenth household agent DID (org-owned) — the first AED household (tenth currency) and the FIRST live policy with the TIGHTEST LEGAL POT SHAPE (hold_limit_cents == monthly_limit_cents == AED 500.00: one hold-band payment can consume the whole pot; monthly < hold is refused at set-policy), Aisha's AED 500/month Dubai study pot with a 300 s hold TTL, the FIRST live auto-band ALLOW that clears a pending hold (owner loosens auto 10,000 → 15,000 with no forget, the same a-2 payment then ALLOWs auto_approve), and the exact remaining-room boundary (a hold-band 30,000 one fils over the 29,999 remaining is a BLOCK monthly_limit_exceeded; the exact 29,999 HOLDs then approval fills the pot); delegated check-payment only; onboarded by retiring all grant rows of household 6's second agent (Kavach Guard — Dad) at the 10-unique-delegatee platform cap",
+  },
 } as const;
 
 /**
@@ -262,9 +285,9 @@ export const RECORDED_IDENTITIES = {
  *     run is higher because owner `check-payment` approvals cost more than `status`.
  */
 export const RECORDED_CREDITS = {
-  agent_delegated: 64200,
+  agent_delegated: 68400,
   owner_self_calls: 2952.01,
-  total_consumed: 67152.01,
+  total_consumed: 71352.01,
   per_delegated_check: 300,
   owner_call_measured: 90.13,
 } as const;
@@ -286,6 +309,7 @@ export const TRACTION_SOURCE = {
   household14: "proof/step23_household14_run.log",
   household15: "proof/step24_household15_run.log",
   household16: "proof/step25_household16_run.log",
+  household17: "proof/step26_household17_run.log",
   onboarding_attempt: "proof/step11_onboarding_run.log",
   journal: "proof/onboarding_journal.json",
   costs: "STEP7_CONTRACT.md § Credit costs observed",
@@ -307,7 +331,7 @@ export interface ParsedReceipt {
 export interface TractionRow {
   did: string;
   short: string;
-  kind: "owner" | "agent" | "agent2" | "agent3" | "agent4" | "agent5" | "agent6" | "agent7" | "agent8" | "agent9" | "agent10" | "agent11" | "agent12" | "agent13" | "agent14" | "agent15" | "agent16" | "agent17" | "agent18" | "org" | "user";
+  kind: "owner" | "agent" | "agent2" | "agent3" | "agent4" | "agent5" | "agent6" | "agent7" | "agent8" | "agent9" | "agent10" | "agent11" | "agent12" | "agent13" | "agent14" | "agent15" | "agent16" | "agent17" | "agent18" | "agent19" | "org" | "user";
   label: string;
   role: string;
   checks: number;
@@ -594,6 +618,24 @@ export function parseHousehold16Log(text: string): {
   return out;
 }
 
+/**
+ * Household 17 runs ONE agent under the AED Dubai study-pot policy: lines starting `aisha ` belong
+ * to Kavach Guard — Aisha; every `owner …` line (the owner's approval of a-3 and the owner's own
+ * o-1 payment refused by the exhausted pot) is the tenant's own self-call. The refused invalid
+ * policy at set-policy carries no receipt line, so it is not counted.
+ */
+export function parseHousehold17Log(text: string): {
+  aisha: ParsedReceipt[];
+  owner: ParsedReceipt[];
+} {
+  const out = { aisha: [] as ParsedReceipt[], owner: [] as ParsedReceipt[] };
+  for (const { label, ...receipt } of parseLabelledReceipts(text)) {
+    if (/^aisha\b/.test(label)) out.aisha.push(receipt);
+    else if (/^owner\b/.test(label)) out.owner.push(receipt);
+  }
+  return out;
+}
+
 // ---------------------------------------------------------------------------
 // Model
 // ---------------------------------------------------------------------------
@@ -664,10 +706,14 @@ export function buildTractionArtifact(repoRoot: string): TractionArtifact {
   const h16 = fs.existsSync(h16Path)
     ? parseHousehold16Log(fs.readFileSync(h16Path, "utf8"))
     : { marco: [] as ParsedReceipt[], owner: [] as ParsedReceipt[] };
+  const h17Path = path.join(repoRoot, TRACTION_SOURCE.household17);
+  const h17 = fs.existsSync(h17Path)
+    ? parseHousehold17Log(fs.readFileSync(h17Path, "utf8"))
+    : { aisha: [] as ParsedReceipt[], owner: [] as ParsedReceipt[] };
 
   const agentReceipts = receipts.filter((r) => r.caller === "agent");
   const ownerReceipts = receipts.filter((r) => r.caller === "owner");
-  const ownerAll = [...ownerReceipts, ...h6.owner, ...h7.owner, ...h8.owner, ...h9.owner, ...h10.owner, ...h11.owner, ...h12.owner, ...h13.owner, ...h14.owner, ...h15.owner, ...h16.owner];
+  const ownerAll = [...ownerReceipts, ...h6.owner, ...h7.owner, ...h8.owner, ...h9.owner, ...h10.owner, ...h11.owner, ...h12.owner, ...h13.owner, ...h14.owner, ...h15.owner, ...h16.owner, ...h17.owner];
   const agentVerdicts = countVerdicts(agentReceipts);
   const ownerVerdicts = countVerdicts(ownerAll);
   const h2Verdicts = countVerdicts(h2Receipts);
@@ -687,6 +733,7 @@ export function buildTractionArtifact(repoRoot: string): TractionArtifact {
   const h14YukiVerdicts = countVerdicts(h14.yuki);
   const h15WeiVerdicts = countVerdicts(h15.wei);
   const h16MarcoVerdicts = countVerdicts(h16.marco);
+  const h17AishaVerdicts = countVerdicts(h17.aisha);
   const allVerdicts = countVerdicts([
     ...receipts,
     ...h2Receipts,
@@ -717,6 +764,8 @@ export function buildTractionArtifact(repoRoot: string): TractionArtifact {
     ...h15.owner,
     ...h16.marco,
     ...h16.owner,
+    ...h17.aisha,
+    ...h17.owner,
   ]);
   const delegatedChecks =
     agentReceipts.length +
@@ -736,7 +785,8 @@ export function buildTractionArtifact(repoRoot: string): TractionArtifact {
     h13.kiran.length +
     h14.yuki.length +
     h15.wei.length +
-    h16.marco.length;
+    h16.marco.length +
+    h17.aisha.length;
   const h2Active = h2Receipts.length > 0 ? 1 : 0;
   const h3Active = h3Receipts.length > 0 ? 1 : 0;
   const h4Active = h4Receipts.length > 0 ? 1 : 0;
@@ -756,6 +806,7 @@ export function buildTractionArtifact(repoRoot: string): TractionArtifact {
   const h14Active = h14.yuki.length > 0 ? 1 : 0;
   const h15Active = h15.wei.length > 0 ? 1 : 0;
   const h16Active = h16.marco.length > 0 ? 1 : 0;
+  const h17Active = h17.aisha.length > 0 ? 1 : 0;
 
   const journal: OnboardingJournal =
     readJournal(path.join(repoRoot, TRACTION_SOURCE.journal)) ??
@@ -776,7 +827,7 @@ export function buildTractionArtifact(repoRoot: string): TractionArtifact {
       credits: RECORDED_CREDITS.owner_self_calls,
       credits_note: `owner self-calls in the recorded 2026-12-18 run (set-policy ×3, approvals ×4, status ×4, forget ×2); tenant balance 9,992,699.49 → 9,989,747.48`,
       status: "live",
-      note: `receipts seq ${ownerReceipts.map((r) => r.seq).join(", ")} (household 1)${h6.owner.length ? ` + seq ${h6.owner.map((r) => r.seq).join(", ")} (household 6 shared-vault approval)` : ""}${h7.owner.length ? ` + seq ${h7.owner.map((r) => r.seq).join(", ")} (household 7 care-pot approvals)` : ""}${h8.owner.length ? ` + seq ${h8.owner.map((r) => r.seq).join(", ")} (household 8 renovation-pot approvals incl. one refused after hold TTL)` : ""}${h9.owner.length ? ` + seq ${h9.owner.map((r) => r.seq).join(", ")} (household 9 pension-pot approvals incl. one refused after hold TTL)` : ""}${h10.owner.length ? ` + seq ${h10.owner.map((r) => r.seq).join(", ")} (household 10 travel-pot approvals incl. one refused after hold TTL)` : ""}${h11.owner.length ? ` + seq ${h11.owner.map((r) => r.seq).join(", ")} (household 11 campus-pot approvals incl. one refused after hold TTL)` : ""}${h12.owner.length ? ` + seq ${h12.owner.map((r) => r.seq).join(", ")} (household 12 share-house-pot approvals incl. one refused after hold TTL and the first owner pre-approve of an unknown payment: HOLD created, not executed)` : ""}${h13.owner.length ? ` + seq ${h13.owner.map((r) => r.seq).join(", ")} (household 13 workshop-pot approvals incl. one blocked by a tightened hold limit and one blocked by the full daily cap, plus the owner's own auto-band ALLOW and above-ceiling BLOCK)` : ""}${h14.owner.length ? ` + seq ${h14.owner.map((r) => r.seq).join(", ")} (household 14 Tokyo-allowance approvals incl. the 60 s expired-hold renewal, a hold_mismatch, the guardian's own o-1 auto-band ALLOW as the 8th same-day charge, and the owner's above-ceiling o-2 BLOCK)` : ""}${h15.owner.length ? ` + seq ${h15.owner.map((r) => r.seq).join(", ")} (household 15 approval-only approvals — every ALLOW in the run is an owner approval — incl. the S$200 hold-line approval, the minted hold-1 approval, the owner's own o-1 payment that is HELD because the auto band is empty and settled by a second owner call, and the S$38.99 approval that spends the pot to exactly S$300.00)` : ""}${h16.owner.length ? ` + seq ${h16.owner.map((r) => r.seq).join(", ")} (household 16: the guardian's own o-1 payment refused by the exhausted CHF 100.00 pot)` : ""} — owner approvals (${ownerVerdicts.allow} ALLOW${ownerVerdicts.hold ? `, ${ownerVerdicts.hold} HOLD` : ""}${ownerVerdicts.block ? `, ${ownerVerdicts.block} BLOCK` : ""})`,
+      note: `receipts seq ${ownerReceipts.map((r) => r.seq).join(", ")} (household 1)${h6.owner.length ? ` + seq ${h6.owner.map((r) => r.seq).join(", ")} (household 6 shared-vault approval)` : ""}${h7.owner.length ? ` + seq ${h7.owner.map((r) => r.seq).join(", ")} (household 7 care-pot approvals)` : ""}${h8.owner.length ? ` + seq ${h8.owner.map((r) => r.seq).join(", ")} (household 8 renovation-pot approvals incl. one refused after hold TTL)` : ""}${h9.owner.length ? ` + seq ${h9.owner.map((r) => r.seq).join(", ")} (household 9 pension-pot approvals incl. one refused after hold TTL)` : ""}${h10.owner.length ? ` + seq ${h10.owner.map((r) => r.seq).join(", ")} (household 10 travel-pot approvals incl. one refused after hold TTL)` : ""}${h11.owner.length ? ` + seq ${h11.owner.map((r) => r.seq).join(", ")} (household 11 campus-pot approvals incl. one refused after hold TTL)` : ""}${h12.owner.length ? ` + seq ${h12.owner.map((r) => r.seq).join(", ")} (household 12 share-house-pot approvals incl. one refused after hold TTL and the first owner pre-approve of an unknown payment: HOLD created, not executed)` : ""}${h13.owner.length ? ` + seq ${h13.owner.map((r) => r.seq).join(", ")} (household 13 workshop-pot approvals incl. one blocked by a tightened hold limit and one blocked by the full daily cap, plus the owner's own auto-band ALLOW and above-ceiling BLOCK)` : ""}${h14.owner.length ? ` + seq ${h14.owner.map((r) => r.seq).join(", ")} (household 14 Tokyo-allowance approvals incl. the 60 s expired-hold renewal, a hold_mismatch, the guardian's own o-1 auto-band ALLOW as the 8th same-day charge, and the owner's above-ceiling o-2 BLOCK)` : ""}${h15.owner.length ? ` + seq ${h15.owner.map((r) => r.seq).join(", ")} (household 15 approval-only approvals — every ALLOW in the run is an owner approval — incl. the S$200 hold-line approval, the minted hold-1 approval, the owner's own o-1 payment that is HELD because the auto band is empty and settled by a second owner call, and the S$38.99 approval that spends the pot to exactly S$300.00)` : ""}${h16.owner.length ? ` + seq ${h16.owner.map((r) => r.seq).join(", ")} (household 16: the guardian's own o-1 payment refused by the exhausted CHF 100.00 pot)` : ""}${h17.owner.length ? ` + seq ${h17.owner.map((r) => r.seq).join(", ")} (household 17: the owner's a-3 approval that spends the tightest AED 500.00 pot to exactly zero, and the guardian's own o-1 payment refused by the exhausted pot)` : ""} — owner approvals (${ownerVerdicts.allow} ALLOW${ownerVerdicts.hold ? `, ${ownerVerdicts.hold} HOLD` : ""}${ownerVerdicts.block ? `, ${ownerVerdicts.block} BLOCK` : ""})`,
     },
     {
       did: RECORDED_IDENTITIES.agent.did,
@@ -1083,6 +1134,23 @@ export function buildTractionArtifact(repoRoot: string): TractionArtifact {
         : "not run yet (step25_household16.ts)",
     },
     {
+      did: RECORDED_IDENTITIES.agent19.did,
+      short: shortDid(RECORDED_IDENTITIES.agent19.did),
+      kind: "agent19",
+      label: RECORDED_IDENTITIES.agent19.label,
+      role: RECORDED_IDENTITIES.agent19.role,
+      checks: h17.aisha.length,
+      allow: h17AishaVerdicts.allow,
+      hold: h17AishaVerdicts.hold,
+      block: h17AishaVerdicts.block,
+      credits: h17.aisha.length * RECORDED_CREDITS.per_delegated_check,
+      credits_note: `${h17.aisha.length} delegated check-payment calls × ${RECORDED_CREDITS.per_delegated_check} credits; household 17 agent created + funded 5,000 (seq 50875) (first AED household — 10th currency — and FIRST live policy with the TIGHTEST LEGAL POT SHAPE hold_limit_cents == monthly_limit_cents == AED 500.00; FIRST live auto-band ALLOW that clears a pending hold via a mid-run auto-line loosening; exact remaining-room boundary pair; onboarded by retiring all grant rows of household 6's second agent — Dad — at the 10-unique-delegatee cap)`,
+      status: h17Active ? "live" : "queued",
+      note: h17Active
+        ? `receipts seq ${h17.aisha.map((r) => r.seq).join(", ")} — AED Dubai study pot: first AED policy (tenth currency: GBP/INR/EUR/USD/AUD/CAD/JPY/SGD/CHF/AED) and FIRST live policy with hold_limit_cents == monthly_limit_cents (AED 500.00 — the tightest legal pot: one hold-band payment can consume the whole pot; monthly 49999 = hold − 1 refused at set-policy), FIRST live auto-band ALLOW that clears a pending hold (owner loosens auto 10,000 → 15,000 with no forget: the same a-2 payment then ALLOWs auto_approve, replay BLOCK duplicate_payment), exact remaining-room boundary pair (hold-band 30,000 one fils over the remaining 29,999 → BLOCK monthly_limit_exceeded, not a HOLD; the exact 29,999 HOLDs then owner-approval fills the pot → spent == AED 500.00 == hold == monthly), pot empty → BLOCK monthly_limit_exceeded on AED 0.01, ceiling checked first on 99,999 (amount_above_hold_limit), 300 s hold TTL (hold expires_at − receipt.at == 300), GBP currency_mismatch, merchant_not_allowed, merchant_blocked, category_not_allowed, duplicate_payment, guardian's own o-1 payment refused by the exhausted pot`
+        : "not run yet (step26_household17.ts)",
+    },
+    {
       did: RECORDED_IDENTITIES.org.did,
       short: shortDid(RECORDED_IDENTITIES.org.did),
       kind: "org",
@@ -1153,7 +1221,9 @@ export function buildTractionArtifact(repoRoot: string): TractionArtifact {
         h15.wei.length +
         h15.owner.length +
         h16.marco.length +
-        h16.owner.length,
+        h16.owner.length +
+        h17.aisha.length +
+        h17.owner.length,
       agent: delegatedChecks,
       owner: ownerAll.length,
       allow: allVerdicts.allow,
@@ -1167,7 +1237,7 @@ export function buildTractionArtifact(repoRoot: string): TractionArtifact {
       per_delegated_check: RECORDED_CREDITS.per_delegated_check,
       owner_call_measured: RECORDED_CREDITS.owner_call_measured,
       derivation:
-        `${RECORDED_CREDITS.agent_delegated} delegated (${delegatedChecks} × ${RECORDED_CREDITS.per_delegated_check}: ${agentReceipts.length} household 1 + ${h2Receipts.length} household 2 + ${h3Receipts.length} household 3 + ${h4Receipts.length} household 4 + ${h5Receipts.length} household 5 + ${h6.mum.length + h6.dad.length} household 6 (two agents, one shared vault: ${h6.mum.length} Mum + ${h6.dad.length} Dad) + ${h7.nani.length + h7.carer.length} household 7 (two agents, one care pot: ${h7.nani.length} Nani + ${h7.carer.length} Carer) + ${h8.builder.length} household 8 (one agent, renovation pot: ${h8.builder.length} Builder) + ${h9.papa.length} household 9 (one agent, INR pension pot: ${h9.papa.length} Papa) + ${h10.lea.length} household 10 (one agent, EUR travel pot: ${h10.lea.length} Léa) + ${h11.sam.length} household 11 (one agent, USD campus pot: ${h11.sam.length} Sam) + ${h12.anya.length} household 12 (one agent, AUD share-house pot: ${h12.anya.length} Anya) + ${h13.kiran.length} household 13 (one agent, CAD workshop pot: ${h13.kiran.length} Kiran) + ${h14.yuki.length} household 14 (one agent, JPY Tokyo allowance: ${h14.yuki.length} Yuki) + ${h15.wei.length} household 15 (one agent, SGD approval-only Singapore allowance: ${h15.wei.length} Wei) + ${h16.marco.length} household 16 (one agent, CHF Zurich apprenticeship pot, empty hold band: ${h16.marco.length} Marco)) + ` +
+        `${RECORDED_CREDITS.agent_delegated} delegated (${delegatedChecks} × ${RECORDED_CREDITS.per_delegated_check}: ${agentReceipts.length} household 1 + ${h2Receipts.length} household 2 + ${h3Receipts.length} household 3 + ${h4Receipts.length} household 4 + ${h5Receipts.length} household 5 + ${h6.mum.length + h6.dad.length} household 6 (two agents, one shared vault: ${h6.mum.length} Mum + ${h6.dad.length} Dad) + ${h7.nani.length + h7.carer.length} household 7 (two agents, one care pot: ${h7.nani.length} Nani + ${h7.carer.length} Carer) + ${h8.builder.length} household 8 (one agent, renovation pot: ${h8.builder.length} Builder) + ${h9.papa.length} household 9 (one agent, INR pension pot: ${h9.papa.length} Papa) + ${h10.lea.length} household 10 (one agent, EUR travel pot: ${h10.lea.length} Léa) + ${h11.sam.length} household 11 (one agent, USD campus pot: ${h11.sam.length} Sam) + ${h12.anya.length} household 12 (one agent, AUD share-house pot: ${h12.anya.length} Anya) + ${h13.kiran.length} household 13 (one agent, CAD workshop pot: ${h13.kiran.length} Kiran) + ${h14.yuki.length} household 14 (one agent, JPY Tokyo allowance: ${h14.yuki.length} Yuki) + ${h15.wei.length} household 15 (one agent, SGD approval-only Singapore allowance: ${h15.wei.length} Wei) + ${h16.marco.length} household 16 (one agent, CHF Zurich apprenticeship pot, empty hold band: ${h16.marco.length} Marco) + ${h17.aisha.length} household 17 (one agent, AED Dubai study pot, tightest pot shape hold == monthly: ${h17.aisha.length} Aisha)) + ` +
         `${RECORDED_CREDITS.owner_self_calls} owner self-calls observed (tenant balance path 9,992,699.49 → 9,989,747.48 in the 2026-12-18 run) ` +
         `= ${RECORDED_CREDITS.total_consumed} credits consumed in the recorded 0.1.1 live scenarios`,
     },
@@ -1189,9 +1259,10 @@ export function buildTractionArtifact(repoRoot: string): TractionArtifact {
         h14Active +
         h15Active +
         h16Active +
+        h17Active +
         journal.users.filter((u) => u.member_added || u.funded).length,
       active:
-        2 + h2Active + h3Active + h4Active + h5Active + h6AgentsActive + h7AgentsActive + h8Active + h9Active + h10Active + h11Active + h12Active + h13Active + h14Active + h15Active + h16Active + journal.users.filter((u) => u.funded).length,
+        2 + h2Active + h3Active + h4Active + h5Active + h6AgentsActive + h7AgentsActive + h8Active + h9Active + h10Active + h11Active + h12Active + h13Active + h14Active + h15Active + h16Active + h17Active + journal.users.filter((u) => u.funded).length,
       user_onboarded: summary.funded,
       user_funded_credits: summary.funded_credits,
     },
@@ -1380,7 +1451,7 @@ export function renderTractionHtml(model: TractionModel): string {
 ${rowsHtml}
       </tbody>
     </table>
-    <p class="small dim" style="margin-top:12px">Credits are the observed spend of the recorded 0.1.1 live scenarios (<code>STEP7_CONTRACT.md</code> + <code>STEP10_HOUSEHOLD2.md</code> + <code>STEP12_HOUSEHOLD3.md</code> + <code>STEP13_HOUSEHOLD4.md</code> + <code>STEP14_HOUSEHOLD5.md</code> + <code>STEP15_HOUSEHOLD6.md</code> + <code>STEP16_HOUSEHOLD7.md</code> + <code>STEP17_HOUSEHOLD8.md</code> + <code>STEP18_HOUSEHOLD9.md</code> + <code>STEP19_HOUSEHOLD10.md</code> + <code>STEP20_HOUSEHOLD11.md</code> + <code>STEP21_HOUSEHOLD12.md</code> + <code>STEP22_HOUSEHOLD13.md</code> + <code>STEP23_HOUSEHOLD14.md</code> + <code>STEP24_HOUSEHOLD15.md</code> + <code>STEP25_HOUSEHOLD16.md</code>, 2026-12-18/22: ${r.total} receipts = 17 household 1 + 5 household 2 + 9 household 3 + 11 household 4 + 12 household 5 + 15 household 6 [8 Mum + 6 Dad + 1 owner approval] + 18 household 7 [9 Nani + 7 Carer + 2 owner approvals] + 17 household 8 [13 Builder + 4 owner approvals] + 18 household 9 [14 Papa + 4 owner approvals] + 20 household 10 [15 Léa + 5 owner approvals] + 19 household 11 [16 Sam + 3 owner approvals] + 22 household 12 [14 Anya + 8 owner approvals] + 22 household 13 [14 Kiran + 8 owner approvals] + 27 household 14 [19 Yuki + 8 owner approvals] + 23 household 15 [15 Wei + 8 owner approvals] + 15 household 16 [14 Marco + 1 owner approval]): the delegated amount is ${r.agent} × ${escapeHtml(formatCredits(model.credits.per_delegated_check))} at the measured 300-credit rate (2026-12-17 phase: agent 3,300 → 0 over 11 calls); the owner figure is the tenant balance delta 9,992,699.49 → 9,989,747.48 across 13 self-calls (<code>set-policy</code> ×3, approvals ×4, <code>status</code> ×4, <code>forget</code> ×2).</p>
+    <p class="small dim" style="margin-top:12px">Credits are the observed spend of the recorded 0.1.1 live scenarios (<code>STEP7_CONTRACT.md</code> + <code>STEP10_HOUSEHOLD2.md</code> + <code>STEP12_HOUSEHOLD3.md</code> + <code>STEP13_HOUSEHOLD4.md</code> + <code>STEP14_HOUSEHOLD5.md</code> + <code>STEP15_HOUSEHOLD6.md</code> + <code>STEP16_HOUSEHOLD7.md</code> + <code>STEP17_HOUSEHOLD8.md</code> + <code>STEP18_HOUSEHOLD9.md</code> + <code>STEP19_HOUSEHOLD10.md</code> + <code>STEP20_HOUSEHOLD11.md</code> + <code>STEP21_HOUSEHOLD12.md</code> + <code>STEP22_HOUSEHOLD13.md</code> + <code>STEP23_HOUSEHOLD14.md</code> + <code>STEP24_HOUSEHOLD15.md</code> + <code>STEP25_HOUSEHOLD16.md</code> + <code>STEP26_HOUSEHOLD17.md</code>, 2026-12-18/23: ${r.total} receipts = 17 household 1 + 5 household 2 + 9 household 3 + 11 household 4 + 12 household 5 + 15 household 6 [8 Mum + 6 Dad + 1 owner approval] + 18 household 7 [9 Nani + 7 Carer + 2 owner approvals] + 17 household 8 [13 Builder + 4 owner approvals] + 18 household 9 [14 Papa + 4 owner approvals] + 20 household 10 [15 Léa + 5 owner approvals] + 19 household 11 [16 Sam + 3 owner approvals] + 22 household 12 [14 Anya + 8 owner approvals] + 22 household 13 [14 Kiran + 8 owner approvals] + 27 household 14 [19 Yuki + 8 owner approvals] + 23 household 15 [15 Wei + 8 owner approvals] + 15 household 16 [14 Marco + 1 owner approval] + 16 household 17 [14 Aisha + 2 owner approvals]): the delegated amount is ${r.agent} × ${escapeHtml(formatCredits(model.credits.per_delegated_check))} at the measured 300-credit rate (2026-12-17 phase: agent 3,300 → 0 over 11 calls); the owner figure is the tenant balance delta 9,992,699.49 → 9,989,747.48 across 13 self-calls (<code>set-policy</code> ×3, approvals ×4, <code>status</code> ×4, <code>forget</code> ×2).</p>
   </section>
 
   <section class="card" id="onboarding">
@@ -1397,7 +1468,7 @@ npx tsx onboard_user.ts --did did:t3n:&lt;40-hex&gt; --label "Amma" --credits 30
   <section class="card" id="credits">
     <h2>Credits consumed — how the number is built</h2>
     <dl class="kv">
-      <dt>Delegated check-payment</dt><dd>${escapeHtml(formatCredits(model.credits.per_delegated_check))} credits × ${r.agent} calls = <strong>${escapeHtml(formatCredits(model.credits.agent_delegated))}</strong> <span class="dim">(rate measured exact 2026-12-17: 3,300 → 0 over 11 calls; 13 household-1 checks on agent 1 + 5 household-2 checks on agent 2 + 9 household-3 checks on agent 3, teen allowance policy + 11 household-4 checks on agent 4, student budget with a 60 s hold TTL + 12 household-5 checks on agent 5, elder scam-shield policy + 14 household-6 checks across TWO agents sharing one policy and one ledger: 8 on Kavach Guard — Mum, 6 on Kavach Guard — Dad + 16 household-7 checks across TWO agents sharing one care pot with a 60 s hold TTL: 9 on Kavach Guard — Nani, 7 on Kavach Guard — Carer — incl. the first live minted hold id hold-1 and its hold_expired renewal + 13 household-8 checks on agent 10, Kavach Guard — Builder, drawing on the homeowner's £1,000 renovation pot with a 60 s hold TTL — incl. the first live proof that an expired hold cannot be approved even by the owner + 14 household-9 checks on agent 11, Kavach Guard — Papa, the first INR household (a ₹15,000/month pension pot in paise, 60 s hold TTL) incl. a live currency_mismatch on a GBP request and a minted hold id hold-1 + 15 household-10 checks on agent 12, Kavach Guard — Léa, the first EUR household (a €1,200/month travel pot in euro cents, 60 s hold TTL) incl. a live currency_mismatch on a GBP request, the FIRST live mid-run set-policy tightening (auto ≤ €30 → ≤ €10 with no reset: the €18 cafe charge that auto-approved at seq 1 opens a HOLD at seq 15, ledger + chain preserved) and a minted hold id hold-1 + 16 household-11 checks on agent 13, Kavach Guard — Sam, the first USD household (a $600/month campus pot in US cents, 60 s hold TTL) incl. a live currency_mismatch on a GBP request, the FIRST live mid-run set-policy LOOSENING (auto ≤ $10 → ≤ $40 with no reset, right after a tightening $25 → $10: the same $18 canteen charge that HOLDs in the tight band auto-approves in the loose band, ledger + chain preserved) and a minted hold id hold-1 + 14 household-12 checks on agent 14, Kavach Guard — Anya, the first AUD household and the FIRST policy with NO merchant allowlist (an A$500/month share-house pot in Australian cents, 60 s hold TTL) incl. the FIRST live boundary proofs at every amount line (== auto A$20 ALLOW, auto+1 HOLD, == hold line A$200 HOLD, hold+1 BLOCK, spent + amount == A$500 monthly cap exactly ALLOW, +1 cent BLOCK), the FIRST live owner pre-approve with no pending hold (a HOLD is created, not executed) and a minted hold id hold-1 + 14 household-13 checks on agent 15, Kavach Guard — Kiran, the first CAD household (a C$400/month workshop pot in Canadian cents; the policy omits hold_ttl_secs so the contract applies its DEFAULT 86,400 s hold TTL) incl. the FIRST live exercise of the default hold TTL (hold.expires_at − receipt.at = 86,400 s), the FIRST live mid-run set-policy hold-limit tightening that invalidates an already-pending hold (owner approval refused amount_above_hold_limit; restored limit → the same hold approves), the FIRST live explicit daily-cap boundary pair (5th charge ALLOW, next check BLOCK daily_limit_reached), the FIRST live proof the daily cap also refuses an owner approval of a pending hold (hold not consumed), and the FIRST live proof the guardian's own payment obeys the same policy (owner auto-band ALLOW, owner above ceiling BLOCK) + 19 household-14 checks on agent 16, Kavach Guard — Yuki, the first JPY household (a ¥30,000/month Tokyo allowance in whole yen; the policy has NO daily_limit key and hold_ttl_secs 60 = the minimum) incl. the FIRST live proof that a policy without daily_limit has no daily cap (8 same-day charges ALLOW), the FIRST live rejection of six invalid policies at set-policy (field-naming contract errors, vault stays empty → BLOCK no_policy), the FIRST live 60 s MIN hold TTL boundary (expiry + renewal at exactly 60 s) and the exact ¥30,000 monthly-cap boundary (spent == ¥30,000 ALLOW, +1 yen BLOCK) + 15 household-15 checks on agent 17, Kavach Guard — Wei, the first SGD household (an S$300/month Singapore allowance, APPROVAL-ONLY: auto_approve_cents 0 so the auto band is empty and even S$0.01 is held; the agent's 15 receipts contain 0 ALLOWs — every ALLOW is an owner approval) incl. the first live proof the guardian's own payment is held (owner o-1 HOLD → second owner call ALLOW), the exact S$300.00 monthly-cap boundary (spent == S$300.00 ALLOW, +S$0.01 BLOCK), the S$200 hold-line boundary and a minted hold-1 + 14 household-16 checks on agent 18, Kavach Guard — Marco, the first CHF household (a CHF 100/month Zurich apprenticeship pot with an EMPTY HOLD BAND: auto_approve_cents == hold_limit_cents == CHF 50.00) incl. the FIRST live proof that no amount can be held (the boundary amount ALLOWs, one rappen over it is a straight BLOCK amount_above_hold_limit, ZERO HOLD receipts; CHF 0.01 auto-approves — mirror of household 15 where S$0.01 was held), the first live proof the guardian_approved flag is ignored in the auto band and cannot bypass the ceiling, the FIRST live deny-wins-over-allow proof (manor on BOTH lists → merchant_blocked), the first live 7-day MAX hold_ttl_secs boundary at set-policy (604,801 refused, 604,800 accepted), and the exact CHF 100.00 monthly-cap boundary pair)</span></dd>
+      <dt>Delegated check-payment</dt><dd>${escapeHtml(formatCredits(model.credits.per_delegated_check))} credits × ${r.agent} calls = <strong>${escapeHtml(formatCredits(model.credits.agent_delegated))}</strong> <span class="dim">(rate measured exact 2026-12-17: 3,300 → 0 over 11 calls; 13 household-1 checks on agent 1 + 5 household-2 checks on agent 2 + 9 household-3 checks on agent 3, teen allowance policy + 11 household-4 checks on agent 4, student budget with a 60 s hold TTL + 12 household-5 checks on agent 5, elder scam-shield policy + 14 household-6 checks across TWO agents sharing one policy and one ledger: 8 on Kavach Guard — Mum, 6 on Kavach Guard — Dad + 16 household-7 checks across TWO agents sharing one care pot with a 60 s hold TTL: 9 on Kavach Guard — Nani, 7 on Kavach Guard — Carer — incl. the first live minted hold id hold-1 and its hold_expired renewal + 13 household-8 checks on agent 10, Kavach Guard — Builder, drawing on the homeowner's £1,000 renovation pot with a 60 s hold TTL — incl. the first live proof that an expired hold cannot be approved even by the owner + 14 household-9 checks on agent 11, Kavach Guard — Papa, the first INR household (a ₹15,000/month pension pot in paise, 60 s hold TTL) incl. a live currency_mismatch on a GBP request and a minted hold id hold-1 + 15 household-10 checks on agent 12, Kavach Guard — Léa, the first EUR household (a €1,200/month travel pot in euro cents, 60 s hold TTL) incl. a live currency_mismatch on a GBP request, the FIRST live mid-run set-policy tightening (auto ≤ €30 → ≤ €10 with no reset: the €18 cafe charge that auto-approved at seq 1 opens a HOLD at seq 15, ledger + chain preserved) and a minted hold id hold-1 + 16 household-11 checks on agent 13, Kavach Guard — Sam, the first USD household (a $600/month campus pot in US cents, 60 s hold TTL) incl. a live currency_mismatch on a GBP request, the FIRST live mid-run set-policy LOOSENING (auto ≤ $10 → ≤ $40 with no reset, right after a tightening $25 → $10: the same $18 canteen charge that HOLDs in the tight band auto-approves in the loose band, ledger + chain preserved) and a minted hold id hold-1 + 14 household-12 checks on agent 14, Kavach Guard — Anya, the first AUD household and the FIRST policy with NO merchant allowlist (an A$500/month share-house pot in Australian cents, 60 s hold TTL) incl. the FIRST live boundary proofs at every amount line (== auto A$20 ALLOW, auto+1 HOLD, == hold line A$200 HOLD, hold+1 BLOCK, spent + amount == A$500 monthly cap exactly ALLOW, +1 cent BLOCK), the FIRST live owner pre-approve with no pending hold (a HOLD is created, not executed) and a minted hold id hold-1 + 14 household-13 checks on agent 15, Kavach Guard — Kiran, the first CAD household (a C$400/month workshop pot in Canadian cents; the policy omits hold_ttl_secs so the contract applies its DEFAULT 86,400 s hold TTL) incl. the FIRST live exercise of the default hold TTL (hold.expires_at − receipt.at = 86,400 s), the FIRST live mid-run set-policy hold-limit tightening that invalidates an already-pending hold (owner approval refused amount_above_hold_limit; restored limit → the same hold approves), the FIRST live explicit daily-cap boundary pair (5th charge ALLOW, next check BLOCK daily_limit_reached), the FIRST live proof the daily cap also refuses an owner approval of a pending hold (hold not consumed), and the FIRST live proof the guardian's own payment obeys the same policy (owner auto-band ALLOW, owner above ceiling BLOCK) + 19 household-14 checks on agent 16, Kavach Guard — Yuki, the first JPY household (a ¥30,000/month Tokyo allowance in whole yen; the policy has NO daily_limit key and hold_ttl_secs 60 = the minimum) incl. the FIRST live proof that a policy without daily_limit has no daily cap (8 same-day charges ALLOW), the FIRST live rejection of six invalid policies at set-policy (field-naming contract errors, vault stays empty → BLOCK no_policy), the FIRST live 60 s MIN hold TTL boundary (expiry + renewal at exactly 60 s) and the exact ¥30,000 monthly-cap boundary (spent == ¥30,000 ALLOW, +1 yen BLOCK) + 15 household-15 checks on agent 17, Kavach Guard — Wei, the first SGD household (an S$300/month Singapore allowance, APPROVAL-ONLY: auto_approve_cents 0 so the auto band is empty and even S$0.01 is held; the agent's 15 receipts contain 0 ALLOWs — every ALLOW is an owner approval) incl. the first live proof the guardian's own payment is held (owner o-1 HOLD → second owner call ALLOW), the exact S$300.00 monthly-cap boundary (spent == S$300.00 ALLOW, +S$0.01 BLOCK), the S$200 hold-line boundary and a minted hold-1 + 14 household-16 checks on agent 18, Kavach Guard — Marco, the first CHF household (a CHF 100/month Zurich apprenticeship pot with an EMPTY HOLD BAND: auto_approve_cents == hold_limit_cents == CHF 50.00) incl. the FIRST live proof that no amount can be held (the boundary amount ALLOWs, one rappen over it is a straight BLOCK amount_above_hold_limit, ZERO HOLD receipts; CHF 0.01 auto-approves — mirror of household 15 where S$0.01 was held), the first live proof the guardian_approved flag is ignored in the auto band and cannot bypass the ceiling, the FIRST live deny-wins-over-allow proof (manor on BOTH lists → merchant_blocked), the first live 7-day MAX hold_ttl_secs boundary at set-policy (604,801 refused, 604,800 accepted), and the exact CHF 100.00 monthly-cap boundary pair + 14 household-17 checks on agent 19, Kavach Guard — Aisha, the first AED household (an AED 500/month Dubai study pot with the TIGHTEST LEGAL POT SHAPE: hold_limit_cents == monthly_limit_cents == AED 500.00) incl. the FIRST live proof that one hold-band payment can consume the whole pot (a hold-band amount one fils over the remaining room is a BLOCK monthly_limit_exceeded — not a HOLD; the exact remaining amount HOLDs and is owner-approved to the cap; monthly 49999 = hold − 1 refused at set-policy), the FIRST live auto-band ALLOW that clears a pending hold (the owner loosens the auto line 10,000 → 15,000 with no forget and the same a-2 payment ALLOWs auto_approve), a 300 s hold TTL, and the exact remaining-room boundary pair)</span></dd>
       <dt>Owner self-call</dt><dd>${r.owner} approval receipts plus set-policy / status / forget = <strong>${escapeHtml(formatCredits(model.credits.owner_self_calls))}</strong> <span class="dim">(tenant balance 9,992,699.49 → 9,989,747.48; 13 calls; a status call measured ${escapeHtml(formatCredits(model.credits.owner_call_measured))} on 2026-12-17)</span></dd>
       <dt>Phase total</dt><dd><strong>${escapeHtml(formatCredits(model.credits.total_consumed))}</strong> credits — observed balance path 9,992,699.49 → 9,989,747.48 plus ${r.agent} × 300 delegated</dd>
       <dt>Next DIDs</dt><dd>each funded user DID gets its own credits from the admin tenant balance (or the org balance once topped up); every delegated check it makes is billed to that DID</dd>
