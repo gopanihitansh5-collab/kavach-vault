@@ -1,0 +1,69 @@
+== Step 27 — household 18: Tama's Auckland flat pot, one agent (Kavach Guard — Tama), first NZD policy, FIRST live ONE-PAYMENT POT (auto == hold == monthly == NZ$20.00), first live daily_limit 1, first live mid-month monthly-limit raise, 11th currency ==
+time: 2026-12-23T07:25:25.716Z  contract: z:6ec29eeb5cb122d05e006391d2c954b2390032ed:pausevault v0.1.1
+created agent: did:t3n:2bae423e08034f40195dee664208059b482784b2 (Kavach Guard — Tama), keyId a2c518c43dbc2754
+tenant balance before: 9847125.259579
+funded 5000 credits to tama did:t3n:2bae423e08034f40195dee664208059b482784b2 (seq 51310)
+tenant balance after funding: 9842125.259579
+retired all 1 grant row(s) of household 11's agent (Sam, …95ac126b) to free a delegatee slot (cap: 10 unique delegatees)
+granted: Tama → check-payment v0.1.1 on pausevault
+delegation grants (10): 163f1ccd → pausevault :: check-payment (v0.1.1) | dcb39d0b → pausevault :: check-payment (v0.1.1) | 482784b2 → pausevault :: check-payment (v0.1.1) | 4a6228e6 → pausevault :: check-payment (v0.1.1) | d2932a97 → pausevault :: check-payment (v0.1.1) | b443b566 → pausevault :: check-payment (v0.1.1) | d164fd01 → pausevault :: check-payment (v0.1.1) | 4733fdc2 → pausevault :: check-payment (v0.1.1) | 15db4180 → pausevault :: check-payment (v0.1.1) | 808e007b → pausevault :: check-payment (v0.1.1)
+
+== reset vault (owner forget) ==
+policy: {"currency":"NZD","auto_approve_cents":2000,"hold_limit_cents":2000,"monthly_limit_cents":2000,"allowed_categories":["groceries","food","transport","utilities","laundry"],"allowed_merchants":["countdown","paknsave","new-world","at-hop","laundromat"],"blocked_merchants":["casino","crypto-exchange","gift-cards","liquorland"],"daily_limit":1}
+raise policy (monthly 2000 → 4000, everything else identical): {"currency":"NZD","auto_approve_cents":2000,"hold_limit_cents":2000,"monthly_limit_cents":4000,"allowed_categories":["groceries","food","transport","utilities","laundry"],"allowed_merchants":["countdown","paknsave","new-world","at-hop","laundromat"],"blocked_merchants":["casino","crypto-exchange","gift-cards","liquorland"],"daily_limit":1}
+daily2 policy (daily_limit 1 → 2, everything else identical): {"currency":"NZD","auto_approve_cents":2000,"hold_limit_cents":2000,"monthly_limit_cents":4000,"allowed_categories":["groceries","food","transport","utilities","laundry"],"allowed_merchants":["countdown","paknsave","new-world","at-hop","laundromat"],"blocked_merchants":["casino","crypto-exchange","gift-cards","liquorland"],"daily_limit":2}
+forget: {"complete":true,"deleted":6}
+
+== invalid policy at set-policy: daily_limit 1001 = MAX_DAILY_LIMIT + 1 (expect refusal; the upper bound of the daily cap) ==
+invalid policy [daily_limit 1001 above the 1..1000 range] refused: status=no-status message=RPC Error: contract error: invalid policy: daily_limit must be between 1 and 1000 [f5c67dc9-2432-4091-b18f-f8119eda770d]
+
+== install the NZD policy: auto == hold == monthly == NZ$20.00 (the ONE-PAYMENT POT), daily_limit 1 (the minimum), no hold_ttl_secs ==
+set-policy: {"policy_set":true}
+
+== checks as household 18 (Tama, NZD ONE-PAYMENT POT: auto == hold == monthly == NZ$20.00, daily_limit 1, 5 categories, 5 allowed merchants) ==
+tama t-1 countdown groceries 2000 (== auto == hold == monthly: ALLOW auto_approve): verdict=ALLOW reasons=["auto_approve"] payment_id=t-1
+   receipt seq=1 prev=000000000000… head=0584e50dc284…
+tama t-1 replay after the pot-filling ALLOW (duplicate_payment before caps): verdict=BLOCK reasons=["duplicate_payment"] payment_id=t-1
+   receipt seq=2 prev=0584e50dc284… head=2bb18cb639e5…
+tama t-2 paknsave food 2000 (pot full & day full: BLOCK monthly_limit_exceeded, not daily): verdict=BLOCK reasons=["monthly_limit_exceeded"] payment_id=t-2
+   receipt seq=3 prev=2bb18cb639e5… head=1c700af66ca6…
+tama t-3 paknsave food 1 (NZ$0.01 — pot full: BLOCK monthly_limit_exceeded): verdict=BLOCK reasons=["monthly_limit_exceeded"] payment_id=t-3
+   receipt seq=4 prev=1c700af66ca6… head=068f8ee1f91b…
+tama t-4 countdown groceries 2001 (ceiling before pot: BLOCK amount_above_hold_limit): verdict=BLOCK reasons=["amount_above_hold_limit"] payment_id=t-4
+   receipt seq=5 prev=068f8ee1f91b… head=1524e99f998f…
+tama t-5 countdown groceries 2000 GBP (currency mismatch): verdict=BLOCK reasons=["currency_mismatch"] payment_id=t-5
+   receipt seq=6 prev=1524e99f998f… head=5d57124f36e2…
+tama t-6 kfc food 500 (not on the allowlist): verdict=BLOCK reasons=["merchant_not_allowed"] payment_id=t-6
+   receipt seq=7 prev=5d57124f36e2… head=1837ee7b4370…
+tama t-7 casino food 500 (blocked merchant): verdict=BLOCK reasons=["merchant_blocked"] payment_id=t-7
+   receipt seq=8 prev=1837ee7b4370… head=37d9809753ce…
+tama t-8 countdown fuel 500 (category not allowed): verdict=BLOCK reasons=["category_not_allowed"] payment_id=t-8
+   receipt seq=9 prev=37d9809753ce… head=22d43111caa5…
+owner o-1 countdown groceries 100 (guardian's own payment: BLOCK monthly_limit_exceeded): verdict=BLOCK reasons=["monthly_limit_exceeded"] payment_id=o-1
+   receipt seq=10 prev=22d43111caa5… head=8bce014b3537…
+status after t-1..t-8 + o-1: spent=2000 txn_count=1 day_txn_count=1 monthly_remaining=0 chain.seq=10 daily_limit=1
+
+== mid-run set-policy monthly-limit raise: 2000 → 4000 (NZ$20 → NZ$40), NO forget — spent stays 2000, room 0 → 2000; the day is still 1/1 ==
+set-policy (raise): {"policy_set":true}
+status after raise: spent=2000 monthly_remaining=2000 txn_count=1 chain.seq=10 monthly_limit=4000 daily_limit=1
+tama t-9 countdown groceries 1 (room 2000, day 1/1: BLOCK daily_limit_reached): verdict=BLOCK reasons=["daily_limit_reached"] payment_id=t-9
+   receipt seq=11 prev=8bce014b3537… head=1104019fede7…
+
+== mid-run set-policy daily loosening: daily_limit 1 → 2, NO forget — the same NZ$20.00 auto-approves and fills the raised pot exactly ==
+set-policy (daily2): {"policy_set":true}
+tama t-10 countdown groceries 2000 (<= auto: ALLOW auto_approve; spent == 4000 == raised monthly): verdict=ALLOW reasons=["auto_approve"] payment_id=t-10
+   receipt seq=12 prev=1104019fede7… head=6b51bc4eac33…
+tama t-11 countdown groceries 1 (pot full at raised cap & day full: BLOCK monthly_limit_exceeded): verdict=BLOCK reasons=["monthly_limit_exceeded"] payment_id=t-11
+   receipt seq=13 prev=6b51bc4eac33… head=a19ebcfd7de4…
+owner o-2 countdown groceries 100 (guardian's own payment: BLOCK monthly_limit_exceeded): verdict=BLOCK reasons=["monthly_limit_exceeded"] payment_id=o-2
+   receipt seq=14 prev=a19ebcfd7de4… head=16ad6b1bd9b7…
+
+== status (owner) + chain verification ==
+status: {"chain":{"head":"16ad6b1bd9b7641ea299d2cdfcb72f05557dca2258932a0344b1160ee3597c2f","seq":14},"txn_count":2,"day":"2026-12-23","day_txn_count":2,"has_policy":true,"month":"2026-12","monthly_remaining_cents":0,"policy":{"allowed_categories":["groceries","food","transport","utilities","laundry"],"allowed_merchants":["countdown","paknsave","new-world","at-hop","laundromat"],"auto_approve_cents":2000,"blocked_merchants":["casino","crypto-exchange","gift-cards","liquorland"],"currency":"NZD","daily_limit":2,"hold_limit_cents":2000,"monthly_limit_cents":4000},"spent_cents":4000}
+status.policy (JSON — auto == hold == 2000, monthly 4000 after the raise, daily_limit 2 after the loosening): {"allowed_categories":["groceries","food","transport","utilities","laundry"],"allowed_merchants":["countdown","paknsave","new-world","at-hop","laundromat"],"auto_approve_cents":2000,"blocked_merchants":["casino","crypto-exchange","gift-cards","liquorland"],"currency":"NZD","daily_limit":2,"hold_limit_cents":2000,"monthly_limit_cents":4000}
+receipt chain (14 receipts): VERIFIED — 14 receipt(s) verified; head 16ad6b1bd9b7641e…
+verdict tally: ALLOW 2 / HOLD 0 / BLOCK 12
+expected day: 2026-12-23
+local head: 16ad6b1bd9b7641ea299d2cdfcb72f05557dca2258932a0344b1160ee3597c2f
+tenant balance available: 9840002.076931
+HOUSEHOLD18: ALL OK

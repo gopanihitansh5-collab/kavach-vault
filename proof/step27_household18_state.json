@@ -1,0 +1,434 @@
+{
+  "at": "2026-12-23T07:26:58.619Z",
+  "agent20Did": "did:t3n:2bae423e08034f40195dee664208059b482784b2",
+  "agent20Name": "Kavach Guard — Tama",
+  "org": "did:t3n:ae0f49e27d2c05bbf02c7685d160db02087eadc5",
+  "contract": "z:6ec29eeb5cb122d05e006391d2c954b2390032ed:pausevault",
+  "version": "0.1.1",
+  "policy": {
+    "currency": "NZD",
+    "auto_approve_cents": 2000,
+    "hold_limit_cents": 2000,
+    "monthly_limit_cents": 2000,
+    "allowed_categories": [
+      "groceries",
+      "food",
+      "transport",
+      "utilities",
+      "laundry"
+    ],
+    "allowed_merchants": [
+      "countdown",
+      "paknsave",
+      "new-world",
+      "at-hop",
+      "laundromat"
+    ],
+    "blocked_merchants": [
+      "casino",
+      "crypto-exchange",
+      "gift-cards",
+      "liquorland"
+    ],
+    "daily_limit": 1
+  },
+  "policyRaise": {
+    "currency": "NZD",
+    "auto_approve_cents": 2000,
+    "hold_limit_cents": 2000,
+    "monthly_limit_cents": 4000,
+    "allowed_categories": [
+      "groceries",
+      "food",
+      "transport",
+      "utilities",
+      "laundry"
+    ],
+    "allowed_merchants": [
+      "countdown",
+      "paknsave",
+      "new-world",
+      "at-hop",
+      "laundromat"
+    ],
+    "blocked_merchants": [
+      "casino",
+      "crypto-exchange",
+      "gift-cards",
+      "liquorland"
+    ],
+    "daily_limit": 1
+  },
+  "policyDaily2": {
+    "currency": "NZD",
+    "auto_approve_cents": 2000,
+    "hold_limit_cents": 2000,
+    "monthly_limit_cents": 4000,
+    "allowed_categories": [
+      "groceries",
+      "food",
+      "transport",
+      "utilities",
+      "laundry"
+    ],
+    "allowed_merchants": [
+      "countdown",
+      "paknsave",
+      "new-world",
+      "at-hop",
+      "laundromat"
+    ],
+    "blocked_merchants": [
+      "casino",
+      "crypto-exchange",
+      "gift-cards",
+      "liquorland"
+    ],
+    "daily_limit": 2
+  },
+  "funding": {
+    "tama": {
+      "credits": 5000,
+      "seq": 51310
+    }
+  },
+  "balances": {
+    "beforeFunding": "9847125.259579",
+    "afterFunding": "9842125.259579",
+    "end": "9840002.076931"
+  },
+  "invalidPolicies": [
+    {
+      "name": "daily_limit 1001 above the 1..1000 range",
+      "policy": {
+        "currency": "NZD",
+        "auto_approve_cents": 2000,
+        "hold_limit_cents": 2000,
+        "monthly_limit_cents": 2000,
+        "allowed_categories": [
+          "groceries",
+          "food",
+          "transport",
+          "utilities",
+          "laundry"
+        ],
+        "allowed_merchants": [
+          "countdown",
+          "paknsave",
+          "new-world",
+          "at-hop",
+          "laundromat"
+        ],
+        "blocked_merchants": [
+          "casino",
+          "crypto-exchange",
+          "gift-cards",
+          "liquorland"
+        ],
+        "daily_limit": 1001
+      },
+      "status": "no-status",
+      "message": "RPC Error: contract error: invalid policy: daily_limit must be between 1 and 1000 [f5c67dc9-2432-4091-b18f-f8119eda770d]"
+    }
+  ],
+  "raiseResult": {
+    "policy_set": true
+  },
+  "dailyResult": {
+    "policy_set": true
+  },
+  "midStatus": {
+    "chain": {
+      "head": "8bce014b3537782937a2836044dd97351efa79b76dedb48db9565803a2736782",
+      "seq": 10
+    },
+    "txn_count": 1,
+    "day": "2026-12-23",
+    "day_txn_count": 1,
+    "has_policy": true,
+    "month": "2026-12",
+    "monthly_remaining_cents": 0,
+    "policy": {
+      "allowed_categories": [
+        "groceries",
+        "food",
+        "transport",
+        "utilities",
+        "laundry"
+      ],
+      "allowed_merchants": [
+        "countdown",
+        "paknsave",
+        "new-world",
+        "at-hop",
+        "laundromat"
+      ],
+      "auto_approve_cents": 2000,
+      "blocked_merchants": [
+        "casino",
+        "crypto-exchange",
+        "gift-cards",
+        "liquorland"
+      ],
+      "currency": "NZD",
+      "daily_limit": 1,
+      "hold_limit_cents": 2000,
+      "monthly_limit_cents": 2000
+    },
+    "spent_cents": 2000
+  },
+  "raiseStatus": {
+    "chain": {
+      "head": "8bce014b3537782937a2836044dd97351efa79b76dedb48db9565803a2736782",
+      "seq": 10
+    },
+    "txn_count": 1,
+    "day": "2026-12-23",
+    "day_txn_count": 1,
+    "has_policy": true,
+    "month": "2026-12",
+    "monthly_remaining_cents": 2000,
+    "policy": {
+      "allowed_categories": [
+        "groceries",
+        "food",
+        "transport",
+        "utilities",
+        "laundry"
+      ],
+      "allowed_merchants": [
+        "countdown",
+        "paknsave",
+        "new-world",
+        "at-hop",
+        "laundromat"
+      ],
+      "auto_approve_cents": 2000,
+      "blocked_merchants": [
+        "casino",
+        "crypto-exchange",
+        "gift-cards",
+        "liquorland"
+      ],
+      "currency": "NZD",
+      "daily_limit": 1,
+      "hold_limit_cents": 2000,
+      "monthly_limit_cents": 4000
+    },
+    "spent_cents": 2000
+  },
+  "receipts": [
+    {
+      "amount_cents": 2000,
+      "at": 1798010739,
+      "category": "groceries",
+      "currency": "NZD",
+      "head": "0584e50dc28480cd4905efc45dc54a27245c725297e17c5bbf9a88c0cb68395f",
+      "merchant": "countdown",
+      "payment_id": "t-1",
+      "prev_head": "0000000000000000000000000000000000000000000000000000000000000000",
+      "seq": 1,
+      "verdict": "ALLOW"
+    },
+    {
+      "amount_cents": 2000,
+      "at": 1798010743,
+      "category": "groceries",
+      "currency": "NZD",
+      "head": "2bb18cb639e56b5fe1fae54aacbfa8a247e46a2adad9877ec697adcf97d82608",
+      "merchant": "countdown",
+      "payment_id": "t-1",
+      "prev_head": "0584e50dc28480cd4905efc45dc54a27245c725297e17c5bbf9a88c0cb68395f",
+      "seq": 2,
+      "verdict": "BLOCK"
+    },
+    {
+      "amount_cents": 2000,
+      "at": 1798010748,
+      "category": "food",
+      "currency": "NZD",
+      "head": "1c700af66ca6004cbee41a5c0ef3e728e4b7e33e88bfa31ade0be44f6a086995",
+      "merchant": "paknsave",
+      "payment_id": "t-2",
+      "prev_head": "2bb18cb639e56b5fe1fae54aacbfa8a247e46a2adad9877ec697adcf97d82608",
+      "seq": 3,
+      "verdict": "BLOCK"
+    },
+    {
+      "amount_cents": 1,
+      "at": 1798010752,
+      "category": "food",
+      "currency": "NZD",
+      "head": "068f8ee1f91b2682538af297f084b25e45777e90159e2cc7660c1088bd9d0f20",
+      "merchant": "paknsave",
+      "payment_id": "t-3",
+      "prev_head": "1c700af66ca6004cbee41a5c0ef3e728e4b7e33e88bfa31ade0be44f6a086995",
+      "seq": 4,
+      "verdict": "BLOCK"
+    },
+    {
+      "amount_cents": 2001,
+      "at": 1798010756,
+      "category": "groceries",
+      "currency": "NZD",
+      "head": "1524e99f998f9a75571541eb75b873e8b7df33d3c93b3fb802d8b4b231a48b4d",
+      "merchant": "countdown",
+      "payment_id": "t-4",
+      "prev_head": "068f8ee1f91b2682538af297f084b25e45777e90159e2cc7660c1088bd9d0f20",
+      "seq": 5,
+      "verdict": "BLOCK"
+    },
+    {
+      "amount_cents": 2000,
+      "at": 1798010760,
+      "category": "groceries",
+      "currency": "GBP",
+      "head": "5d57124f36e2681bf0d6a6d5a64f1953d4c9f335e1730d9374d53ca5718cff25",
+      "merchant": "countdown",
+      "payment_id": "t-5",
+      "prev_head": "1524e99f998f9a75571541eb75b873e8b7df33d3c93b3fb802d8b4b231a48b4d",
+      "seq": 6,
+      "verdict": "BLOCK"
+    },
+    {
+      "amount_cents": 500,
+      "at": 1798010764,
+      "category": "food",
+      "currency": "NZD",
+      "head": "1837ee7b43707fd30e2e1947de10df3d77d67f62d8834f389dcc11d2d3fcf67a",
+      "merchant": "kfc",
+      "payment_id": "t-6",
+      "prev_head": "5d57124f36e2681bf0d6a6d5a64f1953d4c9f335e1730d9374d53ca5718cff25",
+      "seq": 7,
+      "verdict": "BLOCK"
+    },
+    {
+      "amount_cents": 500,
+      "at": 1798010769,
+      "category": "food",
+      "currency": "NZD",
+      "head": "37d9809753ce04b6f43b34f5a6c4852c25c96b9adccebf005623106a313cfdd6",
+      "merchant": "casino",
+      "payment_id": "t-7",
+      "prev_head": "1837ee7b43707fd30e2e1947de10df3d77d67f62d8834f389dcc11d2d3fcf67a",
+      "seq": 8,
+      "verdict": "BLOCK"
+    },
+    {
+      "amount_cents": 500,
+      "at": 1798010773,
+      "category": "fuel",
+      "currency": "NZD",
+      "head": "22d43111caa5b0b6d7c1868cdea21fd6a8cf5a5199f2fa8a78b490cc730acca1",
+      "merchant": "countdown",
+      "payment_id": "t-8",
+      "prev_head": "37d9809753ce04b6f43b34f5a6c4852c25c96b9adccebf005623106a313cfdd6",
+      "seq": 9,
+      "verdict": "BLOCK"
+    },
+    {
+      "amount_cents": 100,
+      "at": 1798010777,
+      "category": "groceries",
+      "currency": "NZD",
+      "head": "8bce014b3537782937a2836044dd97351efa79b76dedb48db9565803a2736782",
+      "merchant": "countdown",
+      "payment_id": "o-1",
+      "prev_head": "22d43111caa5b0b6d7c1868cdea21fd6a8cf5a5199f2fa8a78b490cc730acca1",
+      "seq": 10,
+      "verdict": "BLOCK"
+    },
+    {
+      "amount_cents": 1,
+      "at": 1798010796,
+      "category": "groceries",
+      "currency": "NZD",
+      "head": "1104019fede7073b67ea8eebcf719fee2fb9411d01c30455597e7c7db1c8d248",
+      "merchant": "countdown",
+      "payment_id": "t-9",
+      "prev_head": "8bce014b3537782937a2836044dd97351efa79b76dedb48db9565803a2736782",
+      "seq": 11,
+      "verdict": "BLOCK"
+    },
+    {
+      "amount_cents": 2000,
+      "at": 1798010805,
+      "category": "groceries",
+      "currency": "NZD",
+      "head": "6b51bc4eac338ba01ff8cb69ebdac729bcdcaabc5cf401bf05021b0c159a1ebd",
+      "merchant": "countdown",
+      "payment_id": "t-10",
+      "prev_head": "1104019fede7073b67ea8eebcf719fee2fb9411d01c30455597e7c7db1c8d248",
+      "seq": 12,
+      "verdict": "ALLOW"
+    },
+    {
+      "amount_cents": 1,
+      "at": 1798010809,
+      "category": "groceries",
+      "currency": "NZD",
+      "head": "a19ebcfd7de47d10ed15570e79c6f20252b25b202e2cb67272beebbbc4b17bc6",
+      "merchant": "countdown",
+      "payment_id": "t-11",
+      "prev_head": "6b51bc4eac338ba01ff8cb69ebdac729bcdcaabc5cf401bf05021b0c159a1ebd",
+      "seq": 13,
+      "verdict": "BLOCK"
+    },
+    {
+      "amount_cents": 100,
+      "at": 1798010813,
+      "category": "groceries",
+      "currency": "NZD",
+      "head": "16ad6b1bd9b7641ea299d2cdfcb72f05557dca2258932a0344b1160ee3597c2f",
+      "merchant": "countdown",
+      "payment_id": "o-2",
+      "prev_head": "a19ebcfd7de47d10ed15570e79c6f20252b25b202e2cb67272beebbbc4b17bc6",
+      "seq": 14,
+      "verdict": "BLOCK"
+    }
+  ],
+  "status": {
+    "chain": {
+      "head": "16ad6b1bd9b7641ea299d2cdfcb72f05557dca2258932a0344b1160ee3597c2f",
+      "seq": 14
+    },
+    "txn_count": 2,
+    "day": "2026-12-23",
+    "day_txn_count": 2,
+    "has_policy": true,
+    "month": "2026-12",
+    "monthly_remaining_cents": 0,
+    "policy": {
+      "allowed_categories": [
+        "groceries",
+        "food",
+        "transport",
+        "utilities",
+        "laundry"
+      ],
+      "allowed_merchants": [
+        "countdown",
+        "paknsave",
+        "new-world",
+        "at-hop",
+        "laundromat"
+      ],
+      "auto_approve_cents": 2000,
+      "blocked_merchants": [
+        "casino",
+        "crypto-exchange",
+        "gift-cards",
+        "liquorland"
+      ],
+      "currency": "NZD",
+      "daily_limit": 2,
+      "hold_limit_cents": 2000,
+      "monthly_limit_cents": 4000
+    },
+    "spent_cents": 4000
+  },
+  "verify": {
+    "ok": true,
+    "detail": "14 receipt(s) verified; head 16ad6b1bd9b7641e…"
+  }
+}

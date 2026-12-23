@@ -1,0 +1,10 @@
+{
+  "currency": "NZD",
+  "auto_approve_cents": 2000,
+  "hold_limit_cents": 2000,
+  "monthly_limit_cents": 2000,
+  "allowed_categories": ["groceries", "food", "transport", "utilities", "laundry"],
+  "allowed_merchants": ["countdown", "paknsave", "new-world", "at-hop", "laundromat"],
+  "blocked_merchants": ["casino", "crypto-exchange", "gift-cards", "liquorland"],
+  "daily_limit": 1
+}
